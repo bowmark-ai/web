@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac
+# Manifest version: 07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b
 # 103 capabilities, 1392 providers, 8896 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -16828,15 +16828,19 @@ class Prv_bbc_BbcGetStandingsResult_Out(TypedDict):
 class Prv_bbc_BbcStandingsRow_Out(TypedDict):
     rank: float
     team: str
-    teamPath: str
+    teamPath: str | None
+    group: str | None
     played: float
     won: float
-    drawn: float
+    drawn: float | None
     lost: float
-    goalsFor: float
-    goalsAgainst: float
-    goalDifference: float
-    points: float
+    noResult: NotRequired[float]
+    overtimeWins: NotRequired[float]
+    overtimeLosses: NotRequired[float]
+    goalsFor: float | None
+    goalsAgainst: float | None
+    goalDifference: float | None
+    points: float | None
     status: NotRequired[str]
 
 class Prv_bbc_BbcGetMatchResult_Out(TypedDict):
@@ -148358,10 +148362,15 @@ class Prv_yahoo_sports_YahooSportsStandingsRow_Out(TypedDict):
     wins: float
     losses: float
     ties: float
+    overtimeLosses: float | None
+    standingsPoints: float | None
     winPercentage: float
-    pointsFor: float
-    pointsAgainst: float
-    pointsDifferential: float
+    pointsFor: float | None
+    pointsAgainst: float | None
+    pointsDifferential: float | None
+    pointsBasis: Literal["season"] | Literal["per game"] | None
+    conference: str | None
+    conferenceRecord: str | None
 
 class Prv_yahoo_sports_ListTeamsArgs_In(TypedDict):
     league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["nhl"] | Literal["college-football"] | Literal["college-basketball"]
@@ -159436,10 +159445,11 @@ class Prv_bbc(Protocol):
         """
 
     async def getStandings(self, competition: str, /) -> Prv_bbc_BbcGetStandingsResult_Out:
-        """A competition's league table: position, team, played, won, drawn, lost, goals/points for
-        and against, goal difference and points. Takes a competition path from listCompetitions
-        or a getFixtures row's competitionPath (e.g. /sport/football/premier-league), or a
-        football competition's exact name.
+        """A competition's league table (football, rugby, cricket, NFL, NBA, ice hockey): position,
+        team, group, played, won, drawn, lost, goals/points for and against, goal difference and
+        points. Takes a competition path from listCompetitions or a getFixtures row's
+        competitionPath (e.g. /sport/football/premier-league), or a football competition's exact
+        name.
         """
 
     async def getMatch(self, matchId: str, /) -> Prv_bbc_BbcGetMatchResult_Out:
@@ -217581,9 +217591,10 @@ class Prv_yahoo_sports(Protocol):
 
     async def getStandings(self, args: Prv_yahoo_sports_GetStandingsArgs_In, /) -> list[Prv_yahoo_sports_YahooSportsStandingsRow_Out]:
         """Reads the full standings table for one league off Yahoo Sports' own Standings page —
-        each team's wins, losses, ties, win percentage, points for/against, point differential
-        and the site's own routing slug (the teamSlug getSchedule/getTeamRoster/findPlayers
-        take).
+        each team's wins, losses, ties, win percentage, points for/against (per game in the NBA,
+        none for college), college conference and conference record, NHL overtime losses and
+        points, and the site's own routing slug (the teamSlug
+        getSchedule/getTeamRoster/findPlayers take).
         """
 
     async def listTeams(self, args: Prv_yahoo_sports_ListTeamsArgs_In, /) -> list[Prv_yahoo_sports_YahooSportsTeamRow_Out]:
@@ -217594,9 +217605,9 @@ class Prv_yahoo_sports(Protocol):
     async def getInjuries(self, args: Prv_yahoo_sports_GetInjuriesArgs_In, /) -> list[Prv_yahoo_sports_YahooSportsInjuryRow_Out]:
         """Reads a league's full injury report off Yahoo Sports' own Injuries page — every team's
         injured players, each with their status (Questionable/Out/Injured Reserve/…), the site's
-        own status code, and the body part affected. Covers nfl, mlb, nba and nhl;
-        college-football and college-basketball publish no player-level injury data in this
-        surface and return an empty list.
+        own status code, and the body part affected. Covers nfl, mlb, nba and nhl; Yahoo
+        publishes no injury list for college-football or college-basketball, so those are
+        refused.
         """
 
     async def getStatLeaders(self, args: Prv_yahoo_sports_GetStatLeadersArgs_In, /) -> list[Prv_yahoo_sports_YahooSportsStatLeaderRow_Out]:

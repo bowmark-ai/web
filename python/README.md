@@ -15,7 +15,7 @@ whole transport.
 python3 --version   # must be 3.11 or higher
 
 # Then install
-pip install bowmark-web bowmark-web-stubs
+pip install "bowmark-web>=1" "bowmark-web-stubs>=1"
 ```
 
 **You need an API key.** Sign up at https://bowmark.ai/sign-up, create a key at

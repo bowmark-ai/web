@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 784e6925e9206bb2d82f44e19d1c47978bfde5f73b0d56851a17dd2b2acb17ac
+// Manifest version: 07baf046adc5e8cff9061beba1166af45b8b64e0acaf6737ecdbb16a52369d5b
 // 103 capabilities, 1392 providers, 8924 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,270 sites under bowmark.sites, 684,107 functions, sharing 7,126 interface(s).
@@ -25182,22 +25182,26 @@ interface BbcGetFixturesResult {
 interface BbcStandingsRow {
   rank: number;
   team: string;
-  teamPath: string; // site-relative, e.g. "/sport/football/teams/manchester-city" — what getTeam takes
+  teamPath: string | null; // site-relative, e.g. "/sport/football/teams/manchester-city" — what getTeam takes; null for a team with no BBC page
+  group: string | null; // e.g. "Group A", "Eastern Conference"; null when the competition has one table
   played: number;
   won: number;
-  drawn: number;
+  drawn: number | null; // a tie in T20 cricket; null in basketball
   lost: number;
-  goalsFor: number;
-  goalsAgainst: number;
-  goalDifference: number;
-  points: number;
+  noResult?: number; // cricket only
+  overtimeWins?: number; // ice hockey: not counted in won; absent when none
+  overtimeLosses?: number;
+  goalsFor: number | null; // points in rugby; null in cricket
+  goalsAgainst: number | null;
+  goalDifference: number | null;
+  points: number | null; // null in the NFL and NBA, ranked by wins
   status?: string; // the site's own qualification/relegation label, e.g. "UEFA Champions League", "Relegation"
 }
 
 interface BbcGetStandingsResult {
   competition: string; // the competition path this was fetched for, e.g. "/sport/football/premier-league"
   tournamentName: string; // the site's own tournament name, e.g. "Premier League"
-  standings: BbcStandingsRow[]; // ranked ascending, the site's own order
+  standings: BbcStandingsRow[]; // ranked ascending inside each group
 }
 
 interface BbcMatchTeam {
@@ -25438,10 +25442,11 @@ interface BbcFollowStatus {
     getFixtures(args: {sport: string, competition?: string, date?: string}): Promise<BbcGetFixturesResult>;
 
     /**
-     * A competition's league table: position, team, played, won, drawn, lost, goals/points for and
-     * against, goal difference and points. Takes a competition path from listCompetitions or a
-     * getFixtures row's competitionPath (e.g. /sport/football/premier-league), or a football
-     * competition's exact name.
+     * A competition's league table (football, rugby, cricket, NFL, NBA, ice hockey): position,
+     * team, group, played, won, drawn, lost, goals/points for and against, goal difference and
+     * points. Takes a competition path from listCompetitions or a getFixtures row's
+     * competitionPath (e.g. /sport/football/premier-league), or a football competition's exact
+     * name.
      */
     getStandings(competition: string): Promise<BbcGetStandingsResult>;
 
@@ -67928,7 +67933,7 @@ interface StatLeadersResult {
 
 interface FantasyPlayersArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
-  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August, baseball in February.
   limit?: number; // How many players to return, ranked by percent-rostered. Default 50, max 200.
 }
 
@@ -68036,7 +68041,7 @@ interface Article {
 interface GetFantasyLeagueArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
   leagueId: string | number; // The league id from a fantasy.espn.com URL, or the URL itself
-  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August, baseball in February.
 }
 
 interface FantasyLeagueTeam {
@@ -68099,7 +68104,7 @@ interface GetFantasyTeamArgs {
   sport: string; // "football", "baseball", "basketball" or "hockey"
   leagueId: string | number; // The league id from a fantasy.espn.com URL, or the URL itself
   teamId: string | number; // The team id inside that league (getFantasyLeague's teams[].id), or a URL carrying teamId=
-  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August.
+  season?: number; // Season year, e.g. 2026. Defaults to the season being played; ESPN turns it over in August, baseball in February.
 }
 
 interface FantasyRosterPlayer {
@@ -73642,7 +73647,7 @@ interface GetCommitteeFinancialsResult {
 interface ListDisbursementsArgs {
   committeeIds?: string | string[]; // whose spending, up to 10 (the FEC caps Schedule B at 10 per request)
   recipientName?: string; // who was paid, e.g. a vendor name "Tatango"
-  since?: string; // YYYY-MM-DD; with no since/until, the current two-year cycle
+  since?: string; // YYYY-MM-DD; with no since/until, the current two-year cycle, in its first (odd) year with the one before
   until?: string;
   minAmount?: number;
   source?: "processed" | "efile"; // "processed" (default, the FEC's coded tables, days behind) or "efile" (lines as filed, minutes old; needs committeeIds)
@@ -177419,7 +177424,7 @@ interface SsaBabyNamePopularity {
 }
 
 interface SsaGetPopularBabyNamesArgs {
-  year?: number; // birth year, 1880 on; default last year
+  year?: number; // birth year, 1880 on; default the newest SSA has published (last year's come out in May)
   top?: number; // 20, 50, 100, 500 or 1000; default 20
   after?: string; // unused: the whole top-N table comes back in one page (coverage.nextCursor is always null); raise `top` for more
 }
@@ -177441,7 +177446,7 @@ interface SsaPopularBabyNames {
 
 interface SsaGetStateBabyNamesArgs {
   state: string; // a two-letter state or DC code, e.g. TX
-  year?: number; // birth year, 1960 on; default last year
+  year?: number; // birth year, 1960 on; default the newest SSA has published (last year's come out in May)
   after?: string; // unused: SSA's state table is one page of the top 100 (coverage.nextCursor is always null); raise nothing, pick `top` instead
   top?: number; // 20, 50 or 100; default 20 (the state table holds the top 100)
 }
@@ -195954,7 +195959,7 @@ interface TurboTaxHelpArticle {
 
 interface EstimateRefundArgs {
   filingStatus: "single" | "married-joint" | "married-separate" | "head-of-household" | "qualifying-surviving-spouse";
-  taxYear?: number; // 2025 (default) or 2026 — the only years TaxCaster computes.
+  taxYear?: number; // 2025 or 2026 — the only years TaxCaster computes. Default the year being filed, which is last year.
   wages?: number; // All money below is whole US dollars for the year.
   federalWithholding?: number;
   age?: number;
@@ -212715,10 +212720,15 @@ interface YahooSportsStandingsRow {
   wins: number;
   losses: number;
   ties: number;
+  overtimeLosses: number | null; // NHL only: games lost after regulation, not counted in losses
+  standingsPoints: number | null; // NHL only: the points the table is ranked by
   winPercentage: number;
-  pointsFor: number;
-  pointsAgainst: number;
-  pointsDifferential: number;
+  pointsFor: number | null; // points, MLB runs or NHL goals; null for college, whose table has no such column
+  pointsAgainst: number | null;
+  pointsDifferential: number | null;
+  pointsBasis: "season" | "per game" | null; // what the three point fields cover: "per game" in the NBA
+  conference: string | null; // college only, e.g. "SEC"
+  conferenceRecord: string | null; // e.g. "7-1"; null where the table has none (MLB, NHL)
 }
 
 interface YahooSportsTeamRow {
@@ -213154,7 +213164,8 @@ interface YahooFantasyTeamDetail {
 
     /**
      * Reads the full standings table for one league off Yahoo Sports' own Standings page — each
-     * team's wins, losses, ties, win percentage, points for/against, point differential and the
+     * team's wins, losses, ties, win percentage, points for/against (per game in the NBA, none for
+     * college), college conference and conference record, NHL overtime losses and points, and the
      * site's own routing slug (the teamSlug getSchedule/getTeamRoster/findPlayers take).
      */
     getStandings(args: GetStandingsArgs): Promise<YahooSportsStandingsRow[]>;
@@ -213168,9 +213179,8 @@ interface YahooFantasyTeamDetail {
     /**
      * Reads a league's full injury report off Yahoo Sports' own Injuries page — every team's
      * injured players, each with their status (Questionable/Out/Injured Reserve/…), the site's own
-     * status code, and the body part affected. Covers nfl, mlb, nba and nhl; college-football and
-     * college-basketball publish no player-level injury data in this surface and return an empty
-     * list.
+     * status code, and the body part affected. Covers nfl, mlb, nba and nhl; Yahoo publishes no
+     * injury list for college-football or college-basketball, so those are refused.
      */
     getInjuries(args: GetInjuriesArgs): Promise<YahooSportsInjuryRow[]>;
 

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,670 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,672 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -70203,7 +70203,7 @@ competitionfox.com	Competitionfox	4
 competitionmotorsport.com	Competition Motorsport	24
 competitionpolicyinternational.com	Competitionpolicyinternational	4
 competitor-apparel.myshopify.com	Competitor	10
-compex.com	Compex	9
+compex.com	Compex	24
 compho-online-shop.myshopify.com	COMPHO	10
 compit.pl	COMPIT	22
 compleatangleronline.com	The Compleat Angler	24
@@ -79236,7 +79236,7 @@ ducks-cottage-coffee.myshopify.com	Duck's Cottage Coffee	10
 ducks-race-shop.myshopify.com	Ducks Race Shop	10
 duckvillageyoga.myshopify.com	Village Yoga	10
 duckworthco.com	Duckworth	24
-ducky.global	Ducky	22
+ducky.global	Ducky	9
 duct-tape-and-denim.myshopify.com	Duct Tape and Denim	10
 dude21.com	DUDE21	24
 dudesboutique.com	Dudes Boutique	24
@@ -87983,7 +87983,7 @@ fleux.com	Fleux	22
 flevy.com	flevy.com	5
 flewd.myshopify.com	Flewd	10
 flex-3d.myshopify.com	Flex 3D	8
-flex-bueromoebel.de	FLEX Büromöbel	9
+flex-bueromoebel.de	FLEX Büromöbel	24
 flexa-systems.com	Flexa Systems	22
 flexana.myshopify.com	Flexana	10
 flexaworld.com	FLEXA	22
@@ -92236,6 +92236,7 @@ gesswein.com	Gesswein	22
 gestalte-deine-wand.de	Gestalte-deine-Wand.de	10
 gestalten.com	gestalten & teNeues	24
 gestempelt-und-gedruckt.ch	gestempelt & gedruckt	6
+gesthet.com	gesthet.com	1
 gestimas.com.mx	Gestimas	4
 gestureoverseas.com	Gesture Overseas	6
 gesund-vital-ratgeber.org	Gesund & Vital Ratgeber	22
@@ -97790,7 +97791,7 @@ haywood-2020.myshopify.com	haywood-2020	10
 hayworth-parts.myshopify.com	Hayworth Equipment Sales	10
 hazan-motorworks.myshopify.com	HAZAN MOTORWORKS	10
 hazard-beef.myshopify.com	Hazard Beef	10
-hazbinhotel.com	Hazbin Hotel	24
+hazbinhotel.com	Hazbin Hotel	9
 hazchemsafety.com	Hazchem Safety Ltd	6
 hazebuster-optics.myshopify.com	Hazebuster Optics	10
 hazel-and-ollie.myshopify.com	Hazel & Ollie	10
@@ -107814,7 +107815,7 @@ jrpetproducts.com	JR Pet Products	22
 jrs-wish.com	JRS WISH Online E-Commerce	6
 jrseco.com	Jrseco	4
 jrshooter.com	JR Shooter	6
-jrsindustrial.co.uk	JRS Industrial Supplies	22
+jrsindustrial.co.uk	JRS Industrial Supplies	9
 jrstarcreations.myshopify.com	JR Star Creations	10
 jrtoycanada.ca	JR Toy Company Canada	24
 jrwhite.com.fj	JR White	6
@@ -110344,7 +110345,7 @@ kieljamespatrick.com	Kiel James Patrick	22
 kiernans.co.uk	Kiernan's Food Ingredients UK	6
 kieserwohnenshop.myshopify.com	KIESERWOHNENSHOP	10
 kieslect.com	Kieslect	6
-kiesmotorsports.com	Kies Motorsports	24
+kiesmotorsports.com	Kies Motorsports	9
 kiezstudio.com	KIEZ Studio	22
 kifabzar.com	Kifabzar	4
 kifaru.net	Kifaru Intl	24
@@ -110541,6 +110542,7 @@ kinderkleding.nl	Kinderkleding	22
 kinderkraft.com	Kinderkraft	22
 kinderkrebsstiftung.de	Kinderkrebsstiftung	4
 kinderland.com.ar	Kinderland La Mayor Variedad de Juguetes	22
+kinderpedia.co	kinderpedia.co	1
 kinderplanetcompany.com	Kinder Planet Company	22
 kinderpostzegels.nl	Kinderpostzegels	22
 kinders.com	Kinder's	22
@@ -111865,7 +111867,7 @@ kplenty.com	KPLENTY	22
 kpm-berlin.com	KPM-BERLIN	22
 kpm698-91.myshopify.com	LOÏD	10
 kpmvex-yu.myshopify.com	Avenida Home	10
-kpop.exchange	kpop.exchange	14
+kpop.exchange	kpop.exchange	1
 kpop.rs	KPOP.RS	22
 kpopalbums.com	kpopalbums.com	22
 kpopclub.ro	kpopclub.ro	1
@@ -116016,7 +116018,7 @@ linguaphone.co.uk	Linguaphone UK	6
 linguigo.org	Linguigo	6
 linhkienlammusic.com	Linhkienlammusic	4
 lining.studio	Li-Ning India	22
-linisbites.com	Lini's Bites	9
+linisbites.com	Lini's Bites	24
 linjer.co	linjer.co	14
 link-kitchen-s.myshopify.com	Link Kitchen.S®︎	10
 link-pakistan.com	LINK PAKISTAN	6
@@ -116185,7 +116187,7 @@ liquimart.com	LiquiMart México	24
 liquimax.cl	liquimax.cl	1
 liquimolystore.com	Liqui Moly México	22
 liquisol.myshopify.com	liquisol	10
-liquitex.com	Liquitex	9
+liquitex.com	Liquitex	22
 liquix-react.myshopify.com	Linnea & Co.	10
 liquor-bar-delivery.myshopify.com	Liquor Bar Delivery	10
 liquor.co.za	Liquor.co.za	24
@@ -163136,7 +163138,7 @@ sunday-8472.myshopify.com	SUNDAY	10
 sunday-afternoons.myshopify.com	Sunday Afternoon Shop	10
 sunday-hardware.myshopify.com	Sunday Hardware	10
 sunday-jones-art.myshopify.com	Karen Ann Jones ~ artist	10
-sundayafternoons.com	sundayafternoons.com	1
+sundayafternoons.com	sundayafternoons.com	16
 sundayaus.com	sunday	24
 sundaybazar.com.pk	sundaybazar	24
 sundaycarwash.myshopify.com	Sun Day Carwash	10
@@ -166219,7 +166221,7 @@ temashop.no	temashop.no	16
 temashop.se	temashop.se	16
 tematika.com	tematika.com	8
 tembotusk.myshopify.com	TemboTusk	10
-tembrica.com	tembrica.com	32
+tembrica.com	tembrica.com	36
 temecula-coffee.myshopify.com	Temecula Coffee Roasters	10
 temelli.com.au	Temelli Jewellery	6
 tement.at	Familienweingut Tement	6
@@ -181431,7 +181433,7 @@ wellmeasuredskin.com	wellmeasured	22
 wellmedpharma.com	Wellmed Pharma	6
 wellmedr.com	wellmedr	22
 wellmien.com	Surgical pack,Surgical mask,Disposable bouffant cap Underpad - Wellmien Healthca	6
-wellna.ch	wellna.ch	24
+wellna.ch	wellna.ch	9
 wellnesfuel.com	WellnesFuel	22
 wellness-roots.myshopify.com	TerraNaturopathica Shop	10
 wellness-spring.org	Wellness-Spring	6
@@ -181694,7 +181696,7 @@ westpharmacy.eu	West Pharmacy	22
 westpoint.pk	westpoint.pk	14
 westpointtb.myshopify.com	West Point Thoroughbreds	10
 westpolyrub.com	Western Polyrub India Pvt. Ltd	6
-westportbigandtall.com	Westport Big & Tall	9
+westportbigandtall.com	Westport Big & Tall	22
 westportbikeshop.ie	Westport Bike Shop Bike Hire Westport	6
 westprimedirect.com	WestPrimeDirect.com	22
 westprint.myshopify.com	Westprint	10
@@ -181863,7 +181865,7 @@ wheelsup.cz	WheelsUp	22
 wheelswarehouse.co.za	Wheelswarehouse	4
 wheeltirehub.ca	WheelTireHub	22
 wheelwarehouse.com	Wheel Warehouse	24
-wheelwiz.ca	Wheelwiz	9
+wheelwiz.ca	Wheelwiz	22
 wheely-tots.myshopify.com	Wheely Tots	10
 whelanslive.com	Whelanslive	4
 whenever.dev	whenever.dev	56

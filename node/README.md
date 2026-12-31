@@ -34,7 +34,7 @@ A client with no key throws `BowmarkError` with `code: "no_api_key"` on its firs
 before anything is sent.
 
 **There is a Python client too**, from this same directory tree and the same generated
-surface: `pip install bowmark-web bowmark-web-stubs`
+surface: `pip install "bowmark-web>=1" "bowmark-web-stubs>=1"`
 ([`../python/README.md`](../python/README.md)). One `LibraryManifest` produces the
 declarations below AND the `.pyi`, `gate:public-types` asserts the two languages type the
 same functions, and all three packages ship at one version — so a caller in either

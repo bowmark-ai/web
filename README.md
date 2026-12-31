@@ -17,7 +17,7 @@ npm i @bowmark/web
 Python 3.11 or newer ([full guide](python/README.md)):
 
 ```sh
-pip install bowmark-web bowmark-web-stubs
+pip install "bowmark-web>=1" "bowmark-web-stubs>=1"
 ```
 
 ## First call

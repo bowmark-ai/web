@@ -5,7 +5,7 @@
 [Bowmark](https://bowmark.ai) capability surface, typed.
 
 ```sh
-pip install bowmark-web bowmark-web-stubs
+pip install "bowmark-web>=1" "bowmark-web-stubs>=1"
 ```
 
 ```python
