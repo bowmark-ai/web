@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
-// 8898 checked, 20 unchecked.
+// Manifest version: 67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de
+// 8902 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18",
+  "version": "67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de",
   "units": {
     "address_validation": {
       "defs": {
@@ -19443,6 +19443,143 @@ export const VALIDATORS: ValidatorTable = {
         "listOrders": "3cfb474d606f55e2",
         "listCategories": "7fe24d0c131427c2",
         "listWishlist": "1e5251c63d759efa"
+      }
+    },
+    "providers.allegiantair_com": {
+      "defs": {},
+      "functions": {
+        "getDestinations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "origin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getFareCalendar": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "origin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "destination",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "startDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "endDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "tripType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "ONEWAY"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "ROUNDTRIP"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "adults",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getFlights": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "origin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "destination",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "departDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "returnDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "adults",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDestinations": "8815f7c24e64947e",
+        "getFareCalendar": "0ea6cbfb627f065f",
+        "getFlights": "37763d1f0f90f405"
       }
     },
     "providers.allied": {
@@ -47860,6 +47997,44 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "mergeDesigns": [
+          {
+            "name": "designId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "sourceDesignIds",
+            "schema": {
+              "k": "array",
+              "of": {
+                "k": "string"
+              }
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "moveToFolder": [
           {
             "name": "itemId",
@@ -48426,6 +48601,7 @@ export const VALIDATORS: ValidatorTable = {
         "uploadAsset": "72735852e4f6aa6f",
         "importDesign": "16188d3d2458683f",
         "shareDesign": "b894f1ec649c9ff7",
+        "mergeDesigns": "f9d9cd0c36001924",
         "moveToFolder": "2097cf3d69e3e43d",
         "listUploads": "91d7454a907d9e7c",
         "getDesignContent": "3706b4e12c8f4510",

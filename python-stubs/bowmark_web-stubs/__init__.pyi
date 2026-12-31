@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
-# 103 capabilities, 1392 providers, 8898 typed functions, 20 refused.
+# Manifest version: 67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de
+# 103 capabilities, 1393 providers, 8902 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10131,6 +10131,66 @@ class Prv_aliexpress_aliexpressWishlistItem_Out(TypedDict):
     image_url: NotRequired[str]
     url: NotRequired[str]
     available: bool
+
+class Prv_allegiantair_com_getDestinations_args_In(TypedDict):
+    origin: NotRequired[str]
+
+class Prv_allegiantair_com_getDestinations_return_Out(TypedDict):
+    origin: Prv_allegiantair_com_AllegiantAirport_Out | None
+    airports: list[Prv_allegiantair_com_AllegiantAirport_Out]
+
+class Prv_allegiantair_com_AllegiantAirport_Out(TypedDict):
+    code: str
+    name: str
+    city: str
+    state: str | None
+
+class Prv_allegiantair_com_getFareCalendar_args_In(TypedDict):
+    origin: str
+    destination: str
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    tripType: NotRequired[Literal["ONEWAY"] | Literal["ROUNDTRIP"]]
+    adults: NotRequired[float]
+
+class Prv_allegiantair_com_getFareCalendar_return_Out(TypedDict):
+    origin: str
+    destination: str
+    tripType: Literal["ONEWAY"] | Literal["ROUNDTRIP"]
+    startDate: str
+    endDate: str
+    fares: list[Prv_allegiantair_com_AllegiantFare_Out]
+    cheapest: Prv_allegiantair_com_AllegiantFare_Out | None
+
+class Prv_allegiantair_com_AllegiantFare_Out(TypedDict):
+    date: str
+    price: float
+
+class Prv_allegiantair_com_getFlights_args_In(TypedDict):
+    origin: str
+    destination: str
+    departDate: NotRequired[str]
+    returnDate: NotRequired[str]
+    adults: NotRequired[float]
+
+class Prv_allegiantair_com_getFlights_return_Out(TypedDict):
+    origin: str
+    destination: str
+    departDate: str
+    returnDate: str | None
+    departing: list[Prv_allegiantair_com_AllegiantFlight_Out]
+    returning: list[Prv_allegiantair_com_AllegiantFlight_Out]
+    warnings: list[str]
+
+class Prv_allegiantair_com_AllegiantFlight_Out(TypedDict):
+    flightNumber: str
+    origin: str
+    destination: str
+    departs: str
+    arrives: str
+    price: float
+    seatsLeft: float | None
+    operatedBy: str
 
 class Prv_allied_AlliedPackingCalculatorInput_In(TypedDict):
     yearsInHome: NotRequired[Literal["lessThan5"] | Literal["5to10"] | Literal["over10"]]
@@ -24511,6 +24571,16 @@ class Prv_canva_shareDesign_return_Out_design_Out(TypedDict):
     id: str
     access: Literal["view"] | Literal["edit"] | Literal["private"]
     url: str | None
+
+class Prv_canva_mergeDesigns_return_Out(TypedDict):
+    design: Prv_canva_mergeDesigns_return_Out_design_Out
+    addedPages: float
+    warnings: list[str]
+
+class Prv_canva_mergeDesigns_return_Out_design_Out(TypedDict):
+    id: str
+    editUrl: str
+    pageCount: float
 
 class Prv_canva_moveToFolder_return_Out(TypedDict):
     moved: Prv_canva_moveToFolder_return_Out_moved_Out
@@ -156320,6 +156390,27 @@ class Prv_aliexpress(Protocol):
         caller signed in; the relay at aliexpress.com handles authentication.
         """
 
+class Prv_allegiantair_com(Protocol):
+    """Allegiant airline fares: flights and prices for chosen dates, a cheapest-fare date
+    calendar for a route, and the airports it flies between.
+    """
+
+    async def getDestinations(self, args: Prv_allegiantair_com_getDestinations_args_In, /) -> Prv_allegiantair_com_getDestinations_return_Out:
+        """Lists the airports Allegiant serves, or the ones it flies nonstop to from a given
+        origin.
+        """
+
+    async def getFareCalendar(self, args: Prv_allegiantair_com_getFareCalendar_args_In, /) -> Prv_allegiantair_com_getFareCalendar_return_Out:
+        """Allegiant's fare calendar for one route: the lowest fare on each date it flies in a
+        window of up to 92 days, and the cheapest of them.
+        """
+
+    async def getFlights(self, args: Prv_allegiantair_com_getFlights_args_In, /) -> Prv_allegiantair_com_getFlights_return_Out:
+        """Searches Allegiant flights for chosen dates, one way or round trip: flight numbers,
+        times, price per traveller and seats left. A date with no flight names the nearby dates
+        that fly.
+        """
+
 class Prv_allied(Protocol):
     """Runs Allied Van Lines' own Packing Calculator — takes which rooms are moving (no name,
     email or phone) and returns a real, server-computed whole-house and per-room
@@ -163147,6 +163238,12 @@ class Prv_canva(Protocol):
     async def shareDesign(self, designId: str, access: Literal["view"] | Literal["edit"] | Literal["private"] | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_shareDesign_return_Out:
         """Turns on a view or edit link for one of the caller's designs that anyone holding it can
         open (or turns it off again) and returns the link. Needs the caller signed in to
+        canva.com.
+        """
+
+    async def mergeDesigns(self, designId: str, sourceDesignIds: Sequence[str], opts: ConnectionOption | None = None, /) -> Prv_canva_mergeDesigns_return_Out:
+        """Adds every page of the designs you name to the end of one of the caller's designs, in
+        the order given, and returns its new page count. Needs the caller signed in to
         canva.com.
         """
 
@@ -219356,6 +219453,7 @@ class BowmarkProviders(Protocol):
     alibaba: Prv_alibaba
     alibaba_1688: Prv_alibaba_1688
     aliexpress: Prv_aliexpress
+    allegiantair_com: Prv_allegiantair_com
     allied: Prv_allied
     alphavantage: Prv_alphavantage
     amazon: Prv_amazon

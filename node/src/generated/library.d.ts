@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: a6fc940a0f81e07caea933f0df2f0c9868584663d6d5e9159ba89ab25ee5bc18
-// 103 capabilities, 1392 providers, 8926 typed functions, 20 refused.
+// Manifest version: 67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de
+// 103 capabilities, 1393 providers, 8930 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,270 sites under bowmark.sites, 684,107 functions, sharing 7,126 interface(s).
 //
@@ -14867,6 +14867,53 @@ interface ListCoverage {
      * in; the relay at aliexpress.com handles authentication.
      */
     listWishlist(args?: ListWishlistArgs, opts?: ConnectionOption): Promise<aliexpressWishlistItem[]>;
+  }
+}
+
+declare namespace BowmarkProvider_allegiantair_com {
+  // ── Allegiant — the unit's own declarations, verbatim ──
+interface AllegiantAirport {
+  code: string;
+  name: string;
+  city: string;
+  state: string | null;
+}
+
+interface AllegiantFlight {
+  flightNumber: string;
+  origin: string;
+  destination: string;
+  departs: string;
+  arrives: string;
+  price: number;
+  seatsLeft: number | null;
+  operatedBy: string;
+}
+
+interface AllegiantFare {
+  date: string;
+  price: number;
+}
+
+  /**
+   * Allegiant airline fares: flights and prices for chosen dates, a cheapest-fare date calendar
+   * for a route, and the airports it flies between.
+   */
+  interface Unit {
+    /** Lists the airports Allegiant serves, or the ones it flies nonstop to from a given origin. */
+    getDestinations(args: {origin?: string}): Promise<{ origin: AllegiantAirport | null; airports: AllegiantAirport[] }>;
+
+    /**
+     * Allegiant's fare calendar for one route: the lowest fare on each date it flies in a window
+     * of up to 92 days, and the cheapest of them.
+     */
+    getFareCalendar(args: {origin: string, destination: string, startDate?: string, endDate?: string, tripType?: "ONEWAY" | "ROUNDTRIP", adults?: number}): Promise<{ origin: string; destination: string; tripType: "ONEWAY" | "ROUNDTRIP"; startDate: string; endDate: string; fares: AllegiantFare[]; cheapest: AllegiantFare | null }>;
+
+    /**
+     * Searches Allegiant flights for chosen dates, one way or round trip: flight numbers, times,
+     * price per traveller and seats left. A date with no flight names the nearby dates that fly.
+     */
+    getFlights(args: {origin: string, destination: string, departDate?: string, returnDate?: string, adults?: number}): Promise<{ origin: string; destination: string; departDate: string; returnDate: string | null; departing: AllegiantFlight[]; returning: AllegiantFlight[]; warnings: string[] }>;
   }
 }
 
@@ -36785,6 +36832,12 @@ interface CanvaExport {
      * (or turns it off again) and returns the link. Needs the caller signed in to canva.com.
      */
     shareDesign(designId: string, access?: "view" | "edit" | "private", opts?: ConnectionOption): Promise<{ design: { id: string; access: "view" | "edit" | "private"; url: string | null }; warnings: string[] }>;
+
+    /**
+     * Adds every page of the designs you name to the end of one of the caller's designs, in the
+     * order given, and returns its new page count. Needs the caller signed in to canva.com.
+     */
+    mergeDesigns(designId: string, sourceDesignIds: string[], opts?: ConnectionOption): Promise<{ design: { id: string; editUrl: string; pageCount: number }; addedPages: number; warnings: string[] }>;
 
     /**
      * Moves a design or upload from one of the caller's folders into another; `fromFolderId` is
@@ -1262393,6 +1262446,7 @@ interface BowmarkProviders {
   alibaba: BowmarkProvider_alibaba.Unit;
   alibaba_1688: BowmarkProvider_alibaba_1688.Unit;
   aliexpress: BowmarkProvider_aliexpress.Unit;
+  allegiantair_com: BowmarkProvider_allegiantair_com.Unit;
   allied: BowmarkProvider_allied.Unit;
   alphavantage: BowmarkProvider_alphavantage.Unit;
   amazon: BowmarkProvider_amazon.Unit;
