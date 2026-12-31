@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e
-# 103 capabilities, 1387 providers, 8849 typed functions, 20 refused.
+# Manifest version: d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f
+# 103 capabilities, 1387 providers, 8853 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24358,7 +24358,7 @@ class Prv_canva_CanvaDesignContent_Out(TypedDict):
 class Prv_canva_CanvaDesignPage_Out(TypedDict):
     page: float
     text: str
-    imageUrl: str
+    imageUrl: str | None
     width: float
     height: float
 
@@ -24369,7 +24369,7 @@ class Prv_canva_listDesignPages_return_Out(TypedDict):
 
 class Prv_canva_CanvaDesignPageThumb_Out(TypedDict):
     page: float
-    imageUrl: str
+    imageUrl: str | None
     width: float
     height: float
 
@@ -24382,6 +24382,42 @@ class Prv_canva_CanvaFolderItem_Out(TypedDict):
     name: str
     kind: Literal["design"] | Literal["upload"] | Literal["folder"]
     url: str | None
+
+class Prv_canva_getPresenterNotes_return_Out(TypedDict):
+    title: str
+    pages: list[Prv_canva_getPresenterNotes_return_Out_pages_item_Out]
+    warnings: list[str]
+
+class Prv_canva_getPresenterNotes_return_Out_pages_item_Out(TypedDict):
+    page: float
+    notes: str
+
+class Prv_canva_listComments_return_Out(TypedDict):
+    comments: list[Prv_canva_CanvaComment_Out]
+    coverage: Prv_canva_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_canva_CanvaComment_Out(TypedDict):
+    id: str
+    authorId: str
+    author: str | None
+    text: str
+    createdAt: str
+    updatedAt: str
+
+class Prv_canva_createDesign_return_Out(TypedDict):
+    design: Prv_canva_CanvaCreatedDesign_Out
+    warnings: list[str]
+
+class Prv_canva_CanvaCreatedDesign_Out(TypedDict):
+    id: str
+    editUrl: str
+    width: float | None
+    height: float | None
+
+class Prv_canva_createFolder_return_Out(TypedDict):
+    folder: Prv_canva_CanvaFolder_Out
+    warnings: list[str]
 
 class Prv_canva_getCreator_return_Out(TypedDict):
     creator: Prv_canva_CanvaCreator_Out
@@ -24468,7 +24504,7 @@ class Prv_canva_CanvaSharedDesign_Out(TypedDict):
 class Prv_canva_CanvaSharedDesignPage_Out(TypedDict):
     page: float
     text: str
-    imageUrl: str
+    imageUrl: str | None
     width: float
     height: float
 
@@ -132286,6 +132322,7 @@ Prv_timeanddate_TimeanddateConvertTimeArgs_In = TypedDict(
     "Prv_timeanddate_TimeanddateConvertTimeArgs_In",
     {
     "time": str,
+    "date": NotRequired[str],
     "from": str,
     "to": str | Sequence[str],
     },
@@ -151832,22 +151869,21 @@ class Cap_job_search(Protocol):
         ATS it uses, and falls back to asking each ATS for a board under the company's name
         (`detectedBy: "name"`), then to a web search for its careers page (`detectedBy:
         "search"` when a result is the board itself; a careers site it found is read like a
-        passed `url`, with a note saying the search found it). A name match is taken only when
-        its postings link the company's own domain, which `url` supplies; the result then says
-        so. Otherwise it comes back with a warning that it may be a different company with the
-        same name, so check `company` before you use it. `query` / `location` filter by
-        title/department words and location text. A board list often leaves `postedAt` and pay
-        blank: `details: true` reads each job's own page and fills only the blanks from its
-        JobPosting data, and `payFromIndeed: true` fills blank pay from the same employer's
-        Indeed listing when title and city match (`salarySource` says which). Neither ever fails
-        the call; what they could not do is in `warnings`. When no ATS answers and the company's
-        own careers page lists its openings itself (opened in a browser when a script fills the
-        list in), those are returned with `ats: "company_page"` (title, link, often location and
-        department). When neither can be read, the openings LinkedIn lists for the company are
-        returned with `ats: "linkedin"` and a warning saying so. Throws when it finds neither,
-        naming what it checked — an ATS it does not support is the usual reason; when the
-        company's own page says it has no openings, or it publishes none anywhere, the error
-        says that.
+        passed `url`, with a note saying the search found it). A board guessed by name is used
+        only when its postings link to or name the company's domain. Give `url` to make that
+        check possible. Unverified guesses are skipped, with the reason in the warnings or the
+        error. `query` / `location` filter by title/department words and location text. A board
+        list often leaves `postedAt` and pay blank: `details: true` reads each job's own page
+        and fills only the blanks from its JobPosting data, and `payFromIndeed: true` fills
+        blank pay from the same employer's Indeed listing when title and city match
+        (`salarySource` says which). Neither ever fails the call; what they could not do is in
+        `warnings`. When no ATS answers and the company's own careers page lists its openings
+        itself (opened in a browser when a script fills the list in), those are returned with
+        `ats: "company_page"` (title, link, often location and department). When neither can be
+        read, the openings LinkedIn lists for the company are returned with `ats: "linkedin"`
+        and a warning saying so. Throws when it finds neither, naming what it checked — an ATS
+        it does not support is the usual reason; when the company's own page says it has no
+        openings, or it publishes none anywhere, the error says that.
         """
 
 class Cap_kenya_fuel_prices(Protocol):
@@ -162226,6 +162262,27 @@ class Prv_canva(Protocol):
         name, kind, url), optionally one kind. Needs the caller signed in to canva.com.
         """
 
+    async def getPresenterNotes(self, idOrUrl: str, opts: ConnectionOption | None = None, /) -> Prv_canva_getPresenterNotes_return_Out:
+        """Reads the presenter notes on each page of one of the caller's designs. Needs the caller
+        signed in to canva.com.
+        """
+
+    async def listComments(self, idOrUrl: str, opts: ConnectionOption | None = None, /) -> Prv_canva_listComments_return_Out:
+        """Lists the comments on one of the caller's designs — author, text and times, without
+        replies or resolved state. Needs the caller signed in to canva.com.
+        """
+
+    async def createDesign(self, type: str, opts: ConnectionOption | None = None, /) -> Prv_canva_createDesign_return_Out:
+        """Creates a new blank design in the caller's account (presentation, instagram post, logo,
+        whiteboard, doc, or a Canva type id) and returns its id and edit link. Needs the caller
+        signed in to canva.com.
+        """
+
+    async def createFolder(self, name: str, opts: ConnectionOption | None = None, /) -> Prv_canva_createFolder_return_Out:
+        """Creates a top-level folder in the caller's account. Needs the caller signed in to
+        canva.com.
+        """
+
     async def getCreator(self, handleOrUrl: str, /) -> Prv_canva_getCreator_return_Out:
         """Reads a Canva creator's public profile by handle or /p/ url — name, bio, follower count
         and the templates and media they publish.
@@ -169633,7 +169690,7 @@ class Prv_discord(Protocol):
         """Lists the games trending on Discord this week (discord.com/trending-games), overall or
         in one category — rank, name, cover image, this week's change in plays and streams,
         categories, and — when the directory links one — the official server's name,
-        member/online counts and join url. Pass a row's slug-id to getGame.
+        member/online counts and join url. Pass a row's slug to getGame.
         """
 
     async def getGame(self, slug: str, /) -> Prv_discord_discordGame_Out:
@@ -195531,13 +195588,14 @@ class Prv_overstock(Protocol):
 
     async def search(self, args: Prv_overstock_OverstockSearchArgs_In, /) -> Prv_overstock_OverstockSearch_Out:
         """Searches Overstock's catalog the way the site's own search box does ("velvet sofa",
-        "salt and pepper set") and returns the matching products (furniture, rugs, decor,
-        kitchen) in the site's order, with name, price and a product URL. `priceIsFrom` is true
-        when the card says "From": the price is the cheapest size or colour, not the only one.
-        For some words ("runner rug") the site opens a whole department instead of a list for
-        those words; `department` then names that page and the products are that department's,
-        so check the names. 10 at a time (`limit` up to 40): pass `coverage.nextCursor` back as
-        `after` for the rest.
+        "salt and pepper set") and returns matching products (furniture, rugs, decor, kitchen)
+        in the site's order, with name, price and a product URL. If the site redirects a query
+        to a department, `department` names that page and only products whose names still match
+        the query are returned. When its first products do not match, the answer is empty with a
+        warning and partial coverage, because the department page does not prove the requested
+        search has no matches. `priceIsFrom` is true when a card says "From": the price is the
+        cheapest size or colour, not the only one. 10 at a time (`limit` up to 40): pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_overturemaps(Protocol):

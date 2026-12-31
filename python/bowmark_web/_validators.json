@@ -1,5 +1,5 @@
 {
-  "version": "f940a8de5a65247e522b24a17a1b1e3f6b077bdcb251e87367fe7c26071ca95e",
+  "version": "d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f",
   "units": {
     "address_validation": {
       "defs": {
@@ -4621,8 +4621,8 @@
         ]
       },
       "digests": {
-        "search": "bf561b1770dfb88d",
-        "atCompany": "add8e13fb1b1ff5e"
+        "search": "c10ce9c3c1675472",
+        "atCompany": "cf40fde1e6b8cf05"
       }
     },
     "kenya_fuel_prices": {
@@ -47552,6 +47552,118 @@
             "optional": true
           }
         ],
+        "getPresenterNotes": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listComments": [
+          {
+            "name": "idOrUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createDesign": [
+          {
+            "name": "type",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createFolder": [
+          {
+            "name": "name",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCreator": [
           {
             "name": "handleOrUrl",
@@ -47706,39 +47818,43 @@
         ]
       },
       "digests": {
-        "searchTemplates": "9c6acda4f6475df2",
-        "getTemplate": "b4f68beca3888965",
-        "searchPhotos": "0eab66263896a6a7",
-        "searchVideos": "b8ae6f1d9953ccff",
-        "searchAudio": "f01aeda6e99cb381",
-        "getPhoto": "a5bc6a363a5894c1",
-        "listTemplateCategories": "a22a28e12e5d091d",
-        "getMyProfile": "d38e8853b7a4d0d4",
-        "searchMyDesigns": "3b3311e89fb03ab7",
-        "getDesign": "47cea46026750d9d",
-        "listFolders": "fd43181635c5d5b6",
-        "getBrandKit": "f509324d2511793a",
-        "listUploads": "2bec90c686321b7a",
-        "getDesignContent": "28691b80d0df8923",
-        "listDesignPages": "db8cbf2086ace7c4",
-        "listFolderItems": "e65648f5065daf95",
-        "getCreator": "9ef9a811f9c7ed9d",
-        "searchGraphics": "764946fe6f2d0a39",
-        "getGraphic": "51b604f65a994052",
-        "getPricing": "21b65f66993660dc",
-        "browseTemplates": "afa9bd5a437be1c6",
-        "getSharedDesign": "4828edc4383726a1",
-        "listColorPalettes": "d42f04ff85f5934f",
-        "getColorPalette": "7343f9e00219ca65",
-        "getColorMeaning": "68b4655de851fdd0",
-        "getColorCombinations": "63cc094e5c59827a",
-        "generatePaletteFromImage": "0743808bdc7ef8a6",
-        "listDesignSizes": "5b073c0699f191b6",
-        "searchApps": "e9924a30af9cc0f1",
-        "getApp": "438095b5bb19ed02",
-        "listPrintProducts": "785f8a81344fc901",
-        "signup": "59f5d0c1ec04341b",
-        "confirmSignup": "6b848d53c7a94f8d"
+        "searchTemplates": "de9c02715363ab9d",
+        "getTemplate": "36c470da4167db7c",
+        "searchPhotos": "d1db925c390b093b",
+        "searchVideos": "467de0c0ec6133cb",
+        "searchAudio": "7cbff166e56c2999",
+        "getPhoto": "0fc52ec5a4836da8",
+        "listTemplateCategories": "13344a84f59edd34",
+        "getMyProfile": "ed518854893acd58",
+        "searchMyDesigns": "d7a266a5168c0573",
+        "getDesign": "33f284f1f3785eb3",
+        "listFolders": "7d39e41d6265c743",
+        "getBrandKit": "3c051dcbba921631",
+        "listUploads": "cb7424b71bb54f82",
+        "getDesignContent": "63923ca5e7303aaf",
+        "listDesignPages": "18c2bf120c6a6ade",
+        "listFolderItems": "bff44a02a7f03af8",
+        "getPresenterNotes": "b370d1a21f93c6f0",
+        "listComments": "3c6b52f6b5f2bcdd",
+        "createDesign": "3e73a0196e3f22a5",
+        "createFolder": "d9b9a906e7d88e73",
+        "getCreator": "d943cfccfa760f6f",
+        "searchGraphics": "0b3d8cd01c8e3aa2",
+        "getGraphic": "19c19dc616b6a7cc",
+        "getPricing": "cd38bea3df7f0a75",
+        "browseTemplates": "6d16ca2fb4432907",
+        "getSharedDesign": "f810db4faaa218f3",
+        "listColorPalettes": "f793f34feabe1eae",
+        "getColorPalette": "519be33a69468c9e",
+        "getColorMeaning": "83e7297b2c322444",
+        "getColorCombinations": "8f668af110501b66",
+        "generatePaletteFromImage": "94c150e4d2a73965",
+        "listDesignSizes": "e7910f3de0b01b97",
+        "searchApps": "b9ad64b1fa4089cf",
+        "getApp": "0ad71447561fd47f",
+        "listPrintProducts": "80780c111f0170d8",
+        "signup": "62673d624720fa7d",
+        "confirmSignup": "38cf24c199bc8e05"
       }
     },
     "providers.capitalbrands": {
@@ -277443,6 +277559,13 @@
               "optional": false
             },
             {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
               "name": "from",
               "schema": {
                 "k": "string"
@@ -278150,37 +278273,37 @@
         ]
       },
       "digests": {
-        "search": "6956528857141eec",
-        "findPlace": "64ccaa4d742e88c3",
-        "getLocalTime": "f21491e897589d18",
-        "getTimeZone": "dba96afc4aa88b38",
-        "getSunTimes": "1c6ba6f43e2b3a5f",
-        "getDstChanges": "b70dd19e0899ee82",
-        "getWeather": "546a5263846e7ea0",
-        "planMeeting": "06b48d361591c226",
-        "getHourlyForecast": "9b68360b5fb21571",
-        "getExtendedForecast": "d3bc82f4dad2ff6d",
-        "getPastWeather": "4c5aaf82c1becd01",
-        "getMoonTimes": "85accedd1d88932f",
-        "getMoonPhases": "22ec3cbcc3940214",
-        "listHolidays": "a594e1a31b983800",
-        "getCalendar": "ec6fdf535bc6c974",
-        "listEclipses": "b06390199ea48395",
-        "convertTime": "74efd31c532d38e3",
-        "getEclipse": "a0ea9d0daedc15a7",
-        "getEclipsesForPlace": "be03ae269c5b0125",
-        "listWorldClock": "1ae26cb14e599ee0",
-        "listDstChanges": "f098e2daadcc45ab",
-        "getTimeZoneAbbreviation": "fd6d34c14a7977b6",
-        "listTimeZoneAbbreviations": "fd9a2ee0ae4659c3",
-        "getClimate": "75f0528aa6deab59",
-        "getOnThisDay": "20616f3006efceb9",
-        "getHoliday": "e0ac3e9cfc1c16ec",
-        "addToDate": "6e97ce897b1a6a4f",
-        "calculateDuration": "a5bf5fcfd3a9859b",
-        "countWorkdays": "c017bb27f0ced916",
-        "signup": "edaba80df1eb91b2",
-        "confirmSignup": "14e6b242b1d4f8b7"
+        "search": "8e5cee87d4908bb7",
+        "findPlace": "f9418bedb5dd242e",
+        "getLocalTime": "6a96d8a469de0987",
+        "getTimeZone": "6880bcb9223c3976",
+        "getSunTimes": "eb698637884f65d6",
+        "getDstChanges": "af43f74f49bff2a0",
+        "getWeather": "e52edd6908a228c3",
+        "planMeeting": "6bffe309ba8ed018",
+        "getHourlyForecast": "ae95a74ce2b6c86f",
+        "getExtendedForecast": "ab5cdf6d74736d3f",
+        "getPastWeather": "968375e8062c01d3",
+        "getMoonTimes": "f8d5e2673c4e4a89",
+        "getMoonPhases": "db1af4b0a9f71a6a",
+        "listHolidays": "bc877a8e91a35eca",
+        "getCalendar": "e039e5ef71954d69",
+        "listEclipses": "9c2993237d57a6ed",
+        "convertTime": "d50bf014aacc9f17",
+        "getEclipse": "21c1059cb6244619",
+        "getEclipsesForPlace": "fbebc720984b9c14",
+        "listWorldClock": "f142884f02b16545",
+        "listDstChanges": "a1ee22dbf7bb69c2",
+        "getTimeZoneAbbreviation": "b14bb596b63c1e85",
+        "listTimeZoneAbbreviations": "ce4afeefb56dcc78",
+        "getClimate": "24958ee98025a2ad",
+        "getOnThisDay": "a9acad28c89c903c",
+        "getHoliday": "409ad6310037c92d",
+        "addToDate": "837a534fda69a4b5",
+        "calculateDuration": "fa9f6262c812f5fb",
+        "countWorkdays": "3161e34782ffdf08",
+        "signup": "8247b2eb19f5e21f",
+        "confirmSignup": "cf0d3b642dff17c9"
       }
     },
     "providers.titlenine": {
