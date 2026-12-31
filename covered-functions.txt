@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,810 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,805 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1889,7 +1889,6 @@
 = 49c1ed54 compare_products#3553fb66 create_booking#55481bb9 generate_split_payments#8796065c get_available_locales#a6449078 get_available_locations#a6449078 get_available_optionals#fd343360 get_available_products#74666d63 get_booking#f4244050 get_booking_transfers#f4244050 get_client#88c0008f get_currency_rates#fe435e02 get_product_info#84648417 get_product_price#54335446 get_reviews#84e54a6a get_update_info_url#6b85300c get_upload_documents#f4244050 search_flights#22ab0e3b
 = 49c9e2e6 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#ed791d2c getStoreInfo#36bfe66c listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCatalogRules#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c read#5880262a resolveUrl#2ae161e6 searchProducts#d19d5862
 = 49cee89b query_docs_filesystem_fal#1c279d62 search_fal#58af85d0 submit_feedback#7fd329e5
-= 49d591e8 addDateOverride bookMeeting cancelBooking cancelScheduledEvent createEventType createMeetingPoll createOneOffMeeting createSingleUseLink deleteEventType findProfiles getAvailability getBooking getBookingForm getEventTypes getMyAccount getRoutingForm getScheduledEvent inviteOrganizationMember listAvailabilitySchedules listConnectedCalendars listContacts listMyEventTypes listOrganizationMembers listPackages listRoutingFormSubmissions listRoutingForms listScheduledEvents listWorkflows rescheduleBooking setEventTypeActive setProfilePicture submitRoutingForm updateAvailabilitySchedule updateEventType updateProfile voteOnMeetingPoll
 = 49db4da5 search_job_ads#d138936d search_providers#07abebab
 = 49e223fb bereken#998d06b9 lees_artikel#a0ca6394 vind_vergelijker#660fd1f4 zoek_artikelen#adb35dbd
 = 49e543e0 calculateCalories checkSymptom findDoctors getArticle getCondition getConditionDoctors getConditionTreatment getDepartment getDoctor getDrug getFirstAid getSupplement getSymptom getSymptomCheckerFactors getTest listConditions listDepartments listDrugs listFirstAid listLifestyleArticles listLifestyleTopics listLocations listSupplements listSymptomCheckerSymptoms listSymptoms listTests search searchSite
@@ -4117,6 +4116,7 @@
 = a3c5c32d get_book_details#b01ebcea get_curated_room_books#b39b2dcf list_curated_rooms#1d03f073 recommend_books#b9ebce93 search_books#6def2802 search_quotes#57edf1e6
 = a3cc2cd6 find_deals#7c769bc6 get_price_verdict#a1d2d0b7 get_product#a1d2d0b7 search_products#a2d670ae
 = a3d5992c get_application_status#e59f9fea get_credit_card_offer#6579a11e start_registration#5c3b3081 submit_credit_card_application#cc8827f4 validate_credit_card_application#e5bdd90c
+= a3dfbbcc addDateOverride bookMeeting cancelBooking cancelScheduledEvent createEventType createMeetingPoll createOneOffMeeting createSingleUseLink deleteEventType findProfiles getAvailability getBooking getBookingForm getEventTypes getMyAccount getRoutingForm getScheduledEvent inviteOrganizationMember listAvailabilitySchedules listConnectedCalendars listContacts listMyEventTypes listOrganizationMembers listPackages listRoutingFormSubmissions listRoutingForms listScheduledEvents listWorkflows markNoShow rescheduleBooking setEventTypeActive setProfilePicture submitRoutingForm updateAvailabilitySchedule updateEventType updateProfile voteOnMeetingPoll
 = a3e8ba4d get_game#ffd9b25a latest_games#9cdbfcca search_games#dee1424a
 = a4006613 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2ddcdc2d resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = a400db0b soeg_paa_spard#ee62741b
@@ -63087,7 +63087,6 @@ bella-vita-apothecary.myshopify.com	a9af6443
 bella-woof.ca	bb34c1bd
 bellaandme.ie	bb34c1bd
 bellaballou.myshopify.com	a9af6443
-bellabarnett.com	e029e283
 bellabathrooms.co.za	bbc58b40
 bellabeat.com	05a9bb9e
 bellabeautebar.com	bbc58b40
@@ -66774,7 +66773,6 @@ bonparfumeur.com	a8234137
 bonpoint.com	bbc58b40
 bonpourtoi.ca	05a9bb9e
 bonprix.hr	61e64875
-bonprix.si	97e5c747
 bonprixelectromenagers.com	bbc58b40
 bonprixoutlet.com	bbc58b40
 bonrichacademy.com	bb34c1bd
@@ -70296,7 +70294,7 @@ calendarcheese.com.au	bb34c1bd
 calendarclub.ca	bbc58b40
 calendarclub.com.au	97e5c747
 calendargx.com	bb34c1bd
-calendly.com	49d591e8
+calendly.com	a3dfbbcc
 calendrier-des-brocantes.com	05a9bb9e
 calendriers-avent.com	05a9bb9e
 caleo1.myshopify.com	a9af6443
@@ -87489,7 +87487,6 @@ eggflowupsell.myshopify.com	a9af6443
 egghousekawakita.myshopify.com	a9af6443
 eggiesalonstudio.myshopify.com	a9af6443
 eggin4heroes.myshopify.com	a9af6443
-eggka.com	e029e283
 eggplantsupply.myshopify.com	a9af6443
 eggspot-flashsale.myshopify.com	a9af6443
 eghlimeh.com	05a9bb9e
@@ -89258,7 +89255,6 @@ enoteca-benincasa.myshopify.com	a9af6443
 enoteca-busseto.myshopify.com	a9af6443
 enotecaproperzio.com	bbc58b40
 enotecapuntobereonline.myshopify.com	a9af6443
-enotrail.com	e029e283
 enotrans.org	05a9bb9e
 enova.sg	bb34c1bd
 enp-shop-site.myshopify.com	a9af6443
@@ -93574,6 +93570,7 @@ financialmodelslab.com	97e5c747
 financialrevolutionn.myshopify.com	a9af6443
 finandfire.com	a8234137
 finanime.fi	05a9bb9e
+finanvo.in	da39a3ee
 finanz-strategie.myshopify.com	a9af6443
 finanzwelt.myshopify.com	a9af6443
 finatavola.com	bbc58b40
@@ -100913,7 +100910,6 @@ goodworkstractors.com	05a9bb9e
 goodyearmentone.myshopify.com	a9af6443
 goodyearstores.eu	bbc58b40
 goodys-granola.myshopify.com	a9af6443
-goodytee.com	e029e283
 googansquad.com	97e5c747
 googansquad.myshopify.com	a9af6443
 googeniuscartoons.myshopify.com	a9af6443
@@ -106200,7 +106196,6 @@ hlgross.com	bbc58b40
 hlhf.myshopify.com	a9af6443
 hlifeshop.co.uk	a9af6443
 hlinter.myshopify.com	a9af6443
-hljssy.com	e029e283
 hlktllc.myshopify.com	a9af6443
 hllfoam.com	bb34c1bd
 hlorenzo.com	bbc58b40
@@ -111693,6 +111688,7 @@ itch-wine-bar.myshopify.com	a9af6443
 itchyfeetsa.co.za	bb34c1bd
 itchyworms-shop.myshopify.com	a9af6443
 itcitynepal.com	05a9bb9e
+itcode75.ru	da39a3ee
 itctakingcontrol.myshopify.com	a9af6443
 iteach.net	05a9bb9e
 iteachplus.com	bb34c1bd
@@ -129520,6 +129516,7 @@ menmommytobeiowa.com	bbc58b40
 mennt.cl	a8234137
 mennywear.myshopify.com	a9af6443
 menoaliv.com.br	bbc58b40
+menopause-zentrum.com	da39a3ee
 menora.ro	05a9bb9e
 menpasned.shop	a9af6443
 mensapparel.com	a9af6443
@@ -147239,7 +147236,6 @@ platum.kr	05a9bb9e
 plaud.ai	bbc58b40
 plavision.myshopify.com	a9af6443
 plavogue.myshopify.com	a9af6443
-play-ascend.com	ba279b14
 play-asia.com	2f7410f6
 play-maniac.myshopify.com	a9af6443
 play-party-plan.myshopify.com	a9af6443
@@ -153557,7 +153553,6 @@ rembrandt.com.au	97e5c747
 remcobg.com	05a9bb9e
 remedi.care	a9af6443
 remediovet.com	bbc58b40
-remediumfarm.ro	357f4ac8
 remedycenter.com	bb34c1bd
 remedykart.in	bb34c1bd
 remedyliquor.com	bbc58b40
@@ -173073,7 +173068,6 @@ tesfa-farms.myshopify.com	a9af6443
 teskeys.com	a8234137
 tesla-science-center-wardenclyffe.myshopify.com	a9af6443
 tesla.com	208ef430
-teslaacessories.com	e029e283
 teslaany.com	a9af6443
 teslabs.de	bbc58b40
 teslahubs.com	bbc58b40
@@ -181133,6 +181127,7 @@ tulsabodyjewelry.com	a8234137
 tulsabookreview.com	bb34c1bd
 tulsaflyer.org	05a9bb9e
 tulsidryfruits.com	bb34c1bd
+tulsimala.in	da39a3ee
 tulsiresin.com	bbc58b40
 tuma250.com	bb34c1bd
 tumami-spices.myshopify.com	a9af6443
@@ -187417,6 +187412,7 @@ wba-storefront.myshopify.com	a9af6443
 wbarmory.com	bb34c1bd
 wbbarber.com	a8234137
 wbbicycles.com	bb34c1bd
+wbbus.in	da39a3ee
 wbbuy.com	05a9bb9e
 wbco.myshopify.com	a9af6443
 wblackskate.company	06f08d57
@@ -190914,7 +190910,6 @@ xoboyfriend.myshopify.com	a9af6443
 xocks.co	a9af6443
 xocollectives.com	bb34c1bd
 xodostore.com	05a9bb9e
-xodyrz.com	e029e283
 xogoddessunleashed.myshopify.com	a9af6443
 xola.com	a2685e95
 xolution.nl	05a9bb9e

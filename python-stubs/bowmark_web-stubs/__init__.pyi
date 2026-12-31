@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b
-# 103 capabilities, 1399 providers, 8939 typed functions, 20 refused.
+# Manifest version: f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7
+# 103 capabilities, 1399 providers, 8942 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24173,6 +24173,12 @@ class Prv_calendly_CalendlyCancelledEvent_Out(TypedDict):
     endTime: str | None
     cancelled: Literal[True]
 
+class Prv_calendly_CalendlyNoShow_Out(TypedDict):
+    id: str
+    inviteeName: str | None
+    inviteeEmail: str | None
+    noShow: bool
+
 class Prv_calendly_CalendlyInvitation_Out(TypedDict):
     id: str
     email: str
@@ -43213,6 +43219,46 @@ class Prv_disney_plus_DisneyPlusSearchHit_Out(TypedDict):
     kind: Literal["series"] | Literal["movie"] | Literal["other"]
     releaseYear: float | None
     rating: str | None
+
+class Prv_disney_plus_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_disney_plus_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_disney_plus_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_disney_plus_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_disney_plus_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_disney_plus_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_disney_plus_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_disney_plus_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_dmv_virginia_gov_DmvVirginiaGovSearchLocationsArgs_In(TypedDict):
     near: str
@@ -163847,6 +163893,13 @@ class Prv_calendly(Protocol):
         Needs the caller signed in to Calendly.
         """
 
+    async def markNoShow(self, id: str, noShow: bool | None = None, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyNoShow_Out:
+        """Marks an invitee of the signed-in caller's meeting that has started as a no-show, or
+        un-marks them with `noShow: false`, by the id listScheduledEvents returned. One-invitee
+        meetings only; a Calendly no-show workflow, if the caller has one, emails the invitee.
+        Needs the caller signed in to Calendly.
+        """
+
     async def inviteOrganizationMember(self, email: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyInvitation_Out:
         """Emails someone an invitation to join the signed-in caller's Calendly organization as a
         user; on a paid plan this can add a billed seat. Needs the caller signed in to Calendly.
@@ -172226,6 +172279,18 @@ class Prv_disney_plus(Protocol):
         series or movie, release year, rating and the id getTitle and getEpisodes take, plus
         Disney+'s own `total` and `pageSize` and a warning when fewer rows than `total` came
         back.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_disney_plus_signup_return_u0_Out | Prv_disney_plus_signup_return_u1_Out | Prv_disney_plus_signup_return_u2_Out | Prv_disney_plus_signup_return_u3_Out:
+        """Makes a NEW Disney+ account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_disney_plus_confirmSignup_return_u0_Out | Prv_disney_plus_confirmSignup_return_u1_Out | Prv_disney_plus_confirmSignup_return_u2_Out | Prv_disney_plus_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_dmv_virginia_gov(Protocol):

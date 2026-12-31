@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5a76791c22b2011d02fc15bcfe80e5b9c83ce6664a32f8b13a8b3e32213e0f5b
-// 103 capabilities, 1399 providers, 8967 typed functions, 20 refused.
+// Manifest version: f8df90a132184947cca311c9c6b1c3f73fcebafe88ca869051abe7d0c752c5c7
+// 103 capabilities, 1399 providers, 8970 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,317 sites under bowmark.sites, 676,958 functions, sharing 7,203 interface(s).
 //
@@ -35710,6 +35710,13 @@ interface CalendlyCancelledEvent {
   cancelled: true;
 }
 
+interface CalendlyNoShow {
+  id: string;
+  inviteeName: string | null;
+  inviteeEmail: string | null;
+  noShow: boolean;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -35979,6 +35986,14 @@ interface ListCoverage {
      * to Calendly.
      */
     cancelScheduledEvent(id: string, reason?: string, opts?: ConnectionOption): Promise<CalendlyCancelledEvent>;
+
+    /**
+     * Marks an invitee of the signed-in caller's meeting that has started as a no-show, or
+     * un-marks them with `noShow: false`, by the id listScheduledEvents returned. One-invitee
+     * meetings only; a Calendly no-show workflow, if the caller has one, emails the invitee. Needs
+     * the caller signed in to Calendly.
+     */
+    markNoShow(id: string, noShow?: boolean, opts?: ConnectionOption): Promise<CalendlyNoShow>;
 
     /**
      * Emails someone an invitation to join the signed-in caller's Calendly organization as a user;
@@ -63094,6 +63109,20 @@ interface DisneyPlusIdArgs {
      * `total` and `pageSize` and a warning when fewer rows than `total` came back.
      */
     searchTitles(args: DisneyPlusSearchArgs): Promise<DisneyPlusSearchResult>;
+
+    /**
+     * Makes a NEW Disney+ account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
