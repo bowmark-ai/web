@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
-# 103 capabilities, 1389 providers, 8875 typed functions, 20 refused.
+# Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
+# 103 capabilities, 1390 providers, 8877 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -130741,6 +130741,82 @@ class Prv_thestreet_TheStreetSection_Out(TypedDict):
     url: str
     children: list[Prv_thestreet_TheStreetSection_Out]
 
+class Prv_thetrainline_suggestStations_args_In(TypedDict):
+    query: str
+
+class Prv_thetrainline_TrainlineStations_Out(TypedDict):
+    stations: list[Prv_thetrainline_TrainlineStation_Out]
+
+class Prv_thetrainline_TrainlineStation_Out(TypedDict):
+    name: str
+    code: str
+    country: str | None
+    type: str
+    score: float
+
+class Prv_thetrainline_TrainlineSearchArgs_In(TypedDict):
+    origin: str
+    destination: str
+    date: NotRequired[str]
+    time: NotRequired[str]
+    adults: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_thetrainline_TrainlineSearchResult_Out(TypedDict):
+    results: list[Prv_thetrainline_TrainlineJourney_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_thetrainline_ListCoverage_Out
+
+Prv_thetrainline_TrainlineJourney_Out = TypedDict(
+    "Prv_thetrainline_TrainlineJourney_Out",
+    {
+    "departAt": str,
+    "arriveAt": str,
+    "durationMinutes": float,
+    "changes": float,
+    "from": str | None,
+    "to": str | None,
+    "legs": list[Prv_thetrainline_TrainlineLeg_Out],
+    "cheapest": Prv_thetrainline_TrainlineJourney_Out_cheapest_u0_Out | None,
+    "fares": list[Prv_thetrainline_TrainlineFare_Out],
+    },
+)
+
+Prv_thetrainline_TrainlineLeg_Out = TypedDict(
+    "Prv_thetrainline_TrainlineLeg_Out",
+    {
+    "from": str | None,
+    "to": str | None,
+    "departAt": str,
+    "arriveAt": str,
+    "carrier": str | None,
+    "mode": str | None,
+    },
+)
+
+class Prv_thetrainline_TrainlineJourney_Out_cheapest_u0_Out(TypedDict):
+    amount: float
+    currency: str
+    tickets: float
+
+class Prv_thetrainline_TrainlineFare_Out(TypedDict):
+    name: str | None
+    travelClass: str | None
+    price: float
+    currency: str
+
+class Prv_thetrainline_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_theweathernetwork_com_Coordinates_In(TypedDict):
     latitude: float
     longitude: float
@@ -209170,6 +209246,19 @@ class Prv_thestreet(Protocol):
         its url.
         """
 
+class Prv_thetrainline(Protocol):
+    """Trainline (thetrainline.com): train and coach journeys between two places on a date,
+    with times, changes, operators and ticket prices; station lookup.
+    """
+
+    async def suggestStations(self, args: Prv_thetrainline_suggestStations_args_In, /) -> Prv_thetrainline_TrainlineStations_Out:
+        """Find the stations and cities thetrainline.com knows for a typed name."""
+
+    async def searchJourneys(self, args: Prv_thetrainline_TrainlineSearchArgs_In, /) -> Prv_thetrainline_TrainlineSearchResult_Out:
+        """Search train (and coach) tickets between two places on a date: times, duration, changes,
+        operators and fares. One way; search again for the return.
+        """
+
 class Prv_theweathernetwork_com(Protocol):
     """Current conditions from The Weather Network for coordinates in Canada and worldwide."""
 
@@ -219973,6 +220062,7 @@ class BowmarkProviders(Protocol):
     therowhouse: Prv_therowhouse
     thestowcompany: Prv_thestowcompany
     thestreet: Prv_thestreet
+    thetrainline: Prv_thetrainline
     theweathernetwork_com: Prv_theweathernetwork_com
     thezebra: Prv_thezebra
     thibautdesign: Prv_thibautdesign

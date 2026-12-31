@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
-// 8875 checked, 20 unchecked.
+// Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
+// 8877 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d",
+  "version": "2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5",
   "units": {
     "address_validation": {
       "defs": {
@@ -273931,6 +273931,91 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "commentCount": "2999b2d483d09e67",
         "sections": "c850bc45f33fd42f"
+      }
+    },
+    "providers.thetrainline": {
+      "defs": {
+        "TrainlineSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "origin",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "destination",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "time",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "suggestStations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchJourneys": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "TrainlineSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "suggestStations": "fc1e4054159abb3d",
+        "searchJourneys": "badd16039dc67232"
       }
     },
     "providers.theweathernetwork_com": {

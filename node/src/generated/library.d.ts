@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
-// 103 capabilities, 1389 providers, 8903 typed functions, 20 refused.
+// Manifest version: 2869025881199b07fc3f7a9e6379ef115e677e727e5c20814a208a384c2bcbc5
+// 103 capabilities, 1390 providers, 8905 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,256 sites under bowmark.sites, 685,682 functions, sharing 7,113 interface(s).
 //
@@ -187772,6 +187772,92 @@ interface TheStreetSections {
      * url.
      */
     sections(): Promise<TheStreetSections>;
+  }
+}
+
+declare namespace BowmarkProvider_thetrainline {
+  // ── Trainline — the unit's own declarations, verbatim ──
+interface TrainlineStation {
+  name: string;
+  code: string; // pass as origin or destination
+  country: string | null;
+  type: string; // station, or stationGroup for every station of a city
+  score: number; // the site's match score; near 0 is a poor guess
+}
+
+interface TrainlineLeg {
+  from: string | null;
+  to: string | null;
+  departAt: string;
+  arriveAt: string;
+  carrier: string | null;
+  mode: string | null;
+}
+
+interface TrainlineFare {
+  name: string | null;
+  travelClass: string | null;
+  price: number; // for all the adults searched
+  currency: string;
+}
+
+interface TrainlineJourney {
+  departAt: string; // local time with its offset
+  arriveAt: string;
+  durationMinutes: number;
+  changes: number;
+  from: string | null;
+  to: string | null;
+  legs: TrainlineLeg[];
+  cheapest: { amount: number; currency: string; tickets: number } | null; // null when nothing is on sale; tickets > 1 is a split journey
+  fares: TrainlineFare[]; // cheapest first; empty for a split journey
+}
+
+interface TrainlineSearchArgs {
+  origin: string;
+  destination: string;
+  date?: string; // YYYY-MM-DD; tomorrow when left out
+  time?: string; // HH:MM, earliest departure; 09:00 when left out
+  adults?: number; // 1 to 8
+  after?: string; // coverage.nextCursor: the journeys after those
+}
+
+interface TrainlineSearchResult {
+  results: TrainlineJourney[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface TrainlineStations {
+  stations: TrainlineStation[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Trainline (thetrainline.com): train and coach journeys between two places on a date, with
+   * times, changes, operators and ticket prices; station lookup.
+   */
+  interface Unit {
+    /** Find the stations and cities thetrainline.com knows for a typed name. */
+    suggestStations(args: {query: string}): Promise<TrainlineStations>;
+
+    /**
+     * Search train (and coach) tickets between two places on a date: times, duration, changes,
+     * operators and fares. One way; search again for the return.
+     */
+    searchJourneys(args: TrainlineSearchArgs): Promise<TrainlineSearchResult>;
   }
 }
 
@@ -1261088,6 +1261174,7 @@ interface BowmarkProviders {
   therowhouse: BowmarkProvider_therowhouse.Unit;
   thestowcompany: BowmarkProvider_thestowcompany.Unit;
   thestreet: BowmarkProvider_thestreet.Unit;
+  thetrainline: BowmarkProvider_thetrainline.Unit;
   theweathernetwork_com: BowmarkProvider_theweathernetwork_com.Unit;
   thezebra: BowmarkProvider_thezebra.Unit;
   thibautdesign: BowmarkProvider_thibautdesign.Unit;
