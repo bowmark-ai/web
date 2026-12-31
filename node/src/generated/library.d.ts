@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b
+// Manifest version: e843e113fbf9aa216f32b62945abbecfbff616845109f4500d167eb1831d1e3c
 // 103 capabilities, 1396 providers, 8936 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,282 sites under bowmark.sites, 680,120 functions, sharing 7,156 interface(s).
@@ -159981,8 +159981,8 @@ interface ReiSku {
 }
 
 interface ReiGetProductArgs {
-  query: string; // Product name or search term, e.g. "Fjord Flannel Shirt - Men's". REI's search always
-    // answers something, so check the returned name.
+  query: string; // Product name, e.g. "Fjord Flannel Shirt - Men's". When no product has that very name you get
+    // the closest, and `warnings` names it and the others; refused when none shares half its words.
   productId?: string; // The id search() returned for the product. Pass it with the name: two styles can share one
     // name, and without it you get the one REI ranks first. Refused if the search did not return it.
 }
@@ -160009,7 +160009,8 @@ interface ReiProductDetails {
   sizesInStock: string[]; // Sizes with at least one colour in stock, in REI's own order; empty for a one-size product.
   variants: ReiStockVariant[]; // Every SKU REI will sell online now, one row per size and colour. A size or colour that
     // is not listed is sold out. A listed SKU may be backordered: REI's grid does not say.
-  warnings: string[]; // What could not be read, so a missing flag is not mistaken for a plain "no".
+  warnings: string[]; // Read this first: that the product is not the very one named, and what could not be read, so a
+    // missing flag is not mistaken for a plain "no".
   rating: number | null;
   reviewCount: number | null;
   imageUrl: string | null;

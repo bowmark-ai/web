@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b
+// Manifest version: e843e113fbf9aa216f32b62945abbecfbff616845109f4500d167eb1831d1e3c
 // 8908 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "83172601662b2e5116e11961abc75344d01f6a155f5ee733748bc91b8f616b0b",
+  "version": "e843e113fbf9aa216f32b62945abbecfbff616845109f4500d167eb1831d1e3c",
   "units": {
     "address_validation": {
       "defs": {
@@ -234662,9 +234662,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9a337782da4fb57f",
-        "getSku": "8e057e85cf09823b",
-        "getProduct": "adde1be400e2a11d"
+        "search": "a585bcb252c75293",
+        "getSku": "bd50e5472a4e1df1",
+        "getProduct": "4e04d016b0a0f1fb"
       }
     },
     "providers.reichelt_de": {
