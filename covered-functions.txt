@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,623 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,625 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1855,7 +1855,6 @@
 = 49c1ed54 compare_products#3553fb66 create_booking#55481bb9 generate_split_payments#8796065c get_available_locales#a6449078 get_available_locations#a6449078 get_available_optionals#fd343360 get_available_products#74666d63 get_booking#f4244050 get_booking_transfers#f4244050 get_client#88c0008f get_currency_rates#fe435e02 get_product_info#84648417 get_product_price#54335446 get_reviews#84e54a6a get_update_info_url#6b85300c get_upload_documents#f4244050 search_flights#22ab0e3b
 = 49c9e2e6 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#ed791d2c getStoreInfo#36bfe66c listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCatalogRules#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c read#5880262a resolveUrl#2ae161e6 searchProducts#d19d5862
 = 49cee89b query_docs_filesystem_fal#1c279d62 search_fal#58af85d0 submit_feedback#7fd329e5
-= 49db4da5 search_job_ads#d138936d search_providers#07abebab
 = 49e223fb bereken#998d06b9 lees_artikel#a0ca6394 vind_vergelijker#660fd1f4 zoek_artikelen#adb35dbd
 = 49e543e0 calculateCalories checkSymptom findDoctors getArticle getCondition getConditionDoctors getConditionTreatment getDepartment getDoctor getDrug getFirstAid getSupplement getSymptom getSymptomCheckerFactors getTest listConditions listDepartments listDrugs listFirstAid listLifestyleArticles listLifestyleTopics listLocations listSupplements listSymptomCheckerSymptoms listSymptoms listTests search searchSite
 = 49f0fd0e addToCart addToWishlist browseGames claimFreeGame getAccount getAchievementProgress getAchievements getCart getGame getGameRatings getLibrary getNewsArticle getPrice getRewardsBalance getServiceStatus getStorefront getWishlist listCollection listDeals listFreeGames listFriends listGameOffers listNews listOrders listTags redeemCode removeFriend removeFromCart removeFromWishlist searchGames sendFriendRequest updateDisplayName
@@ -61309,6 +61308,7 @@ barbers-of-the-lowcountry.myshopify.com	a9af6443
 barbersets.com	bbc58b40
 barberssupply.com.au	bb34c1bd
 barbie-secondlife.com	05a9bb9e
+barbora.ee	da39a3ee
 barbora.lt	8160dc29
 barbora.lv	56660664
 barbosulprietenos.ro	357f4ac8
@@ -89454,6 +89454,7 @@ eraofartists.myshopify.com	a9af6443
 eraofecom.org	bbc58b40
 erasedtapes.com	61e64875
 erasmus-hotel.myshopify.com	a9af6443
+erasmusplay.com	da39a3ee
 eratimepieces.myshopify.com	a9af6443
 erayakpower.com	bbc58b40
 erayba-usa.com	bb34c1bd
@@ -150496,7 +150497,6 @@ putthelighthere.com	bb34c1bd
 puttoutgolf.jp	bbc58b40
 putumayo.com	d4328d3f
 putupresultz.myshopify.com	a9af6443
-putzperle.de	49db4da5
 puurfiguur.nl	05a9bb9e
 puutarha.com	bbc58b40
 puutarhurinmaja.fi	bbc58b40
@@ -191593,6 +191593,7 @@ yourshopguide.com	bbc58b40
 yoursmile.ir	05a9bb9e
 yoursocialmediabestie.myshopify.com	a9af6443
 yoursoultime.com	a8234137
+yourspares.co.uk	da39a3ee
 yourstockingfeet.myshopify.com	a9af6443
 yourstore-car.myshopify.com	a9af6443
 yourstore-default.myshopify.com	a9af6443

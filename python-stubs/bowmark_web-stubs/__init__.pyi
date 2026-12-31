@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f
+# Manifest version: 049a20d9282a8515aae36bf4baa41025a9b48349d9900d6a79510a4b682eb9f5
 # 103 capabilities, 1387 providers, 8853 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -61033,6 +61033,7 @@ Prv_google_flights_GoogleParsedSearch_Out = TypedDict(
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
     "passengers": NotRequired[float],
+    "adults": NotRequired[float],
     "tripType": Literal["one way"] | Literal["round trip"] | Literal["multi-city"],
     "legs": NotRequired[list[Prv_google_flights_GoogleParsedSearch_Out_legs_item_Out]],
     "currency": NotRequired[str],
@@ -61060,6 +61061,7 @@ Prv_google_flights_GoogleFlightSearch_In = TypedDict(
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
     "passengers": NotRequired[float],
+    "adults": NotRequired[float],
     "tripType": NotRequired[Literal["one way"] | Literal["round trip"] | Literal["multi-city"]],
     "legs": NotRequired[Sequence[Prv_google_flights_GoogleFlightSearch_In_legs_item_In]],
     "currency": NotRequired[str],
@@ -61153,6 +61155,7 @@ Prv_google_flights_GoogleFlightQuery_In = TypedDict(
     "cabin": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "stops": NotRequired[Literal["any"] | Literal["nonstop"] | Literal["1"]],
     "passengers": NotRequired[float],
+    "adults": NotRequired[float],
     "tripType": NotRequired[Literal["one way"] | Literal["round trip"] | Literal["multi-city"]],
     "legs": NotRequired[Sequence[Prv_google_flights_GoogleFlightQuery_In_legs_item_In]],
     "currency": NotRequired[str],

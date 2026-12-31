@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f
+// Manifest version: 049a20d9282a8515aae36bf4baa41025a9b48349d9900d6a79510a4b682eb9f5
 // 103 capabilities, 1387 providers, 8881 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,237 sites under bowmark.sites, 686,212 functions, sharing 7,105 interface(s).
@@ -88364,6 +88364,7 @@ interface GoogleFlightQuery {
   cabin?: "economy" | "premium" | "business" | "first";
   stops?: "any" | "nonstop" | "1";
   passengers?: number; // adults, 9 at most
+  adults?: number; // another name for passengers
   tripType?: "one way" | "round trip" | "multi-city"; // Carried from parseSearchUrl, so its result can be passed straight in. Each is applied
     // or reported, never ignored.
     // carried from parseSearchUrl: "one way" + a return is refused; "multi-city" searches leg 1 and warns
@@ -88381,6 +88382,7 @@ interface GoogleFlightSearch {
   cabin?: "economy" | "premium" | "business" | "first";
   stops?: "any" | "nonstop" | "1";
   passengers?: number; // adults, 9 at most
+  adults?: number; // another name for passengers
   tripType?: "one way" | "round trip" | "multi-city"; // Carried from parseSearchUrl, so its result can be passed straight in. Each is applied
     // or reported, never ignored.
     // carried from parseSearchUrl: "one way" + a return is refused; "multi-city" searches leg 1 and warns

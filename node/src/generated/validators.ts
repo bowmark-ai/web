@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f
+// Manifest version: 049a20d9282a8515aae36bf4baa41025a9b48349d9900d6a79510a4b682eb9f5
 // 8853 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d03d68f58e56a299184ad63f7bbb4618df7376a6ad7dcb1424340c9ff9dca13f",
+  "version": "049a20d9282a8515aae36bf4baa41025a9b48349d9900d6a79510a4b682eb9f5",
   "units": {
     "address_validation": {
       "defs": {
@@ -124817,6 +124817,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
               "name": "tripType",
               "schema": {
                 "k": "union",
@@ -124991,6 +124998,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "adults",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
               "name": "tripType",
               "schema": {
                 "k": "union",
@@ -125146,10 +125160,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "parseSearchUrl": "f80862f3c0fe2783",
-        "search": "3b41b38d329156ce",
-        "getBookingOptions": "6a9edb18f801ac01",
-        "getPriceGraph": "47aa96eaeb01d7ed"
+        "parseSearchUrl": "cdb709001ae57748",
+        "search": "02ac5e26ba090494",
+        "getBookingOptions": "2971296ffab96870",
+        "getPriceGraph": "86c1e98dfa78b3dd"
       }
     },
     "providers.google_maps": {

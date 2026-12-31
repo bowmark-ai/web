@@ -7,6 +7,186 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.175.0 (2026-12-31)
+
+**Websites**
+
+- +13 websites, +748 functions, -4 websites, -856 functions. 186,625 websites and 2,126,762 functions in all.
+
+Added:
+
+- 8 websites, functions not listed yet:
+  - barbora.ee
+  - erasmusplay.com
+  - fangamer.com
+  - gusto.at
+  - medisanshop.com
+  - paris-poster.shop
+  - roveconcepts.com
+  - yourspares.co.uk
+- parsers.vc: `add_my_company`, `edit_my_portfolio`, `edit_my_press`, `edit_my_team`, `edit_my_whats_new`, `get_credit_balance`, `get_facets`, `get_fund`, `get_my_company`, `get_person`, `get_pricing`, `get_signals`, `get_startup`, `get_startup_funding_rounds`, `list_by_category`, `list_categories`, `list_category_values`, `list_my_companies`, `list_signal_types`, `query_records`, `register_api_key`, `search_companies`, `set_my_company_visibility`, `update_my_company`, `verify_api_key`
+- kestrelinstruments.com: `createCart`, `getInstallmentPlans`, `getPage`, `getProduct`, `getRequiresAction`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `resolveUrl`, `searchProducts`
+- devicerts.com: `fetch`, `find_device_by_identifier`, `get_data_sources`, `get_device`, `get_device_certificates`, `get_device_recalls`, `get_manufacturer`, `get_recall`, `search`, `search_certificates`, `search_devices`, `search_establishments`, `search_gudid_listings`, `search_manufacturers`, `search_recalls`
+- lexusofenglewood.com: `get_dealer_info`, `get_vehicle`, `search_inventory`
+- gedimat.fr: `getProduct`, `searchProducts`
+
+Changed:
+
+- 39 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - adj.com
+  - allesoverallergie.nl
+  - attaquercycling.com
+  - blissy.com
+  - bookswares.com
+  - drbrownsbaby.com
+  - fashionfabricsclub.com
+  - fastmodelsports.com
+  - fontainesdc.com
+  - giant-sculptures.com
+  - gmwdfitness.com
+  - hartford.fr
+  - hauck.de
+  - heppo.com
+  - hillmandeutschland.de
+  - kontrolfreek.com
+  - maisonsarahlavoine.com
+  - manhattandress.com
+  - modedivine.com
+  - orbitkey.com
+  - outbacktrading.com
+  - pauljamesknitwear.com
+  - pelsbarn.org
+  - primalkitchen.com
+  - promixnutrition.com
+  - resistol.com
+  - roxyaustralia.com.au
+  - silayipret.com
+  - snugglemeorganic.com
+  - spintend.com
+  - stayhard.com
+  - stillandslow.com
+  - swissarabian.com
+  - thyseed.com
+  - treasurie.com
+  - tssprofessionals.com
+  - vivehealth.com
+  - winkyswhimsies.com
+  - zagbijoux.fr
+- 22 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - admsport.com
+  - annerosehair.com
+  - beckettsimonon.com
+  - besttuning.ch
+  - bigcanvasartprints.com
+  - bulbhead.com
+  - damagedsociety.co.uk
+  - eagleclothing.co.za
+  - getmaude.com
+  - happywax.com
+  - integralmedica.com.br
+  - mariatash.com
+  - meyrakipatternshop.com
+  - mothersparsh.com
+  - raintreenursery.com
+  - rpm-racing.com
+  - sheswaisted.com
+  - snowears.com
+  - tricorp.com
+  - ulanka.com
+  - weratedogs.com
+  - yourshopguide.com
+- 18 websites, each changed `addToCart`, `removeFromCart`:
+  - americasbest.com
+  - bathotileo.com
+  - beyerdynamic.de
+  - blacksheep.io
+  - bluecollection.gifts
+  - bookshark.com
+  - boxengine.com
+  - dozapotek.se
+  - herbalista.cy
+  - holity.de
+  - ilpasso.ro
+  - jacksonsart.com
+  - lampsplus.com
+  - monumentmetals.com
+  - reallycheapfloors.com
+  - shop-traub.de
+  - sousvidetools.com
+  - wdlifestyle.it
+- 15 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - age-of-innocence.com
+  - akubra.com.au
+  - bdgastore.com
+  - ceramed.ca
+  - combatironapparel.com
+  - consiglioskitchenware.com
+  - crunchi.com
+  - destree.com
+  - hkarmy.com
+  - hyperiontiles.co.uk
+  - myshop.pk
+  - patta.nl
+  - sarissa-precision.com
+  - simhq.com
+  - thelipbar.com
+- 11 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 3dprintingcanada.com
+  - arabicparfums.com
+  - cavegamers.com
+  - dimebeautyco.com
+  - farmhousekitchenandbath.com
+  - micheomusic.com
+  - ourlum.com
+  - torresnovas.com
+  - toudoukan.com
+  - watchesandcrystals.com
+  - welove.co.uk
+- 2 websites, each changed `addToCart`:
+  - gluesticksuk.com
+  - gsm55.it
+- linkrunner.io: added `ad_network_reference`, `add_apple_ads_keywords`, `add_apple_ads_negative_keyword`, `add_google_ads_keywords`, `add_google_ads_negative_keywords`, `count_events`, `create_apple_ads_ad`, `create_apple_ads_ad_group`, `create_apple_ads_campaign`, `create_apple_ads_creative`, `create_google_ads_ad_group`, `create_google_ads_search_ad`, `create_google_ads_search_campaign`, `delete_apple_ads_item`, `delete_apple_ads_negative_keyword`, `delete_google_ads_item`, `enrich_campaigns_from_ad_network`, `get_ad_entity`, `get_ad_insights`, `get_ad_recommendations`, `get_event_parameters`, `get_link_performance`, `list_ad_entities`, `meta_copy_item`, `meta_create_ad`, `meta_create_ad_rule`, `meta_create_ad_set`, `meta_create_audience`, `meta_create_campaign`, `meta_create_creative`, `meta_delete_item`, `meta_set_ad_rule_status`, `meta_set_spend_cap`, `meta_update_items`, `query_ad_network`, `update_apple_ads_ad_group`, `update_apple_ads_campaign`, `update_apple_ads_keyword`, `update_google_ads_ad`, `update_google_ads_ad_group`, `update_google_ads_campaign`, `update_google_ads_keyword`; changed `get_metrics`, `run_funnel`, `search_event_log`
+- canva.com: added `createDesign`, `createFolder`, `getPresenterNotes`, `listComments`
+- meshcore-analyzer.eu: added `find_packets`, `search`; changed `ask`
+- calendly.com: added `listRoutingFormSubmissions`
+- pacificboarder.com: added `lookup_locations`, `search_locations`
+- pixellab.ai: added `rate_asset`; changed `animate_character`, `animate_image`, `animate_object`, `create_1_direction_object`, `create_8_direction_object`, `create_character_pro_flash`, `create_image_pro`, `create_image_pro_flash`, `create_image_pro_from_style`, `create_map_object`, `create_object_pro_flash`, `create_room`, `create_tiles_pro`, `edit_image`, `edit_image_pro_flash`, `image_to_pixelart_pro`, `image_to_pixelart_pro_flash`, `inpaint_image`, `inpaint_image_pro_flash`, `list_jobs`, `move_map_object`, `place_map_tiles`, `select_object_frames`
+- wilsonatacado.com.br: added `removeFromCart`; changed `addToCart`
+- gsm55.com: changed `addToCart`, `listBlogTags`, `listBrands`
+- conforama.it: changed `addToCart`; removed `removeFromCart`
+- epstein-data.com: changed `board_add_item`, `board_link`, `board_update_item`
+- elartcom.eu: changed `checkFitment`, `searchPartsByNumber`
+- engagemii.com: changed `data_quote`, `deal_offer`
+- getmereferred.com: changed `get_job`, `search_jobs`
+- producthunt.com: changed `get_launch_context`
+- elperiodicodelaenergia.com: changed `getArticle`, `getComments`
+- rpublc.com: changed `getAuthorFollowStats`
+- prime1studio.co.jp: changed `getProduct`
+- bateel.com: changed `getProduct`; removed `addToCart`, `removeFromCart`
+- uat-hxdr.com: changed `getTenant`, `listSupportedCountries`, `read`, `search`, `searchLabelsV2`
+- sociallyin.com: changed `list_services`
+- lapa.co.za: changed `listAmbrandlist`
+- materiel-de-pro.com: changed `listAmbrandlist`, `listAmbrandslider`
+- theliven.com: changed `listBannerRules`, `listBannerRulesConnection`, `listCategories`, `listCategoriesConnection`, `listMenus`, `listMenusConnection`, `listQuizzes`, `listQuizzesConnection`
+- me-ticket.com: changed `listCategories`, `listCity`
+- squarefoot.com: changed `listCities`
+- savemaxauto.com: changed `listCodeSnippets`, `listContributorTypes`, `listContributors`, `listCtas`, `listDatasetCellEntities`
+- opposite-fashion.com: changed `listPickupLocations`
+- sweetfm.fr: changed `listRadiosHosts`
+- theloom.in: changed `read`
+- mondoconv.es: removed `addToCart`, `createCart`, `removeFromCart`
+- sonia-zagreb.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- cisoclub.ru: removed `cisoclub_editorial_task`
+
+Removed:
+
+- genocidewatch.com: `BrowseWixRESTDocsMenu`, `CallWixSiteAPI`, `ExecuteWixAPI`, `GenerateVisitorToken`, `GetBusinessDetails`, `ReadFullDocsArticle`, `ReadFullDocsMethodSchema`, `SearchInSite`, `SearchSiteApiDocs`, `WixREADME`
+- unorouter.com: `chat`, `get_pricing`, `search_models`
+- putzperle.de: `search_job_ads`, `search_providers`
+- curveshe.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.174.0 (2026-12-30)
 
 **Websites**
