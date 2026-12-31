@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c
-// 103 capabilities, 1397 providers, 8956 typed functions, 20 refused.
+// Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
+// 103 capabilities, 1398 providers, 8960 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,295 sites under bowmark.sites, 677,134 functions, sharing 7,183 interface(s).
 //
@@ -35655,6 +35655,13 @@ interface CalendlyOwnProfile {
   pictureUrl: string | null;
 }
 
+interface CalendlyInvitation {
+  id: string;
+  email: string;
+  role: string | null;
+  status: string | null;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -35917,6 +35924,12 @@ interface ListCoverage {
      * on, and returns the link to share with voters. Needs the caller signed in to Calendly.
      */
     createMeetingPoll(args: CalendlyOneOffMeetingArgs, opts?: ConnectionOption): Promise<CalendlyOneOffMeeting>;
+
+    /**
+     * Emails someone an invitation to join the signed-in caller's Calendly organization as a user;
+     * on a paid plan this can add a billed seat. Needs the caller signed in to Calendly.
+     */
+    inviteOrganizationMember(email: string, opts?: ConnectionOption): Promise<CalendlyInvitation>;
 
     /**
      * Changes the display name, welcome message and/or time zone on the signed-in caller's own
@@ -51769,7 +51782,7 @@ declare namespace BowmarkProvider_costar {
   // ── CoStar — the unit's own declarations, verbatim ──
 interface CostarNewsItem {
   id: string;
-  title: string | null; // headline from the link slug, null when the link has none
+  title: string | null; // published link text, falling back to the URL slug or null if both are missing
   url: string;
 }
 
@@ -55963,6 +55976,116 @@ interface ListCoverage {
      * /resource/<id>.json, parsed into rows.
      */
     queryDataset(args: QueryDatasetArgs): Promise<data_cityofchicagoQueryResult>;
+  }
+}
+
+declare namespace BowmarkProvider_data_cityofnewyork {
+  // ── NYC Open Data, the New York City portal (data.cityofnewyork.us) — the unit's own declarations, verbatim ──
+interface data_cityofnewyorkDataset {
+  id: string; // the id getDataset and queryDataset take
+  name: string;
+  description: string | null;
+  category: string | null;
+  attribution: string | null;
+  updatedAt: string | null;
+  dataUpdatedAt: string | null;
+  columnNames: string[]; // SoQL field names of the table's columns
+  url: string;
+}
+
+interface data_cityofnewyorkSearchResult {
+  total: number | null;
+  datasets: data_cityofnewyorkDataset[];
+  coverage: ListCoverage; // how much of the catalog's matches this page is; pass `coverage.nextCursor` back as `after` for the next page (null at the end)
+}
+
+interface data_cityofnewyorkColumn {
+  fieldName: string; // the name SoQL $select/$where/$order take
+  label: string | null;
+  type: string | null;
+  description: string | null;
+}
+
+interface data_cityofnewyorkDatasetDetail {
+  id: string;
+  name: string;
+  description: string | null;
+  category: string | null;
+  license: string | null;
+  attribution: string | null;
+  tags: string[];
+  createdAt: string | null;
+  dataUpdatedAt: string | null;
+  columns: data_cityofnewyorkColumn[];
+  url: string;
+}
+
+interface data_cityofnewyorkQueryResult {
+  datasetId: string;
+  rows: Record<string, unknown>[]; // keys are column fieldNames (or $select aliases); every value is a string
+  soql: Record<string, string>; // the SoQL clauses that ran
+  coverage: ListCoverage; // whether the query has more rows past `limit`: `limit` with `nextCursor` (pass it back as `after`, keep the same `order`) or `complete` with none. The table states no total, so `available` is null
+}
+
+interface SearchDatasetsArgs {
+  query: string; // words to search for, e.g. "restaurant inspections"
+  limit?: number; // default 10, max 50
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface GetDatasetArgs {
+  datasetId: string; // four-by-four id like "erm2-nwe9", or a dataset URL
+}
+
+interface QueryDatasetArgs {
+  datasetId: string; // four-by-four id like "erm2-nwe9", or a dataset URL
+  select?: string; // SoQL $select, e.g. "borough, count(*) as n"
+  where?: string; // SoQL $where, e.g. "borough = 'BROOKLYN'"
+  group?: string; // SoQL $group
+  q?: string; // words to find in the text columns; a year or date finds the rows of that date
+  order?: string; // SoQL $order, e.g. "created_date DESC"
+  filters?: Record<string, string | number>; // exact-match filters on column fieldNames, e.g. { incident_zip: "11201" }
+  limit?: number; // default 25, max 5000
+  offset?: number;
+  after?: string; // `coverage.nextCursor` from the previous answer, passed back unchanged (wins over `offset`)
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Search NYC Open Data, New York City's open-data portal (311, restaurant inspections,
+   * building permits, crime, housing), read a dataset's columns, and query its rows with SoQL.
+   */
+  interface Unit {
+    /**
+     * Start here: searchDatasets({ query: "restaurant inspections" }) searches the New York City
+     * open-data portal (NYC Open Data, data.cityofnewyork.us) catalog by keyword (also "311",
+     * "building permits", "crime"); returns each dataset's id (for getDataset and queryDataset),
+     * name, description, category, column names and last-update dates, plus the total match count.
+     */
+    searchDatasets(args: string | SearchDatasetsArgs): Promise<data_cityofnewyorkSearchResult>;
+
+    /**
+     * Read one data.cityofnewyork.us dataset's metadata by id (or its dataset URL): name,
+     * description, category, license, tags, update dates, and every column's SoQL field name, type
+     * and description.
+     */
+    getDataset(args: string | GetDatasetArgs): Promise<data_cityofnewyorkDatasetDetail>;
+
+    /**
+     * Read rows from one data.cityofnewyork.us dataset by id with SoQL: $select, $where, $group,
+     * $order, $q full-text, limit/offset, or exact-match filters; the same data as
+     * /resource/<id>.json, parsed into rows.
+     */
+    queryDataset(args: QueryDatasetArgs): Promise<data_cityofnewyorkQueryResult>;
   }
 }
 
@@ -1271286,6 +1271409,7 @@ interface BowmarkProviders {
   daraz: BowmarkProvider_daraz.Unit;
   dat: BowmarkProvider_dat.Unit;
   data_cityofchicago: BowmarkProvider_data_cityofchicago.Unit;
+  data_cityofnewyork: BowmarkProvider_data_cityofnewyork.Unit;
   data_cms: BowmarkProvider_data_cms.Unit;
   data_ct_gov: BowmarkProvider_data_ct_gov.Unit;
   data_medicaid: BowmarkProvider_data_medicaid.Unit;

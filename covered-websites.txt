@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,774 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,776 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -32236,6 +32236,7 @@
 360dcs.myshopify.com	360ODER	10
 360degreeworld.myshopify.com	360 Degree World	10
 360designncut.myshopify.com	360 Production House	10
+360dialog.com	360dialog.com	138
 360e59.myshopify.com	Eternity Living Health Solutions	10
 360ed.myshopify.com	360ed	10
 360f49-4.myshopify.com	YolkedApparel	10
@@ -63885,7 +63886,7 @@ calendarcheese.com.au	Calendar Cheese Company	6
 calendarclub.ca	Calendar Club of Canada	22
 calendarclub.com.au	calendarclub.com.au	14
 calendargx.com	Calendar GX	6
-calendly.com	Calendly	34
+calendly.com	Calendly	35
 calendrier-des-brocantes.com	Calendrier-des-brocantes	4
 calendriers-avent.com	Calendriers-avent	4
 caleo1.myshopify.com	Caleo1	10
@@ -68353,6 +68354,7 @@ citymattress.com	City Mattress	24
 cityofchicago.org	City of Chicago Data Portal (data.cityofchicago.org)	3
 cityofgem.com	- Home	6
 cityoflearning.eu	cityoflearning.eu	25
+cityofnewyork.us	NYC Open Data, the New York City portal (data.cityofnewyork.us)	3
 cityofsoundmusic.myshopify.com	CITY OF SOUND Merch	10
 cityoftoronto.myshopify.com	Toronto History Museums Shop	10
 cityoutfitters.co.za	Cityoutfitters	4
@@ -85846,7 +85848,7 @@ farmaciasdirect.fr	farmaciasdirect.fr	14
 farmaciasdirect.gr	farmaciasdirect.gr	14
 farmaciasdirect.it	farmaciasdirect.it	14
 farmaciasdirect.pt	farmaciasdirect.pt	14
-farmaciasdirect.sk	farmaciasdirect.sk	1
+farmaciasdirect.sk	farmaciasdirect.sk	14
 farmaciaserra.com	farmaciaserra.com	7
 farmaciasgi.com.mx	Farmaciasgi	4
 farmaciaspasteur.com.co	Farmacias Pasteur	22
@@ -98372,7 +98374,7 @@ heirloomartco.com	heirloomartco.com	16
 heirloomcarbon.myshopify.com	Heirloom	10
 heirloomroses.com	Heirloom	22
 heisemarketing.lv	heisemarketing.lv	10
-heiso-1870.de	HEISO 1870	9
+heiso-1870.de	HEISO 1870	24
 heistrecordings.myshopify.com	Heist Recordings	10
 heiwaya.jp	heiwaya.jp	14
 heizstrahler-direkt.de	heizstrahler-direkt.de	10

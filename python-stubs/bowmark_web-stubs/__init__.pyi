@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c
-# 103 capabilities, 1397 providers, 8928 typed functions, 20 refused.
+# Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
+# 103 capabilities, 1398 providers, 8932 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24120,6 +24120,12 @@ class Prv_calendly_CalendlyOneOffMeeting_Out(TypedDict):
     name: str
     url: str
 
+class Prv_calendly_CalendlyInvitation_Out(TypedDict):
+    id: str
+    email: str
+    role: str | None
+    status: str | None
+
 class Prv_calendly_CalendlyProfileChanges_In(TypedDict):
     name: NotRequired[str]
     welcomeMessage: NotRequired[str]
@@ -38173,6 +38179,76 @@ class Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out(TypedDict):
     rows: list[Mapping[str, Any]]
     soql: Mapping[str, str]
     coverage: Prv_data_cityofchicago_ListCoverage_Out
+
+class Prv_data_cityofnewyork_SearchDatasetsArgs_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_cityofnewyork_data_cityofnewyorkSearchResult_Out(TypedDict):
+    total: float | None
+    datasets: list[Prv_data_cityofnewyork_data_cityofnewyorkDataset_Out]
+    coverage: Prv_data_cityofnewyork_ListCoverage_Out
+
+class Prv_data_cityofnewyork_data_cityofnewyorkDataset_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    attribution: str | None
+    updatedAt: str | None
+    dataUpdatedAt: str | None
+    columnNames: list[str]
+    url: str
+
+class Prv_data_cityofnewyork_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_data_cityofnewyork_GetDatasetArgs_In(TypedDict):
+    datasetId: str
+
+class Prv_data_cityofnewyork_data_cityofnewyorkDatasetDetail_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    category: str | None
+    license: str | None
+    attribution: str | None
+    tags: list[str]
+    createdAt: str | None
+    dataUpdatedAt: str | None
+    columns: list[Prv_data_cityofnewyork_data_cityofnewyorkColumn_Out]
+    url: str
+
+class Prv_data_cityofnewyork_data_cityofnewyorkColumn_Out(TypedDict):
+    fieldName: str
+    label: str | None
+    type: str | None
+    description: str | None
+
+class Prv_data_cityofnewyork_QueryDatasetArgs_In(TypedDict):
+    datasetId: str
+    select: NotRequired[str]
+    where: NotRequired[str]
+    group: NotRequired[str]
+    q: NotRequired[str]
+    order: NotRequired[str]
+    filters: NotRequired[Mapping[str, str | float]]
+    limit: NotRequired[float]
+    offset: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_data_cityofnewyork_data_cityofnewyorkQueryResult_Out(TypedDict):
+    datasetId: str
+    rows: list[Mapping[str, Any]]
+    soql: Mapping[str, str]
+    coverage: Prv_data_cityofnewyork_ListCoverage_Out
 
 class Prv_data_cms_SearchDatasetsArgs_In(TypedDict):
     query: str
@@ -163564,6 +163640,11 @@ class Prv_calendly(Protocol):
         Calendly.
         """
 
+    async def inviteOrganizationMember(self, email: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyInvitation_Out:
+        """Emails someone an invitation to join the signed-in caller's Calendly organization as a
+        user; on a paid plan this can add a billed seat. Needs the caller signed in to Calendly.
+        """
+
     async def updateProfile(self, changes: Prv_calendly_CalendlyProfileChanges_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOwnProfile_Out:
         """Changes the display name, welcome message and/or time zone on the signed-in caller's own
         Calendly profile, keeping every other setting. Needs the caller signed in to Calendly.
@@ -169813,6 +169894,32 @@ class Prv_data_cityofchicago(Protocol):
 
     async def queryDataset(self, args: Prv_data_cityofchicago_QueryDatasetArgs_In, /) -> Prv_data_cityofchicago_data_cityofchicagoQueryResult_Out:
         """Read rows from one data.cityofchicago.org dataset by id with SoQL: $select, $where,
+        $group, $order, $q full-text, limit/offset, or exact-match filters; the same data as
+        /resource/<id>.json, parsed into rows.
+        """
+
+class Prv_data_cityofnewyork(Protocol):
+    """Search NYC Open Data, New York City's open-data portal (311, restaurant inspections,
+    building permits, crime, housing), read a dataset's columns, and query its rows with
+    SoQL.
+    """
+
+    async def searchDatasets(self, args: str | Prv_data_cityofnewyork_SearchDatasetsArgs_In, /) -> Prv_data_cityofnewyork_data_cityofnewyorkSearchResult_Out:
+        """Start here: searchDatasets({ query: "restaurant inspections" }) searches the New York
+        City open-data portal (NYC Open Data, data.cityofnewyork.us) catalog by keyword (also
+        "311", "building permits", "crime"); returns each dataset's id (for getDataset and
+        queryDataset), name, description, category, column names and last-update dates, plus the
+        total match count.
+        """
+
+    async def getDataset(self, args: str | Prv_data_cityofnewyork_GetDatasetArgs_In, /) -> Prv_data_cityofnewyork_data_cityofnewyorkDatasetDetail_Out:
+        """Read one data.cityofnewyork.us dataset's metadata by id (or its dataset URL): name,
+        description, category, license, tags, update dates, and every column's SoQL field name,
+        type and description.
+        """
+
+    async def queryDataset(self, args: Prv_data_cityofnewyork_QueryDatasetArgs_In, /) -> Prv_data_cityofnewyork_data_cityofnewyorkQueryResult_Out:
+        """Read rows from one data.cityofnewyork.us dataset by id with SoQL: $select, $where,
         $group, $order, $q full-text, limit/offset, or exact-match filters; the same data as
         /resource/<id>.json, parsed into rows.
         """
@@ -220522,6 +220629,7 @@ class BowmarkProviders(Protocol):
     daraz: Prv_daraz
     dat: Prv_dat
     data_cityofchicago: Prv_data_cityofchicago
+    data_cityofnewyork: Prv_data_cityofnewyork
     data_cms: Prv_data_cms
     data_ct_gov: Prv_data_ct_gov
     data_medicaid: Prv_data_medicaid

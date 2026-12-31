@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c
-// 8928 checked, 20 unchecked.
+// Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
+// 8932 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c",
+  "version": "3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7",
   "units": {
     "address_validation": {
       "defs": {
@@ -47453,6 +47453,34 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "inviteOrganizationMember": [
+          {
+            "name": "email",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "updateProfile": [
           {
             "name": "changes",
@@ -47530,42 +47558,43 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "86ad5644bf42efc6",
-        "getAvailability": "9ff81b06fce27690",
-        "getBookingForm": "d3940407b31613ca",
-        "getBooking": "7137e01b494ba009",
-        "bookMeeting": "668982c4f1d8bd5a",
-        "rescheduleBooking": "886b3ad000750bc0",
-        "cancelBooking": "2c77412eb0094e85",
-        "getRoutingForm": "df371f306a9aaa1d",
-        "submitRoutingForm": "6740b21f2ca202dc",
-        "voteOnMeetingPoll": "c6355de0c45ecd51",
-        "listPackages": "cb85d6463838369b",
-        "findProfiles": "9680e6caeb097a42",
-        "getMyAccount": "8529a03fe0378b5e",
-        "listMyEventTypes": "6542c418194ed993",
-        "listScheduledEvents": "f9a10523c3238e96",
-        "getScheduledEvent": "c1e4b2c4fd4e6d4b",
-        "listAvailabilitySchedules": "fb6e8b38d2f97a1a",
-        "listConnectedCalendars": "21ecff399323119a",
-        "listContacts": "07c8e18e3b321dbf",
-        "listRoutingForms": "4693e83f82b464a4",
-        "listRoutingFormSubmissions": "cff15098a7534af4",
-        "listWorkflows": "21aaeb31aa2e6b0a",
-        "listOrganizationMembers": "9251c89b32715f76",
-        "createEventType": "076fc982b6740f56",
-        "setEventTypeActive": "160e8033ba933d2f",
-        "deleteEventType": "63d44dff4c720a23",
-        "createSingleUseLink": "f1c1697025405c19",
-        "updateEventType": "44c678eb09ff755d",
-        "updateAvailabilitySchedule": "ad4b9b28b3c8cca0",
-        "addDateOverride": "79623ab158472a52",
-        "createOneOffMeeting": "bbb7e78b2a7722ca",
-        "createMeetingPoll": "bbb7e78b2a7722ca",
-        "updateProfile": "148b45af9afd0b7f",
-        "setProfilePicture": "388007c4fc5b068b",
-        "signup": "82f74294167f6000",
-        "confirmSignup": "6f1cbc5b8748b870"
+        "getEventTypes": "501d398e3895b4e1",
+        "getAvailability": "21ff0b7f3b54f9d2",
+        "getBookingForm": "217152eafd74ae26",
+        "getBooking": "2297ab6f3f55b4db",
+        "bookMeeting": "d2d17b4264dbc44d",
+        "rescheduleBooking": "f9a460e228f21190",
+        "cancelBooking": "d2158b2f2140bc5b",
+        "getRoutingForm": "d092a435c2e7a0dc",
+        "submitRoutingForm": "03ab4f6697a0f0ee",
+        "voteOnMeetingPoll": "fc7b9d0909a70076",
+        "listPackages": "38e67721e2c51971",
+        "findProfiles": "38ba6d09e559c7ae",
+        "getMyAccount": "c1a3fe168237ac65",
+        "listMyEventTypes": "c5b3449022d2224b",
+        "listScheduledEvents": "d9cdda1aa4034b25",
+        "getScheduledEvent": "1e42bbf4643e635a",
+        "listAvailabilitySchedules": "5d5a518508e7c001",
+        "listConnectedCalendars": "73b4cd6ef23c6aab",
+        "listContacts": "12bcce69df60f899",
+        "listRoutingForms": "91706abcfd75461c",
+        "listRoutingFormSubmissions": "ade95321465ecafe",
+        "listWorkflows": "e373176d4ef3a081",
+        "listOrganizationMembers": "b18ba80cfe0a2c00",
+        "createEventType": "2a8845732f5777a5",
+        "setEventTypeActive": "4ab99e720117d3bc",
+        "deleteEventType": "25ba65111551744a",
+        "createSingleUseLink": "4672573fc4131532",
+        "updateEventType": "24e2f9e8238692a1",
+        "updateAvailabilitySchedule": "8330d34d820f9a84",
+        "addDateOverride": "e330d322772dcada",
+        "createOneOffMeeting": "95091a2321e89bef",
+        "createMeetingPoll": "95091a2321e89bef",
+        "inviteOrganizationMember": "86283913dfddd5e2",
+        "updateProfile": "0d195b7885831333",
+        "setProfilePicture": "e68f9cee5f0844d7",
+        "signup": "5c343621bd9bfabe",
+        "confirmSignup": "95dd8b132c08c4b2"
       }
     },
     "providers.caliberhealth": {
@@ -69436,8 +69465,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listNews": "7832a388cf26e77f",
-        "getArticle": "6c56f349082b4567"
+        "listNews": "434427d2f7c044de",
+        "getArticle": "6fce4cfdbd52353c"
       }
     },
     "providers.costco": {
@@ -75915,6 +75944,194 @@ export const VALIDATORS: ValidatorTable = {
         "searchDatasets": "f3b78989b67dec82",
         "getDataset": "e2415d0c27db32b1",
         "queryDataset": "30c1f349fccf87c5"
+      }
+    },
+    "providers.data_cityofnewyork": {
+      "defs": {
+        "GetDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "QueryDatasetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "datasetId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "select",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "where",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "group",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "q",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "order",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "union",
+                  "of": [
+                    {
+                      "k": "string"
+                    },
+                    {
+                      "k": "number"
+                    }
+                  ]
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchDatasetsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "offset",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchDatasets": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "SearchDatasetsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GetDatasetArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "queryDataset": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "QueryDatasetArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchDatasets": "cd6d91d021cbcf51",
+        "getDataset": "c24254c4effd755a",
+        "queryDataset": "cb59f839fa96f23b"
       }
     },
     "providers.data_cms": {
