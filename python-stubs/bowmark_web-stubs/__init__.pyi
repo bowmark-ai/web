@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e694f96363f698ab299b4a344660c98a012936cdcb7ae36d6b0b68c44ad79d4c
-# 103 capabilities, 1396 providers, 8911 typed functions, 20 refused.
+# Manifest version: 51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3
+# 103 capabilities, 1396 providers, 8922 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -10776,7 +10776,7 @@ class Prv_amazon_br_AmazonBrProductDetail_Out(TypedDict):
     rating: float | None
     ratingCount: float | None
     availability: str | None
-    inStock: bool
+    inStock: bool | None
 
 class Prv_amctheatres_amctheatresMarket_Out(TypedDict):
     market: str
@@ -12917,12 +12917,46 @@ class Prv_appfolio_AppfolioListing_Out(TypedDict):
     address: str
     rent: float | None
     rentText: str | None
+    totalMonthlyPrice: float | None
     beds: float | None
     baths: float | None
     squareFeet: float | None
     available: str | None
     imageUrl: str | None
     url: str
+
+class Prv_appfolio_AppfolioGetListingArgs_In(TypedDict):
+    url: NotRequired[str]
+    portal: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_appfolio_AppfolioListingDetail_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    address: str
+    rent: float | None
+    totalMonthlyPrice: float | None
+    beds: float | None
+    baths: float | None
+    squareFeet: float | None
+    available: str | None
+    applicationFee: float | None
+    securityDeposit: float | None
+    recurringFees: list[Prv_appfolio_AppfolioFee_Out]
+    oneTimeFees: list[Prv_appfolio_AppfolioFee_Out]
+    petPolicy: list[str]
+    utilitiesIncluded: list[str]
+    amenities: list[str]
+    appliances: list[str]
+    description: str
+    photos: list[str]
+
+class Prv_appfolio_AppfolioFee_Out(TypedDict):
+    name: str
+    amount: float | None
+    amountText: str
+    required: bool
 
 class Prv_apple_AppleSearchResponse_Out(TypedDict):
     query: str
@@ -23875,6 +23909,7 @@ class Prv_calendly_CalendlyMyEventTypesResult_Out(TypedDict):
     owners: list[str]
 
 class Prv_calendly_CalendlyMyEventType_Out(TypedDict):
+    id: str | None
     uuid: str | None
     name: str
     slug: str | None
@@ -24019,6 +24054,71 @@ class Prv_calendly_CalendlyOrganizationMember_Out(TypedDict):
     email: str | None
     role: str | None
     bookingUrl: str | None
+
+class Prv_calendly_CalendlyCreateEventTypeArgs_In(TypedDict):
+    name: str
+    durationMinutes: float
+    active: NotRequired[bool]
+
+class Prv_calendly_CalendlyCreatedEventType_Out(TypedDict):
+    id: str
+    uuid: str | None
+    name: str
+    durationMinutes: float | None
+    url: str | None
+    active: bool | None
+
+class Prv_calendly_CalendlyEventTypeActiveResult_Out(TypedDict):
+    id: str
+    active: bool
+
+class Prv_calendly_CalendlyDeletedEventType_Out(TypedDict):
+    id: str
+    name: str | None
+    deleted: Literal[True]
+
+class Prv_calendly_CalendlySingleUseLink_Out(TypedDict):
+    id: str
+    url: str
+    eventTypeId: str
+
+class Prv_calendly_CalendlyUpdateEventTypeArgs_In(TypedDict):
+    name: NotRequired[str]
+    durationMinutes: NotRequired[float]
+
+class Prv_calendly_CalendlyUpdatedEventType_Out(TypedDict):
+    id: str
+    name: str
+    durationMinutes: float | None
+
+class Prv_calendly_CalendlyUpdateScheduleArgs_In(TypedDict):
+    name: NotRequired[str]
+    timezone: NotRequired[str]
+    weekly: NotRequired[Sequence[Prv_calendly_CalendlyUpdateScheduleArgs_In_weekly_item_In]]
+
+class Prv_calendly_CalendlyUpdateScheduleArgs_In_weekly_item_In(TypedDict):
+    weekday: str
+    intervals: Sequence[Prv_calendly_CalendlyAvailabilityInterval_In]
+
+Prv_calendly_CalendlyAvailabilityInterval_In = TypedDict(
+    "Prv_calendly_CalendlyAvailabilityInterval_In",
+    {
+    "from": str,
+    "to": str,
+    },
+)
+
+class Prv_calendly_CalendlyOneOffMeetingArgs_In(TypedDict):
+    name: str
+    durationMinutes: float
+    startTimes: Sequence[str]
+    timezone: NotRequired[str]
+
+class Prv_calendly_CalendlyOneOffMeeting_Out(TypedDict):
+    id: str
+    uuid: str | None
+    name: str
+    url: str
 
 class Prv_calendly_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -77292,6 +77392,73 @@ class Prv_kbb_KbbTrimPricing_Out(TypedDict):
 class Prv_kbb_KbbTrimPricing_Out_fairPurchasePriceRange_Out(TypedDict):
     low: float
     high: float
+
+class Prv_kbb_KbbListConsumerReviewsArgs_In(TypedDict):
+    make: NotRequired[str]
+    model: NotRequired[str]
+    year: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_kbb_KbbConsumerReviews_Out(TypedDict):
+    url: str
+    totalReviews: float | None
+    reviews: list[Prv_kbb_KbbConsumerReview_Out]
+    coverage: Prv_kbb_ListCoverage_Out
+
+class Prv_kbb_KbbConsumerReview_Out(TypedDict):
+    id: str
+    title: str | None
+    text: str | None
+    pros: str | None
+    cons: str | None
+    reviewer: str | None
+    writtenOn: str | None
+    carYear: float | None
+    overallRating: float | None
+    valueRating: float | None
+    reliabilityRating: float | None
+    performanceRating: float | None
+    stylingRating: float | None
+    comfortRating: float | None
+    qualityRating: float | None
+    recommends: bool | None
+    helpfulVotes: float
+    notHelpfulVotes: float
+    incentivized: bool
+
+class Prv_kbb_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_kbb_KbbListCarsForSaleArgs_In(TypedDict):
+    make: str
+    model: str
+    year: NotRequired[float]
+    zip: NotRequired[str]
+
+class Prv_kbb_KbbCarsForSale_Out(TypedDict):
+    zip: str
+    cars: list[Prv_kbb_KbbCarForSale_Out]
+    coverage: Prv_kbb_ListCoverage_Out
+
+class Prv_kbb_KbbCarForSale_Out(TypedDict):
+    title: str
+    condition: Literal["new"] | Literal["used"] | Literal["certified"] | None
+    year: float | None
+    trim: str | None
+    price: float | None
+    msrp: float | None
+    mileage: float | None
+    dealer: str | None
+    milesAway: float | None
+    deal: str | None
+    vin: str | None
+    url: str | None
 
 class Prv_keepa_getProduct_args_In(TypedDict):
     asin: str
@@ -138980,6 +139147,7 @@ class Prv_ups_upsDeliveryEstimate_Out(TypedDict):
     serviceName: str
     transitDays: float | None
     estimatedDeliveryDate: str | None
+    shipDate: NotRequired[str]
 
 class Prv_ups_validateAddress_args_In(TypedDict):
     addressLine: str
@@ -150020,9 +150188,14 @@ class Prv_youtube_embeddable_return_item_Out(TypedDict):
 
 class Prv_youtube_getTranscript_input_u1_In(TypedDict):
     video: str
+    lang: NotRequired[str]
 
 class Prv_youtube_YoutubeTranscript_Out(TypedDict):
     videoId: str
+    languageCode: str | None
+    isAutoGenerated: bool | None
+    unavailable: bool
+    availableLanguages: list[str]
     segments: list[Prv_youtube_YoutubeTranscriptSegment_Out]
     fullText: str
 
@@ -152022,13 +152195,13 @@ class Cap_browser_agent(Protocol):
     and returns the page again; `finish(id, result)` closes it with what you got. No Bowmark
     agent runs: your own reasoning picks every step. Billed as one run plus its minutes past
     2, a few US cents for a short session. Holds one of the account's 3 session slots until
-    `finish` or `stop`. The browser clears most bot challenges by itself: never click or
-    type on one. A login or CAPTCHA only your user can pass: give them the `watchUrl` that
-    `open` returns, and they act in the live browser. Each `act` is its own run call (a run
-    stops at 90 s), so a long task is many short runs. **NOT FOR MOVING MONEY.** A trade or
-    buy/sell order, a withdrawal or a transfer between accounts is out of scope. Bowmark's
-    own browser agent (`start`, `send`) was removed on 2026-12-24; `status(id)` still reads
-    what an old session stored.
+    `finish` or `stop`. Sites can still block this browser. Follow the page warnings and
+    never click or type on a bot challenge. A login or CAPTCHA only your user can pass: give
+    them the `watchUrl` that `open` returns, and they act in the live browser. Each `act` is
+    its own run call (a run stops at 90 s), so a long task is many short runs. **NOT FOR
+    MOVING MONEY.** A trade or buy/sell order, a withdrawal or a transfer between accounts
+    is out of scope. Bowmark's own browser agent (`start`, `send`) was removed on
+    2026-12-24; `status(id)` still reads what an old session stored.
     """
 
     async def open(self, url: str, options: Cap_browser_agent_OpenBrowserOptions_In | None = None, /) -> Cap_browser_agent_OpenBrowserResult_Out:
@@ -152043,10 +152216,9 @@ class Cap_browser_agent(Protocol):
         it. Billed as one run plus its minutes past 2, a few US cents for a short session. When
         a failed run's next step points here, it is part of the request your user already made:
         open it without stopping to ask again, and say in one line of your answer that this part
-        came from a billed Bowmark browser. Holds one of the 3 session slots until closed. The
-        browser clears most bot challenges (CAPTCHAs, Cloudflare checks) by itself: never click
-        or type on one; when `page.challenge` is set, `act(id, { action: "wait", seconds: 15 })`
-        and look again, up to 4 times, then carry on, or stop and report the site and challenge.
+        came from a billed Bowmark browser. Holds one of the 3 session slots until closed. Sites
+        can still block this browser. When `page.challenge` is set, never click or type on the
+        challenge. Follow `warnings` for when to wait, use site search or stop.
         """
 
     async def act(self, id: str, action: Cap_browser_agent_BrowserAction_In | None = None, /) -> Cap_browser_agent_ActBrowserResult_Out:
@@ -153720,15 +153892,16 @@ class Cap_read(Protocol):
         sitemap, a link or both, how many hops from the start page, and the sitemap's `lastmod`.
         Bounded three ways — `maxUrls` (20,000), `maxPages` (20 fetched for links) and
         `timeoutMs` (45,000) — and every bound that cut the list short is named in `warnings`.
-        Those are the CALL's bounds; the RUN has its own time and memory ceiling above them, and
-        a big crawl (`depth: 2`+, a high `maxPages`) on a large site can hit it — the run then
-        comes back `status: "partial"` with `result: null` and `incomplete.cutOff.by` = `"time"`
-        or `"memory"`, never a `warnings` entry. Check `status` before reading `result.urls`,
-        and start narrow (`pathPrefix`, `depth: 1`). A start page that draws its menu by script
-        is loaded in full once when the site publishes no list of its own (10-30 s more), and
-        `warnings` says when even that did not show the menu. `pathPrefix: "/blog/"` scopes the
-        list to one section. Pass a sitemap's own url (`.xml` or `.xml.gz`) to list that file
-        alone, e.g. a new-listings one `warnings` names as not read. RUN-ONLY, same as `page`.
+        If the run hits its time or memory limit, `result` is null. With saved answers, `status:
+        "partial"` gives you completed calls in `incomplete.cutOff.finished` and
+        `incomplete.cutOff.by` is `"time"` or `"memory"`. A hard stop before any answer is saved
+        returns `status: "error"` without `cutOff`. An unfinished crawl has no URL list. Try
+        `depth: 1` and fewer pages, or `sitemaps: false` for links only. A start page that draws
+        its menu by script is loaded in full once when the site publishes no list of its own
+        (10-30 s more), and `warnings` says when even that did not show the menu. `pathPrefix:
+        "/blog/"` scopes the list to one section. Pass a sitemap's own url (`.xml` or `.xml.gz`)
+        to list that file alone, e.g. a new-listings one `warnings` names as not read. RUN-ONLY,
+        same as `page`.
         """
 
 class Cap_real_estate_listings(Protocol):
@@ -154077,8 +154250,8 @@ class Cap_shipping(Protocol):
     dimensions, and returns normalized quotes cheapest first — service name, price and
     transit days where the carrier states one. Direct JSON, no browser. USPS needs no key
     and always quotes. Pirate Ship (source `pirateship`) also quotes USPS AND UPS with no
-    key, at its discounted label prices, with a delivery date. UPS direct is BYOK; without a
-    UPS developer key that one leg is dropped and named in `warnings`.
+    key, at its discounted label prices, with a delivery date. UPS direct needs no key: it
+    answers UPS's published prices.
     """
 
     async def estimate(self, query: Cap_shipping_ShippingQuery_In, options: Cap_shipping_CallOptions_In | None = None, /) -> Cap_shipping_ShippingEstimateResult_Out:
@@ -154088,12 +154261,11 @@ class Cap_shipping(Protocol):
         needs no API key. Pirate Ship (`source: "pirateship"`) needs none either and quotes BOTH
         USPS and UPS at its discounted label prices, with the carrier named in `serviceName` and
         a `deliveryEstimate` date; given no dimensions, it prices a 10x8x4 inch box. UPS direct
-        is BYOK: bring your own UPS developer key or that leg is dropped and named in `warnings`
-        (it is never served off a fleet credential). `warnings` also names any carrier dropped
-        for a timeout or an error. THROWS `AllProvidersFailedError` when NEITHER carrier
-        answered, because that is a different fact from "no service quotes this shipment" and
-        only one of them means there truly is no rate. `options.timeoutMs` sets the per-carrier
-        budget (default 30000).
+        (`source: "ups"`) needs no key either and answers the published UPS prices. `warnings`
+        names any carrier dropped for a timeout or an error. THROWS `AllProvidersFailedError`
+        when NEITHER carrier answered, because that is a different fact from "no service quotes
+        this shipment" and only one of them means there truly is no rate. `options.timeoutMs`
+        sets the per-carrier budget (default 30000).
         """
 
 class Cap_spreadsheet(Protocol):
@@ -156974,8 +157146,8 @@ class Prv_amazon(Protocol):
         id, date placed, Amazon's own status words (a cancelled or refunded order keeps them),
         total, item names and count, and the order's page. Pages with `nextCursor`. Does not
         read order history from another Amazon storefront such as amazon.com.br or amazon.in.
-        Reads Your Orders through the caller's own browser via Bowmark Buddy, or with their
-        saved Amazon login; with no sign-in the run pauses for one, never answers [].
+        Reads Your Orders through the caller's own browser via Bowmark Buddy in desktop Chrome;
+        with no sign-in the run pauses for one, never answers [].
         """
 
     async def listWishLists(self, args: Prv_amazon_listWishLists_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_amazon_AmazonWishListPage_Out:
@@ -156983,8 +157155,8 @@ class Prv_amazon(Protocol):
         ASIN, price and link, and the list's name. Reads the list Amazon opens by default, or
         the one `listId` names (the code at the end of its address); it does not list the
         person's other lists. Pages with `nextCursor`. Reads it through the caller's own browser
-        via Bowmark Buddy, or with their saved Amazon login; with no sign-in the run pauses for
-        one, never answers [].
+        via Bowmark Buddy in desktop Chrome; with no sign-in the run pauses for one, never
+        answers [].
         """
 
     async def signup(self, args: Any, /) -> Prv_amazon_signup_return_u0_Out | Prv_amazon_signup_return_u1_Out | Prv_amazon_signup_return_u2_Out | Prv_amazon_signup_return_u3_Out:
@@ -157980,7 +158152,8 @@ class Prv_appfolio(Protocol):
     """AppFolio (appfolio.com) — property-management software. listings reads the available
     rentals off a property manager's public AppFolio tenant site
     (<portal>.appfolio.com/listings): rent, beds/baths, square feet, availability, address
-    and link.
+    and link; getListing reads one listing with its fees, deposit, pet policy and every
+    photo.
     """
 
     async def listings(self, args: Prv_appfolio_AppfolioListingsArgs_In, /) -> list[Prv_appfolio_AppfolioListing_Out]:
@@ -157988,6 +158161,13 @@ class Prv_appfolio(Protocol):
         (<portal>.appfolio.com) — rent, beds/baths, square feet, availability, address and
         listing link, filterable by text, max rent and min beds; 50 a call by default, up to
         500. Pass coverage.nextCursor back as after for the next ones.
+        """
+
+    async def getListing(self, args: Prv_appfolio_AppfolioGetListingArgs_In, /) -> Prv_appfolio_AppfolioListingDetail_Out:
+        """Reads one AppFolio rental listing in full, by its link or { portal, id }: address, rent,
+        total monthly price, beds/baths, square feet, availability, application fee, security
+        deposit, recurring and one-time fees, pet policy, utilities, amenities, description and
+        every photo. A rented or removed listing fails as "Listing not found".
         """
 
 class Prv_apple(Protocol):
@@ -163216,6 +163396,53 @@ class Prv_calendly(Protocol):
         Calendly.
         """
 
+    async def createEventType(self, args: Prv_calendly_CalendlyCreateEventTypeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyCreatedEventType_Out:
+        """Creates a one-on-one event type on the signed-in caller's own Calendly from a name and a
+        length in minutes, on by default, and returns its id and booking link. Location,
+        description and custom slug are left at Calendly's defaults. Needs the caller signed in
+        to Calendly.
+        """
+
+    async def setEventTypeActive(self, eventTypeId: str, active: bool, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyEventTypeActiveResult_Out:
+        """Turns one of the signed-in caller's event types on (true) or off (false), so it starts
+        or stops taking bookings without being deleted. Takes the id from listMyEventTypes.
+        Needs the caller signed in to Calendly.
+        """
+
+    async def deleteEventType(self, eventTypeId: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyDeletedEventType_Out:
+        """Permanently deletes one of the signed-in caller's own event types, by the id from
+        listMyEventTypes. Needs the caller signed in to Calendly.
+        """
+
+    async def createSingleUseLink(self, eventTypeId: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlySingleUseLink_Out:
+        """Makes a booking link that stops working after one person books, for one of the signed-in
+        caller's event types (id from listMyEventTypes). Needs the caller signed in to Calendly.
+        """
+
+    async def updateEventType(self, eventTypeId: str, changes: Prv_calendly_CalendlyUpdateEventTypeArgs_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyUpdatedEventType_Out:
+        """Renames one of the signed-in caller's event types or changes its length in minutes, by
+        the id from listMyEventTypes. Description, location, questions and buffers are not
+        editable here. Needs the caller signed in to Calendly.
+        """
+
+    async def updateAvailabilitySchedule(self, scheduleId: str, changes: Prv_calendly_CalendlyUpdateScheduleArgs_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyAvailabilitySchedule_Out:
+        """Changes the signed-in caller's weekly working hours, timezone or name on one
+        availability schedule (id from listAvailabilitySchedules); days not listed stay as they
+        are. Needs the caller signed in to Calendly.
+        """
+
+    async def addDateOverride(self, scheduleId: str, dates: Sequence[str], intervals: Sequence[Prv_calendly_CalendlyAvailabilityInterval_In], opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyAvailabilitySchedule_Out:
+        """Sets different hours, or none at all (a day off), for specific dates on one of the
+        signed-in caller's availability schedules, replacing any override already on those
+        dates. Needs the caller signed in to Calendly.
+        """
+
+    async def createOneOffMeeting(self, args: Prv_calendly_CalendlyOneOffMeetingArgs_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOneOffMeeting_Out:
+        """Makes a one-off meeting on the signed-in caller's Calendly, offering the exact start
+        times given, and returns the link to send the invitee. No location is set. Needs the
+        caller signed in to Calendly.
+        """
+
     async def signup(self, args: Any, /) -> Prv_calendly_signup_return_u0_Out | Prv_calendly_signup_return_u1_Out | Prv_calendly_signup_return_u2_Out | Prv_calendly_signup_return_u3_Out:
         """Makes a NEW Calendly account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -165987,17 +166214,17 @@ class Prv_classpass(Protocol):
         activities each teaches, rating, a description and a photo. `query.lat` and `query.lon`
         are required (decimal degrees, finite, in range); `query.radius` defaults to 1 and is
         clamped to 1-50; `query.radiusUnits` is `mi` (default) or `km`; `query.date` is
-        `YYYY-MM-DD` and defaults to TODAY (UTC) — this function turns lat/lon/radius into a
-        bounding box itself, since the origin takes no radius field of its own on this route.
-        One call returns EVERY venue inside that box (226 measured on a 5 mi Charlotte box) —
-        there is no pagination and no `cursor`; ask for a wider radius for more. Returns
-        `warnings` whenever the function did anything to the caller's query (radius defaulted,
-        date defaulted) so a caller rendering the result knows exactly what shape their input
-        landed in. Each result is NOT a full profile — no address, no time zone, no amenities,
-        `ratingCountDisplay` is the site's own capped string ('30000+') rather than a real count
-        — follow up with `getStudio(alias)` for that. This is the entry point to essentially
-        everything else in this provider — a studio id or class id is not knowable ahead of a
-        search.
+        `YYYY-MM-DD` and defaults to today in the US (Pacific time) — this function turns
+        lat/lon/radius into a bounding box itself, since the origin takes no radius field of its
+        own on this route. One call returns EVERY venue inside that box (226 measured on a 5 mi
+        Charlotte box) — there is no pagination and no `cursor`; ask for a wider radius for
+        more. Returns `warnings` whenever the function did anything to the caller's query
+        (radius defaulted, date defaulted) so a caller rendering the result knows exactly what
+        shape their input landed in. Each result is NOT a full profile — no address, no time
+        zone, no amenities, `ratingCountDisplay` is the site's own capped string ('30000+')
+        rather than a real count — follow up with `getStudio(alias)` for that. This is the entry
+        point to essentially everything else in this provider — a studio id or class id is not
+        knowable ahead of a search.
         """
 
     async def getStudio(self, studio: float | str, /) -> Prv_classpass_ClasspassStudio_Out:
@@ -175018,7 +175245,7 @@ class Prv_fedex(Protocol):
         weight in pounds, for every service that prices it (Ground, Express Saver, 2Day,
         Overnight...): list price with fuel and other surcharges itemised, base charge, rate
         zone and billed weight. No FedEx account or key needed; delivery dates are not in this
-        answer. For your own negotiated rates use getRate with a key.
+        answer. For your own negotiated rates use getRate with `accountNumber` and a key.
         """
 
     async def getServiceAlerts(self, /) -> Prv_fedex_fedexServiceAlerts_Out:
@@ -175101,12 +175328,11 @@ class Prv_fedex(Protocol):
         """
 
     async def getRate(self, args: Prv_fedex_getRate_args_In, /) -> list[Prv_fedex_fedexRatedShipment_Out]:
-        """**Needs your own FedEx developer API key, and US 5-digit ZIP Codes only** — this is
-        FedEx's keyed Rating API, not its public rate calculator. Prices a domestic shipment
-        across every FedEx service level that quotes it, between two 5-digit ZIP Codes, for a
-        weight in ounces. `accountNumber` is a FedEx shipping account number tied to the
-        caller's own FedEx developer application — published rates vary by whether one is sent.
-        Requires a FedEx OAuth2 bearer token — see this provider's `auth`.
+        """**US 5-digit ZIP Codes only; no key needed.** Prices a domestic shipment across every
+        FedEx service level that quotes it, between two 5-digit ZIP Codes, for a weight in
+        ounces. Without a key these are fedex.com's public list prices, with `deliveryDate` and
+        `transitTime` null (`getTransitTime` has those). `accountNumber` asks for that FedEx
+        account's own rates, which needs your FedEx developer key — see this provider's `auth`.
         """
 
     async def signup(self, args: Any, /) -> Prv_fedex_signup_return_u0_Out | Prv_fedex_signup_return_u1_Out | Prv_fedex_signup_return_u2_Out | Prv_fedex_signup_return_u3_Out:
@@ -184021,8 +184247,7 @@ class Prv_illinois_lottery(Protocol):
 
     async def stores(self, args: Prv_illinois_lottery_stores_args_In, /) -> list[Prv_illinois_lottery_IllinoisLotteryRetailer_Out]:
         """Finds Illinois Lottery retailers (stores that sell tickets) nearest a
-        latitude/longitude, with address, phone, distance and opening hours per day. Opens a
-        real browser.
+        latitude/longitude, with address, phone, distance and opening hours per day.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_illinois_lottery_IllinoisLotteryCart_Out:
@@ -186260,7 +186485,7 @@ class Prv_jw_org(Protocol):
     async def getDailyText(self, args: Prv_jw_org_JwDailyTextArgs_In | None = None, /) -> Prv_jw_org_JwDailyText_Out:
         """The daily Bible text for a date (Examining the Scriptures Daily, English): the theme
         scripture with its citation and the day's comment as paragraphs. Takes a date as
-        YYYY-MM-DD, default today (UTC).
+        YYYY-MM-DD, default today in the US (Pacific time).
         """
 
     async def getMeetingWorkbook(self, args: Prv_jw_org_JwIssueArgs_In | None = None, /) -> Prv_jw_org_JwMeetingWorkbook_Out:
@@ -186612,9 +186837,9 @@ class Prv_kayak(Protocol):
         """
 
 class Prv_kbb(Protocol):
-    """Reads kbb.com's own per-trim MSRP and Fair Purchase Price for a make/model/year — an
-    independent, browserless read on what a vehicle costs, for when the manufacturer's own
-    site is unreachable.
+    """Reads kbb.com with no browser: per-trim MSRP and Fair Purchase Price for a
+    make/model/year (an independent price, for when the manufacturer's own site is
+    unreachable), owners' reviews, and cars for sale near a ZIP code.
     """
 
     async def getTrimPricing(self, make: str, model: str, year: float | None = None, /) -> list[Prv_kbb_KbbTrimPricing_Out]:
@@ -186624,6 +186849,22 @@ class Prv_kbb(Protocol):
         modelName. Optional model year defaults to kbb.com's current year; for a past year msrp
         is the price when new. THROWS on a make/model kbb.com has no page for, rather than
         returning an empty array.
+        """
+
+    async def listConsumerReviews(self, args: Prv_kbb_KbbListConsumerReviewsArgs_In, /) -> Prv_kbb_KbbConsumerReviews_Out:
+        """Reads owners' reviews of a car on Kelley Blue Book (kbb.com): title, text, pros, cons,
+        the seven star ratings, the name shown, date and votes, for a make and model with an
+        optional year. The site's own page shows 6 at a time. KBB counts a year's reviews across
+        its whole generation; carYear says which car each writer has. THROWS on a car kbb.com
+        has no page for.
+        """
+
+    async def listCarsForSale(self, args: Prv_kbb_KbbListCarsForSaleArgs_In, /) -> Prv_kbb_KbbCarsForSale_Out:
+        """Lists up to 10 new, used and certified cars of a make and model for sale near a US ZIP
+        code, as kbb.com's model page shows them: price, mileage, dealer, distance, VIN and
+        link. Without zip, near 92620 (Irvine, California), where the site itself looks when it
+        knows no ZIP. An empty list means the site shows none. THROWS on a car kbb.com has no
+        page for.
         """
 
 class Prv_keepa(Protocol):
@@ -213442,14 +213683,13 @@ class Prv_ups(Protocol):
     """
 
     async def getRate(self, args: Prv_ups_getRate_args_In, /) -> list[Prv_ups_upsRatedShipment_Out]:
-        """**Needs your own UPS developer API key, and US 5-digit ZIP Codes only** — for a no-key
-        retail quote (including international) use `calculateShippingCost`. Prices a domestic
-        shipment across every UPS service level that quotes it, between two 5-digit ZIP Codes,
-        for a weight in ounces and optional length/width/height in inches (all three or none).
-        `accountNumber` is a UPS shipper number tied to the caller's own UPS developer account —
-        published rates vary by whether one is sent, and UPS's own response passes straight
-        through either way. Requires a UPS OAuth2 client-credentials token — see this provider's
-        `auth`.
+        """**US 5-digit ZIP Codes only; no key needed** — for international lanes use
+        `calculateShippingCost` or `calculateTimeAndCost`. Prices a domestic shipment across
+        every UPS service level that quotes it, between two 5-digit ZIP Codes, for a weight in
+        ounces and optional length/width/height in inches (all three or none). Without a key
+        these are the published prices ups.com's public calculator quotes. `accountNumber` asks
+        for that UPS account's own rates, which needs your UPS developer key — see this
+        provider's `auth`.
         """
 
     async def trackShipment(self, args: Prv_ups_trackShipment_args_In, /) -> Prv_ups_upsTrackingResult_Out:
@@ -213459,12 +213699,13 @@ class Prv_ups(Protocol):
         """
 
     async def estimateDeliveryDate(self, args: Prv_ups_estimateDeliveryDate_args_In, /) -> list[Prv_ups_upsDeliveryEstimate_Out]:
-        """Turns getRate's own transit-day figure into a calendar delivery date — UPS's Rating API
-        returns only a business-day COUNT from pickup, never a date, so this calls the same
-        Rating API and adds that many business days onto `shipDate` (default today).
-        `serviceCode` narrows to one UPS service level (the same code `getRate` returns);
-        omitted, every quoted service is returned. Requires a UPS OAuth2 client-credentials
-        token — see this provider's `auth`.
+        """When a US domestic parcel would arrive, per UPS service level, between two 5-digit ZIP
+        Codes. Without a key the date is the one ups.com's public calculator prints for
+        `shipDate` (default today), so holidays are already counted; with your own UPS developer
+        key it is the Rating API's business-day count added onto `shipDate`. `serviceCode`
+        narrows to one service level (the same code `getRate` returns). Where UPS takes no
+        pickup for a service that day (Ground on a Saturday), the row carries `shipDate`, the
+        later day its date assumes: tell the person.
         """
 
     async def validateAddress(self, args: Prv_ups_validateAddress_args_In, /) -> Prv_ups_upsAddressValidation_Out:
@@ -218723,9 +218964,11 @@ class Prv_youtube(Protocol):
         """
 
     async def getTranscript(self, input: str | Prv_youtube_getTranscript_input_u1_In, /) -> Prv_youtube_YoutubeTranscript_Out:
-        """Returns a YouTube video's own caption transcript. `video` is a bare 11-character video
-        id or any watch/shorts/embed/live/youtu.be URL. `segments` is [] — a real, honest answer
-        — when the video has no caption track at all.
+        """Read timestamped captions and full text for a YouTube video ID or URL. Bowmark uses the
+        spoken language when identifiable and prefers human captions in that language. Pass {
+        video, lang } to choose a caption code from listCaptionTracks. The lang option overrides
+        cc_lang_pref in the URL. Check languageCode and isAutoGenerated on the result. If no
+        track matches, unavailable is true and availableLanguages lists your choices.
         """
 
     async def findChannel(self, input: Prv_youtube_findChannel_input_In, /) -> Prv_youtube_YoutubeChannelRef_Out | None:
@@ -218812,13 +219055,9 @@ class Prv_youtube(Protocol):
         """
 
     async def listCaptionTracks(self, input: Prv_youtube_listCaptionTracks_input_In, /) -> list[Prv_youtube_YoutubeCaptionTrack_Out]:
-        """Which languages a video's captions are available in, whether each was written by a
-        human/uploader or generated by YouTube itself, and which one `getTranscript` reads by
-        default. `video` is a bare 11-character video id or any watch/shorts/embed/live/youtu.be
-        URL, exactly as `getTranscript` takes it. YouTube names every track at once, so
-        `coverage` says complete. `[]` when the video has no captions at all — a real, honest
-        answer, not a failure. Does not itself return caption text or a language choice for
-        `getTranscript`, which today always reads the default track.
+        """List caption languages for a YouTube video ID or URL. isDefault marks the track
+        getTranscript selects without a preference. Pass a languageCode as lang to getTranscript
+        to choose another language.
         """
 
     async def listStreamFormats(self, input: Prv_youtube_listStreamFormats_input_In, /) -> list[Prv_youtube_YoutubeStreamFormat_Out]:

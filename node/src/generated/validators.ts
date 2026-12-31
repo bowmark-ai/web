@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e694f96363f698ab299b4a344660c98a012936cdcb7ae36d6b0b68c44ad79d4c
-// 8911 checked, 20 unchecked.
+// Manifest version: 51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3
+// 8922 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e694f96363f698ab299b4a344660c98a012936cdcb7ae36d6b0b68c44ad79d4c",
+  "version": "51af4ed5f1324784955212a8e661c5bec6754424d205205bed53980e9e649cb3",
   "units": {
     "address_validation": {
       "defs": {
@@ -756,13 +756,13 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "open": "9d4daec8c013e6b8",
-        "act": "ec2063655cbca56b",
-        "finish": "9e69317b8f43bf01",
-        "stop": "6bf80bdf35bb1cf0",
-        "list": "f2bdbfdd505adb90",
-        "watchLink": "9f252eec2c9dc8e3",
-        "status": "6357f7cbab5cb1f0"
+        "open": "8f15472fc5e2a3e1",
+        "act": "ca2c81d02c2dfad5",
+        "finish": "a78e71aac9292a43",
+        "stop": "2ff323af9667a862",
+        "list": "5e91b79dbc2fd599",
+        "watchLink": "0bacbf3be42e994c",
+        "status": "ccfc2f091fdada26"
       }
     },
     "bundles": {
@@ -20999,8 +20999,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "0e3b2ed2050d7aaf",
-        "getProduct": "0363c18419e245fd"
+        "searchProducts": "60eee92b91ca987a",
+        "getProduct": "ff6b512970d8dc38"
       }
     },
     "providers.amctheatres": {
@@ -24937,6 +24937,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.appfolio": {
       "defs": {
+        "AppfolioGetListingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "portal",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "AppfolioListingsArgs": {
           "k": "object",
           "props": [
@@ -24995,10 +25021,21 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getListing": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AppfolioGetListingArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listings": "5820f66fb1bb1d35"
+        "listings": "79133702113d1b49",
+        "getListing": "0e4df11fb6266d3e"
       }
     },
     "providers.apple": {
@@ -46182,6 +46219,25 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.calendly": {
       "defs": {
+        "CalendlyAvailabilityInterval": {
+          "k": "object",
+          "props": [
+            {
+              "name": "from",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "to",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "CalendlyAvailabilityOptions": {
           "k": "object",
           "props": [
@@ -46311,6 +46367,68 @@ export const VALIDATORS: ValidatorTable = {
             },
             {
               "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CalendlyCreateEventTypeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "durationMinutes",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "active",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CalendlyOneOffMeetingArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "durationMinutes",
+              "schema": {
+                "k": "number"
+              },
+              "optional": false
+            },
+            {
+              "name": "startTimes",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": false
+            },
+            {
+              "name": "timezone",
               "schema": {
                 "k": "string"
               },
@@ -46456,6 +46574,74 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "record",
                 "value": {
                   "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CalendlyUpdateEventTypeArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "durationMinutes",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CalendlyUpdateScheduleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "timezone",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "weekly",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "weekday",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "intervals",
+                      "schema": {
+                        "k": "array",
+                        "of": {
+                          "k": "ref",
+                          "name": "CalendlyAvailabilityInterval"
+                        }
+                      },
+                      "optional": false
+                    }
+                  ]
                 }
               },
               "optional": true
@@ -46942,6 +47128,276 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "createEventType": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyCreateEventTypeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "setEventTypeActive": [
+          {
+            "name": "eventTypeId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "active",
+            "schema": {
+              "k": "boolean"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "deleteEventType": [
+          {
+            "name": "eventTypeId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createSingleUseLink": [
+          {
+            "name": "eventTypeId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateEventType": [
+          {
+            "name": "eventTypeId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "changes",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyUpdateEventTypeArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateAvailabilitySchedule": [
+          {
+            "name": "scheduleId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "changes",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyUpdateScheduleArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "addDateOverride": [
+          {
+            "name": "scheduleId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "dates",
+            "schema": {
+              "k": "array",
+              "of": {
+                "k": "string"
+              }
+            },
+            "optional": false
+          },
+          {
+            "name": "intervals",
+            "schema": {
+              "k": "array",
+              "of": {
+                "k": "ref",
+                "name": "CalendlyAvailabilityInterval"
+              }
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createOneOffMeeting": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyOneOffMeetingArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -46962,31 +47418,39 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "8e5808bf5cb7c248",
-        "getAvailability": "e4303b1334b62832",
-        "getBookingForm": "747e61f51ff97d38",
-        "getBooking": "cc78afd7bf728baf",
-        "bookMeeting": "de5178aac8eac414",
-        "rescheduleBooking": "e47bb04117f321f2",
-        "cancelBooking": "e7e0c49ed27fa7dd",
-        "getRoutingForm": "8e8f6aa659923f69",
-        "submitRoutingForm": "ccb8c356da695a29",
-        "voteOnMeetingPoll": "9d47235f96af035d",
-        "listPackages": "716b64235edc8af3",
-        "findProfiles": "f28ab859c5b01f57",
-        "getMyAccount": "1302c90ef9677446",
-        "listMyEventTypes": "947fd33ef7ebd237",
-        "listScheduledEvents": "e9fc53e839c16cf0",
-        "getScheduledEvent": "e00358b0860c6181",
-        "listAvailabilitySchedules": "2ebbc5f38e2aa4a6",
-        "listConnectedCalendars": "c8bfb50ddf85f1db",
-        "listContacts": "30b283c4df6f7294",
-        "listRoutingForms": "dddaeb89852baeb1",
-        "listRoutingFormSubmissions": "cafe0d0929c8a46b",
-        "listWorkflows": "a60a96bf443e0a54",
-        "listOrganizationMembers": "791cd8d0505f5673",
-        "signup": "9b8312efaebaf627",
-        "confirmSignup": "680e6f6f04f08d96"
+        "getEventTypes": "b92ab276c69f6db4",
+        "getAvailability": "581a3dee17b1dcdf",
+        "getBookingForm": "ce68482db98a81f3",
+        "getBooking": "2064fff66fbd68d0",
+        "bookMeeting": "c263f62b3365abae",
+        "rescheduleBooking": "d7d17cbd9b92a4d6",
+        "cancelBooking": "56c8bd37bcd8ea61",
+        "getRoutingForm": "b99c0c9d5b1ade59",
+        "submitRoutingForm": "f9156212307dad0a",
+        "voteOnMeetingPoll": "b5f055daf1a0187f",
+        "listPackages": "1e1a5f686fe7e601",
+        "findProfiles": "ac48a857e38197cc",
+        "getMyAccount": "63217298764588f7",
+        "listMyEventTypes": "cd73f9522954417c",
+        "listScheduledEvents": "b6426a350417b93d",
+        "getScheduledEvent": "790a7c1fdfc7bcb1",
+        "listAvailabilitySchedules": "3a9c5973bc9e9c1b",
+        "listConnectedCalendars": "9ad380a30f910589",
+        "listContacts": "9687869f03244783",
+        "listRoutingForms": "6f062f43eb75d504",
+        "listRoutingFormSubmissions": "ac99d39b3ce15781",
+        "listWorkflows": "66aed11ff3a7d007",
+        "listOrganizationMembers": "bcdab1a8e528801d",
+        "createEventType": "b26de4755b017f64",
+        "setEventTypeActive": "bf80d68cc5655620",
+        "deleteEventType": "4d55c83a4d0d5773",
+        "createSingleUseLink": "9a6d6f9ec9e5d5c6",
+        "updateEventType": "0cdad37832482c20",
+        "updateAvailabilitySchedule": "a0902f48df905a73",
+        "addDateOverride": "66fac098a0031a77",
+        "createOneOffMeeting": "da045dfaf83fa3f9",
+        "signup": "26de945f4de185b6",
+        "confirmSignup": "ff82d2644bea925f"
       }
     },
     "providers.caliberhealth": {
@@ -59025,33 +59489,33 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "2cd29e6416f48701",
-        "getStudio": "ae8ff732bac06691",
-        "getSchedule": "03b4324bc95a20e8",
-        "findStudio": "7561212c67a49adf",
-        "checkAvailability": "667f1a0406816db1",
-        "findLocation": "278174a914397acf",
-        "listStudioClasses": "9e7784379a1d2a82",
-        "getClass": "476cbc0384a6dac8",
-        "getStudioReviews": "ce218cecaf539d2c",
-        "getClassReviews": "96eb0b3ca4c9bce1",
-        "listStudioBranches": "794aaec55912fa22",
-        "listSimilarStudios": "1790125f6900827c",
-        "listCategories": "e5f38cefa10b33a0",
-        "listMarkets": "8cbf37ab37aeb78b",
-        "getMyProfile": "c053906613132246",
-        "getCreditBalance": "c053906613132246",
-        "listMyReservations": "c053906613132246",
-        "getBookingQuote": "c704806371567822",
-        "getReservation": "53119ef3495a0528",
-        "getMySubscription": "c053906613132246",
-        "getBillingHistory": "c053906613132246",
-        "listFavorites": "c053906613132246",
-        "listOnDemandVideos": "c053906613132246",
-        "getVideo": "562ea76dd60dc562",
-        "addFavorite": "d59ec85f23f8c19d",
-        "removeFavorite": "33bf684c434ad02f",
-        "checkIn": "53119ef3495a0528"
+        "search": "5009feefaeaf0f65",
+        "getStudio": "1614c9d1f2375f54",
+        "getSchedule": "27ddb05220ed0d00",
+        "findStudio": "e1e458a18df5592c",
+        "checkAvailability": "9bcc09a8af0d6a65",
+        "findLocation": "7302c90fcb7ee73f",
+        "listStudioClasses": "eb11685605829336",
+        "getClass": "de79828d10ebd40e",
+        "getStudioReviews": "fb3a4301a98fa998",
+        "getClassReviews": "2dbfad1c0d68fe59",
+        "listStudioBranches": "417eeab40316ff45",
+        "listSimilarStudios": "7a74729a99fd5697",
+        "listCategories": "8130cf0d673538e6",
+        "listMarkets": "7a15b87b689f1acc",
+        "getMyProfile": "6c1b59ed5243e011",
+        "getCreditBalance": "6c1b59ed5243e011",
+        "listMyReservations": "6c1b59ed5243e011",
+        "getBookingQuote": "71ef638a7f22a2bd",
+        "getReservation": "d2f2e1b0805286bf",
+        "getMySubscription": "6c1b59ed5243e011",
+        "getBillingHistory": "6c1b59ed5243e011",
+        "listFavorites": "6c1b59ed5243e011",
+        "listOnDemandVideos": "6c1b59ed5243e011",
+        "getVideo": "90ae72b23187504f",
+        "addFavorite": "64d337f3efdbfcb5",
+        "removeFavorite": "4fe84db66f8dca74",
+        "checkIn": "d2f2e1b0805286bf"
       }
     },
     "providers.claude": {
@@ -150759,50 +151223,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocation": "678e11dd6d116435",
-        "listStores": "eeef311a40bf4fc2",
-        "getStore": "e41f9c06c237d7dc",
-        "compareStores": "e13e7688617c4e2c",
-        "getProduct": "8ee0b83a7b95b8c4",
-        "listDeals": "cba2d69d20daf01e",
-        "listDepartments": "1ef679d40eed4f04",
-        "listDepartmentProducts": "563459958aedc1f3",
-        "getDeliveryEstimate": "10c682c5eb6c1d40",
-        "searchProducts": "01b25db800b88d41",
-        "suggestSearches": "3545d8cb1d9512d5",
-        "getWeeklyAd": "b5bfd07719df21ba",
-        "getStoreHours": "53e127f05420fa48",
-        "getProductReviews": "a5a0dd4db594c4af",
-        "getRecipe": "d846ac08257d1932",
-        "findRecipesForProduct": "bd6efa69d31256bb",
-        "listDeliveryWindows": "c4a4abc5a58b2d8a",
-        "listOrders": "b7e9476cd0bc3a38",
-        "listMyAddresses": "8202631f80976496",
-        "listCarts": "94620b8d2b70524d",
-        "getCart": "b44ac74f0d4f9415",
-        "getMyAccount": "82af036435dd970b",
-        "listMyLists": "03ff788d7794e175",
-        "listFavorites": "1890c5d14ed3cd26",
-        "listBuyItAgain": "d1e284c1d8ab5221",
-        "getOrder": "1b92448df00356df",
-        "getList": "415526e9f38610a9",
-        "clipCoupon": "cda0dad4cb6a8aeb",
-        "messageShopper": "d1428246be727cd1",
-        "addToCart": "58f16928f6ae672b",
-        "removeFromCart": "58f16928f6ae672b",
-        "reorder": "5bce6e684a4482f5",
-        "deleteAddress": "84786c7934e78ae6",
-        "addAddress": "cf1ec44049edf7e8",
-        "updateAddress": "0c2780e7900a9f82",
-        "createList": "264c408162238273",
-        "addToList": "377fca6a5219b9bf",
-        "linkLoyaltyCard": "05d314e4e508f20b",
-        "updateMyAccount": "00901206f390ac85",
-        "favoriteProduct": "434c82686f8ed979",
-        "listCoupons": "90eb4f30d60fd252",
-        "getClosestStoreLocation": "c0910a8eb82afb2a",
-        "getStoreLocation": "ca542c912baf2122",
-        "searchHelpArticles": "c675ba7c27a30949"
+        "findLocation": "edf84086a78e7965",
+        "listStores": "5122841c4fabf9f3",
+        "getStore": "28a60da581fe0b5c",
+        "compareStores": "29244005d2f01653",
+        "getProduct": "89a036fac879dcda",
+        "listDeals": "fbbb84464fb97188",
+        "listDepartments": "6cb5bb285eee56da",
+        "listDepartmentProducts": "616b8d82fac191d6",
+        "getDeliveryEstimate": "1d301b10524361f2",
+        "searchProducts": "a1729adcc46548d1",
+        "suggestSearches": "354300da072d139b",
+        "getWeeklyAd": "8035631060d0e41e",
+        "getStoreHours": "5653f33d9cf25010",
+        "getProductReviews": "b4287d4ebe765a6e",
+        "getRecipe": "2fec7cf0e3f9e7fb",
+        "findRecipesForProduct": "f86af5901b80d91e",
+        "listDeliveryWindows": "12b9208b3c440b24",
+        "listOrders": "03308316843eb066",
+        "listMyAddresses": "88f306beb2d47221",
+        "listCarts": "f5c580f21ee02ff9",
+        "getCart": "42019108d4592a60",
+        "getMyAccount": "6dcdf23e1b4e4f2b",
+        "listMyLists": "31fd980fede2c5e2",
+        "listFavorites": "b96738c3327bc695",
+        "listBuyItAgain": "5221ace5883c2b32",
+        "getOrder": "fcb0e8a964f12144",
+        "getList": "2d32437fba45243e",
+        "clipCoupon": "eec5a6085e6b1053",
+        "messageShopper": "908d73953112dcc6",
+        "addToCart": "c90226bf8d137106",
+        "removeFromCart": "c90226bf8d137106",
+        "reorder": "49688f71efd3f88c",
+        "deleteAddress": "14410213b3d2d566",
+        "addAddress": "d0900956089c4eb2",
+        "updateAddress": "0fb336f3610990c4",
+        "createList": "03f8be8174b993ea",
+        "addToList": "2b33b64b566ae769",
+        "linkLoyaltyCard": "8a0e5c7bc2edc6d1",
+        "updateMyAccount": "b61936bf26a816f3",
+        "favoriteProduct": "e8a2d2acdb029f11",
+        "listCoupons": "3d260f27db7da586",
+        "getClosestStoreLocation": "8e128ccf2bc99c5a",
+        "getStoreLocation": "71d63b45ff31da78",
+        "searchHelpArticles": "48360e0717b80b11"
       }
     },
     "providers.instagram": {
@@ -157771,29 +158235,29 @@ export const VALIDATORS: ValidatorTable = {
         "listLanguages": []
       },
       "digests": {
-        "listNews": "06602b0136482439",
-        "listWhatsNew": "5a9824ecf5e3420a",
-        "listBethelTours": "9979335cf94f017a",
-        "findMeetings": "956f6f5e97dc7bcc",
-        "getMemorialInfo": "fb0c846ff0f26668",
-        "findCongregations": "1c5ddae5baa615a8",
-        "getCongregation": "8485289672b55099",
-        "listPublications": "f2474d578428071e",
-        "getDailyText": "9cfc7d78dacca745",
-        "getMeetingWorkbook": "29e605f8b4c6118f",
-        "getWatchtowerStudy": "89374c1044b2b27b",
-        "getPublicationDownloads": "bb66cf3f0a89e3b7",
-        "getArticle": "86e86ba9c63468db",
-        "getTranscript": "e5abf3cfed40d173",
-        "getStudyNotes": "d651c70bb748cc5a",
-        "getBibleVerses": "2f93810a18dab68e",
-        "listBibleBooks": "716b0fc440d2724c",
-        "getMediaItem": "cfa7c80aa8a7a142",
-        "listMedia": "36414add608251e1",
-        "listMediaCategories": "a2feac6241490001",
-        "search": "45978b56f206cc5b",
-        "searchOnlineLibrary": "8736ad1b32641b03",
-        "listLanguages": "002d0b769de9f1bd"
+        "listNews": "0b485d6891dddbfb",
+        "listWhatsNew": "ebccae506e61ca0d",
+        "listBethelTours": "19ae393faed4b18d",
+        "findMeetings": "61079c473743f72b",
+        "getMemorialInfo": "71bce72f92da2b85",
+        "findCongregations": "ee99b90009ac4ebd",
+        "getCongregation": "0d4acab5aeb9492a",
+        "listPublications": "d0ce09df357b082b",
+        "getDailyText": "3ecee5875eefa60b",
+        "getMeetingWorkbook": "eaaa0c1000d3eeab",
+        "getWatchtowerStudy": "175a32cae15b7c38",
+        "getPublicationDownloads": "aeb0ecaf3e1f0122",
+        "getArticle": "7461967f16f08f00",
+        "getTranscript": "53df4258ec52eb2e",
+        "getStudyNotes": "965e0840dffbbd3c",
+        "getBibleVerses": "fbd752a2243ee3b3",
+        "listBibleBooks": "e2653ed288e1cc18",
+        "getMediaItem": "03acaddc497fe157",
+        "listMedia": "afa89c53ba01c156",
+        "listMediaCategories": "c73bb89ea2eaf290",
+        "search": "037f5189bdf23f0d",
+        "searchOnlineLibrary": "e57726a590ad7f64",
+        "listLanguages": "925a5fb6357539b0"
       }
     },
     "providers.kaggle_com": {
@@ -159738,7 +160202,81 @@ export const VALIDATORS: ValidatorTable = {
       }
     },
     "providers.kbb": {
-      "defs": {},
+      "defs": {
+        "KbbListCarsForSaleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "KbbListConsumerReviewsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "make",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "model",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
       "functions": {
         "getTrimPricing": [
           {
@@ -159762,10 +160300,32 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": true
           }
+        ],
+        "listConsumerReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KbbListConsumerReviewsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCarsForSale": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "KbbListCarsForSaleArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getTrimPricing": "23fc40e8b4f9d8b4"
+        "getTrimPricing": "03aa9db030b42e4f",
+        "listConsumerReviews": "078b40880c0363da",
+        "listCarsForSale": "9b40f986e07c41d8"
       }
     },
     "providers.keepa": {
@@ -292030,15 +292590,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getRate": "7d604b3046eb90b6",
-        "trackShipment": "612f8401b0b41c4d",
-        "estimateDeliveryDate": "556d8460550b95ae",
-        "validateAddress": "0cab6d7822e48947",
-        "calculateShippingCost": "9f01598f36d0bf2e",
-        "calculateTimeAndCost": "05a9ba50221ebb26",
-        "findNearbyLocation": "d48faba075e831de",
-        "schedulePickup": "2d46b1443e0d12f4",
-        "getServiceAlerts": "4e47d35d61187fc2"
+        "getRate": "180ea1fc3cfd47fd",
+        "trackShipment": "e7f41228a15f8f53",
+        "estimateDeliveryDate": "c71962ad5a89331c",
+        "validateAddress": "73bde872f8d0bda9",
+        "calculateShippingCost": "cbc5d7bd6fcf5560",
+        "calculateTimeAndCost": "89eb5eeac56edc95",
+        "findNearbyLocation": "9d2648360c68acbe",
+        "schedulePickup": "8a0aed906e652221",
+        "getServiceAlerts": "4d1832e45a865b13"
       }
     },
     "providers.upwork": {
@@ -315126,6 +315686,13 @@ export const VALIDATORS: ValidatorTable = {
                         "k": "string"
                       },
                       "optional": false
+                    },
+                    {
+                      "name": "lang",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
                     }
                   ]
                 }
@@ -317255,57 +317822,57 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "f9ae0d043772187a",
-        "suggestSearches": "079cd86e287de62d",
-        "getDislikes": "d0f27169a1634275",
-        "embeddable": "84b4375210c62722",
-        "getTranscript": "115d237071d61aab",
-        "findChannel": "439a58dc92268d58",
-        "getVideo": "873d5b6fef3097fc",
-        "listComments": "5f28eb191449885a",
-        "listCommentReplies": "c00958baa253fa97",
-        "commentsPage": "12ed5ababec1f9bf",
-        "listRelatedVideos": "b2ccc39fdb8c5404",
-        "listChapters": "c74262e7e73c0930",
-        "getLiveChat": "fe405b65e123594a",
-        "listCaptionTracks": "7e99e75f4d291ea3",
-        "listStreamFormats": "84014dfffa50ce33",
-        "getPlayableStream": "35719dd428ebdfe3",
-        "getPlayback": "bf6cecc0e4a3480b",
-        "listHashtagVideos": "2bfb05e184e39636",
-        "getChannel": "000b8ede3e822a12",
-        "listChannelVideos": "51d3e75136900187",
-        "listChannelShorts": "323f4e46b069f676",
-        "listChannelLiveStreams": "98da359cd1091f49",
-        "listChannelPlaylists": "1b560633cbbbab29",
-        "listChannelPosts": "3db140e867dec700",
-        "searchWithinChannel": "ca43d3d12f2ed63e",
-        "getPlaylist": "48abbc77605b91c2",
-        "listPlaylistVideos": "0b05855bba112f7b",
-        "listHomeFeed": "329fbdac428a806a",
-        "homeFeedPage": "8150c75ab260ba59",
-        "listWatchLater": "b181c52b7812e965",
-        "listLikedVideos": "b181c52b7812e965",
-        "listWatchHistory": "b181c52b7812e965",
-        "createPlaylist": "b88119302fa1eb26",
-        "createChannel": "04a40fdefe2450cb",
-        "addToPlaylist": "b96e869a117ca1ce",
-        "removeFromPlaylist": "b96e869a117ca1ce",
-        "updatePlaylist": "82325980bd2b160a",
-        "deletePlaylist": "041d48aaea62cd43",
-        "listSubscriptions": "344dee0747ed61e5",
-        "subscribeToChannel": "4d031fb75b87ce85",
-        "likeVideo": "83f7336cf3dd6413",
-        "markWatched": "73637974ba33f1de",
-        "postComment": "1dc65413b7dc24b7",
-        "replyToComment": "629b81966e04aaf4",
-        "deleteComment": "e540964652a490f6",
-        "listMyVideos": "12ab200bc0111044",
-        "uploadVideo": "6abc621d50975ca5",
-        "updateVideo": "efb43b491f8eda39",
-        "setThumbnail": "92629464c930b280",
-        "deleteVideo": "58651f7c2faccb25",
-        "login": "37353b17381f9130"
+        "search": "3b23db4f17cdbd1e",
+        "suggestSearches": "9a7d2470b0f6724b",
+        "getDislikes": "49ca9cdc79928491",
+        "embeddable": "1e82697aa9f8bdb8",
+        "getTranscript": "9706d7bba839cfac",
+        "findChannel": "64523f5b1726cda2",
+        "getVideo": "f4b226b713347f9b",
+        "listComments": "e14720b5fffd61ed",
+        "listCommentReplies": "227ec389abf80265",
+        "commentsPage": "472c39664680a217",
+        "listRelatedVideos": "31fb09d15b2d7d24",
+        "listChapters": "5f9206d0257498e1",
+        "getLiveChat": "3042f7ef9f6cc235",
+        "listCaptionTracks": "6a535d92c34b4952",
+        "listStreamFormats": "b83e548614a56110",
+        "getPlayableStream": "43cd49febc712edb",
+        "getPlayback": "5074df215cc1ba7a",
+        "listHashtagVideos": "b1daa9b1b7ac8a30",
+        "getChannel": "dcbdfd97d850f1ba",
+        "listChannelVideos": "5427c300a423c862",
+        "listChannelShorts": "74ab33eb137d1db4",
+        "listChannelLiveStreams": "7dc5f29d4897cded",
+        "listChannelPlaylists": "01ef62b09ddd18b3",
+        "listChannelPosts": "d7eadf7ac78c22a7",
+        "searchWithinChannel": "c619a6c6ab24c722",
+        "getPlaylist": "4976d9d6ce5a63c1",
+        "listPlaylistVideos": "dbb5bfbed8b29ed5",
+        "listHomeFeed": "ad926d65c0a148ec",
+        "homeFeedPage": "73972ea1b0588c13",
+        "listWatchLater": "bded54791af60823",
+        "listLikedVideos": "bded54791af60823",
+        "listWatchHistory": "bded54791af60823",
+        "createPlaylist": "68d39d17e07367af",
+        "createChannel": "911ad8f035d96895",
+        "addToPlaylist": "f69d46bc11a682b5",
+        "removeFromPlaylist": "f69d46bc11a682b5",
+        "updatePlaylist": "fe19f33f8dd999ce",
+        "deletePlaylist": "487c8f7fb9d0af3f",
+        "listSubscriptions": "277128109ab1d2ab",
+        "subscribeToChannel": "96482fea03fdef07",
+        "likeVideo": "693aa139d0b3bbe8",
+        "markWatched": "524c32eb81768278",
+        "postComment": "6f87da4107bfd5c7",
+        "replyToComment": "28158feee7987406",
+        "deleteComment": "67c3ba4bebd9c107",
+        "listMyVideos": "2d9d95b24e6871d5",
+        "uploadVideo": "2ebd8c3a49368b8f",
+        "updateVideo": "63a1779d50aca76b",
+        "setThumbnail": "9baffedd5842f86f",
+        "deleteVideo": "b83f2a94c212fc56",
+        "login": "7e018b1a6d16bf12"
       }
     },
     "providers.zapopan_gob_mx": {
