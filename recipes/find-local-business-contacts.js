@@ -3342,6 +3342,11 @@ const webOwners = (results, place) => {
           const townWord = place.towns.some((t) => t.split(" ").includes(words(last).join("")));
           const plain = /^(its|the|and|with|says|said|as|where|when|which|new|current|longtime|local|now|here|restaurant|cafe|shop|bar|bakery|that|because|for|to|from|by|is|of|usa)$/i.test(last);
           if (last && !afterMine && !plain && !(/,$/.test(before) && (townWord || /^\p{Ll}/u.test(last)))) continue;
+          // The engine cut off whose owner: "Giants co-owner" arrives as "... owner Laurie Tisch".
+          if (!afterMine && /(?:\.{3}|\u2026)$/.test(before)) continue;
+          // "Landmark Restaurant Owner" is another place's, unless the capitals are this one's own name.
+          const named = /(\p{Lu}[\p{L}'\u2019]*)\s+(?:Restaurant|Cafe|Shop|Bar|Bakery)$/u.exec(before)?.[1];
+          if (!afterMine && named && !/^(?:The|This|That|Our|Local|New)$/.test(named) && !mine.some((x) => x.w === words(named).join(""))) continue;
           if (/:$/.test(before) || PAST.test(seg.slice(Math.max(0, m.index - 22), m.index).split(/[.!?]/).pop())) continue;
           const lead = m[0].slice(0, m[0].indexOf(m[1]));
           const next = seg.slice(m.index + m[0].length);

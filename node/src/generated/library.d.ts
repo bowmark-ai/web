@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
-// 103 capabilities, 1388 providers, 8892 typed functions, 20 refused.
+// Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
+// 103 capabilities, 1389 providers, 8903 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,256 sites under bowmark.sites, 685,682 functions, sharing 7,113 interface(s).
 //
@@ -5286,7 +5286,10 @@ interface ScanArea {
 }
 
 interface ReadOptions {
-  format?: ReadFormat; // default "markdown", which keeps every link's url.
+  format?: ReadFormat; // default "markdown" keeps URLs in the main text.
+    // Menus and listing links can be missing without a warning.
+    // For header links try (await bowmark.read.contacts(url)).links
+    // or read with format "html".
     // "text" is visible words ONLY: a button or link
     // reading "Book now" arrives with no url, so you
     // cannot tell where it goes. To check a link's
@@ -5424,10 +5427,9 @@ interface ReadResult {
   structured?: { entities: { type: string; value: Record<string, unknown> }[] /* JSON-LD Product, Offer, Event, … */; tables?: { title: string | null; headers: string[]; rows: Record<string, unknown>[] }[]; nextData?: unknown /* Next.js props.pageProps */; omitted?: string[] /* what did not fit its 50,000-char cap */ }; // structured?.entities.find((e) => e.type === "Product")?.value
   removed?: { share: number; pruned: number; outsideRoot: number; hidden: number; page: number }; // only when the reader left 25%+ of the page's text
     // out of content as navigation/hidden chrome (menus,
-    // header, closed panels, link lists). A link you
-    // expected may be in what was left out — check this
-    // BEFORE concluding the page lacks it:
-    // if (!found && r.removed) r = await bowmark.read.page(url, { format: "html" })
+    // header, closed panels, link lists). Smaller removals go unreported.
+    // If a link is missing, check even when removed is absent:
+    // if (!found) r = await bowmark.read.page(url, { format: "html" })
   warnings: string[]; // also names a redirect to a different page than asked
 }
 
@@ -23883,6 +23885,136 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_bandsintown {
+  // ── Bandsintown — the unit's own declarations, verbatim ──
+interface bandsintownArtist {
+  id: string;
+  name: string;
+  followers: string | null; // as printed, e.g. "438K followers"
+  verified: boolean; // the artist manages the profile
+  imageUrl: string | null;
+  url: string;
+}
+
+interface bandsintownVenue {
+  id: string;
+  name: string;
+  location: string | null;
+  imageUrl: string | null;
+  url: string;
+}
+
+interface bandsintownEventRow {
+  id: string;
+  title: string | null; // tour or festival name, when the date has one
+  artistId: string | null;
+  artistName: string | null;
+  startsAt: string; // venue local time, ISO without offset
+  endsAt: string | null;
+  timezone: string | null;
+  venueName: string | null;
+  location: string | null; // e.g. "Las Vegas, NV" or "Madrid, Spain"
+  hasTickets: boolean | null; // null on past shows
+  liveStream: boolean;
+  url: string;
+}
+
+interface bandsintownEvent {
+  id: string;
+  title: string | null;
+  artistId: string | null;
+  artistName: string | null;
+  lineup: { artistId: string; name: string; followers: string | null }[];
+  startsAt: string;
+  endsAt: string | null;
+  timezone: string | null;
+  startTimeText: string | null; // e.g. "9:00 PM GMT+1"
+  venueId: string | null;
+  venueName: string | null;
+  venueAddress: string | null;
+  venuePhone: string | null;
+  city: string | null;
+  country: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  description: string | null;
+  ticketUrl: string | null;
+  soldOut: boolean;
+  canceled: boolean;
+  postponed: boolean;
+  freeAdmission: boolean;
+  liveStream: boolean;
+  url: string;
+}
+
+interface bandsintownArtistPage {
+  results: bandsintownArtist[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface bandsintownVenuePage {
+  results: bandsintownVenue[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface bandsintownEventPage {
+  results: bandsintownEventRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * bandsintown.com concert listings worldwide: find an artist or venue, then read upcoming
+   * concerts and tour dates, recent past shows, a venue's calendar, or one event with its
+   * lineup, address and ticket link.
+   */
+  interface Unit {
+    /**
+     * Finds artists and bands on bandsintown.com by name, with follower count, verified mark and
+     * the id the concert functions take.
+     */
+    searchArtists(args: {query: string, page?: number}): Promise<bandsintownArtistPage>;
+
+    /** Finds concert venues on bandsintown.com by name, with each one's city and id. */
+    searchVenues(args: {query: string, page?: number}): Promise<bandsintownVenuePage>;
+
+    /**
+     * An artist's upcoming concerts and tour dates from bandsintown.com, soonest first: date,
+     * venue, city and event link. artist is a name, id or bandsintown.com artist address.
+     */
+    getArtistEvents(args: {artist: string /* name, id or bandsintown.com artist address */, page?: number}): Promise<bandsintownEventPage>;
+
+    /**
+     * An artist's latest past shows from bandsintown.com, newest first (at most 50): date, venue,
+     * city and event link.
+     */
+    getArtistPastEvents(args: {artist: string /* name, id or bandsintown.com artist address */, page?: number}): Promise<bandsintownEventPage>;
+
+    /**
+     * Upcoming concerts at a venue from bandsintown.com: artist, date and event link. venue is a
+     * name, id or bandsintown.com venue address.
+     */
+    getVenueEvents(args: {venue: string /* name, id or bandsintown.com venue address */, page?: number}): Promise<bandsintownEventPage>;
+
+    /**
+     * One concert on bandsintown.com by event id or address: lineup, start time, venue address,
+     * ticket link, sold-out or cancelled.
+     */
+    getEvent(args: {event: string}): Promise<bandsintownEvent>;
+  }
+}
+
 declare namespace BowmarkProvider_bankmycell {
   // ── BankMyCell — the unit's own declarations, verbatim ──
 interface BankmycellSearchResult {
@@ -36604,6 +36736,24 @@ interface CanvaExport {
     getBrandKit(opts?: ConnectionOption): Promise<{ brandKits: CanvaBrandKit[]; warnings: string[] }>;
 
     /**
+     * Changes the display name on the caller's Canva profile. Needs the caller signed in to
+     * canva.com.
+     */
+    updateProfile(displayName: string, opts?: ConnectionOption): Promise<{ profile: { id: string; displayName: string }; warnings: string[] }>;
+
+    /**
+     * Uploads a PNG or JPG image from a url into the caller's Canva uploads and returns its asset
+     * id. Needs the caller signed in to canva.com.
+     */
+    uploadAsset(imageUrl: string, name?: string, opts?: ConnectionOption): Promise<{ asset: { id: string; name: string }; warnings: string[] }>;
+
+    /**
+     * Moves a design or upload from one of the caller's folders into another; `fromFolderId` is
+     * needed unless it is at the top level. Needs the caller signed in to canva.com.
+     */
+    moveToFolder(itemId: string, toFolderId: string, fromFolderId?: string, opts?: ConnectionOption): Promise<{ moved: { id: string; fromFolderId: string; toFolderId: string }; warnings: string[] }>;
+
+    /**
      * Lists the images and videos the caller uploaded to Canva (id, name). Needs the caller signed
      * in to canva.com.
      */
@@ -42624,6 +42774,20 @@ interface chess_comTeamPlayer {
      * and time control. A daily game also needs one player's username.
      */
     getGame(args: chess_comGameArgs): Promise<chess_comGame>;
+
+    /**
+     * Makes a NEW Chess.com account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -1259833,6 +1259997,7 @@ interface BowmarkProviders {
   baly_iq: BowmarkProvider_baly_iq.Unit;
   bamboohr: BowmarkProvider_bamboohr.Unit;
   banana_republic: BowmarkProvider_banana_republic.Unit;
+  bandsintown: BowmarkProvider_bandsintown.Unit;
   bankmycell: BowmarkProvider_bankmycell.Unit;
   bankofamerica: BowmarkProvider_bankofamerica.Unit;
   bankrate: BowmarkProvider_bankrate.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
-# 103 capabilities, 1388 providers, 8864 typed functions, 20 refused.
+# Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
+# 103 capabilities, 1389 providers, 8875 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -16053,6 +16053,114 @@ class Prv_banana_republic_BananaRepublicSku_Out(TypedDict):
     lowStock: bool
     status: str | None
 
+class Prv_bandsintown_searchArtists_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_bandsintown_bandsintownArtistPage_Out(TypedDict):
+    results: list[Prv_bandsintown_bandsintownArtist_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_bandsintown_bandsintownArtist_Out(TypedDict):
+    id: str
+    name: str
+    followers: str | None
+    verified: bool
+    imageUrl: str | None
+    url: str
+
+class Prv_bandsintown_searchVenues_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_bandsintown_bandsintownVenuePage_Out(TypedDict):
+    results: list[Prv_bandsintown_bandsintownVenue_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_bandsintown_bandsintownVenue_Out(TypedDict):
+    id: str
+    name: str
+    location: str | None
+    imageUrl: str | None
+    url: str
+
+class Prv_bandsintown_getArtistEvents_args_In(TypedDict):
+    artist: str
+    page: NotRequired[float]
+
+class Prv_bandsintown_bandsintownEventPage_Out(TypedDict):
+    results: list[Prv_bandsintown_bandsintownEventRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_bandsintown_bandsintownEventRow_Out(TypedDict):
+    id: str
+    title: str | None
+    artistId: str | None
+    artistName: str | None
+    startsAt: str
+    endsAt: str | None
+    timezone: str | None
+    venueName: str | None
+    location: str | None
+    hasTickets: bool | None
+    liveStream: bool
+    url: str
+
+class Prv_bandsintown_getArtistPastEvents_args_In(TypedDict):
+    artist: str
+    page: NotRequired[float]
+
+class Prv_bandsintown_getVenueEvents_args_In(TypedDict):
+    venue: str
+    page: NotRequired[float]
+
+class Prv_bandsintown_getEvent_args_In(TypedDict):
+    event: str
+
+class Prv_bandsintown_bandsintownEvent_Out(TypedDict):
+    id: str
+    title: str | None
+    artistId: str | None
+    artistName: str | None
+    lineup: list[Prv_bandsintown_bandsintownEvent_Out_lineup_item_Out]
+    startsAt: str
+    endsAt: str | None
+    timezone: str | None
+    startTimeText: str | None
+    venueId: str | None
+    venueName: str | None
+    venueAddress: str | None
+    venuePhone: str | None
+    city: str | None
+    country: str | None
+    latitude: float | None
+    longitude: float | None
+    description: str | None
+    ticketUrl: str | None
+    soldOut: bool
+    canceled: bool
+    postponed: bool
+    freeAdmission: bool
+    liveStream: bool
+    url: str
+
+class Prv_bandsintown_bandsintownEvent_Out_lineup_item_Out(TypedDict):
+    artistId: str
+    name: str
+    followers: str | None
+
 class Prv_bankmycell_BankmycellSearchResult_Out(TypedDict):
     brand: str
     model: str
@@ -24335,6 +24443,31 @@ class Prv_canva_getBrandKit_return_Out(TypedDict):
 class Prv_canva_CanvaBrandKit_Out(TypedDict):
     id: str
 
+class Prv_canva_updateProfile_return_Out(TypedDict):
+    profile: Prv_canva_updateProfile_return_Out_profile_Out
+    warnings: list[str]
+
+class Prv_canva_updateProfile_return_Out_profile_Out(TypedDict):
+    id: str
+    displayName: str
+
+class Prv_canva_uploadAsset_return_Out(TypedDict):
+    asset: Prv_canva_uploadAsset_return_Out_asset_Out
+    warnings: list[str]
+
+class Prv_canva_uploadAsset_return_Out_asset_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_canva_moveToFolder_return_Out(TypedDict):
+    moved: Prv_canva_moveToFolder_return_Out_moved_Out
+    warnings: list[str]
+
+class Prv_canva_moveToFolder_return_Out_moved_Out(TypedDict):
+    id: str
+    fromFolderId: str
+    toFolderId: str
+
 class Prv_canva_listUploads_return_Out(TypedDict):
     uploads: list[Prv_canva_CanvaUpload_Out]
     warnings: list[str]
@@ -28787,6 +28920,46 @@ class Prv_chess_com_chess_comGamePlayer_Out(TypedDict):
 class Prv_chess_com_chess_comGameArgs_In(TypedDict):
     url: str
     username: NotRequired[str]
+
+class Prv_chess_com_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_chess_com_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_chess_com_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_chess_com_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_chess_com_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_chess_com_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_chess_com_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_chess_com_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_chick_fil_a_ChickFilALocationArgs_In(TypedDict):
     url: NotRequired[str]
@@ -158517,6 +158690,40 @@ class Prv_banana_republic(Protocol):
         returns; a Canadian ccId needs country: "ca" (a hit or url carries it).
         """
 
+class Prv_bandsintown(Protocol):
+    """bandsintown.com concert listings worldwide: find an artist or venue, then read upcoming
+    concerts and tour dates, recent past shows, a venue's calendar, or one event with its
+    lineup, address and ticket link.
+    """
+
+    async def searchArtists(self, args: Prv_bandsintown_searchArtists_args_In, /) -> Prv_bandsintown_bandsintownArtistPage_Out:
+        """Finds artists and bands on bandsintown.com by name, with follower count, verified mark
+        and the id the concert functions take.
+        """
+
+    async def searchVenues(self, args: Prv_bandsintown_searchVenues_args_In, /) -> Prv_bandsintown_bandsintownVenuePage_Out:
+        """Finds concert venues on bandsintown.com by name, with each one's city and id."""
+
+    async def getArtistEvents(self, args: Prv_bandsintown_getArtistEvents_args_In, /) -> Prv_bandsintown_bandsintownEventPage_Out:
+        """An artist's upcoming concerts and tour dates from bandsintown.com, soonest first: date,
+        venue, city and event link. artist is a name, id or bandsintown.com artist address.
+        """
+
+    async def getArtistPastEvents(self, args: Prv_bandsintown_getArtistPastEvents_args_In, /) -> Prv_bandsintown_bandsintownEventPage_Out:
+        """An artist's latest past shows from bandsintown.com, newest first (at most 50): date,
+        venue, city and event link.
+        """
+
+    async def getVenueEvents(self, args: Prv_bandsintown_getVenueEvents_args_In, /) -> Prv_bandsintown_bandsintownEventPage_Out:
+        """Upcoming concerts at a venue from bandsintown.com: artist, date and event link. venue is
+        a name, id or bandsintown.com venue address.
+        """
+
+    async def getEvent(self, args: Prv_bandsintown_getEvent_args_In, /) -> Prv_bandsintown_bandsintownEvent_Out:
+        """One concert on bandsintown.com by event id or address: lineup, start time, venue
+        address, ticket link, sold-out or cancelled.
+        """
+
 class Prv_bankmycell(Protocol):
     """Live trade-in offers for a phone/device from every merchant BankMyCell compares, for a
     chosen capacity/condition/carrier — read off the same pricing endpoint the site's own
@@ -162463,6 +162670,21 @@ class Prv_canva(Protocol):
         Needs the caller signed in to canva.com.
         """
 
+    async def updateProfile(self, displayName: str, opts: ConnectionOption | None = None, /) -> Prv_canva_updateProfile_return_Out:
+        """Changes the display name on the caller's Canva profile. Needs the caller signed in to
+        canva.com.
+        """
+
+    async def uploadAsset(self, imageUrl: str, name: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_uploadAsset_return_Out:
+        """Uploads a PNG or JPG image from a url into the caller's Canva uploads and returns its
+        asset id. Needs the caller signed in to canva.com.
+        """
+
+    async def moveToFolder(self, itemId: str, toFolderId: str, fromFolderId: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_moveToFolder_return_Out:
+        """Moves a design or upload from one of the caller's folders into another; `fromFolderId`
+        is needed unless it is at the top level. Needs the caller signed in to canva.com.
+        """
+
     async def listUploads(self, opts: ConnectionOption | None = None, /) -> Prv_canva_listUploads_return_Out:
         """Lists the images and videos the caller uploaded to Canva (id, name). Needs the caller
         signed in to canva.com.
@@ -164408,6 +164630,18 @@ class Prv_chess_com(Protocol):
     async def getGame(self, args: Prv_chess_com_chess_comGameArgs_In, /) -> Prv_chess_com_chess_comGame_Out:
         """Reads one finished game by its chess.com URL: moves (PGN), players, ratings, result,
         opening and time control. A daily game also needs one player's username.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_chess_com_signup_return_u0_Out | Prv_chess_com_signup_return_u1_Out | Prv_chess_com_signup_return_u2_Out | Prv_chess_com_signup_return_u3_Out:
+        """Makes a NEW Chess.com account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_chess_com_confirmSignup_return_u0_Out | Prv_chess_com_confirmSignup_return_u1_Out | Prv_chess_com_confirmSignup_return_u2_Out | Prv_chess_com_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_chick_fil_a(Protocol):
@@ -218648,6 +218882,7 @@ class BowmarkProviders(Protocol):
     baly_iq: Prv_baly_iq
     bamboohr: Prv_bamboohr
     banana_republic: Prv_banana_republic
+    bandsintown: Prv_bandsintown
     bankmycell: Prv_bankmycell
     bankofamerica: Prv_bankofamerica
     bankrate: Prv_bankrate

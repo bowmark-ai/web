@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
-// 8864 checked, 20 unchecked.
+// Manifest version: 3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d
+// 8875 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700",
+  "version": "3852aa95001b3636b8a128d35353470e7482fefea824e86ad09f13b8707ec10d",
   "units": {
     "address_validation": {
       "defs": {
@@ -6950,10 +6950,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "7fbe8d77fc51c97b",
-        "pages": "a6d0876452957e17",
-        "contacts": "34d449049f1884bc",
-        "urls": "cbc5249fd487ab2e"
+        "page": "1731fce8468f5202",
+        "pages": "0fca0f506bec433f",
+        "contacts": "b9ff0b032a750a80",
+        "urls": "cc3d76ed7349d226"
       }
     },
     "real_estate_listings": {
@@ -30979,6 +30979,162 @@ export const VALIDATORS: ValidatorTable = {
         "getProduct": "e8d3702d71dba6e9"
       }
     },
+    "providers.bandsintown": {
+      "defs": {},
+      "functions": {
+        "searchArtists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchVenues": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArtistEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "artist",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getArtistPastEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "artist",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getVenueEvents": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "venue",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getEvent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "event",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchArtists": "bb4f65062122cc17",
+        "searchVenues": "a4355a5dbeb4b9c0",
+        "getArtistEvents": "9c8969ba9fcb6bcc",
+        "getArtistPastEvents": "9c8969ba9fcb6bcc",
+        "getVenueEvents": "1fd240f4ec63efe6",
+        "getEvent": "925c0fa2abbf785e"
+      }
+    },
     "providers.bankmycell": {
       "defs": {},
       "functions": {
@@ -47431,6 +47587,111 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "updateProfile": [
+          {
+            "name": "displayName",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "uploadAsset": [
+          {
+            "name": "imageUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "name",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "moveToFolder": [
+          {
+            "name": "itemId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "toFolderId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "fromFolderId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listUploads": [
           {
             "name": "opts",
@@ -47947,6 +48208,9 @@ export const VALIDATORS: ValidatorTable = {
         "getDesign": "c7728b7f5e683a49",
         "listFolders": "e347bba357aab0a9",
         "getBrandKit": "c04f220d2c2f20f9",
+        "updateProfile": "54532b71de6f796f",
+        "uploadAsset": "72735852e4f6aa6f",
+        "moveToFolder": "2097cf3d69e3e43d",
         "listUploads": "91d7454a907d9e7c",
         "getDesignContent": "3706b4e12c8f4510",
         "listDesignPages": "97e5c5c23d25ac2d",
@@ -55652,6 +55916,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -55684,7 +55966,9 @@ export const VALIDATORS: ValidatorTable = {
         "listPlayerClubs": "fa55cd08afe9327d",
         "listPlayerCurrentGames": "4c90eeff636cd17d",
         "listPlayerGames": "69b51559206fd27d",
-        "getGame": "7317914244a92158"
+        "getGame": "7317914244a92158",
+        "signup": "d59cd9ade4b353ac",
+        "confirmSignup": "a9b8deca489fc748"
       }
     },
     "providers.chick_fil_a": {
