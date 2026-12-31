@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
-// 103 capabilities, 1398 providers, 8960 typed functions, 20 refused.
+// Manifest version: 29a21b262efb9de675f74f77384c0fb0ca4336b8810ebb9da4a421ad75e29503
+// 103 capabilities, 1398 providers, 8961 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,295 sites under bowmark.sites, 677,134 functions, sharing 7,183 interface(s).
 //
@@ -188046,6 +188046,11 @@ interface MyNewsletters {
   coverage: ListCoverage;
 }
 
+interface UpdateNewslettersArgs {
+  subscribe?: string[]; // listNewsletters ids to add
+  unsubscribe?: string[]; // listNewsletters ids to remove
+}
+
 interface EventPage {
   total: number | null;
   items: HillEvent[];
@@ -188106,6 +188111,9 @@ interface HillComment {
 
     /** The newsletters the signed-in reader's Hill account is subscribed to. */
     listMyNewsletters(opts?: ConnectionOption): Promise<MyNewsletters>;
+
+    /** Adds or removes newsletters on the signed-in reader's Hill account. */
+    updateMyNewsletters(args: UpdateNewslettersArgs, opts?: ConnectionOption): Promise<MyNewsletters>;
 
     /**
      * The Hill's policy event pages, newest first: title, date and time as written, location and

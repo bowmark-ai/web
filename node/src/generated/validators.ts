@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
-// 8932 checked, 20 unchecked.
+// Manifest version: 29a21b262efb9de675f74f77384c0fb0ca4336b8810ebb9da4a421ad75e29503
+// 8933 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7",
+  "version": "29a21b262efb9de675f74f77384c0fb0ca4336b8810ebb9da4a421ad75e29503",
   "units": {
     "address_validation": {
       "defs": {
@@ -275221,6 +275221,31 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "UpdateNewslettersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "subscribe",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "unsubscribe",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
         "VideoArgs": {
           "k": "object",
           "props": [
@@ -275257,6 +275282,35 @@ export const VALIDATORS: ValidatorTable = {
           }
         ],
         "listMyNewsletters": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateMyNewsletters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UpdateNewslettersArgs"
+            },
+            "optional": false
+          },
           {
             "name": "opts",
             "schema": {
@@ -275449,27 +275503,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAccount": "cbdb54d92385436a",
-        "listMyNewsletters": "80b9b9f29fba2f7a",
-        "listEvents": "17a454cb5f3c12d9",
-        "listComments": "5893313b51727d56",
-        "listGalleries": "4dc9210fa71cab2d",
-        "getGallery": "b06554581dec6bf3",
-        "getVideo": "cc4aa7ec09ab93de",
-        "getPlayback": "1d6fe84a73c186d2",
-        "listVideos": "9e0927401359d3c7",
-        "listNewsletters": "77166170ebd95056",
-        "getAuthor": "a5125f4ee3d20548",
-        "searchArticles": "d466a325554990c1",
-        "getArticle": "34d9b20ce9bd0b8a",
-        "listLatestArticles": "9e0927401359d3c7",
-        "listSections": "c94136befaffbf58",
-        "listSectionArticles": "b63378fc9ee2b76d",
-        "searchTopics": "44164692ea3bfb1f",
-        "listTopicArticles": "2b98ebe0b5c69302",
-        "listTopStories": "974857e992d62091",
-        "signup": "4d3ed544cd48ff85",
-        "confirmSignup": "04bdf70911eccb81"
+        "getAccount": "699f19a61dbccf21",
+        "listMyNewsletters": "4c09ad0d4940ef01",
+        "updateMyNewsletters": "9d6c610147b86bfb",
+        "listEvents": "39c45e11504a0cd9",
+        "listComments": "b67f80c87c28bb19",
+        "listGalleries": "a47c6c4ff22701f7",
+        "getGallery": "20d93bbfc1611dc4",
+        "getVideo": "70491584bd2700e6",
+        "getPlayback": "7b718c8674641326",
+        "listVideos": "5824f023b3b8ba02",
+        "listNewsletters": "bec33cc9961cccf9",
+        "getAuthor": "222d7f7d26846b4e",
+        "searchArticles": "c38bb814032fbab0",
+        "getArticle": "70b8405b529db814",
+        "listLatestArticles": "5824f023b3b8ba02",
+        "listSections": "51585761ea87b63d",
+        "listSectionArticles": "b892aaab5092e65f",
+        "searchTopics": "c0e407f24d0b10fb",
+        "listTopicArticles": "ecd6f771055774ec",
+        "listTopStories": "3afb1f6c5fff8905",
+        "signup": "de012ea9258a5f13",
+        "confirmSignup": "53d9dfa6f10be7ce"
       }
     },
     "providers.thepioneerwoman": {

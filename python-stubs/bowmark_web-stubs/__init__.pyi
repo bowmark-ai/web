@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3e9f8bff972d42e4135226ccf72fbd21744c93ab112216b7d5ca1521911284c7
-# 103 capabilities, 1398 providers, 8932 typed functions, 20 refused.
+# Manifest version: 29a21b262efb9de675f74f77384c0fb0ca4336b8810ebb9da4a421ad75e29503
+# 103 capabilities, 1398 providers, 8933 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -130932,6 +130932,10 @@ class Prv_thehill_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_thehill_UpdateNewslettersArgs_In(TypedDict):
+    subscribe: NotRequired[Sequence[str]]
+    unsubscribe: NotRequired[Sequence[str]]
+
 class Prv_thehill_PageArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
@@ -210378,6 +210382,9 @@ class Prv_thehill(Protocol):
 
     async def listMyNewsletters(self, opts: ConnectionOption | None = None, /) -> Prv_thehill_MyNewsletters_Out:
         """The newsletters the signed-in reader's Hill account is subscribed to."""
+
+    async def updateMyNewsletters(self, args: Prv_thehill_UpdateNewslettersArgs_In, opts: ConnectionOption | None = None, /) -> Prv_thehill_MyNewsletters_Out:
+        """Adds or removes newsletters on the signed-in reader's Hill account."""
 
     async def listEvents(self, args: Prv_thehill_PageArgs_In | None = None, /) -> Prv_thehill_EventPage_Out:
         """The Hill's policy event pages, newest first: title, date and time as written, location

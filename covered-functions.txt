@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,776 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,778 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -639,6 +639,7 @@
 = 1a2be412 day_trip_ideas#822fc684 departures#5021fc26 find_place#e7c55ebc last_way_home#66243560 line_info#3a5ebb11 meeting_point#f394bf19 museums_to_visit#9117635d past_ride#3c245d46 plan_day_out#111b4d00 plan_journey#4d41c25e reachable_area#90be66d0 station_info#c5e5b56d stop_timetable#71506831 timetable_change#c7c41d5a travel_time_matrix#1d11ee8b
 = 1a415b09 compare_fees#48d253fe convert_currency#80e2f4cb get_school#3de248d2 list_school_events#b914cc3d most_popular_schools_in#c7724bae search_schools#adf6e1a6
 = 1a48386c getBi#5966bae8 getCms#36bfe66c getCrm#5966bae8 getFeed#5966bae8 getFileManager#36bfe66c getFormBuilder#36bfe66c getI18n#36bfe66c getMibaby#36bfe66c getPageBuilder#36bfe66c getSecurity#36bfe66c getTenancy#36bfe66c read#a9176790
+= 1a4a330d getAccount getArticle getAuthor getGallery getPlayback getVideo listComments listEvents listGalleries listLatestArticles listMyNewsletters listNewsletters listSectionArticles listSections listTopStories listTopicArticles listVideos searchArticles searchTopics updateMyNewsletters
 = 1a4f51ac add_app_bucket#ea3b6397 add_app_database#2e9656d4 add_build_group_secret#0a0fce04 annotate_screenshot#b8037c70 apply_fix#9f887a2c assign_app_scenario#6430b353 attach_internal_repository#8765f1c7 authenticate_tester#76974510 build_image#9f08349f call_phone#14664822 cancel_app_test_group#24e8bb58 check_image_inputs#e287c9db check_messages#86d94669 check_walk_regression#f9c525b8 clear_walk_baseline#06e89f9d close_finding#40b31bae configure_lab_network#ab5dbdec connect_cloud_provider#69f831b8 create_app#d94c92ef create_app_from_prompt#8a3d9c30 create_app_scenario#829082b4 create_build#0750ed60 create_build_from_prompt#9072e3a6 create_checkpoint#e6933419 create_internal_repository#8ff118e3 create_lab#f8e1beba create_lab_node#8bdbc64f create_recipe_from_template#13cd1925 create_vm#9e56d30a delete_app_scenario#7b063aa1 delete_checkpoint#25319f25 delete_lab#3050c6a6 delete_lab_network#2b012505 delete_lab_node#ec11e6d5 delete_lab_secret#2b850c9e delete_vm#f5b3953b deliver_lab_secret#9814708f deploy_app#8849f6fe deploy_lab_services#45668ebc desktop_click#8f248afc desktop_close_tab#9707e0a3 desktop_drag#acf04fd9 desktop_interact#b30fecd8 desktop_key#e66edee9 desktop_listen#70f457f9 desktop_open_url#adeccffe desktop_read_region#33cff746 desktop_screenshot#dd8034d1 desktop_speak#11c31adf desktop_start_recording#147a43e8 desktop_stop_recording#77242bb0 desktop_type#c937ef78 diff_walks#9bebb736 disable_app_auth#92f8bd23 disable_app_ide#c038f9ea disconnect_cloud_provider#188971be enable_app_auth#5b6f6108 enable_app_ide#ea3b6397 ensure_lab_tester#61ab4404 ensure_tester_vm#3e048a44 enumerate_dom_links#e8bcab41 finalize_build_plan#49d4df4a finish_app_test#24bda566 finish_verification_session#2fa7084f generate_deployment_file#95f4dc22 generate_lab_secret#2b850c9e get_app#cca05247 get_app_auth_status#c038f9ea get_app_build_status#55d6c77a get_app_deploy_status#ef2c302d get_app_ide_status#c038f9ea get_app_scenario#09ad4cc9 get_app_template#cc43bb0e get_app_test_group#24e8bb58 get_app_test_run#3c8ac67b get_app_walk#bcc87028 get_browser_diagnostics#5f663651 get_build#a8d11086 get_build_evidence#f72d22a5 get_build_group#353a667b get_build_status#903dbfd3 get_checkpoint#1ae3eb6d get_compute_allocation#3d11ab22 get_feature_reference#ba494e45 get_fix_intent#9d241f8f get_harness_skill#affe8da1 get_iso_download_url#6bdd509e get_lab#61d5e5ec get_lab_deployment#ec11e6d5 get_obs_package_log#946f5f48 get_obs_package_status#c0cf1ac8 get_pending_checkpoint#08879d63 get_platform_fix#f26b86ed get_recipe#f5821987 get_recording#db2a7377 get_test_evidence#a6b9469e get_test_results#97dfd584 get_test_run_screenshot#0e9110a4 get_verification_session#d0c0dfd6 get_vm_console_url#953b0697 get_vm_hardware#b5f1c2c3 get_vm_install_status#ba1c78f5 get_walk_baseline#6e94f694 get_walk_summary#eb51c4e6 guest_command#ad7a7c90 inspect_boot_sequence#fc81a446 inspect_installed_disk#d013e15c instantiate_app_template#922ec383 iterate_app#54acf02f land_platform_fix#044fdfac list_account_env#2b9f0c47 list_app_buckets#c038f9ea list_app_databases#c038f9ea list_app_env#ea3b6397 list_app_scenarios#3405fd20 list_app_templates#04210ac5 list_app_test_runs#0e85ebd0 list_app_walks#64ead6fb list_apps#2b9f0c47 list_build_config#c7b92318 list_builds#c2670749 list_checkpoints#c038f9ea list_cloud_instances#6ecd0e9c list_cloud_providers#2b9f0c47 list_deployment_files#a81c72cf list_fix_intents#88962bec list_internal_repositories#daea6ffc list_lab_secrets#61d5e5ec list_labs#3d11ab22 list_recipe_categories#1efbe0c4 list_recipes#3f80595b list_recordings#d58dbf0a list_test_runs#50aa5d1c list_vms#45aca441 list_walk_baselines#2b9f0c47 pause_lab#61d5e5ec pin_checkpoint#f3780a80 platform_fix_start#99e85518 prepare_harness_build#d5c6f460 propose_fix#f00b359d propose_vm_access_recovery#d61ce320 propose_vm_hardware_change#5ddabf14 publish_internal_repository#1ce91251 query_build_knowledge#3a6a8376 read_build_config#52d95f40 read_email_otp#7079a92a record_app_test_step#5c59593c record_verification_step#839ebed3 remix_app#67a98ff6 request_user_decision#a1d8b651 resume_lab#61d5e5ec resume_test_environment#5b7fad16 retry_build#6bacb590 reveal_account_env#c47b52b2 reveal_app_env#346029e8 revise_verification_checklist#7aafc52c rollback_app#58900a6c rotate_app_auth_secret#c038f9ea run_all_app_scenarios#43daef3c run_app_scenario#698f2025 run_app_test_group#74734c60 run_fix_cycle#9e2ff05b scale_tester_pool#c13d2cfe seal_walk_baseline#5baf31cb send_sms#1c269fd5 set_account_env#d7bf9702 set_app_env#a92b19be set_app_remixable#df07e547 set_app_test_report_visibility#086056e9 set_lab_secret#c5297266 set_vm_keep_running#75b9001e set_walk_baseline#7fff4f1e ssh_test_identity#1a76148a stage_platform_fix#6dd9d2be start_app_test#27da817c start_build_group_node#66d13866 start_cloud_instance#ec2accda start_verification_session#484a248e start_vm#5eb267e8 stop_app_walk#25d82286 stop_cloud_instance#fa8d17ad stop_vm#a3986659 submit_obs_package#75a02e06 submit_scenario_checkpoint#62784c74 terminate_cloud_instance#73aac99f test_cloud_provider#188971be test_workflow#559a6c59 update_build_recipe#693360f6 validate_recipe#50f68faa walk_app#d13dfd55 walk_findings_to_tickets#944697b1 walk_recursive_report#aeb321df walk_site#57689d11 write_build_config#16919659 write_internal_repository#b17a1bea
 = 1a5567cb get_university_info#a6449078 list_study_programs#70c247b2 search_uhb_news#b2d7d98e
 = 1a5bff5f findBusiness getAvailableDates getBusiness getCancellationPolicy getClass getOpenTimes getService getStaffMember listAddOns listCategories listClasses listGiftCardOptions listPhotos listProducts listPromotions listReviews listServices listStaff searchBusinesses
@@ -2044,7 +2045,6 @@
 = 4fbb74d2 getCategoriesAggregate#9ea1707b getCategoryById#f42120d7 getCategoryBySlug#d2a7823e getCategoryByTemporaryId#f42120d7 getCategoryByUUID#eebb93b9 getLaunches#5966bae8 listCategories#3e30547c listCategoriesConnection#49ea4834 read#1eda47a3
 = 4fe52655 checkRates
 = 4fe81ad0 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#85721799 resolveUrl#2ae161e6 search#5e152c22 searchProducts#45e4462d
-= 501df525 getAccount getArticle getAuthor getGallery getPlayback getVideo listComments listEvents listGalleries listLatestArticles listMyNewsletters listNewsletters listSectionArticles listSections listTopStories listTopicArticles listVideos searchArticles searchTopics
 = 50252e8a browseCategory findStores getAccountProfile getCart getOrder getProduct getProductQuestions getProductReviews getRewards getStore getTradeInQuote listCategories listDeals listOpenBoxOffers listOrders listSavedItems search
 = 502b9a30 findAgent getBusinessQuote getLifeQuote getRentersQuote
 = 5030b07e findNearestDealers listAllDealers
@@ -114131,6 +114131,7 @@ joyascitlali.com	a8234137
 joyascoray.cl	a9d00dbb
 joyasdechina.com	bbc58b40
 joyaseden.es	a9af6443
+joyashoes.swiss	da39a3ee
 joyasnellysalas.com	05a9bb9e
 joybadminton.com	bbc58b40
 joybird.com	7b16e7cb
@@ -124448,6 +124449,7 @@ lsblparts.com	bb34c1bd
 lscontrol.dk	bb34c1bd
 lscpc.myshopify.com	a9af6443
 lsengineering.co.uk	bb34c1bd
+lsengineers.co.uk	da39a3ee
 lsg.co.nz	bb34c1bd
 lskd.co	a8234137
 lslncca-the-store.myshopify.com	a9af6443
@@ -151260,7 +151262,7 @@ quickmerch.com.au	bbc58b40
 quickpantry.in	bbc58b40
 quickprintqa.com	bb34c1bd
 quickproca.com	97e5c747
-quickprousa.com	bbc58b40
+quickprousa.com	fc552df4
 quickreachindustrialservices.co.uk	bb34c1bd
 quicksand-us.myshopify.com	a9af6443
 quickshade.co.za	bb34c1bd
@@ -175634,7 +175636,7 @@ thehighlife.club	bb34c1bd
 thehighroad.myshopify.com	a9af6443
 thehijabcompany.pk	bbc58b40
 thehijabeez.com.pk	bbc58b40
-thehill.com	501df525
+thehill.com	1a4a330d
 thehillsideproject.myshopify.com	a9af6443
 thehip.com	bbc58b40
 thehippieshake.co.uk	bbc58b40
