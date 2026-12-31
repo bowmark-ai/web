@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de
+# Manifest version: e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2
 # 103 capabilities, 1393 providers, 8902 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -53865,7 +53865,7 @@ class Prv_ford_fordColor_Out(TypedDict):
 class Prv_ford_searchInventory_args_In(TypedDict):
     postalCode: str
     radiusMiles: NotRequired[float]
-    nameplate: NotRequired[str]
+    nameplate: NotRequired[str | Sequence[str]]
     year: NotRequired[float | str]
     trim: NotRequired[str]
     bodyStyle: NotRequired[Literal["truck"] | Literal["suv"] | Literal["car"]]
@@ -79730,7 +79730,7 @@ class Prv_learn_microsoft_com_learn_microsoft_comSiteRow_Out(TypedDict):
     acceptedAnswer: bool | None
 
 class Prv_learn_microsoft_com_learn_microsoft_comReferenceArgs_In(TypedDict):
-    platform: Literal["dotnet"] | Literal["java"] | Literal["javascript"] | Literal["powershell"] | Literal["python"] | Literal["rest"]
+    platform: Literal["dotnet"] | Literal["java"] | Literal["javascript"] | Literal["powershell"] | Literal["python"]
     query: str
     version: NotRequired[str]
     page: NotRequired[float]
@@ -118674,7 +118674,7 @@ Prv_skiplagged_searchFlights_args_In = TypedDict(
     "offset": NotRequired[float],
     "adults": NotRequired[float],
     "children": NotRequired[float],
-    "fareClass": NotRequired[Literal["basic-economy"] | Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
+    "fareClass": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "maxStops": NotRequired[Literal["none"] | Literal["one"] | Literal["many"]],
     "hiddenCity": NotRequired[bool],
     "currency": NotRequired[str],
@@ -118732,7 +118732,7 @@ Prv_skiplagged_findCheapDestinations_args_In = TypedDict(
     "from": str,
     "depart": str,
     "return": NotRequired[str],
-    "fareClass": NotRequired[Literal["basic-economy"] | Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
+    "fareClass": NotRequired[Literal["economy"] | Literal["premium"] | Literal["business"] | Literal["first"]],
     "adults": NotRequired[float],
     "currency": NotRequired[str],
     "limit": NotRequired[float],
@@ -176177,15 +176177,19 @@ class Prv_ford(Protocol):
 
     async def searchInventory(self, args: Prv_ford_searchInventory_args_In, /) -> Prv_ford_fordInventorySearch_Out:
         """Searches live new-vehicle inventory at Ford dealers near a five-digit US ZIP, one page
-        at a time. Optional filters: `nameplate` (the slug `listNameplates` returns), `year`,
-        `trim`, `bodyStyle` (truck, suv or car), `powertrain` (ev), `drivetrain`, `color` (the
-        code `listColors` returns), `minPrice`/`maxPrice`, `availability` (in_stock or
-        in_transit), `radiusMiles` (default 50, max 500), `sort` (distance, price_asc,
-        price_desc or newest), `pageSize` (default 10, max 50) and `cursor` (the `nextCursor` of
-        the previous page; null means the last page). Each row carries the VIN, trim, MSRP and
-        any net price after incentives, availability, the holding dealer's name, city, state and
-        distance, the primary image and the canonical detail-page URL. For the full image set,
-        option packages and dealer phone, pass the VIN to `getVehicle`.
+        at a time. Optional filters: `nameplate` (one model or a list, by `listNameplates` slug
+        or as people write it, such as F-150 or mach e; left out, every Ford model is searched),
+        `year`, `trim`, `bodyStyle` (truck, suv or car), `powertrain` (ev), `drivetrain`,
+        `color` (the code `listColors` returns, with one `nameplate`), `minPrice`/`maxPrice`,
+        `availability` (in_stock or in_transit), `radiusMiles` (default 50, max 500), `sort`
+        (distance, price_asc, price_desc or newest), `pageSize` (default 10, max 50) and
+        `cursor` (the `nextCursor` of the previous page; null means the last page). Ford looks
+        at the 50 cars of a model nearest the ZIP and applies the filters and the sort to those;
+        `coverage` says when there can be more, and other ZIP codes in the area find them. Each
+        row carries the VIN, trim, MSRP and any net price after incentives, availability, the
+        holding dealer's name, city, state and distance, the primary image and the canonical
+        detail-page URL. For the full image set, option packages and dealer phone, pass the VIN
+        to `getVehicle`.
         """
 
     async def getVehicle(self, vin: str, /) -> Prv_ford_fordVehicle_Out | None:
@@ -187399,8 +187403,9 @@ class Prv_learn_microsoft_com(Protocol):
         """
 
     async def searchReference(self, args: Prv_learn_microsoft_com_learn_microsoft_comReferenceArgs_In, /) -> Prv_learn_microsoft_com_learn_microsoft_comReferenceResult_Out:
-        """Search the code reference of one platform (dotnet, java, javascript, powershell, python
-        or rest) for classes, methods, cmdlets or REST operations by name, 25 rows a page.
+        """Search the code reference of one platform (dotnet, java, javascript, powershell or
+        python) for classes, methods or cmdlets by name, 25 rows a page. REST operations are in
+        searchSite with category "Reference".
         """
 
     async def searchTraining(self, args: Prv_learn_microsoft_com_learn_microsoft_comTrainingArgs_In | None = None, /) -> Prv_learn_microsoft_com_learn_microsoft_comContentResult_Out:

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de
+// Manifest version: e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2
 // 8902 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "67eb0adba5b96228c29162af9ade61a50f452638881915a2fec0a89f74d124de",
+  "version": "e354581ab37da9f869c795eedd1f7e68a8270ed6330475aff09842e3261b2dd2",
   "units": {
     "address_validation": {
       "defs": {
@@ -14669,8 +14669,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "858b3d5d37305849",
-        "get": "d25443be7f08f4fe"
+        "search": "7a85099af2dc454c",
+        "get": "4e620a8da0443a6d"
       }
     },
     "providers.agentskill": {
@@ -110129,7 +110129,18 @@ export const VALIDATORS: ValidatorTable = {
                 {
                   "name": "nameplate",
                   "schema": {
-                    "k": "string"
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "string"
+                      },
+                      {
+                        "k": "array",
+                        "of": {
+                          "k": "string"
+                        }
+                      }
+                    ]
                   },
                   "optional": true
                 },
@@ -110512,19 +110523,19 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findDealers": "037acd17fb6b034c",
-        "listNameplates": "f8611c6dff92d5eb",
-        "getOffers": "584b0b97a3e860f9",
-        "getModelDetails": "c4248d92801c9530",
-        "compareModels": "3f1e967f495e136c",
-        "listColors": "f9ac45e606977102",
-        "searchInventory": "c3467d0c0610754e",
-        "getVehicle": "ca28e2700ca44f60",
-        "getMaintenanceSchedule": "cd3e164ef2e632d3",
-        "getFinanceEstimate": "6813bc0e3537b660",
-        "buildAndPrice": "3df158a7c7bf13a2",
-        "getOwnerManual": "5540bc6b4eeb31bf",
-        "getRecalls": "1e1cd4bbacf9f86f"
+        "findDealers": "fc75768d2ab949db",
+        "listNameplates": "95658499aff18757",
+        "getOffers": "d838e3e542bfd3b6",
+        "getModelDetails": "8624370b603aac17",
+        "compareModels": "e55ada32bb9a6682",
+        "listColors": "2e5be234bc98810c",
+        "searchInventory": "e4f14a3926d1bf7d",
+        "getVehicle": "95491614d4c21492",
+        "getMaintenanceSchedule": "abf1409e70c13e6a",
+        "getFinanceEstimate": "8a1496d7e54815b4",
+        "buildAndPrice": "33d916c38826a3d2",
+        "getOwnerManual": "4dec51b5f754379e",
+        "getRecalls": "f7f720b8ff6cdc4f"
       }
     },
     "providers.formax": {
@@ -165552,10 +165563,6 @@ export const VALIDATORS: ValidatorTable = {
                   {
                     "k": "literal",
                     "v": "python"
-                  },
-                  {
-                    "k": "literal",
-                    "v": "rest"
                   }
                 ]
               },
@@ -165915,18 +165922,18 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchSite": "00974947391a078d",
-        "searchReference": "8c734e517cda1b8b",
-        "searchTraining": "c756a88d47da615b",
-        "searchCredentials": "d388760d5f8e1552",
-        "searchCodeSamples": "fe21465b7c6cf934",
-        "searchShows": "99084b4b8bc1d40b",
-        "searchEpisodes": "a9206ad7e51d9cc1",
-        "searchArchitectures": "033e584dd6fa5ff1",
-        "searchLifecycleProducts": "581285e866c06a61",
-        "searchKnownIssues": "b3a20ee7fcc01ffc",
-        "readPage": "e7fe9fb2e7c9469a",
-        "getQuestion": "fb62c82db258af65"
+        "searchSite": "898c406dafa18784",
+        "searchReference": "37c6c30c8f5d968e",
+        "searchTraining": "d349621ca1658666",
+        "searchCredentials": "8e8e5816a650735b",
+        "searchCodeSamples": "59f392abd707c7ff",
+        "searchShows": "6f85b435fec4fe89",
+        "searchEpisodes": "aaf3846c6416daf1",
+        "searchArchitectures": "9385a07a5cf30aa2",
+        "searchLifecycleProducts": "0e814d99982bd36f",
+        "searchKnownIssues": "b1ad604fcb878016",
+        "readPage": "b346749947ad2ff9",
+        "getQuestion": "865a2a2cbc1e2cb7"
       }
     },
     "providers.leboncoin": {
@@ -250302,10 +250309,6 @@ export const VALIDATORS: ValidatorTable = {
                     "of": [
                       {
                         "k": "literal",
-                        "v": "basic-economy"
-                      },
-                      {
-                        "k": "literal",
                         "v": "economy"
                       },
                       {
@@ -250396,10 +250399,6 @@ export const VALIDATORS: ValidatorTable = {
                   "schema": {
                     "k": "union",
                     "of": [
-                      {
-                        "k": "literal",
-                        "v": "basic-economy"
-                      },
                       {
                         "k": "literal",
                         "v": "economy"
@@ -250686,8 +250685,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchFlights": "572177b11a13cba0",
-        "findCheapDestinations": "fec15deec5bbdf5b",
+        "searchFlights": "f697d34bf3cfc2ea",
+        "findCheapDestinations": "36931243a1470061",
         "getFareCalendar": "9950b09fa40cf02e",
         "searchHotels": "f0327084ba258b0c",
         "searchCars": "b2124e7a96e943f2",
