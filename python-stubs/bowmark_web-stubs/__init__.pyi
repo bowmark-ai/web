@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54
-# 103 capabilities, 1396 providers, 8923 typed functions, 20 refused.
+# Manifest version: 4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c
+# 103 capabilities, 1397 providers, 8928 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24119,6 +24119,17 @@ class Prv_calendly_CalendlyOneOffMeeting_Out(TypedDict):
     uuid: str | None
     name: str
     url: str
+
+class Prv_calendly_CalendlyProfileChanges_In(TypedDict):
+    name: NotRequired[str]
+    welcomeMessage: NotRequired[str]
+    timezone: NotRequired[str]
+
+class Prv_calendly_CalendlyOwnProfile_Out(TypedDict):
+    name: str
+    welcomeMessage: str | None
+    timezone: str
+    pictureUrl: str | None
 
 class Prv_calendly_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -141504,6 +141515,55 @@ class Prv_vestiaire_collective_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_viator_searchExperiences_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_viator_ViatorSearchPage_Out(TypedDict):
+    results: list[Prv_viator_ViatorExperienceRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_viator_ViatorExperienceRow_Out(TypedDict):
+    productCode: str
+    title: str
+    url: str
+    priceFrom: float | None
+    currency: str | None
+    rating: float | None
+    reviewCount: float | None
+    durationMinutes: float | None
+    durationText: str | None
+    freeCancellation: bool
+    destination: str | None
+
+class Prv_viator_getExperience_args_In(TypedDict):
+    url: str
+
+class Prv_viator_ViatorExperience_Out(TypedDict):
+    productCode: str
+    title: str
+    url: str
+    priceFrom: float | None
+    currency: str | None
+    rating: float | None
+    reviewCount: float | None
+    durationMinutes: float | None
+    durationText: str | None
+    freeCancellation: bool
+    destination: str | None
+    description: str | None
+    inclusions: list[str]
+    exclusions: list[str]
+    additionalInfo: list[str]
+    operator: str | None
+    cancellationPolicy: str | None
+    languages: list[str]
+    images: list[str]
+
 class Prv_vic_gov_au_vic_gov_auNewLiquorLicencesArgs_In(TypedDict):
     latitude: float
     longitude: float
@@ -163496,6 +163556,22 @@ class Prv_calendly(Protocol):
         """Makes a one-off meeting on the signed-in caller's Calendly, offering the exact start
         times given, and returns the link to send the invitee. No location is set. Needs the
         caller signed in to Calendly.
+        """
+
+    async def createMeetingPoll(self, args: Prv_calendly_CalendlyOneOffMeetingArgs_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOneOffMeeting_Out:
+        """Makes a meeting poll on the signed-in caller's Calendly from the exact start times to
+        vote on, and returns the link to share with voters. Needs the caller signed in to
+        Calendly.
+        """
+
+    async def updateProfile(self, changes: Prv_calendly_CalendlyProfileChanges_In, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOwnProfile_Out:
+        """Changes the display name, welcome message and/or time zone on the signed-in caller's own
+        Calendly profile, keeping every other setting. Needs the caller signed in to Calendly.
+        """
+
+    async def setProfilePicture(self, imageUrl: str, opts: ConnectionOption | None = None, /) -> Prv_calendly_CalendlyOwnProfile_Out:
+        """Sets the signed-in caller's Calendly profile picture from the url of a PNG or JPG image
+        up to 5 MB. Needs the caller signed in to Calendly.
         """
 
     async def signup(self, args: Any, /) -> Prv_calendly_signup_return_u0_Out | Prv_calendly_signup_return_u1_Out | Prv_calendly_signup_return_u2_Out | Prv_calendly_signup_return_u3_Out:
@@ -214627,6 +214703,21 @@ class Prv_vestiaire_collective(Protocol):
         words for the others.
         """
 
+class Prv_viator(Protocol):
+    """viator.com tours, activities and attraction tickets: search by place or keyword, then
+    read one listing's price, rating, duration, inclusions and cancellation terms.
+    """
+
+    async def searchExperiences(self, args: Prv_viator_searchExperiences_args_In, /) -> Prv_viator_ViatorSearchPage_Out:
+        """Search viator.com tours, activities and tickets by destination or keywords: price from,
+        rating, review count, duration and link.
+        """
+
+    async def getExperience(self, args: Prv_viator_getExperience_args_In, /) -> Prv_viator_ViatorExperience_Out:
+        """Read one viator.com listing: price from, rating, duration, what is included, operator
+        and cancellation terms.
+        """
+
 class Prv_vic_gov_au(Protocol):
     """New and transferred liquor licences near a point in Victoria, Australia."""
 
@@ -221383,6 +221474,7 @@ class BowmarkProviders(Protocol):
     vervecoffee: Prv_vervecoffee
     vessi: Prv_vessi
     vestiaire_collective: Prv_vestiaire_collective
+    viator: Prv_viator
     vic_gov_au: Prv_vic_gov_au
     viewrail: Prv_viewrail
     villagerealtyobx: Prv_villagerealtyobx

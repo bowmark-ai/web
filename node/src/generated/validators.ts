@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54
-// 8923 checked, 20 unchecked.
+// Manifest version: 4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c
+// 8928 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "aa9286e458e8be701d7455253c9c06f985cf8ca3ab6231835363509aca7e2f54",
+  "version": "4eedd46195653e3b4cb2d2e756f8c65b35d2efa6e75f38862bb454a6acbf4e4c",
   "units": {
     "address_validation": {
       "defs": {
@@ -46448,6 +46448,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CalendlyProfileChanges": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "welcomeMessage",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "timezone",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "CalendlyRescheduleBookingArgs": {
           "k": "object",
           "props": [
@@ -47398,6 +47424,92 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "createMeetingPoll": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyOneOffMeetingArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateProfile": [
+          {
+            "name": "changes",
+            "schema": {
+              "k": "ref",
+              "name": "CalendlyProfileChanges"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "setProfilePicture": [
+          {
+            "name": "imageUrl",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -47418,39 +47530,42 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "b92ab276c69f6db4",
-        "getAvailability": "581a3dee17b1dcdf",
-        "getBookingForm": "ce68482db98a81f3",
-        "getBooking": "2064fff66fbd68d0",
-        "bookMeeting": "c263f62b3365abae",
-        "rescheduleBooking": "d7d17cbd9b92a4d6",
-        "cancelBooking": "56c8bd37bcd8ea61",
-        "getRoutingForm": "b99c0c9d5b1ade59",
-        "submitRoutingForm": "f9156212307dad0a",
-        "voteOnMeetingPoll": "b5f055daf1a0187f",
-        "listPackages": "1e1a5f686fe7e601",
-        "findProfiles": "ac48a857e38197cc",
-        "getMyAccount": "63217298764588f7",
-        "listMyEventTypes": "cd73f9522954417c",
-        "listScheduledEvents": "b6426a350417b93d",
-        "getScheduledEvent": "790a7c1fdfc7bcb1",
-        "listAvailabilitySchedules": "3a9c5973bc9e9c1b",
-        "listConnectedCalendars": "9ad380a30f910589",
-        "listContacts": "9687869f03244783",
-        "listRoutingForms": "6f062f43eb75d504",
-        "listRoutingFormSubmissions": "ac99d39b3ce15781",
-        "listWorkflows": "66aed11ff3a7d007",
-        "listOrganizationMembers": "bcdab1a8e528801d",
-        "createEventType": "b26de4755b017f64",
-        "setEventTypeActive": "bf80d68cc5655620",
-        "deleteEventType": "4d55c83a4d0d5773",
-        "createSingleUseLink": "9a6d6f9ec9e5d5c6",
-        "updateEventType": "0cdad37832482c20",
-        "updateAvailabilitySchedule": "a0902f48df905a73",
-        "addDateOverride": "66fac098a0031a77",
-        "createOneOffMeeting": "da045dfaf83fa3f9",
-        "signup": "26de945f4de185b6",
-        "confirmSignup": "ff82d2644bea925f"
+        "getEventTypes": "86ad5644bf42efc6",
+        "getAvailability": "9ff81b06fce27690",
+        "getBookingForm": "d3940407b31613ca",
+        "getBooking": "7137e01b494ba009",
+        "bookMeeting": "668982c4f1d8bd5a",
+        "rescheduleBooking": "886b3ad000750bc0",
+        "cancelBooking": "2c77412eb0094e85",
+        "getRoutingForm": "df371f306a9aaa1d",
+        "submitRoutingForm": "6740b21f2ca202dc",
+        "voteOnMeetingPoll": "c6355de0c45ecd51",
+        "listPackages": "cb85d6463838369b",
+        "findProfiles": "9680e6caeb097a42",
+        "getMyAccount": "8529a03fe0378b5e",
+        "listMyEventTypes": "6542c418194ed993",
+        "listScheduledEvents": "f9a10523c3238e96",
+        "getScheduledEvent": "c1e4b2c4fd4e6d4b",
+        "listAvailabilitySchedules": "fb6e8b38d2f97a1a",
+        "listConnectedCalendars": "21ecff399323119a",
+        "listContacts": "07c8e18e3b321dbf",
+        "listRoutingForms": "4693e83f82b464a4",
+        "listRoutingFormSubmissions": "cff15098a7534af4",
+        "listWorkflows": "21aaeb31aa2e6b0a",
+        "listOrganizationMembers": "9251c89b32715f76",
+        "createEventType": "076fc982b6740f56",
+        "setEventTypeActive": "160e8033ba933d2f",
+        "deleteEventType": "63d44dff4c720a23",
+        "createSingleUseLink": "f1c1697025405c19",
+        "updateEventType": "44c678eb09ff755d",
+        "updateAvailabilitySchedule": "ad4b9b28b3c8cca0",
+        "addDateOverride": "79623ab158472a52",
+        "createOneOffMeeting": "bbb7e78b2a7722ca",
+        "createMeetingPoll": "bbb7e78b2a7722ca",
+        "updateProfile": "148b45af9afd0b7f",
+        "setProfilePicture": "388007c4fc5b068b",
+        "signup": "82f74294167f6000",
+        "confirmSignup": "6f1cbc5b8748b870"
       }
     },
     "providers.caliberhealth": {
@@ -296255,6 +296370,58 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "search": "1312542deb4c445c"
+      }
+    },
+    "providers.viator": {
+      "defs": {},
+      "functions": {
+        "searchExperiences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getExperience": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchExperiences": "b402ef7c0929b1dd",
+        "getExperience": "2a0160ebe0856ede"
       }
     },
     "providers.vic_gov_au": {
