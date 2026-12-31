@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,625 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,628 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49795,7 +49795,7 @@ antojoboricuapr.com	Antojo Boricua	6
 antolie.com.br	Antolie	22
 anton-products.myshopify.com	Anton Products	10
 anton-thomas.myshopify.com	Anton Thomas Art	10
-antonesrecordshop.com	Antone’s Record Shop	24
+antonesrecordshop.com	Antone’s Record Shop	9
 antonia-denise-designs.myshopify.com	Antonia Denise Designs	10
 antonia.it	ANTONIA	22
 antoniabennett.myshopify.com	Antonia Bennett	10
@@ -61627,7 +61627,7 @@ brickenligne.com	The Brick	24
 bricker-labs.myshopify.com	Bricker Labs	10
 brickerbuilds.com	Bricker Builds	22
 brickers.jp	ブリッカーズ！	22
-brickfact.com	brickfact.com	11
+brickfact.com	brickfact.com	1
 brickhaveninc.com	Brickhaveninc	4
 brickhouseacres.com	Brick House Acres	6
 brickhousenutrition.com	brickhousenutrition.com	14
@@ -62458,7 +62458,7 @@ buffalonationknives.com	Buffalonationknives	4
 buffalowholesaleinc.com	buffalowholesaleinc.com	14
 buffalowormworks.com	BFLO Worm Works LLC.	6
 buffalozoo.org	Buffalozoo	4
-buffbunny.com	Buffbunny	24
+buffbunny.com	Buffbunny	9
 buffcitysoap.com	Buff City Soap	9
 buffer.cl	Buffer CL	22
 buffet.digital	buffet.digital	10
@@ -66152,7 +66152,7 @@ celebration-brewing-company.myshopify.com	Celebration Brewing Company by Campus 
 celebration-magnets.myshopify.com	Celebration Magnets	10
 celebration-stylist.myshopify.com	Celebration Stylist	10
 celebrationsaunas.com	Celebrationsaunas	4
-celebritips.com	Celebritips	22
+celebritips.com	Celebritips	9
 celebritypupz.com	Celebritypupz	6
 celebsmoviejackets.com	My Store	22
 celebsoutfits.com	Celebs Outfits	6
@@ -77832,7 +77832,7 @@ dolcegal.myshopify.com	Tara Design	10
 dolcemag.com	Dolcemag	4
 dolceneve.myshopify.com	Dolce Neve	10
 dolcereverie.com	Dolce Reverie	22
-dolcevesta.com	DOLCE VESTA	24
+dolcevesta.com	DOLCE VESTA	9
 dolcevia.it	Dolcevia	6
 dolcevita.ca	dolcevita.ca	14
 dolcevita.com	Dolce Vita	22
@@ -83664,7 +83664,7 @@ estellescloset.com	Estelle's Closet	22
 esterbrookpens.com	Esterbrook Pens	22
 esterella.nl	Esterella Lingerie	22
 estes-express.com	Estes Express Lines	1
-estesrockets.com	Estes Rockets	22
+estesrockets.com	Estes Rockets	9
 esteticmakeup.com	Esteticmakeup	4
 estevanoriol.myshopify.com	estevanoriol	10
 estezi.lt	Estezi	4
@@ -87774,7 +87774,7 @@ flack-manor-brewery.myshopify.com	Flack Manor Brewery	10
 fladenfishing.se	Fladen Fishing AB	22
 flag-football-life.myshopify.com	Flag Football Life	10
 flag-shop.ca	Flag-shop	4
-flagandanthem.com	Flag & Anthem	24
+flagandanthem.com	Flag & Anthem	9
 flagandbanner.com	FlagandBanner.com	22
 flagcurrencies.myshopify.com	Add Flags to Your Currency Converter	10
 flagler-gun-and-archery-club.myshopify.com	Flagler Gun and Archery Club	10
@@ -92553,7 +92553,7 @@ ghcdspantherstore.myshopify.com	Panther Store	10
 ghcscw.com	Ghcscw	4
 gheestore.in	GheeStore - Pure Desi Cow Ghee Online, Cold Pressed Oil, Marachekku Groundnut Oi	6
 gheginonline.it	Gheginonline	4
-ghelter.com	Ghelter	22
+ghelter.com	Ghelter	9
 ghemaeg.com	Ghema	22
 ghetto-mantras.myshopify.com	Ghetto Mantras	10
 ghettopoly.myshopify.com	Ghettopoly	10
@@ -94150,7 +94150,7 @@ golfclubatlas.com	Golfclubatlas	4
 golfclubs4cash.co.uk	golfclubs4cash.co.uk	16
 golfcourseprint.com	Golf Course Prints	22
 golfdirectnow.com	GolfDirectNow.com	9
-golfdiscount.com	Golf Discount	9
+golfdiscount.com	Golf Discount	22
 golfersauthority.com	golfersauthority.com	1
 golfersclub.co.za	The Golfers Club	6
 golfersjournal.com	The Golfer’s Journal	6
@@ -100890,6 +100890,7 @@ hotpopgoods.myshopify.com	Hot Pop Goods	10
 hotpotshop.ca	Hotpotshop	4
 hotpottz.com	SNUGs by Hot POTTz Designs	6
 hotrazor.myshopify.com	HotRazor	10
+hotrodcameras.com	hotrodcameras.com	14
 hotrodharmonicas.myshopify.com	HotRodHarmonicas	10
 hotrodsbyboyd.myshopify.com	Hot Rods By Boyd - HRBB	10
 hotsalespro.myshopify.com	hotsalespro	10
@@ -117000,7 +117001,7 @@ logitechstore.com.co	Logitech Store Colombia	22
 logixx.myshopify.com	LogixX Fertility	10
 logjampresents.myshopify.com	Logjam Presents	10
 logo.dev	logo.dev	3
-logo.ee	logo.ee	24
+logo.ee	logo.ee	25
 logobeer.myshopify.com	LOGO™ BY FBC®	10
 logobrands.com	Logo Brands	22
 logofiasco.com	logo fiasco	6
@@ -121401,7 +121402,7 @@ mastermixdj.com	Mastermix	6
 masteroffaggots.com	The Shadow Priest	6
 masterpiecearms.com	Masterpiecearms	4
 masterpiecemultimedia.myshopify.com	My Store	10
-masterpiecesinc.com	masterpiecesinc.com	14
+masterpiecesinc.com	masterpiecesinc.com	1
 masterreplicapakistan.com	Master Replica Pakistan	6
 masterreplicas.co.uk	masterreplicas.co.uk	14
 masterreplicas.com	masterreplicas.com	14
@@ -125009,7 +125010,7 @@ mixandmastermysong.com	Matty Harris Mixing and Mastering	6
 mixandmatch.co.za	Mix & Match	6
 mixbo.ro	mixbo.ro	1
 mixbook.com	Mixbook	5
-mixcord.co	mixcord.co	14
+mixcord.co	mixcord.co	1
 mixdressy.com	Mixdressy	4
 mixedbynasrin.com	Mixed by Nasrin	22
 mixedemotion.net	Mixed Emotion	22
@@ -125802,6 +125803,7 @@ molzermoweryracing.myshopify.com	MMR	10
 mom-4-life.myshopify.com	Mom 4 Life	10
 mom-envy-printables-more.myshopify.com	Mom Envy Printables & More	10
 mom-loves-me-children-boutique.myshopify.com	Mom Loves Me Children Boutique	10
+mom.ir	mom.ir	2
 moma.org	moma.org	14
 momaa.org	Momaa	4
 momakkids.ir	Momakkids	4
@@ -140586,7 +140588,7 @@ plantersetcetera.com	Plantersetcetera	4
 plantes-et-cie.com	Plantes-et-cie	4
 plantes.ae	Plantes.ae	10
 plantespourtous.co	Plantes Pour Tous	9
-plantex.in	Plantex E-Commerce Private Limited	24
+plantex.in	Plantex E-Commerce Private Limited	9
 plantextracts.co.uk	The Natural Perfumist	6
 plantgt.myshopify.com	PLANT GT	10
 planthood.co.uk	Planthood	22
@@ -172347,7 +172349,7 @@ tony-jeary-international.myshopify.com	Tony Jeary International	10
 tony-luccas-basement-boutique.myshopify.com	Tony Lucca	10
 tony-mandinas.myshopify.com	Tony Mandina's	10
 tonyascookies.myshopify.com	Tonya's Cookies	10
-tonybianco.com	tonybianco.com	1
+tonybianco.com	tonybianco.com	14
 tonybianco.com.au	Tony Bianco	24
 tonychachere.com	Tony Chachere's	6
 tonydurso.com	Tonydurso	4
@@ -173474,7 +173476,7 @@ treatwiser.com	Treatwiser	6
 treatyunitedfc.myshopify.com	Treaty United Club Shop	10
 treaustralia.com	TRE Australia	6
 treazur-city.myshopify.com	Treasure City	10
-trebam.hr	trebam.hr	6
+trebam.hr	trebam.hr	1
 trebolcodes.com	Trebolcodes	4
 trebuchet-magazine.myshopify.com	Trebuchet Magazine	10
 treccanisistemi.myshopify.com	Treccani - Tecnologia in Casa	10
@@ -175319,6 +175321,7 @@ ui-skills.com	ui-skills.com	2
 ui.com	Ui	8
 uiaraintimates.com.br	Uiara Intimates	22
 uid-brand.myshopify.com	UNTIL I'M DONE	10
+uide.edu.ec	uide.edu.ec	4
 uidkba-v6.myshopify.com	Plan a Patch	10
 uifkshopen.myshopify.com	Ulricehamns IFK Webshop	10
 uiinteriors.com	Uiinteriors	4
