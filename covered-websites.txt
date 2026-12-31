@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,756 sites, generated 2026-12-31.
+# Every website Bowmark covers: 186,757 sites, generated 2026-12-31.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -49194,7 +49194,7 @@ andymorganphotography.com	Andy Morgan Photography	6
 andyokay.com	Andy okay	22
 andyokay.se	andyokay.se	14
 andyokey.com	Andy okay	22
-andypola.com	Andypola	22
+andypola.com	Andypola	9
 andys-orchard.myshopify.com	Andy's Orchard	10
 andysdeli.com	Andy's Deli Online Store	6
 andyshhq.com	AndysHHQ	24
@@ -60334,7 +60334,7 @@ bonnemaschaatsen.myshopify.com	Bonnema Watersport	10
 bonnenuit.com.tr	Bonne Nuit Çikolata - Hediye Çikolata	22
 bonnerinstitute.myshopify.com	Bonnerinstitute	10
 bonnerprivatewines.com	Bonner Private Wine Partnership	6
-bonnersmusic.co.uk	Bonners Music	24
+bonnersmusic.co.uk	Bonners Music	9
 bonneterie.com.br	Bonneterie Tricot	24
 bonnetpro.com	Carpet Cleaning Encap Supplies - Bonnet Pro LLC	6
 bonnetts.com.au	Bonnetts Saddlery	6
@@ -70195,6 +70195,7 @@ companydata.com.cy	companydata.com.cy	4
 companydepot.de	companydepot.de	11
 companymitra.com	Companymitra	4
 comparapix.ar	comparapix.ar	4
+compareaprice.co.uk	compareaprice.co.uk	2
 compareprice.pk	Compareprice	4
 comparethecloud.net	comparethecloud.net	10
 compareyourtech.com	CompareYourTech	6
@@ -81793,7 +81794,7 @@ elitegardenbuildings.co.uk	Elite Garden Buildings	6
 elitegents.in	Elite Gents	22
 eliteglow423.myshopify.com	Eliteglow423	10
 elitegrahacipta.com	Elite Grahacipta	6
-elitehomefd.com	elitehomefd.com	16
+elitehomefd.com	elitehomefd.com	1
 elitehp.myshopify.com	EliteHP	10
 elitehubs.com	EliteHubs	24
 elitehydroponics.com	Elitehydroponics	4
@@ -81863,7 +81864,7 @@ elizabethdane.com	Elizabeth Dane	6
 elizabethhunterbooks.myshopify.com	Elizabeth Hunter Shop	10
 elizabethperfumery.com.ng	Elizabethperfumery	4
 elizabethscarlett.com	Elizabeth Scarlett	24
-elizabetta.net	Elizabetta	22
+elizabetta.net	Elizabetta	9
 elizanellie.com	Eliza Nellie	6
 elizapiro.com.au	Eliza Piro	6
 elizawhitebuffalo.com	Eliza White Buffalo	6
@@ -84358,7 +84359,7 @@ evibell.com	Evitas	22
 evideco.com	Evideco.com	6
 evidence-based-birth.myshopify.com	Evidence Based Birth®	10
 evidensdebeaute.com	EviDenS de Beauté	24
-evidentwellness.co	Evident	22
+evidentwellness.co	Evident	9
 evieko.myshopify.com	EVIEKO GROUP	10
 evielaluve.myshopify.com	evielaluve	10
 evielovestoast.myshopify.com	Evie Loves Toast	10
@@ -86559,7 +86560,7 @@ feministpress.org	Feminist Press	22
 femkit.de	Femkit	24
 femmeconnection.com.au	FEMME Connection	22
 femmekin.com	femmekin	22
-femmella.com	FEMMELLA	22
+femmella.com	FEMMELLA	9
 femmeluxe.co.uk	Femme Luxe	22
 femmeninas.cl	Femmeninas	4
 femmestrong.myshopify.com	My Store	10
@@ -95071,7 +95072,7 @@ gratefulgardeners.myshopify.com	Grateful Gardeners Store	10
 grathika.com	Grathika	22
 gratia.com.ar	gratia.com.ar	8
 gratiajayamulya.co.id	PT. Gratia Jaya Mulya	6
-gratiapearl.com	Gratia Pearl	24
+gratiapearl.com	Gratia Pearl	9
 gratitude-group-publishing.myshopify.com	Gratitude Group Publishing - A division of Healthcare Plus Solutions Group	10
 gratitudebeauty.myshopify.com	Azusa Life Design	10
 gratitudedriven.myshopify.com	GRATITUDE DRIVEN	10
@@ -96048,7 +96049,7 @@ guess.co.za	Guess	6
 guess.com.au	guess.com.au	16
 guess.id	guess.id	14
 guess.in	guess.in	27
-guesswatches.com	GUESS Watches	22
+guesswatches.com	GUESS Watches	9
 guesswhere.myshopify.com	Guess Where Trips®	10
 guesswheretrips.com	guesswheretrips.com	16
 guestinresidence.com	Guest In Residence	24
@@ -111982,7 +111983,7 @@ kravitz.co.il	קרביץ ישראל בע"מ	22
 kraymerart.com	Kraymer Art	22
 krazybeads.com	Krazybeads	4
 krazybinz.com	Krazybinz	4
-krazycaterpillar.com	Krazy Caterpillar	22
+krazycaterpillar.com	Krazy Caterpillar	9
 krazyklean.com	Krazy Klean	22
 krazyteesny.myshopify.com	Krazy Tees	10
 krbeautyhi.myshopify.com	KR Beauty HI Shop	10
@@ -113517,7 +113518,7 @@ lapocion.com	La Poción	22
 lapopularcdmx.myshopify.com	Agave Spirits Club	10
 laposhe-swim.myshopify.com	LAPOSHE Swim	10
 lapp-southern-africa.myshopify.com	LAPP Southern Africa	10
-lapp.com.ph	LAPP Philippines Inc.	22
+lapp.com.ph	LAPP Philippines Inc.	9
 laprairie.com	La Prairie	24
 lapreaeducationshop.com	lapreaeducationshop.com	14
 laprofeplotts.com	La Profe Plotts	6
@@ -119127,7 +119128,7 @@ macrobaby.com	MacroBaby	22
 macrobioticworld.com	Macrobiotic World	22
 macromagicrecipes.myshopify.com	Macro Magic Recipe Store	10
 macromass.com.ph	..: Macro Mass :.. - Welcome To Macro Mass. Destined To Serve.	6
-macromike.com.au	Macro Mike	22
+macromike.com.au	Macro Mike	9
 macropackaging.co.uk	Macro Packaging	6
 macros-to-go.myshopify.com	Macros To Go	10
 macrosistemas.com	Macrosistemas	4
@@ -120135,7 +120136,7 @@ malojos.myshopify.com	malojos	10
 malonefabrics.co.uk	Malone Fabrics Group	6
 malonesociety.com	The Malone Society	6
 maloofstore.myshopify.com	Maloof Store	10
-malqurashisa.com	malqurashisa.com	16
+malqurashisa.com	malqurashisa.com	17
 maltashopper.com	Maltashopper.com	24
 malthouse.com.au	Malthouse Home Brew Supplies.	6
 maltopi.myshopify.com	Maltopi	10
@@ -130825,7 +130826,7 @@ newlightmedia.myshopify.com	The Land Of Israel Network | New Light Media	10
 newlinehalo.dk	HALO official	22
 newlinesmag.com	Newlinesmag	4
 newlinko.com	NewLinko	6
-newlivingstyle.com	New Living Style	9
+newlivingstyle.com	New Living Style	22
 newlook.ca	New Look	22
 newlynamed.com	NewlyNamed	22
 newlynartgallery.co.uk	Newlynartgallery	4
@@ -131483,7 +131484,7 @@ ninetwofive.com	NineTwoFive	22
 ninety-nines.org	Ninety-nines	4
 ninetyksaddles.myshopify.com	Ninetyksaddles	10
 ninewest.com	Nine West	22
-ninewestmexico.com	Nine West Mexico	22
+ninewestmexico.com	Nine West Mexico	9
 ningbo.co.uk	Ningbo Furniture	6
 ninglau.myshopify.com	Ning Lau doll artist	10
 ningyo-kanie.myshopify.com	人形のかに江	10
@@ -131821,7 +131822,7 @@ noctauter.com	noctauter.com	14
 nocterra-brewing-company.myshopify.com	Nocterra Brewing Company	10
 nocticstore.myshopify.com	Noctic	10
 noctiluca.eu	Noctiluca	4
-noctirune.com	noctirune	22
+noctirune.com	noctirune	9
 nocturnaboutique.myshopify.com	Nocturna Tango Boutique	10
 nocturnodesignblog.com	Nocturnodesignblog	4
 nodateforprom.myshopify.com	NoDateForProm	10
@@ -142877,7 +142878,7 @@ prismtool.com	Prism Tool Company, LLC	6
 prison-to-professionals-p2p.myshopify.com	Prison To Professionals (P2P)	10
 prison-yoga-project.myshopify.com	Prison Yoga Project	10
 prisonjournalismproject.org	Prisonjournalismproject	4
-pristine.jp	PRISTINE	22
+pristine.jp	PRISTINE	9
 pristinearomas.pk	pristinearomas	22
 pristinemarketplace.com	Pristine Marketplace	22
 prithaartworks.com	Pritha Artworks	6
@@ -146056,7 +146057,7 @@ rdoverseas.in	RD Overseas	22
 rdp24shop.com	Rdp24shop	4
 rdperez31.myshopify.com	Love2x	8
 rdr2.org	rdr2.org	8
-rdrgiftsdecor.com	Rachelle Danielle Rose Gifts & Decor	24
+rdrgiftsdecor.com	Rachelle Danielle Rose Gifts & Decor	9
 rdsc.ca	rdsc.ca	9
 rdserviceonline.com	Register IDEMIA (Morpho) fingerprint biometric sensor	22
 rdstudio.co	RD Studio	22
@@ -147908,7 +147909,7 @@ rhama.co	Rhama	9
 rhbooks.com.ng	Rhbooks	4
 rhdbrandbuilders.myshopify.com	Ranch House Designs	10
 rhea-lanas-apparel.myshopify.com	Rhea Lana's Apparel	10
-rheabeauty.com	RheaBeauty	22
+rheabeauty.com	RheaBeauty	9
 rheaessentials.com	RHEA Essentials	22
 rhealsuperfoods.com	Rheal	22
 rheeliablesupplies.myshopify.com	Rheeliable Riverside	10
@@ -162859,7 +162860,7 @@ subiacorestoration.com.au	Subiaco Restoration	6
 subiesupplyco.ca	Subie Supply Co.	24
 subimods.com	subimods.com	16
 subinja.com	Subinja	4
-subispeed.com	SubiSpeed	22
+subispeed.com	SubiSpeed	9
 subitofarma.com	subitofarma.com	12
 subjectspecificapp.com	Subjectspecificapp	4
 sublimationdesigns.uk	SublimationDesignsUK	6
@@ -163196,7 +163197,7 @@ sundarbansjfmc.org	Sundarbans JFMC	6
 sundaribyanila.in	Sundaribyanila	4
 sundaricreations.myshopify.com	Sundari Creations	10
 sundariphoto.myshopify.com	Sundari Photo Print Shop	10
-sundarisilks.com	Sundari Silks	22
+sundarisilks.com	Sundari Silks	9
 sunday-8472.myshopify.com	SUNDAY	10
 sunday-afternoons.myshopify.com	Sunday Afternoon Shop	10
 sunday-hardware.myshopify.com	Sunday Hardware	10
@@ -165097,7 +165098,7 @@ tamelessperformance.com	tamelessperformance.com	14
 tamesidetowbars.co.uk	Tameside Towbars & Roofracks	4
 tameson.com	Tameson.com	22
 tameson.nl	tameson.nl	14
-tamex.mx	Tamex	22
+tamex.mx	Tamex	9
 tamgannon.com	Tam Gannon	6
 tamiema-and-co.myshopify.com	Tamiema & Co.	10
 taminoautographs.com	Tamino Autographs	22
