@@ -277,7 +277,7 @@ const unplural = (x) => (x.length > 3 ? x.replace(/s$/, "") : x);
 const FOOD_WORD = new Set(("market marketplace cafe kitchen grill deli bar food pizza taco bakery coffee noodle chicken burger sushi tea boba wing " +
   "grocery pho ramen thai chinese mexican indian italian halal donut bagel juice smoothie restaurant cuisine eatery bistro lounge pub brewery " +
   "tavern meat fish seafood produce wok steak steakhouse bbq barbecue diner buffet dessert gelato creamery bakeshop pastry catering caterer " +
-  "sandwich salad soup dumpling sub wrap falafel gyro kebab kabob shawarma fried curry empanada arepa crepe waffle breakfast brunch gourmet " +
+  "sandwich salad soup dumpling sub wrap falafel gyro kebab kabob kabab shawarma fried curry empanada arepa crepe waffle breakfast brunch gourmet " +
   "japanese korean vietnamese greek mediterranean spanish dominican cuban peruvian colombian jamaican caribbean african ethiopian turkish " +
   "french latin asian szechuan sichuan cantonese hibachi izakaya rotisserie poultry butcher delicatessen supermarket minimart").split(" "));
 const FOOD_FILLER = new Set("house shop store new best super express company service the wholesale distribution distributor supply american international big royal golden".split(" "));
@@ -567,8 +567,10 @@ if (isNyc && houseNumber) {
       // A permit under a person-shaped name (no LLC on the sign) is usually the applicant sole proprietor.
       const permitName = text(mine.dba) || company;
       // But a shop name of two plain words reads the same ("Kham Koon", "Black Iris"): of 60 such permits about
-      // 4 were people (2026-12-25). So it is a lead of last resort, used only when no other source names anyone.
-      if (!owner && personShape(company) && sameName(permitName, company) && personShape(permitName)) {
+      // 4 were people (2026-12-25). So it is a lead of last resort, used only when no other source names anyone,
+      // and never for a name that says what is sold ("Apple Jack Diner", "Lahori Kabab").
+      const shopName = words(permitName).some((w) => TRADE.has(w) || FOOD_WORD.has(w) || NO_LEAD.has(w));
+      if (!owner && !shopName && personShape(company) && sameName(permitName, company) && personShape(permitName)) {
         permitPerson = {
           name: company,
           title: "Permit applicant (sole proprietor)",
