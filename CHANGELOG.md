@@ -7,6 +7,182 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.176.0 (2026-12-31)
+
+**Websites**
+
+- +14 websites, +809 functions, -3 websites, -1,149 functions. 186,636 websites and 2,126,204 functions in all.
+
+Added:
+
+- 8 websites, functions not listed yet:
+  - berlincitykiavt.com
+  - everythingxiaomi.com
+  - guardsurvival.com
+  - ilovehopscotch.com
+  - newmarinestore.com
+  - pooldawg.com
+  - ths-egypt.com
+  - tshepo.shop
+- 2 websites, each with `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - hotrodcameras.com
+  - mayahenryjewelers.com
+- games-island.eu: `check_availability`, `get_category_products`, `get_product`, `list_categories`, `search_products`, `subscribe_events`
+- mom.ir: `fetch`, `search`
+- uide.edu.ec: `get_admissions_info`, `get_campus_info`, `get_uide_overview`, `search_uide_content`
+- podmatch.com: `getGuest`, `getPodcast`, `listFeaturedPodcasts`, `listReviews`, `listTopics`, `searchGuests`, `searchPodcasts`
+
+Changed:
+
+- 47 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - achate.com
+  - aromatechscent.com
+  - bangalorerefinery.com
+  - bedcofurniture.com
+  - blackdiamondsnewyork.com
+  - celebritips.com
+  - computermania.co.za
+  - dandelionchocolate.jp
+  - eivy.co
+  - emilehenryusa.com
+  - estesrockets.com
+  - ghelter.com
+  - halfmagicbeauty.com
+  - kyteliving.com
+  - lab401.com
+  - longsjewelers.com
+  - masterpiecesinc.com
+  - mixcord.co
+  - mynextbike.co.uk
+  - newbooksnbooks.pk
+  - nilabangles.com
+  - omaze.co.uk
+  - padelshop.com
+  - qikify.com
+  - righteousbabe.com
+  - rivaajmahl.com
+  - rocknromancevintage.com
+  - rsgarage.us
+  - sarwarfabrics.com
+  - screenmoove.com
+  - seasonschennai.com
+  - seelaz.com
+  - shopconpatitas.com
+  - skmei.in
+  - solenza.de
+  - soniarykiel.com
+  - sparesplc.com
+  - tekisindustry.com
+  - texasbelting.com
+  - tresmode.com
+  - trybronoir.com
+  - tsprof.us
+  - vapourdeal.co.uk
+  - wopilo.com
+  - yarnsfromitaly.com
+  - yoracare.com
+  - zamels.com.au
+- 28 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aroshoes.com
+  - artgoldenmaple.com
+  - biffi.com
+  - chucklingcheese.co.uk
+  - cosrx.com
+  - crocs.com.ph
+  - customjerseyspro.com
+  - decathlon.qa
+  - decjuba.com.au
+  - deltaroam.com
+  - edjy.com
+  - euro-markt.ro
+  - foldstudioscarves.com
+  - glazen.lu
+  - golfdiscount.com
+  - incu.com
+  - iseviu.eu
+  - latorta.com.au
+  - mini-townteam.com
+  - organicsocean.com
+  - royalebasic.com
+  - skincareessentials.com
+  - the-retailer.com
+  - therealmccoys.com
+  - tonybianco.com
+  - trophysmack.com
+  - usjewelryfactory.com
+  - voltby.net
+- 23 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - antonesrecordshop.com
+  - auski.com.au
+  - beringer.com
+  - bonobos.com
+  - buffbunny.com
+  - colorfulcute.com
+  - dolcevesta.com
+  - facetofacegames.com
+  - flagandanthem.com
+  - medisave.co.uk
+  - motionraceworks.com
+  - naitnait.com
+  - outdoorsoriented.com
+  - plantex.in
+  - propmoney.com
+  - rubynz.com
+  - sellierknightsbridge.com
+  - signorajewels.com
+  - sisicph.dk
+  - tennisexpress.com
+  - thanviboutique.com
+  - udiscover.mx
+  - vellamoda.com
+- 8 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aqua-teck.de
+  - chukar.com
+  - jacks-beautyline.com
+  - morrisonshoes.com
+  - nuriacobo.com
+  - passiondiecast.com
+  - sursports.cl
+  - teasource.com
+- 5 websites, each changed `addToCart`, `removeFromCart`:
+  - beltile.com
+  - dekoff.com
+  - medirite.co.uk
+  - opti-wohnwelt.de
+  - theperfectwater.com
+- kamaayurveda.com: added `addToCart`, `removeFromCart`
+- opper.ai: added `call_model`, `call_model_with_org_key`, `check_model_access`, `create_api_key`, `create_dynamic_route`, `create_dynamic_route_deployment`, `create_organization_personal_key`, `create_project`, `create_rule`, `delete_api_key`, `delete_dynamic_route`, `delete_organization_personal_key`, `delete_project`, `delete_rule`, `deploy_dynamic_route`, `get_allowed_models`, `get_context`, `get_dynamic_route`, `get_dynamic_route_deployment`, `get_dynamic_route_version`, `get_guide`, `get_project`, `get_rule_vocabulary`, `get_span`, `get_span_with_org_key`, `get_trace`, `get_trace_with_org_key`, `get_usage`, `list_api_keys`, `list_dynamic_route_versions`, `list_dynamic_routes`, `list_models`, `list_organization_personal_keys`, `list_projects`, `list_rules`, `list_traces`, `restore_dynamic_route_version`, `rollback_dynamic_route`, `send_feedback`, `simulate_dynamic_route`, `undeploy_dynamic_route`, `update_api_key`, `update_dynamic_route_draft`, `update_dynamic_route_metadata`, `update_project`, `update_rule`; changed `generate_image`, `generate_speech`, `generate_video`, `get_media_job`; removed `assemble_video`, `create_upload_link`, `generate_music`, `list_media_jobs`, `list_media_models`, `list_voices`, `transcribe_audio`
+- milliontrees.sa: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- canva.com: added `copyDesign`, `deleteDesign`, `exportDesign`
+- tennisdatabaseapi.com: added `doubles_fixtures`, `live_doubles`, `live_match`, `live_scores`, `player_doubles`, `player_doubles_titles`, `search_matches`, `statistics_leaders`, `tournament_conditions`, `winning_streaks`; changed `all_time_leaders`, `doubles_on_day`, `doubles_pair`, `elo_history`, `elo_ratings`, `events_this_week`, `find_player`, `find_tournament`, `fixtures`, `head_to_head`, `matches_on_day`, `player_matches`, `player_titles`, `price_moves`, `ranking_history`, `rankings`, `rankings_on_date`, `results_yesterday`, `tournament_results`
+- sevenrooms.com: added `findVenue`
+- najeebelectronics.com: added `get_business_contact`
+- sarianpharma.com: added `get_company_info`
+- logo.ee: added `get_placement_options`; changed `create_documents`, `create_offer_pack`, `create_presentation`, `create_selection`
+- brickfact.com: added `search_lego_sets`; removed `assess_deal`, `compare_sets`, `find_alternatives`, `get_app_handoff`, `get_price_history`, `get_retail_price_history`, `get_set_details`, `get_set_offers`, `list_themes`, `render_sets`, `search_sets`
+- trebam.hr: added `search_services`; removed `get_request_form`, `get_service_form`, `list_services`, `save_request`, `search_city`, `search_post`
+- namestaj.rs: changed `addToCart`, `getProduct`, `removeFromCart`, `searchProducts`
+- buywiseappliances.co.uk: changed `addToCart`, `read`, `removeFromCart`, `searchProducts`
+- paperla.com: changed `create_bag_link`, `find_device`, `get_personalize_link`, `get_product`, `search_designs`
+- dailyjournal.news: changed `get_dataset`
+- rebelsport.co.nz: changed `getDataServicesMagentoExtensionContext`; removed `addToCart`, `removeFromCart`
+- montecarlosbm.com: changed `getLocator`, `getMeetingsHomepage`, `getMeteo`, `getNewsletter`, `read`
+- glamira.com.mt: changed `getStoreInfo`
+- kenari.id: changed `kenari_swoop_run`
+- shipnity.com: changed `listPaperEnums`, `listPaperGetSize`, `searchMaterialIcons`
+- deges.de: changed `listProjects`, `listRegisteredScripts`, `listRegisteredStylesheets`
+- tential.jp: changed `listPublicSkuFindMany`, `listPublicStoreAll`
+- bestlovesexdoll.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- almosafer.com: removed `flight_book_status`, `hotel_book_status`
+
+Removed:
+
+- canarias.com: `buscar_disponibilidad`, `buscar_oficinas`, `crear_enlace_reserva`, `ver_oferta`
+- agromat.ua: `create_order`, `get_order`, `get_payment_status`, `get_product`, `list_filters`, `list_np_cities`, `list_np_departments`, `list_orders`, `list_payment_methods`, `list_pickup_points`, `logout`, `pay_order`, `quote_order`, `request_login_code`, `search_products`, `send_payment_link_sms`, `verify_login_code`
+- lojabasique.com.br: `get_cart`, `get_free_shipping_promotions`, `get_payment_methods`, `get_promotions`, `get_shipping_methods`, `order_tracking`, `search_products`, `update_cart`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.175.0 (2026-12-31)
 
 **Websites**

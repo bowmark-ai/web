@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ed6583b073dc0af6a1e8a43929e01b124b54f3a802ae2423d76fe48c82a135f3
-// 8856 checked, 20 unchecked.
+// Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
+// 8864 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ed6583b073dc0af6a1e8a43929e01b124b54f3a802ae2423d76fe48c82a135f3",
+  "version": "3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700",
   "units": {
     "address_validation": {
       "defs": {
@@ -11679,10 +11679,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getProduct": "5f9019ed544fd740",
-        "findStores": "b945ee70d47f3758",
-        "checkStock": "feb486e20eb1d232",
-        "search": "dc0bdb617795c9d8"
+        "getProduct": "555b9d20ddc91d49",
+        "findStores": "0755b6360f0310d4",
+        "checkStock": "f68ed685b874338a",
+        "search": "c9507d682d73e599"
       }
     },
     "providers.abqplumb": {
@@ -47545,6 +47545,13 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           },
           {
+            "name": "after",
+            "schema": {
+              "k": "string"
+            },
+            "optional": true
+          },
+          {
             "name": "opts",
             "schema": {
               "k": "object",
@@ -47928,46 +47935,46 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchTemplates": "441bd5e4f0ce1bdd",
-        "getTemplate": "cbdd714c86a7f888",
-        "searchPhotos": "b1a270887191c352",
-        "searchVideos": "6af8b14351377715",
-        "searchAudio": "37b3f5b5d5e0a08d",
-        "getPhoto": "326dbe726f8b6d90",
-        "listTemplateCategories": "539df759b41f9efc",
-        "getMyProfile": "3c5723248eb344f5",
-        "searchMyDesigns": "b5ea707baaa4c83a",
-        "getDesign": "e6e719040137c323",
-        "listFolders": "c036405a5281e51a",
-        "getBrandKit": "95a76dc909200caf",
-        "listUploads": "b06946ba75d45e91",
-        "getDesignContent": "acde4bb6f89812de",
-        "listDesignPages": "96460dc9ab4f5a35",
-        "listFolderItems": "4e7b3ec1a57e0618",
-        "getPresenterNotes": "0fd9cec85b8106e5",
-        "listComments": "dc78c1f8035c58f7",
-        "createDesign": "6fd6516d5a196c3b",
-        "exportDesign": "f2d9253041e48926",
-        "copyDesign": "08a1b3a3785bfb26",
-        "deleteDesign": "815e26014ef7898a",
-        "createFolder": "15ca8b1cfe5110cb",
-        "getCreator": "b43b4ef73c645b2c",
-        "searchGraphics": "082743532a1fdaf3",
-        "getGraphic": "032d77a8d56b1a82",
-        "getPricing": "fc922feadf9a0305",
-        "browseTemplates": "1be9c5ad22af11c5",
-        "getSharedDesign": "0bc7cce65a9eefb7",
-        "listColorPalettes": "6ff25bc07bf0120c",
-        "getColorPalette": "0afa3e3bbe2e6369",
-        "getColorMeaning": "ae1d9821bc3ed522",
-        "getColorCombinations": "32ef1037a16bd024",
-        "generatePaletteFromImage": "c59385689453b414",
-        "listDesignSizes": "8150385acf61c3ad",
-        "searchApps": "05dd791879a0b67d",
-        "getApp": "a221d860b9e46e97",
-        "listPrintProducts": "66dd5622b91a41d1",
-        "signup": "7589e95a942058cb",
-        "confirmSignup": "20843b9cfb783c11"
+        "searchTemplates": "cec3aab7d51910d8",
+        "getTemplate": "e9ad275d06cb3736",
+        "searchPhotos": "99c7a82239885e23",
+        "searchVideos": "8ac59ea7be586284",
+        "searchAudio": "a2522e8984938ed2",
+        "getPhoto": "968e6994784c0a94",
+        "listTemplateCategories": "c376d19eacce995c",
+        "getMyProfile": "411313a3fb9b4d2a",
+        "searchMyDesigns": "c436cb98f99894dc",
+        "getDesign": "c7728b7f5e683a49",
+        "listFolders": "e347bba357aab0a9",
+        "getBrandKit": "c04f220d2c2f20f9",
+        "listUploads": "91d7454a907d9e7c",
+        "getDesignContent": "3706b4e12c8f4510",
+        "listDesignPages": "97e5c5c23d25ac2d",
+        "listFolderItems": "b0b5c6636ac7b11f",
+        "getPresenterNotes": "d342b33dd20df577",
+        "listComments": "d79d4523d726323a",
+        "createDesign": "ba6105430bb77d82",
+        "exportDesign": "671e838412ce9e9f",
+        "copyDesign": "755ceb5ca14d7cbc",
+        "deleteDesign": "911cd4b4ff256a48",
+        "createFolder": "7b5eba5189438095",
+        "getCreator": "d6279a7b80b6ef36",
+        "searchGraphics": "8a812d08a6ca2111",
+        "getGraphic": "62ff0637f72b023e",
+        "getPricing": "3d53de34aba01652",
+        "browseTemplates": "cc4d34f21e35adee",
+        "getSharedDesign": "1633e2470418d2bc",
+        "listColorPalettes": "4b55cf30935c0a53",
+        "getColorPalette": "e571b16f78f0fa45",
+        "getColorMeaning": "6c53f13df2a82865",
+        "getColorCombinations": "2c38329f56f35686",
+        "generatePaletteFromImage": "650585287bd8cfa4",
+        "listDesignSizes": "fb63aae5d8567595",
+        "searchApps": "182766c6ec33b1ce",
+        "getApp": "fbb4d494f9317624",
+        "listPrintProducts": "81558a370c4139b0",
+        "signup": "16dde9a33775fb92",
+        "confirmSignup": "fded9c1dcf48c990"
       }
     },
     "providers.capitalbrands": {
@@ -219633,6 +219640,198 @@ export const VALIDATORS: ValidatorTable = {
         "listDocPages": "0ca725f7981ea52c"
       }
     },
+    "providers.podmatch": {
+      "defs": {},
+      "functions": {
+        "searchGuests": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "topic",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchPodcasts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "topic",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listTopics": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "side",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "guest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "podcast"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getGuest": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getPodcast": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "slug",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "side",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "guest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "podcast"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listFeaturedPodcasts": []
+      },
+      "digests": {
+        "searchGuests": "ed80bde394d9caf0",
+        "searchPodcasts": "f565d3bbec2560e5",
+        "listTopics": "258fd4e07ea0427e",
+        "getGuest": "1f567e14e7183b7a",
+        "getPodcast": "2d05902c5d8bfe40",
+        "listReviews": "9e0c207054bbc67f",
+        "listFeaturedPodcasts": "411d756d5f139ea3"
+      }
+    },
     "providers.pointme": {
       "defs": {
         "PointmeSearchAwardsArgs": {
@@ -232429,50 +232628,50 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "b90c7b4548301588",
-        "getPost": "4785e4d174596b3a",
-        "getSubredditPosts": "d7286cbf70a47a4f",
-        "getSubreddit": "9351cf895c149201",
-        "searchSubreddits": "9e20b3d38dfc454c",
-        "getUser": "c6353fa7146ecb59",
-        "searchUsers": "210f9cf3ca074180",
-        "getUserPosts": "07923113ff18165e",
-        "getUserComments": "6f582e209c6a88da",
-        "findPostsByUrl": "c1a6a7e7f08b5deb",
-        "listWikiPages": "e392023003c0aced",
-        "getWikiPage": "8be8c33148f36715",
-        "getSubredditRules": "d67ac6795d1815e6",
-        "browseSubreddits": "c4325aa4f23a5d0f",
-        "getCommentReplies": "c2c7dd91b7a711e6",
-        "searchComments": "5f78d6520e259a20",
-        "getMyAccount": "e8f2d4292477dfc7",
-        "getHomeFeed": "cd8bb6e61dcc5a41",
-        "listMySubscriptions": "2138d715aedb85b7",
-        "listSaved": "3df580960d76bac1",
-        "listInbox": "d1254cb3c0e601a7",
-        "listPostFlairs": "e0a1cb679597de98",
-        "joinSubreddit": "527ec8b15573dda6",
-        "leaveSubreddit": "527ec8b15573dda6",
-        "savePostOrComment": "3659db3a967e36db",
-        "unsavePostOrComment": "3659db3a967e36db",
-        "hidePost": "3beb5d95b293d63c",
-        "vote": "b15f51b17de0de64",
-        "followUser": "2a2d2e7ba1aabbea",
-        "blockUser": "3dea5d785bbdb359",
-        "createSubreddit": "64f8fa449244c711",
-        "submitPost": "ca97101a74455eaa",
-        "postComment": "088ff6838ab712fc",
-        "replyToComment": "61aa8a4ff8734c5a",
-        "editPostOrComment": "b892216d9375826b",
-        "deletePostOrComment": "21796239c835999c",
-        "reportPostOrComment": "4fa0c3881cc0ff42",
-        "sendDirectMessage": "7c627b5e11d28501",
-        "updateProfile": "ebdc1ec3fff2ff98",
-        "setProfilePicture": "19a442e37e446189",
-        "getPlayback": "d0a28578f18193f6",
-        "login": "38599a6a5033df95",
-        "signup": "1e1d134827dba668",
-        "confirmSignup": "a6049fee87402b2a"
+        "search": "aebc8c46337a0bbb",
+        "getPost": "a1c447697dba2d81",
+        "getSubredditPosts": "9e6abe4358d219b1",
+        "getSubreddit": "6fc4953ba5bbfd9c",
+        "searchSubreddits": "b919983f01bb2034",
+        "getUser": "64411a2349a7cf44",
+        "searchUsers": "e36382ab5ab20fa3",
+        "getUserPosts": "97bc474381b6185e",
+        "getUserComments": "bd18ad362027186b",
+        "findPostsByUrl": "bde245e5ade9f425",
+        "listWikiPages": "1f6ca6132b2eab0a",
+        "getWikiPage": "e3da1530da259c60",
+        "getSubredditRules": "a4dcab46c12f0dd7",
+        "browseSubreddits": "770db03b245d2624",
+        "getCommentReplies": "9e95ca534e45f023",
+        "searchComments": "08cda8ea73b308cd",
+        "getMyAccount": "e2192b38ed5cf667",
+        "getHomeFeed": "e8fa9c0a36220651",
+        "listMySubscriptions": "5fd7e73f763225b7",
+        "listSaved": "fa6b6d93fbb7d2d9",
+        "listInbox": "bfa5bdf2d98673b9",
+        "listPostFlairs": "40dfcfde22edeb9e",
+        "joinSubreddit": "3c5fac4e797431a0",
+        "leaveSubreddit": "3c5fac4e797431a0",
+        "savePostOrComment": "d3f939b6e95dbd21",
+        "unsavePostOrComment": "d3f939b6e95dbd21",
+        "hidePost": "b70661829e35c799",
+        "vote": "1af993fa95dbfa69",
+        "followUser": "813ebb132065ccf6",
+        "blockUser": "3e976a21631b44ce",
+        "createSubreddit": "35447df238d17757",
+        "submitPost": "6c5e7c44cd02cf04",
+        "postComment": "db11c4f205b94a87",
+        "replyToComment": "e9072343b4a21dd6",
+        "editPostOrComment": "20485d45a3766a74",
+        "deletePostOrComment": "28564ae11d6a6741",
+        "reportPostOrComment": "e4d38530ad3683f9",
+        "sendDirectMessage": "adf99bf08b5df9e4",
+        "updateProfile": "0723331e746cbf95",
+        "setProfilePicture": "a2e624e0f2f35c1c",
+        "getPlayback": "7c3b3f3847a83b04",
+        "login": "45e9bfd2bbbd8bb0",
+        "signup": "788cba01204d86f6",
+        "confirmSignup": "9fbe096e2be582ae"
       }
     },
     "providers.redfin": {
@@ -245559,6 +245758,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "FindVenueArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetAvailabilityArgs": {
           "k": "object",
           "props": [
@@ -246011,6 +246229,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "findVenue": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FindVenueArgs"
+            },
+            "optional": false
+          }
+        ],
         "getVenue": [
           {
             "name": "args",
@@ -246174,21 +246402,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getVenue": "9bb362ae1d272228",
-        "getAvailableDates": "ab4d9b839e170884",
-        "getAvailability": "a835e7315756ab42",
-        "getBookingTerms": "568a2b2bd24969ef",
-        "listUpgrades": "49adb18cc07e03ac",
-        "listMyReservations": "c4b00cacfc1a5e2c",
-        "validatePromoCode": "963ff0403464c4e4",
-        "bookReservation": "ed2ca78e5398ce2d",
-        "getReservation": "df403f4f0db88573",
-        "getRequest": "1ed006a54af96138",
-        "modifyReservation": "789d27535a58dab1",
-        "submitRequest": "c9f4f5cf2245cee0",
-        "cancelRequest": "dffc026eb36a00a4",
-        "updateReservationPreferences": "e40c2656c4e0461e",
-        "cancelReservation": "d93d4b7e2b96d2a8"
+        "findVenue": "27af426a668f2792",
+        "getVenue": "88a5ccaf1eb5c493",
+        "getAvailableDates": "1f08a6006289a2b4",
+        "getAvailability": "944a7eefec01da16",
+        "getBookingTerms": "3f37fd492c9bf5ad",
+        "listUpgrades": "b46ca3d22012f7fe",
+        "listMyReservations": "d4a9ad39a4bfcefa",
+        "validatePromoCode": "5e4b98bc60ab5957",
+        "bookReservation": "0ae1c405dcb721df",
+        "getReservation": "ec4a70f66ef1bb6c",
+        "getRequest": "abd90bd7f79db4c6",
+        "modifyReservation": "a22d7d9c11261db5",
+        "submitRequest": "415dc45757473946",
+        "cancelRequest": "d2c3cfc5ef8a0b2b",
+        "updateReservationPreferences": "ef1117cf2be63161",
+        "cancelReservation": "3b425a16bcb7c8d5"
       }
     },
     "providers.sf_courts_ca_gov": {

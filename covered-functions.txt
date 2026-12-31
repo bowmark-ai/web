@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,632 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,636 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2101,7 +2101,6 @@
 = 539ae02b buscar_disponibilidade#cf923a59 detalhe_casa#afc78bab montar_combo#c45d3bd7 recomendar_casas#659ca10b simular_preco#7c625d08
 = 53a4268a cancel_cart#525c41b4 create_cart#06fecffb get_cart#525c41b4 get_product#17370e62 lookup_catalog#ebf1c37e search_catalog#5439c0b7 update_cart#e8cfa12e
 = 53ad996a ExampleTool#0d0b7f90 GTExTissueExpression#75603cb3 GTExTissues#a6449078 SigComLINCS#65673092
-= 53af882f bookReservation cancelRequest cancelReservation getAvailability getAvailableDates getBookingTerms getRequest getReservation getVenue listMyReservations listUpgrades modifyReservation submitRequest updateReservationPreferences validatePromoCode
 = 53b13513 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2f4092cb resolveUrl#2ae161e6 searchProducts#5ac04471
 = 53b886ab api_changes#bd878e69 callers#7ff728ce dependents#3d6179fb explore#fe3da3c0 find_repos#9d5862fa grep#84b7977a impact#b6b419a2 list_graphs#daea6ffc overview#b3a36ac3 read#5db0b99f search#4e0a659c similar_repos#1a4b077c symbol_context#186afd4e usage_examples#9ef6caba verify_api#73888a5a whats_new#a1999226
 = 53c386f1 fetch#35a8d219 search#d519ffa1
@@ -4236,6 +4235,7 @@
 = ab4f6b5f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#898366f9
 = ab5ea41a hires_add_candidate_tags#29c2a638 hires_add_hiring_team_member#81176ff8 hires_advance_application#ed12c4b6 hires_batch_add_tags#9b405c5d hires_batch_create_messages#641c8e7c hires_batch_job_boards#34bf1725 hires_batch_move_applications#041131e8 hires_batch_publish_to_boards#5cc3f3a1 hires_batch_reject_applications#15f49d88 hires_batch_remove_from_boards#5cc3f3a1 hires_batch_remove_tags#9b405c5d hires_cancel_all_notification_messages#301e6d1b hires_create_application#b865b887 hires_create_candidate#1e7832aa hires_create_company#8ac5323a hires_create_email_template#76f2ed78 hires_create_form#e89460eb hires_create_interview#02abdedb hires_create_job#2c41b9a0 hires_create_job_webhook#e6a05c08 hires_create_note#1267ff41 hires_create_nurture_campaign#0905c4d6 hires_create_question#fcbbee99 hires_create_webhook#88fd3de5 hires_delete_application#402021d6 hires_delete_candidate#a854ca99 hires_delete_company#402021d6 hires_delete_email_template#402021d6 hires_delete_form#402021d6 hires_delete_job#fcea1ec7 hires_delete_job_webhook#a228d4aa hires_delete_message#e02fab71 hires_delete_note#402021d6 hires_delete_notification_message#e02fab71 hires_delete_nurture_campaign#402021d6 hires_delete_question#402021d6 hires_delete_webhook#63fa85fe hires_disqualify_candidate#d54f8eba hires_download_attachment#56139f4e hires_get_ai_score#402021d6 hires_get_application#22072001 hires_get_billing#a6449078 hires_get_candidate#a854ca99 hires_get_candidate_resume#80afee01 hires_get_career_job#f7c6bb6a hires_get_career_site_settings#5a60b98e hires_get_company#402021d6 hires_get_email_template#402021d6 hires_get_evaluation#402021d6 hires_get_form#402021d6 hires_get_interview#ee5c709d hires_get_job#5db2b199 hires_get_message#e02fab71 hires_get_note#38c52428 hires_get_notification_message#e02fab71 hires_get_nurture_campaign#402021d6 hires_get_question#402021d6 hires_get_user#402021d6 hires_get_workflow_stages#3ba01cce hires_hire_application#22072001 hires_list_application_attachments#402021d6 hires_list_application_evaluations#4baed188 hires_list_application_stage_history#402021d6 hires_list_applications#f22e4ada hires_list_boards#a6449078 hires_list_candidate_activities#fe8b6c5e hires_list_candidate_files#a854ca99 hires_list_candidate_interviews#189d56be hires_list_candidate_messages#5a6ad0ce hires_list_candidate_tags#a854ca99 hires_list_candidates#06e4e632 hires_list_career_jobs#442bb3b3 hires_list_categories#a6449078 hires_list_companies#04788feb hires_list_company_id_mail_accounts#760348c4 hires_list_company_mail_accounts#04788feb hires_list_departments#ffe58837 hires_list_education_levels#a6449078 hires_list_email_templates#d35c3f82 hires_list_employment_types#a6449078 hires_list_experience_levels#a6449078 hires_list_forms#b9e17237 hires_list_hiring_team#fcea1ec7 hires_list_interviews#6aaf605b hires_list_job_boards#fcea1ec7 hires_list_job_webhooks#fcea1ec7 hires_list_jobs#1be21118 hires_list_languages#a6449078 hires_list_messages#ddbec4e7 hires_list_notes#8b689698 hires_list_nurture_campaigns#63731273 hires_list_origins#a6449078 hires_list_question_types#a6449078 hires_list_questions#63731273 hires_list_rejection_reasons#ffe58837 hires_list_sources#ffe58837 hires_list_statuses#a6449078 hires_list_tags#ffe58837 hires_list_template_placeholders#ce492ac6 hires_list_user_mail_accounts#64267538 hires_list_users#63731273 hires_list_webhooks#e9f559ab hires_list_workflow_stages#f42371d1 hires_list_workflows#ffe58837 hires_move_application#3743213c hires_patch_message#c6bd34b8 hires_prepare_template_placeholders#54e4af9e hires_publish_to_job_board#a8c070ea hires_reject_application#0620731d hires_remove_candidate_tag#56d7ac42 hires_remove_from_job_board#a8c070ea hires_restore_company#402021d6 hires_rotate_job_webhook_secret#a228d4aa hires_rotate_webhook_secret#63fa85fe hires_send_candidate_message#2910ea18 hires_set_job_status#9b17dcc7 hires_submit_career_application#1763c11d hires_submit_feedback#dd88ac6a hires_transfer_application#43288586 hires_unreject_application#22072001 hires_update_application#1deaedec hires_update_candidate#5103b72f hires_update_career_site_settings#21cdb1ed hires_update_company#152ea4e1 hires_update_email_template#17b95889 hires_update_form#02fb95a2 hires_update_form_question#eb1f033c hires_update_job#c9e04956 hires_update_message#47be56f4 hires_update_note#227349ad hires_update_notification_message#58006228 hires_update_nurture_campaign#d4567078 hires_update_question#ad417286 hires_upload_application_attachment#a06fdb66 hires_upload_attachment#d376adb9 hires_upload_candidate_file#04c232c7
 = ab5ef2dd search_agronom#e9773912 search_agronom_catalog#417513d1 search_agronom_mobile#e9773912
+= ab627b4f getGuest getPodcast listFeaturedPodcasts listReviews listTopics searchGuests searchPodcasts
 = ab66ef38 getContact getMe listContacts listEvents listNotes listTags listTasks listWorkflows
 = ab692d10 findBusinessTypes getSmallBusinessQuote
 = ab6c9e38 getAwBlogPostWithRelatedPosts#917a6cda getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c getWebformsForm#6ada4c27 listAwBlogAuthors#e86ece2d listAwBlogCategories#d3e4749e listAwBlogPosts#c37736da listAwBlogTags#5cffd3d0 listAwBlogTagsCloud#3744d7ee listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listWebformsResults#1be04616 read#f0cceae1 resolveUrl#2ae161e6 search#5e152c22 searchProducts#a5fd519d
@@ -4358,6 +4358,7 @@
 = b021962d ask_business#5e355e59 create_piercing_booking#19da2708 getProduct get_aftercare#e7b201fd get_ai_discovery_pack#75b19155 get_business_info#75b19155 get_context#75b19155 get_knowledge_base#75b19155 get_opening_hours#75b19155 get_piercing_availability#c7f0bcbe get_piercing_booking_services#a95f5222 get_piercing_price#5fae1f49 get_piercing_prices#7be40d4d get_promotions#75b19155 get_service_catalog#75b19155 get_tattoo_estimate_info#75b19155 listCategories listProducts recommend_service#684cdcb2 recommend_tattoo_style#684cdcb2 searchProducts search_aftercare#684cdcb2 search_faq#684cdcb2 semantic_search#684cdcb2 submit_2ndface_appointment_request#80874f69
 = b021df4a get_time#a6449078 search#a263e5e4
 = b02bd22f get_article#65fdbb02 get_author#f727a2ba get_section_articles#c8cae9bc list_authors#a6449078 list_comments#6007a644 list_news_in_brief#9cdbfcca list_recent_articles#38de9700 list_sections#a6449078 search_articles#06ae47e6
+= b02fba84 bookReservation cancelRequest cancelReservation findVenue getAvailability getAvailableDates getBookingTerms getRequest getReservation getVenue listMyReservations listUpgrades modifyReservation submitRequest updateReservationPreferences validatePromoCode
 = b0367b77 fetch#98e5c5dc search#17eb4a37 wikihub_append_section#a15db69f wikihub_commit_log#affb669f wikihub_create_page#acd36f35 wikihub_create_wiki#a76c0461 wikihub_delete_page#45948665 wikihub_fork_wiki#27efb289 wikihub_get_page#851f802f wikihub_get_wiki#27efb289 wikihub_list_grants#27efb289 wikihub_list_pages#27efb289 wikihub_register_agent#bdc66541 wikihub_search#51bfed01 wikihub_set_visibility#bce96a51 wikihub_share#3730b07d wikihub_shared_with_me#99a82ecf wikihub_update_page#1b799fe8 wikihub_whoami#99a82ecf
 = b03926fc getEasyTab#392b4144 getEasyslider#47b61c3c getNavproMenu#9bd39f6f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3d71919d resolveUrl#2ae161e6 searchProducts#fc17e3fb
 = b042a041 debug_auth_tool#454df4a5 get_quote#8cdacc47 plans_and_pricing#43f1b0bd pro_company_snapshot#04734a07 upgrade_link#ae757e3c
@@ -4808,7 +4809,6 @@
 = c0d7a87d add_data_record#82fb8bdd add_domain#a5e79c0c claim_published#e222ea7d create_folder#0bc6c784 delete_data_record#27f0fc5d delete_folder#42e49244 delete_published#f77e2300 delete_version#081798ad duplicate_published#f77e2300 get_account#a6449078 get_analytics#2f40f391 get_dashboard_link#59b697c8 get_data_records#fa8dd93b get_published#f77e2300 get_published_access#f77e2300 list_addresses#ffcff910 list_folders#0aa80bb6 list_published#4627206c list_secret_names#0aa80bb6 list_workspace_members#0aa80bb6 publish_files#62e79ae5 read_published_file#0c218560 remove_domain#a5e79c0c remove_published_address#4c18a101 remove_published_name#2127ced2 rename_folder#bede209f restore_version#3744e1d3 send_access_invites#68f26b47 send_support_request#2bfd9d7f set_primary_address#0d3d8298 set_published_access#0fc604e5 set_published_address#bbcaf89f set_published_name#9751ed49 set_subdomain#98404f45 set_vanity_domain#9217b07b update_data_record#4151262a update_files#fd3f8615 update_published_settings#5ce18ee1
 = c0dda745 getActionMonitorAction#12f35698 getIsWpGatsby#36bfe66c getNode#f25cfcc3 getSeo#5966bae8 getWpGatsby#5966bae8 listActionMonitorActions#2ae9aadc listCategories#b62a4dd8 listContentNodes#2ae9aadc listContentTypes#53901ac2 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listRegisteredScripts#1b6b05a9 listRegisteredStylesheets#1b6b05a9 listRevisions#d4d83afd listTags#d4d83afd listTaxonomies#1b6b05a9 listTerms#d4d83afd listThemes#1b6b05a9 listTypes#d4d83afd read#50db29d8
 = c0f2d75f addFavorite addToCart checkSizeAvailability checkStoreAvailability findStores getCart getLaunch getMemberProfile getOrder getProduct getProductReviews getSizeChart listCategories listCategoryProducts listFavorites listOrders lookupGuestOrder removeFavorite removeFromCart searchProducts upcomingLaunches updateMemberProfile
-= c0f3cb8f create_order#0a9beb6d get_order#4adeb674 get_payment_status#4adeb674 get_product#68a65b3a list_filters#6c8a8df8 list_np_cities#dd8b4d61 list_np_departments#59798ef0 list_orders#21c5bb7b list_payment_methods#188ce636 list_pickup_points#11bed867 logout#818226dc pay_order#d2955f0e quote_order#bf6446eb request_login_code#201f95c5 search_products#eba092dd send_payment_link_sms#4adeb674 verify_login_code#3836bc1f
 = c0f8e5be getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3fa992c3 resolveUrl#2ae161e6 searchProducts#7e6e9cb2
 = c0fcf571 get_account_usage#daea6ffc get_category_details#0ec0e344 get_technology_details#d6e0a90c list_categories#daea6ffc lookup_website_technologies#d1b53c08
 = c0ffacb5 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#239005dc resolveUrl#2ae161e6 searchProducts#5ac04471
@@ -52495,7 +52495,6 @@ agrocor.es	05a9bb9e
 agroecologia.net	05a9bb9e
 agrofarbef.com	05a9bb9e
 agroforestry.co.uk	bb34c1bd
-agromat.ua	c0f3cb8f
 agromatic.net	bb34c1bd
 agronixoil.com	bb34c1bd
 agronom.info	ab5ef2dd
@@ -63627,7 +63626,7 @@ bestkidstore.myshopify.com	a9af6443
 bestlashespro.com	a9af6443
 bestliferestore.org	05a9bb9e
 bestloffice.com	bb34c1bd
-bestlovesexdoll.com	bbc58b40
+bestlovesexdoll.com	61e64875
 bestluggage.org	bbc58b40
 bestmadeco.com	97e5c747
 bestmart.cl	bbc58b40
@@ -90619,6 +90618,7 @@ everythingrasta.com	bb34c1bd
 everythingsmart.io	bbc58b40
 everythingsuccsfr.myshopify.com	a9af6443
 everythingtruckparts.com	bbc58b40
+everythingxiaomi.com	da39a3ee
 everytownland.com	ed82744a
 everyusb.myshopify.com	a9af6443
 everywear.co.il	a8234137
@@ -109078,6 +109078,7 @@ iloveboobies.co.za	97e5c747
 iloveceylon.com	05a9bb9e
 ilovedooney.com	bbc58b40
 iloveheartbeets.myshopify.com	a9af6443
+ilovehopscotch.com	da39a3ee
 ilovelacquer2.myshopify.com	a9af6443
 ilovelinen.com.au	fc552df4
 ilovelowie.myshopify.com	a9af6443
@@ -123350,7 +123351,6 @@ loja.myshopify.com	a9af6443
 lojaarenagames.com.br	05a9bb9e
 lojaaudacce.com.br	bbc58b40
 lojaavante.com	61e64875
-lojabasique.com.br	c32228dc
 lojaboaforma.com.br	06f08d57
 lojaboutiquedoboleiro.com.br	bbc58b40
 lojacasacriativa.com	06f08d57
@@ -147408,6 +147408,7 @@ podhalastore.com	bb34c1bd
 podionglobal.com	bb34c1bd
 podium-kids-1.myshopify.com	a9af6443
 podiumarcher.com	a8234137
+podmatch.com	ab627b4f
 podoactiva.com	05a9bb9e
 podoexpert.pl	05a9bb9e
 podowell.fr	e01a9d55
@@ -147723,6 +147724,7 @@ pool-pavers.com.au	bb34c1bd
 pool-time-dk.myshopify.com	a9af6443
 poolcareltd.myshopify.com	a9af6443
 poolcomet.com	b8e21bae
+pooldawg.com	da39a3ee
 pooldudez.co.za	bb34c1bd
 poolhousenewyork.com	a8234137
 poolmagazine.com	05a9bb9e
@@ -160175,7 +160177,7 @@ sevenjeans.mx	fc552df4
 sevenoakscomputers.com	bb34c1bd
 sevenponds.com	05a9bb9e
 sevenports.com	bb34c1bd
-sevenrooms.com	53af882f
+sevenrooms.com	b02fba84
 sevens-creek-wagyu.myshopify.com	a9af6443
 sevensafety.com	bb34c1bd
 sevensarees.com	a8234137
@@ -177430,6 +177432,7 @@ thrudark.com	a8234137
 thrudark.de	e6c30c75
 thruput.co.uk	bb34c1bd
 thryft.asia	bbc58b40
+ths-egypt.com	da39a3ee
 thsmoto.co.nz	bbc58b40
 thstorelk.lk	05a9bb9e
 thuancomputer.com	05a9bb9e
@@ -180674,6 +180677,7 @@ tsghub.au	bb34c1bd
 tsgmultimedia.com	bb34c1bd
 tshealthshop.nl	bbc58b40
 tsheartpt.myshopify.com	a9af6443
+tshepo.shop	da39a3ee
 tshirt.st	97e5c747
 tshirtbydesign.com	bb34c1bd
 tshirtdesigns.com	bb34c1bd

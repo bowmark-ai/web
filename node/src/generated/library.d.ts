@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ed6583b073dc0af6a1e8a43929e01b124b54f3a802ae2423d76fe48c82a135f3
-// 103 capabilities, 1387 providers, 8884 typed functions, 20 refused.
+// Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
+// 103 capabilities, 1388 providers, 8892 typed functions, 20 refused.
 // 172,128 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,251 sites under bowmark.sites, 685,914 functions, sharing 7,113 interface(s).
 //
@@ -9230,10 +9230,8 @@ interface abercrombieSearchQuery {
   query?: string;
   category?: string;
   maxItems?: number;
-  start?: number; // CATEGORY paging only: row offset of the page to read, one page (up to 90)
-    // per call. Prefer `after`, which also skips cards the site repeats across pages.
-    // Search results are a single page and refuse start.
-  after?: string; // CATEGORY only: coverage.nextCursor of an earlier answer for the same category: the next products. Not with start.
+  start?: number; // Row offset of the page to read. Prefer `after`, which also skips cards the site repeats across pages.
+  after?: string; // coverage.nextCursor of an earlier answer for the same query or category: the next products. Not with start.
 }
 
 interface abercrombieStoreStock {
@@ -9362,17 +9360,14 @@ interface abercrombieStockQuery {
      * page URL on abercrombie.com. Returns each result's name, url and current `price`, plus
      * `listPrice`/`onSale` when the card itself shows a markdown, in the site's own default order
      * (best-match for a text search, curated for a category) — never re-sorted. **`thumbnail` is
-     * `null` on most rows past the first screen**: the grid lazy-loads images client-side and the
-     * server-rendered page carries only a placeholder there, which this function reports honestly
-     * rather than guessing a URL. `maxItems` (default 24, ceiling 90) caps the rows. The array
-     * carries `coverage`: `available` is the site's own count of the products the listing holds
-     * (1,605 for "mens-clearance", 2,077 for the text search "jeans"). A **category** reads on:
-     * pass `coverage.nextCursor` back as `after` (same `category`) for the next products until
-     * `nextCursor` is null (`complete`); the walk skips cards the site repeats across pages. A
-     * **text search** is one page of at most 48 — the site serves no further pages — so it ends
-     * `source-cap` with `available` saying how many it holds; browse a `category` to read on. A
-     * `category` slug the site does not recognize THROWS the same way a bad product id does on
-     * `getProduct` — it is not a valid "zero results".
+     * `null` on most rows past the first screen of a page of the site**: it draws those pictures
+     * later. The later pages of a text search carry it on every row. `maxItems` (default 24,
+     * ceiling 90) caps the rows. The array carries `coverage`: `available` is the site's own count
+     * of the products the listing holds (1,605 for "mens-clearance", 2,077 for the text search
+     * "jeans"). Pass `coverage.nextCursor` back as `after` (same `query` or `category`) for the
+     * next products until `nextCursor` is null (`complete`); the walk skips cards the site repeats
+     * across pages. A `category` slug the site does not recognize THROWS the same way a bad
+     * product id does on `getProduct` — it is not a valid "zero results".
      */
     search(query: abercrombieSearchQuery): Promise<abercrombieSearchResult[]>;
   }
@@ -36235,7 +36230,7 @@ interface CanvaCreatorMedia {
 
 interface CanvaMyDesign {
   id: string;
-  title: string;
+  title: string | null; // null for a design never given a title.
   url: string;
 }
 
@@ -36259,7 +36254,6 @@ interface CanvaUpload {
 
 interface CanvaBrandKit {
   id: string;
-  name: string;
 }
 
 interface CanvaDesignContent {
@@ -36286,7 +36280,7 @@ interface CanvaDesignPageThumb {
 
 interface CanvaFolderItem {
   id: string;
-  name: string;
+  name: string | null; // null for a design never given a title.
   kind: "design" | "upload" | "folder"; // "design", "upload" or "folder".
   url: string | null; // null for an upload.
 }
@@ -36294,7 +36288,7 @@ interface CanvaFolderItem {
 interface CanvaMyProfile {
   id: string; // Canva's account id.
   name: string;
-  handle: string;
+  email: string | null;
 }
 
 interface CanvaCreator {
@@ -36580,7 +36574,7 @@ interface CanvaExport {
     listTemplateCategories(): Promise<{ categories: CanvaTemplateCategory[]; warnings: string[] }>;
 
     /**
-     * Reads the signed-in caller's Canva profile — account id, display name and handle. Needs the
+     * Reads the signed-in caller's Canva profile — account id, display name and email. Needs the
      * caller signed in to canva.com.
      */
     getMyProfile(opts?: ConnectionOption): Promise<{ profile: CanvaMyProfile; warnings: string[] }>;
@@ -36598,14 +36592,14 @@ interface CanvaExport {
     getDesign(idOrUrl: string, opts?: ConnectionOption): Promise<{ design: CanvaDesign; warnings: string[] }>;
 
     /**
-     * Lists the caller's folders, or one folder's subfolders (id, name, url). Needs the caller
-     * signed in to canva.com.
+     * Lists the caller's top-level folders, or one folder's subfolders (id, name, url). Needs the
+     * caller signed in to canva.com.
      */
     listFolders(folderId?: string, opts?: ConnectionOption): Promise<{ folders: CanvaFolder[]; warnings: string[] }>;
 
     /**
-     * Lists the caller's brand kits (id, name). Logos, colours and fonts are not read yet. Needs
-     * the caller signed in to canva.com.
+     * Lists the ids of the caller's brand kits. Names, logos, colours and fonts are not read.
+     * Needs the caller signed in to canva.com.
      */
     getBrandKit(opts?: ConnectionOption): Promise<{ brandKits: CanvaBrandKit[]; warnings: string[] }>;
 
@@ -36631,7 +36625,7 @@ interface CanvaExport {
      * Lists what is in one of the caller's folders — designs, uploads and subfolders (id, name,
      * kind, url), optionally one kind. Needs the caller signed in to canva.com.
      */
-    listFolderItems(folderId: string, kind?: "design" | "upload" | "folder", opts?: ConnectionOption): Promise<{ items: CanvaFolderItem[]; warnings: string[] }>;
+    listFolderItems(folderId: string, kind?: "design" | "upload" | "folder", after?: string, opts?: ConnectionOption): Promise<{ items: CanvaFolderItem[]; coverage: ListCoverage; warnings: string[] }>;
 
     /**
      * Reads the presenter notes on each page of one of the caller's designs. Needs the caller
@@ -150898,6 +150892,183 @@ interface platform_claude_comDocLink {
   }
 }
 
+declare namespace BowmarkProvider_podmatch {
+  // ── PodMatch — the unit's own declarations, verbatim ──
+interface PodmatchGuestRow {
+  slug: string;
+  name: string | null;
+  socialFollowers: number | null; // total across their social accounts
+  photoUrl: string | null;
+  url: string;
+}
+
+interface PodmatchPodcastRow {
+  slug: string;
+  title: string | null;
+  downloadsPerEpisode: number | null; // PodMatch's estimate
+  coverArtUrl: string | null;
+  url: string;
+}
+
+interface PodmatchGuestSearch {
+  topic: string;
+  results: PodmatchGuestRow[];
+  total: number; // every match on PodMatch; signed out it shows only 3
+  coverage: ListCoverage;
+  relatedTopics: string[]; // PodMatch topics close to this one; ask each for more matches
+}
+
+interface PodmatchPodcastSearch {
+  topic: string;
+  results: PodmatchPodcastRow[];
+  total: number; // every match on PodMatch; signed out it shows only 3
+  coverage: ListCoverage;
+  relatedTopics: string[]; // PodMatch topics close to this one; ask each for more matches
+}
+
+interface PodmatchTopicList {
+  results: string[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PodmatchGuest {
+  slug: string;
+  url: string;
+  name: string | null;
+  headline: string | null;
+  bio: string | null;
+  story: string | null;
+  callToAction: string | null;
+  callToActionUrl: string | null;
+  websiteUrl: string | null;
+  location: string | null;
+  interviewTopics: string[];
+  suggestedQuestions: string[];
+  tags: string[];
+  interviewPlace: string | null; // "in person or remote", "in person only", "remote only"
+  recordingFormat: string | null; // "audio only", "primarily video", "audio or video"
+  maxEpisodeMinutes: number | null; // null when the guest sets no limit
+  willingToFillForms: boolean | null;
+  willingToTalkBefore: boolean | null;
+  willingToShareInterview: boolean | null;
+  rating: number | null; // out of 5; null with no reviews
+  reviewCount: number;
+  badges: string[];
+  pastAppearanceUrls: string[];
+  socialLinks: { network: string; url: string }[];
+  photoUrl: string | null;
+  photoUrls: string[];
+  videoUrl: string | null;
+  ownPodcast: string | null; // the show they host, when they host one
+  agency: string | null;
+}
+
+interface PodmatchPodcast {
+  slug: string;
+  url: string;
+  title: string | null;
+  hostName: string | null;
+  description: string | null;
+  categories: string[];
+  idealGuest: string | null;
+  idealGuestNote: string | null;
+  audience: string | null;
+  interviewFlow: string | null; // what the host says a guest should know first
+  tags: string[];
+  websiteUrl: string | null;
+  listenUrl: string | null;
+  rating: number | null; // out of 5; null with no reviews
+  reviewCount: number;
+  badges: string[];
+  latestEpisodes: { title: string | null; publishedOn: string | null; durationSeconds: number | null; audioUrl: string | null }[];
+  socialLinks: { network: string; url: string }[];
+  coverArtUrl: string | null;
+  hostPhotoUrl: string | null;
+  agency: string | null;
+}
+
+interface PodmatchReviews {
+  slug: string;
+  side: "guest" | "podcast";
+  results: { text: string | null; bookedOn: string | null /* date of the interview, YYYY-MM-DD */; reviewer: string | null; reviewerSlug: string | null /* a podcast's slug on a guest, a guest's on a podcast */ }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface PodmatchFeatured {
+  results: { slug: string | null; title: string | null; category: string | null; coverArtUrl: string | null; url: string | null }[];
+  spotlightHosts: { slug: string | null; hostName: string | null; podcastTitle: string | null; achievement: string | null; photoUrl: string | null }[];
+  networkMembers: number | null;
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * PodMatch (podmatch.com), the service that matches podcast hosts with podcast guests: find
+   * guests or podcasts by topic, read a guest's or podcast's full profile and reviews, and list
+   * featured podcasts. No sign-in.
+   */
+  interface Unit {
+    /**
+     * Finds podcast guests on PodMatch who talk about one topic: the site's 3 best matches signed
+     * out, the full match `total`, and `relatedTopics` to ask next for more people.
+     */
+    searchGuests(args: {topic: string}): Promise<PodmatchGuestSearch>;
+
+    /**
+     * Finds podcasts on PodMatch looking for guests on one topic: the site's 3 best matches signed
+     * out, with downloads per episode, the full match `total`, and `relatedTopics` to ask next for
+     * more shows.
+     */
+    searchPodcasts(args: {topic: string}): Promise<PodmatchPodcastSearch>;
+
+    /**
+     * Lists the topics PodMatch members are filed under, 200 per `page`, optionally only those
+     * containing `query` or used by one `side`; pass one to searchGuests or searchPodcasts.
+     */
+    listTopics(args?: {query?: string, side?: "guest" | "podcast", page?: number}): Promise<PodmatchTopicList>;
+
+    /**
+     * Reads one PodMatch guest by slug or url: bio, interview topics, suggested questions, tags,
+     * recording preferences, rating, past appearances, links and photos.
+     */
+    getGuest(args: {slug?: string, url?: string}): Promise<PodmatchGuest>;
+
+    /**
+     * Reads one PodMatch podcast by slug or url: host, description, the ideal guest, audience, how
+     * interviews run, tags, rating, latest episodes and links.
+     */
+    getPodcast(args: {slug?: string, url?: string}): Promise<PodmatchPodcast>;
+
+    /**
+     * Lists the reviews one PodMatch guest or podcast received, newest first, 25 per `page`; the
+     * site serves only the latest 100 of a longer list.
+     */
+    listReviews(args: {slug?: string, url?: string, side?: "guest" | "podcast", page?: number}): Promise<PodmatchReviews>;
+
+    /**
+     * Lists the podcasts PodMatch features on its podcast network page, and the network hosts it
+     * spotlights there with their achievement.
+     */
+    listFeaturedPodcasts(): Promise<PodmatchFeatured>;
+  }
+}
+
 declare namespace BowmarkProvider_pointme {
   // ── point.me — the unit's own declarations, verbatim ──
 interface PointmeTransfer {
@@ -157864,8 +158035,8 @@ interface RedditSearchResult {
   subreddit: string | null; // null = the whole site
   sort: "relevance" | "hot" | "top" | "new" | "comments";
   time: "hour" | "day" | "week" | "month" | "year" | "all";
-  detail: "full" | "brief"; // "brief" when asked for, or when reddit refused every full post read (the first warning says so)
-  posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief"
+  detail: "full" | "brief"; // "brief" when asked for, or when not one full post read came (the first warning says so)
+  posts: RedditPost[] | RedditPostBrief[]; // RedditPostBrief[] under detail "brief". Under "full", a post whose own read did not come before the time ran out is the search page's row: its `unread` names selfText and every other field not read
   nextCursor: string | null; // pass back as "after"; null = no more
   coverage: ListCoverage; // how much of reddit's list this page is: "complete" = reddit has no more (nextCursor null), "limit" = your limit cut the page, "source-cap" = this call's page budget or its 100 ceiling did, "source-failed" = a post reddit refused (named in warnings), "unknown" = empty, and Bowmark could not check that the community exists, or it is a profile or a feed of reddit's own whose list reddit does not serve (warnings say which). Reddit states no total, so `available` is null
   warnings: string[]; // one line per result reddit refused; the posts are incomplete by these. Under sort "relevance" the first page also says that reddit leaves most posts marked adult out of it
@@ -158304,25 +158475,26 @@ interface RedditPlayback {
      * the last 24 hours, newest first, and the walk stops at older posts — a quiet query can
      * return fewer than `limit`, or none. `limit` is per page (max 100; asking for more gives 100
      * and reads `stopReason: "source-cap"`). COST: with `detail: "full"` (the default) each result
-     * costs reddit ONE extra request (50 results is about 50 requests, so several large searches
-     * in one script can exhaust reddit's per-address limit); when reddit refuses a post's record
-     * the post is read off its own thread page instead (a warning names the few fields that page
-     * lacks); a result reddit refuses both ways is left out and named in `warnings`; when reddit
-     * refuses EVERY one both ways, or those reads run past about 30 s, the call answers brief off
-     * the rows the search page already gave (`detail` says which you got, and the first warning
-     * says why), so a full search answers in well under a minute instead of running into the
-     * script limit. `detail: "brief"` costs one request per 7 results instead — it returns each
-     * post as the search page shows it (`RedditPostBrief`: id, title, author, subreddit,
-     * permalink, score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet; NO
-     * self-text, link, upvote ratio or flair) — so use brief to scan many results or run several
-     * searches, then `getPost` the few worth reading. Pass `nextCursor` back as `after`,
-     * unchanged, for the next page (it is opaque: reddit pages search 7 posts at a time and the
-     * cursor says where in one of its pages this call stopped). Every post's `id` is exactly what
-     * `getPost` takes. Under `sort: "new"` reddit matches the words anywhere in a post's body, so
-     * a site-wide search returns every recent post that mentions them, unrelated uses included;
-     * for "what does Reddit say about X", keep the default relevance. No match returns an empty
-     * `posts` array; a search page reddit rate limits on every address throws at once, saying so;
-     * a community that does not exist throws.
+     * costs reddit ONE extra request (50 results is about 50 requests, read about 5 to 9 a second
+     * for the whole run, so 16 searches of 25 started together take 45 to 85 s); when reddit
+     * refuses a post's record the post is read off its own thread page instead (a warning names
+     * the few fields that page lacks); a result reddit refuses both ways is left out and named in
+     * `warnings`; when reddit refuses EVERY one both ways the call answers brief off the rows the
+     * search page already gave (`detail` says which you got, and the first warning says why); when
+     * the time for those reads runs out (about 30 s for a search alone, up to three fifths of the
+     * run for several side by side) the results still come back, the ones not read with `selfText`
+     * named in their `unread`: pass those ids to `getPost`. `detail: "brief"` costs one request
+     * per 7 results instead — it returns each post as the search page shows it (`RedditPostBrief`:
+     * id, title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler, thumbnail
+     * and the matched snippet; NO self-text, link, upvote ratio or flair) — so use brief to scan
+     * many results or run several searches, then `getPost` the few worth reading. Pass
+     * `nextCursor` back as `after`, unchanged, for the next page (it is opaque: reddit pages
+     * search 7 posts at a time and the cursor says where in one of its pages this call stopped).
+     * Every post's `id` is exactly what `getPost` takes. Under `sort: "new"` reddit matches the
+     * words anywhere in a post's body, so a site-wide search returns every recent post that
+     * mentions them, unrelated uses included; for "what does Reddit say about X", keep the default
+     * relevance. No match returns an empty `posts` array; a search page reddit rate limits on
+     * every address throws at once, saying so; a community that does not exist throws.
      */
     search(query: string | {query: string, subreddit?: string, sort?: "relevance" | "hot" | "top" | "new" | "comments", time?: "hour" | "day" | "week" | "month" | "year" | "all", limit?: number, after?: string, detail?: "full" | "brief"}): Promise<RedditSearchResult>;
 
@@ -168213,6 +168385,27 @@ interface SevenroomsAvailabilityDay {
   shifts: SevenroomsShift[];
 }
 
+interface FindVenueArgs {
+  name: string; // The restaurant's name, e.g. "Pepe Cucina", or a link to its SevenRooms page.
+  city?: string; // The city it is in, e.g. "Dubai" or "London, UK": only venues within 50 km of it come back. Without it, the branches Google lists first do, not all of a chain's.
+}
+
+interface SevenroomsVenueMatch {
+  venue: string; // The slug every other function takes as `venue`.
+  name: string;
+  sameName: boolean; // Whether it is named as asked, its city aside. False: the name goes on ("Mazi Notting Hill" for "Mazi", but "The Ivy Tree" for "Ivy" too), so check it is the one you mean.
+  address: string | null;
+  city: string | null; // As the venue wrote it: at times a district ("City Walk") or in another alphabet.
+  country: string | null;
+  website: string | null;
+  bookingUrl: string;
+}
+
+interface SevenroomsVenueSearch {
+  venues: SevenroomsVenueMatch[]; // The name as asked first. Empty when no SevenRooms page carries it.
+  warnings: string[];
+}
+
 interface GetVenueArgs {
   venue: string; // A sevenrooms.com venue slug (e.g. "catchla") or any sevenrooms.com venue url.
 }
@@ -168299,6 +168492,16 @@ type SevenroomsPromoValidation = { status: "VALID"; promoCode: SevenroomsPromoCo
    * signed-in guest's own reservations and profile.
    */
   interface Unit {
+    /**
+     * Finds a restaurant's SevenRooms venue by its name and city and returns each match's slug
+     * (`venue`), name, address and booking URL. Every other function here takes that `venue`. A
+     * slug is rarely the plain name (Din Tai Fung in Dubai is "dintaifungbluewaters"), so ask this
+     * instead of guessing one. SevenRooms has no search: its pages are looked up through Google's
+     * index and each match is confirmed on SevenRooms. An empty `venues` means no page with that
+     * name was found there.
+     */
+    findVenue(args: FindVenueArgs): Promise<SevenroomsVenueSearch>;
+
     /**
      * Reads one SevenRooms venue from its slug or url: name, address, phone, website, timezone,
      * currency, house policy, and whether it requires a signed-in SevenRooms account to book
@@ -1260140,6 +1260343,7 @@ interface BowmarkProviders {
   pizzahut: BowmarkProvider_pizzahut.Unit;
   planning_inspectorate_ni: BowmarkProvider_planning_inspectorate_ni.Unit;
   platform_claude_com: BowmarkProvider_platform_claude_com.Unit;
+  podmatch: BowmarkProvider_podmatch.Unit;
   pointme: BowmarkProvider_pointme.Unit;
   pointsyeah: BowmarkProvider_pointsyeah.Unit;
   politico: BowmarkProvider_politico.Unit;

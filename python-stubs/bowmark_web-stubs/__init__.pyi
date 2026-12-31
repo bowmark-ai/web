@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ed6583b073dc0af6a1e8a43929e01b124b54f3a802ae2423d76fe48c82a135f3
-# 103 capabilities, 1387 providers, 8856 typed functions, 20 refused.
+# Manifest version: 3ad7f17f9b6ec89b2ea7fd99b195712250e5ed85250113ff458dc387733d2700
+# 103 capabilities, 1388 providers, 8864 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -24298,7 +24298,7 @@ class Prv_canva_getMyProfile_return_Out(TypedDict):
 class Prv_canva_CanvaMyProfile_Out(TypedDict):
     id: str
     name: str
-    handle: str
+    email: str | None
 
 class Prv_canva_searchMyDesigns_return_Out(TypedDict):
     designs: list[Prv_canva_CanvaMyDesign_Out]
@@ -24306,7 +24306,7 @@ class Prv_canva_searchMyDesigns_return_Out(TypedDict):
 
 class Prv_canva_CanvaMyDesign_Out(TypedDict):
     id: str
-    title: str
+    title: str | None
     url: str
 
 class Prv_canva_getDesign_return_Out(TypedDict):
@@ -24334,7 +24334,6 @@ class Prv_canva_getBrandKit_return_Out(TypedDict):
 
 class Prv_canva_CanvaBrandKit_Out(TypedDict):
     id: str
-    name: str
 
 class Prv_canva_listUploads_return_Out(TypedDict):
     uploads: list[Prv_canva_CanvaUpload_Out]
@@ -24375,11 +24374,12 @@ class Prv_canva_CanvaDesignPageThumb_Out(TypedDict):
 
 class Prv_canva_listFolderItems_return_Out(TypedDict):
     items: list[Prv_canva_CanvaFolderItem_Out]
+    coverage: Prv_canva_ListCoverage_Out
     warnings: list[str]
 
 class Prv_canva_CanvaFolderItem_Out(TypedDict):
     id: str
-    name: str
+    name: str | None
     kind: Literal["design"] | Literal["upload"] | Literal["folder"]
     url: str | None
 
@@ -104918,6 +104918,179 @@ class Prv_platform_claude_com_platform_claude_comDocLink_Out(TypedDict):
     url: str
     description: str | None
 
+class Prv_podmatch_searchGuests_args_In(TypedDict):
+    topic: str
+
+class Prv_podmatch_PodmatchGuestSearch_Out(TypedDict):
+    topic: str
+    results: list[Prv_podmatch_PodmatchGuestRow_Out]
+    total: float
+    coverage: Prv_podmatch_ListCoverage_Out
+    relatedTopics: list[str]
+
+class Prv_podmatch_PodmatchGuestRow_Out(TypedDict):
+    slug: str
+    name: str | None
+    socialFollowers: float | None
+    photoUrl: str | None
+    url: str
+
+class Prv_podmatch_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_podmatch_searchPodcasts_args_In(TypedDict):
+    topic: str
+
+class Prv_podmatch_PodmatchPodcastSearch_Out(TypedDict):
+    topic: str
+    results: list[Prv_podmatch_PodmatchPodcastRow_Out]
+    total: float
+    coverage: Prv_podmatch_ListCoverage_Out
+    relatedTopics: list[str]
+
+class Prv_podmatch_PodmatchPodcastRow_Out(TypedDict):
+    slug: str
+    title: str | None
+    downloadsPerEpisode: float | None
+    coverArtUrl: str | None
+    url: str
+
+class Prv_podmatch_listTopics_args_In(TypedDict):
+    query: NotRequired[str]
+    side: NotRequired[Literal["guest"] | Literal["podcast"]]
+    page: NotRequired[float]
+
+class Prv_podmatch_PodmatchTopicList_Out(TypedDict):
+    results: list[str]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_podmatch_getGuest_args_In(TypedDict):
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_podmatch_PodmatchGuest_Out(TypedDict):
+    slug: str
+    url: str
+    name: str | None
+    headline: str | None
+    bio: str | None
+    story: str | None
+    callToAction: str | None
+    callToActionUrl: str | None
+    websiteUrl: str | None
+    location: str | None
+    interviewTopics: list[str]
+    suggestedQuestions: list[str]
+    tags: list[str]
+    interviewPlace: str | None
+    recordingFormat: str | None
+    maxEpisodeMinutes: float | None
+    willingToFillForms: bool | None
+    willingToTalkBefore: bool | None
+    willingToShareInterview: bool | None
+    rating: float | None
+    reviewCount: float
+    badges: list[str]
+    pastAppearanceUrls: list[str]
+    socialLinks: list[Prv_podmatch_PodmatchGuest_Out_socialLinks_item_Out]
+    photoUrl: str | None
+    photoUrls: list[str]
+    videoUrl: str | None
+    ownPodcast: str | None
+    agency: str | None
+
+class Prv_podmatch_PodmatchGuest_Out_socialLinks_item_Out(TypedDict):
+    network: str
+    url: str
+
+class Prv_podmatch_getPodcast_args_In(TypedDict):
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_podmatch_PodmatchPodcast_Out(TypedDict):
+    slug: str
+    url: str
+    title: str | None
+    hostName: str | None
+    description: str | None
+    categories: list[str]
+    idealGuest: str | None
+    idealGuestNote: str | None
+    audience: str | None
+    interviewFlow: str | None
+    tags: list[str]
+    websiteUrl: str | None
+    listenUrl: str | None
+    rating: float | None
+    reviewCount: float
+    badges: list[str]
+    latestEpisodes: list[Prv_podmatch_PodmatchPodcast_Out_latestEpisodes_item_Out]
+    socialLinks: list[Prv_podmatch_PodmatchPodcast_Out_socialLinks_item_Out]
+    coverArtUrl: str | None
+    hostPhotoUrl: str | None
+    agency: str | None
+
+class Prv_podmatch_PodmatchPodcast_Out_latestEpisodes_item_Out(TypedDict):
+    title: str | None
+    publishedOn: str | None
+    durationSeconds: float | None
+    audioUrl: str | None
+
+class Prv_podmatch_PodmatchPodcast_Out_socialLinks_item_Out(TypedDict):
+    network: str
+    url: str
+
+class Prv_podmatch_listReviews_args_In(TypedDict):
+    slug: NotRequired[str]
+    url: NotRequired[str]
+    side: NotRequired[Literal["guest"] | Literal["podcast"]]
+    page: NotRequired[float]
+
+class Prv_podmatch_PodmatchReviews_Out(TypedDict):
+    slug: str
+    side: Literal["guest"] | Literal["podcast"]
+    results: list[Prv_podmatch_PodmatchReviews_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_podmatch_PodmatchReviews_Out_results_item_Out(TypedDict):
+    text: str | None
+    bookedOn: str | None
+    reviewer: str | None
+    reviewerSlug: str | None
+
+class Prv_podmatch_PodmatchFeatured_Out(TypedDict):
+    results: list[Prv_podmatch_PodmatchFeatured_Out_results_item_Out]
+    spotlightHosts: list[Prv_podmatch_PodmatchFeatured_Out_spotlightHosts_item_Out]
+    networkMembers: float | None
+    coverage: Prv_podmatch_ListCoverage_Out
+
+class Prv_podmatch_PodmatchFeatured_Out_results_item_Out(TypedDict):
+    slug: str | None
+    title: str | None
+    category: str | None
+    coverArtUrl: str | None
+    url: str | None
+
+class Prv_podmatch_PodmatchFeatured_Out_spotlightHosts_item_Out(TypedDict):
+    slug: str | None
+    hostName: str | None
+    podcastTitle: str | None
+    achievement: str | None
+    photoUrl: str | None
+
 class Prv_pointme_PointmeSearchAwardsArgs_In(TypedDict):
     origin: str
     destination: str
@@ -116553,6 +116726,24 @@ class Prv_setmore_SetmorePromoCode_Out(TypedDict):
     calculatedDiscount: float | None
     errorCode: str | None
     message: str | None
+
+class Prv_sevenrooms_FindVenueArgs_In(TypedDict):
+    name: str
+    city: NotRequired[str]
+
+class Prv_sevenrooms_SevenroomsVenueSearch_Out(TypedDict):
+    venues: list[Prv_sevenrooms_SevenroomsVenueMatch_Out]
+    warnings: list[str]
+
+class Prv_sevenrooms_SevenroomsVenueMatch_Out(TypedDict):
+    venue: str
+    name: str
+    sameName: bool
+    address: str | None
+    city: str | None
+    country: str | None
+    website: str | None
+    bookingUrl: str
 
 class Prv_sevenrooms_GetVenueArgs_In(TypedDict):
     venue: str
@@ -153844,17 +154035,14 @@ class Prv_abercrombie(Protocol):
         result's name, url and current `price`, plus `listPrice`/`onSale` when the card itself
         shows a markdown, in the site's own default order (best-match for a text search, curated
         for a category) — never re-sorted. **`thumbnail` is `null` on most rows past the first
-        screen**: the grid lazy-loads images client-side and the server-rendered page carries
-        only a placeholder there, which this function reports honestly rather than guessing a
-        URL. `maxItems` (default 24, ceiling 90) caps the rows. The array carries `coverage`:
-        `available` is the site's own count of the products the listing holds (1,605 for
-        "mens-clearance", 2,077 for the text search "jeans"). A **category** reads on: pass
-        `coverage.nextCursor` back as `after` (same `category`) for the next products until
-        `nextCursor` is null (`complete`); the walk skips cards the site repeats across pages. A
-        **text search** is one page of at most 48 — the site serves no further pages — so it
-        ends `source-cap` with `available` saying how many it holds; browse a `category` to read
-        on. A `category` slug the site does not recognize THROWS the same way a bad product id
-        does on `getProduct` — it is not a valid "zero results".
+        screen of a page of the site**: it draws those pictures later. The later pages of a text
+        search carry it on every row. `maxItems` (default 24, ceiling 90) caps the rows. The
+        array carries `coverage`: `available` is the site's own count of the products the
+        listing holds (1,605 for "mens-clearance", 2,077 for the text search "jeans"). Pass
+        `coverage.nextCursor` back as `after` (same `query` or `category`) for the next products
+        until `nextCursor` is null (`complete`); the walk skips cards the site repeats across
+        pages. A `category` slug the site does not recognize THROWS the same way a bad product
+        id does on `getProduct` — it is not a valid "zero results".
         """
 
 class Prv_abqplumb(Protocol):
@@ -162251,7 +162439,7 @@ class Prv_canva(Protocol):
         """
 
     async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_canva_getMyProfile_return_Out:
-        """Reads the signed-in caller's Canva profile — account id, display name and handle. Needs
+        """Reads the signed-in caller's Canva profile — account id, display name and email. Needs
         the caller signed in to canva.com.
         """
 
@@ -162266,12 +162454,12 @@ class Prv_canva(Protocol):
         """
 
     async def listFolders(self, folderId: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_listFolders_return_Out:
-        """Lists the caller's folders, or one folder's subfolders (id, name, url). Needs the caller
-        signed in to canva.com.
+        """Lists the caller's top-level folders, or one folder's subfolders (id, name, url). Needs
+        the caller signed in to canva.com.
         """
 
     async def getBrandKit(self, opts: ConnectionOption | None = None, /) -> Prv_canva_getBrandKit_return_Out:
-        """Lists the caller's brand kits (id, name). Logos, colours and fonts are not read yet.
+        """Lists the ids of the caller's brand kits. Names, logos, colours and fonts are not read.
         Needs the caller signed in to canva.com.
         """
 
@@ -162290,7 +162478,7 @@ class Prv_canva(Protocol):
         Needs the caller signed in to canva.com.
         """
 
-    async def listFolderItems(self, folderId: str, kind: Literal["design"] | Literal["upload"] | Literal["folder"] | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_listFolderItems_return_Out:
+    async def listFolderItems(self, folderId: str, kind: Literal["design"] | Literal["upload"] | Literal["folder"] | None = None, after: str | None = None, opts: ConnectionOption | None = None, /) -> Prv_canva_listFolderItems_return_Out:
         """Lists what is in one of the caller's folders — designs, uploads and subfolders (id,
         name, kind, url), optionally one kind. Needs the caller signed in to canva.com.
         """
@@ -197605,6 +197793,48 @@ class Prv_platform_claude_com(Protocol):
         /llms.txt index.
         """
 
+class Prv_podmatch(Protocol):
+    """PodMatch (podmatch.com), the service that matches podcast hosts with podcast guests:
+    find guests or podcasts by topic, read a guest's or podcast's full profile and reviews,
+    and list featured podcasts. No sign-in.
+    """
+
+    async def searchGuests(self, args: Prv_podmatch_searchGuests_args_In, /) -> Prv_podmatch_PodmatchGuestSearch_Out:
+        """Finds podcast guests on PodMatch who talk about one topic: the site's 3 best matches
+        signed out, the full match `total`, and `relatedTopics` to ask next for more people.
+        """
+
+    async def searchPodcasts(self, args: Prv_podmatch_searchPodcasts_args_In, /) -> Prv_podmatch_PodmatchPodcastSearch_Out:
+        """Finds podcasts on PodMatch looking for guests on one topic: the site's 3 best matches
+        signed out, with downloads per episode, the full match `total`, and `relatedTopics` to
+        ask next for more shows.
+        """
+
+    async def listTopics(self, args: Prv_podmatch_listTopics_args_In | None = None, /) -> Prv_podmatch_PodmatchTopicList_Out:
+        """Lists the topics PodMatch members are filed under, 200 per `page`, optionally only those
+        containing `query` or used by one `side`; pass one to searchGuests or searchPodcasts.
+        """
+
+    async def getGuest(self, args: Prv_podmatch_getGuest_args_In, /) -> Prv_podmatch_PodmatchGuest_Out:
+        """Reads one PodMatch guest by slug or url: bio, interview topics, suggested questions,
+        tags, recording preferences, rating, past appearances, links and photos.
+        """
+
+    async def getPodcast(self, args: Prv_podmatch_getPodcast_args_In, /) -> Prv_podmatch_PodmatchPodcast_Out:
+        """Reads one PodMatch podcast by slug or url: host, description, the ideal guest, audience,
+        how interviews run, tags, rating, latest episodes and links.
+        """
+
+    async def listReviews(self, args: Prv_podmatch_listReviews_args_In, /) -> Prv_podmatch_PodmatchReviews_Out:
+        """Lists the reviews one PodMatch guest or podcast received, newest first, 25 per `page`;
+        the site serves only the latest 100 of a longer list.
+        """
+
+    async def listFeaturedPodcasts(self, /) -> Prv_podmatch_PodmatchFeatured_Out:
+        """Lists the podcasts PodMatch features on its podcast network page, and the network hosts
+        it spotlights there with their achievement.
+        """
+
 class Prv_pointme(Protocol):
     """Award flights on point.me: miles and taxes per mileage program, which bank points
     transfer in, cash fare and segments, from its latest search of a route. Read-only, no
@@ -199772,25 +200002,27 @@ class Prv_reddit(Protocol):
         posts — a quiet query can return fewer than `limit`, or none. `limit` is per page (max
         100; asking for more gives 100 and reads `stopReason: "source-cap"`). COST: with
         `detail: "full"` (the default) each result costs reddit ONE extra request (50 results is
-        about 50 requests, so several large searches in one script can exhaust reddit's
-        per-address limit); when reddit refuses a post's record the post is read off its own
-        thread page instead (a warning names the few fields that page lacks); a result reddit
-        refuses both ways is left out and named in `warnings`; when reddit refuses EVERY one
-        both ways, or those reads run past about 30 s, the call answers brief off the rows the
-        search page already gave (`detail` says which you got, and the first warning says why),
-        so a full search answers in well under a minute instead of running into the script
-        limit. `detail: "brief"` costs one request per 7 results instead — it returns each post
-        as the search page shows it (`RedditPostBrief`: id, title, author, subreddit, permalink,
-        score, comment count, age, nsfw, spoiler, thumbnail and the matched snippet; NO
-        self-text, link, upvote ratio or flair) — so use brief to scan many results or run
-        several searches, then `getPost` the few worth reading. Pass `nextCursor` back as
-        `after`, unchanged, for the next page (it is opaque: reddit pages search 7 posts at a
-        time and the cursor says where in one of its pages this call stopped). Every post's `id`
-        is exactly what `getPost` takes. Under `sort: "new"` reddit matches the words anywhere
-        in a post's body, so a site-wide search returns every recent post that mentions them,
-        unrelated uses included; for "what does Reddit say about X", keep the default relevance.
-        No match returns an empty `posts` array; a search page reddit rate limits on every
-        address throws at once, saying so; a community that does not exist throws.
+        about 50 requests, read about 5 to 9 a second for the whole run, so 16 searches of 25
+        started together take 45 to 85 s); when reddit refuses a post's record the post is read
+        off its own thread page instead (a warning names the few fields that page lacks); a
+        result reddit refuses both ways is left out and named in `warnings`; when reddit refuses
+        EVERY one both ways the call answers brief off the rows the search page already gave
+        (`detail` says which you got, and the first warning says why); when the time for those
+        reads runs out (about 30 s for a search alone, up to three fifths of the run for several
+        side by side) the results still come back, the ones not read with `selfText` named in
+        their `unread`: pass those ids to `getPost`. `detail: "brief"` costs one request per 7
+        results instead — it returns each post as the search page shows it (`RedditPostBrief`:
+        id, title, author, subreddit, permalink, score, comment count, age, nsfw, spoiler,
+        thumbnail and the matched snippet; NO self-text, link, upvote ratio or flair) — so use
+        brief to scan many results or run several searches, then `getPost` the few worth
+        reading. Pass `nextCursor` back as `after`, unchanged, for the next page (it is opaque:
+        reddit pages search 7 posts at a time and the cursor says where in one of its pages this
+        call stopped). Every post's `id` is exactly what `getPost` takes. Under `sort: "new"`
+        reddit matches the words anywhere in a post's body, so a site-wide search returns every
+        recent post that mentions them, unrelated uses included; for "what does Reddit say about
+        X", keep the default relevance. No match returns an empty `posts` array; a search page
+        reddit rate limits on every address throws at once, saying so; a community that does not
+        exist throws.
         """
 
     async def getPost(self, post: str | Prv_reddit_getPost_post_u1_In, /) -> Prv_reddit_RedditThread_Out:
@@ -203028,6 +203260,15 @@ class Prv_sevenrooms(Protocol):
     and add-ons, book, modify or cancel as a guest, submit a request or priority alert, and
     the signed-in guest's own reservations and profile.
     """
+
+    async def findVenue(self, args: Prv_sevenrooms_FindVenueArgs_In, /) -> Prv_sevenrooms_SevenroomsVenueSearch_Out:
+        """Finds a restaurant's SevenRooms venue by its name and city and returns each match's slug
+        (`venue`), name, address and booking URL. Every other function here takes that `venue`.
+        A slug is rarely the plain name (Din Tai Fung in Dubai is "dintaifungbluewaters"), so
+        ask this instead of guessing one. SevenRooms has no search: its pages are looked up
+        through Google's index and each match is confirmed on SevenRooms. An empty `venues`
+        means no page with that name was found there.
+        """
 
     async def getVenue(self, args: Prv_sevenrooms_GetVenueArgs_In, /) -> Prv_sevenrooms_SevenroomsVenue_Out:
         """Reads one SevenRooms venue from its slug or url: name, address, phone, website,
@@ -219239,6 +219480,7 @@ class BowmarkProviders(Protocol):
     pizzahut: Prv_pizzahut
     planning_inspectorate_ni: Prv_planning_inspectorate_ni
     platform_claude_com: Prv_platform_claude_com
+    podmatch: Prv_podmatch
     pointme: Prv_pointme
     pointsyeah: Prv_pointsyeah
     politico: Prv_politico
