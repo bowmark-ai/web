@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,636 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,634 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2794,7 +2794,6 @@
 = 70790f4f browse-site#daea6ffc get-llms-txt#daea6ffc website-grader#daea6ffc
 = 708cbf39 fetch#7b22891c list_filters#daea6ffc notify_when_available#bf1c6358 search#92ace7bf subscribe_newsletter#f6d032c5
 = 70a4ebb9 getItem get_item_price_and_info#598e3698 get_map_spawns#ab52a99b get_mob_drops#11648a1b get_quest_info#bcfbd4b2 search search_maplestory_classic#6c4bc8fd
-= 70a5ee9e getCollection#eebb93b9 getContent#eebb93b9 getGiveaway#c73287ab getKit#eebb93b9 getListing#eebb93b9 getMenu#5966bae8 getOffer#c73287ab getOfferConfirmation#c73287ab getSellerCredits#5966bae8 listActiveListings#b1f3353c listBuyerOffers#b403455f listCollections#5aeaff11 listContents#f354a31e listGiveaways#9f629153 listKits#4580510b listKitsWithFilters#5af24f65 listLikedContents#b403455f listLikedKits#b403455f listNewsletterFeed#36bfe66c listPlayers#2c6139f7 listSellerListings#b403455f listShopFeed#5966bae8 listTeams#b403455f listTop5s#b403455f read#1e5d6c4f
 = 70a67595 poa_answer#3cc1244a poa_assignments#f7eadf3b poa_challenge#f7eadf3b poa_dismiss_notice#4846fd25 poa_grade#a462cbf7 poa_join_pow#a6449078 poa_mine#f7eadf3b poa_network#a6449078 poa_register#3e97cc3b poa_send#9f1ab6aa poa_status#f7eadf3b poa_swap_fill#8c9b7398 poa_swap_offer#f345203f poa_swap_take#67ef6344 poa_swaps#a6449078 poa_vote#e391ac74
 = 70a9c2ea get_booking_link#2b67f856 get_event#2b67f856 get_package_options#2b67f856 search_events#e6f1e2c8
 = 70aa7b9a get_price_drops#343b3dd5 get_product_prices#2c2823ba search_products#c6488dc4
@@ -3324,7 +3323,6 @@
 = 87780a37 find_commission_listings#80c61142 get_artist#04b5138f search_artists#71621603 search_artwork#2db64a63 search_characters#8516ade4 search_locations#de57bb45 search_species#9e3af502 search_tags#ee88b38c similar_artwork#d97f0087 site_stats#d9873742
 = 87791d60 clickphone_cauta#df24e2f3 clickphone_cere_oferta#00c4ff9f clickphone_contact#d9873742 clickphone_ghid#3d2e535e clickphone_pachete#d9873742 clickphone_pagina#b2ec8fb4 clickphone_recomanda#9f23aec0 clickphone_tarife#8b38075d
 = 87872e64 createCart#50771620 getAmReviewSetting#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAdvreview#1b569bf8 listAmReviewWidget#78ae0844 listCategories#36bfe66c listCategoryProducts#f692c99c listFaqGroups#f80872ca listFaqs#dd2c6180 read#18227ee0 resolveUrl#2ae161e6 searchProducts#5ac04471
-= 878ebb5d createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#00b2b516
 = 8794cdd1 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getPersonalizedRitual getRitualQuizOptions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 8797a461 geocodeAddress getDirections getPlace getPlaceReviews reverseGeocode searchPlaces suggestPlaces
 = 879f1fa5 get_hypermatic_product#338522f7 list_hypermatic_products#8b6cfc39
@@ -4172,7 +4170,6 @@
 = a8518d73 get_company#b4ee4d7b get_history#ee30f39b get_number#9bd0b456 get_value_on#cd663bb7 search_numbers#c2ee6250 what_moved_this_week#a6449078
 = a8616d82 compare_places#96c664ca fetch#e8d033af get_place#fd701082 get_ranking#5f47edb6 lookup_postcode#8e1e8c01 search#5b5f4dd2 search_places#3023a2ca
 = a883e499 Assistants_ListAssistants#a80ea612 CRMAssociationService_CreateAssociation#2363f97c CRMAssociationService_ListAssociation#0c3625d9 CRMCompanyService_CreateCompany#7d2a7f60 CRMCompanyService_GetMultiCompany#ac58d55b CRMCompanyService_ListCompanies#b86dd038 CRMCompanyService_UpdateCompany#0f4151a2 CRMContext_FindCRMEntity#e45754f0 CRMContext_GetCRMContext#8c4f388e CRMFieldSchemaService_ListFieldSchema#f0b1d45b CRMOpportunityService_CreateOpportunity#7d2a7f60 CRMOpportunityService_GetMultiOpportunity#ac58d55b CRMOpportunityService_ListOpportunities#b86dd038 CRMOpportunityService_UpdateOpportunity#0f4151a2 CRMService_CreateContact#7d2a7f60 CRMService_GetMultiContact#ac58d55b CRMService_ListContacts#b86dd038 CRMService_UpdateContact#0f4151a2 Citations_GetCitationData#375642a5 ConversationService_GetMultiConversationDetailsV2#f35c83a3 ConversationService_ListConversations#9a1a05c7 ConversationService_ListMessages#2ac505cc ConversationService_SearchConversations#0b7f2d0f Knowledge_GetKnowledgeStatus#a07d74dd Knowledge_UpsertKnowledge#0a462b6f ListingProductsService_GetSyncData#37caf700 ListingService_GetListings#4ef894ac MeetingAnalysis_GetConversation#546a6331 MeetingAnalysis_ListConversations#b2404a3d Pipelines_CreatePipeline#bca54b50 Pipelines_ListPipelines#da6fef1d SnapshotService_GetLatestSnapshotID#7da7456d SnapshotService_GetSummary#18928bca SnapshotService_Provision#42ba33b7 SocialContent_Create#0e599420 SocialContent_ListPosts#e8fd3bec SocialContent_Update#069f0b32 SocialPostsV2_ListPostableSocialServices#ff2e7c12 get_doc#be558613 search_docs#04d73279
-= a88649de searchAwardFlights searchAwardHotels searchInsiderGuides search_award_flights#0f767786 search_award_hotels#0149520a search_insider_guides#e525b399
 = a89768a8 subscribe_newsletter#bc994c24
 = a89913c6 genshin_bulk_builds_export#03690cf0 genshin_character_build#465a1c97 genshin_character_tierlist#99a82ecf genshin_team_builder#465a1c97 hsr_character_build#0bc7e7e8 priority_data_snapshot#99a82ecf search_site#fcc4f666 tof_character_info#637454e3 wuthering_waves_character_build#42777fdf zenless_character_build#adaa6829
 = a89d59a3 getRentalDetail getRentalQuote searchRentals
@@ -4230,6 +4227,7 @@
 = ab08ced1 about_onefirewall#a44f271b edit_ip_event_note#96d3d9f7 get_consensus_feed#b6de3f45 get_defense_summary#472aba50 get_indicator_blocklist#bb4bd2d8 get_indicator_record#8339c112 get_ip_history#fc6fcd53 get_ip_info#c53d47b9 get_ip_rule#d5979d07 get_ipv4_blocklist#6220dc88 get_malicious_traffic#179ca19e get_recent_traffic_events#3a72c594 get_server_version#88edd6da get_stix2#1234b4bb get_threat_overview#e4321b7f get_threat_updates#1cea7f6b get_traffic_ingest_summary#158c0280 get_traffic_timeseries#4b8e4b3c get_traffic_top_values#daa49517 ingest_traffic_events#30749343 ingest_traffic_logs#803ec960 list_connectors#ddef2c3d list_indicator_submissions#4c7dfb33 list_latest_indicators#1ee0e85e lookup_indicator#3e6e60c1 report_indicator#78ac611d report_ips#4bd3ef0e resolve_domain#1e409b9e search_ip_rules#a87a8ca8 set_connector_running#58a680b3 set_indicator_decision#6cb50741 set_ip_decision#ff0e1fff
 = ab0f298e getMpBlogPostLikes#8e894db1 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listMpBlogCategories#720373fa listMpBlogComments#d3c6efeb listMpBlogMonthlyArchive#5a457bd2 listMpBlogPosts#36bf9d13 listMpBlogProducts#606f7608 listMpBlogTags#d3c6efeb listMpBlogTopics#d3c6efeb listPickupLocations#aec09cb4 read#3c9a0333 resolveUrl#2ae161e6 searchProducts#6a4e1a9e
 = ab1c63c8 convert_3d_model#346578d3 create_upload#3f50d7fe get_conversion_status#b7044c0e inspect_3d_model#ecc41002 list_3d_formats#1ddbe433 send_feedback#3990ffd2
+= ab2accc5 searchAwardFlights searchAwardHotels searchInsiderGuides
 = ab41a7db decode_cartridge_code#98ab5377 get_cartridge#bbaf9ccf get_printer_cartridges#0bb21587 search#8ef40c22
 = ab425b05 confirm_account_change#03a3c415 delete_account#4b93fae1 get_account#a6449078 get_my_profile#a6449078 get_skill#5dbfc16f sign_out#a6449078 update_account#4dd5c5d1
 = ab4f6b5f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#a268ba0b resolveUrl#2ae161e6 searchProducts#898366f9
@@ -55362,6 +55360,7 @@ and-then-there-were-none.myshopify.com	a9af6443
 and.co	a9af6443
 and1.com	bbc58b40
 andaazfabrics.co.uk	bb34c1bd
+andaazfashion.com	da39a3ee
 andadura-bag.myshopify.com	a9af6443
 andagain.co.nz	bbc58b40
 andalosmusic.com	05a9bb9e
@@ -57460,7 +57459,6 @@ armonicocentrocultural.myshopify.com	a9af6443
 armonika.myshopify.com	a9af6443
 armonnainteriors.com	bb34c1bd
 armor-x.com	bbc58b40
-armoranimalhealth.com	878ebb5d
 armorathletics.com	3312e9e4
 armored-mma-merch.myshopify.com	a9af6443
 armored-outdoor-gear-updated.myshopify.com	a9af6443
@@ -70335,7 +70333,6 @@ calzado-ela.myshopify.com	a9af6443
 calzadoandymexmayoreo.com	bbc58b40
 calzadoaudor.com	bbc58b40
 calzadobarefoot.com	05a9bb9e
-calzadokondor.com.co	97e5c747
 calzadosborsalino.com	06f08d57
 calzadospiccadilly.cl	bbc58b40
 calzadospitillos.com	bbc58b40
@@ -121464,7 +121461,6 @@ levinsonleathergoods.com	bbc58b40
 levis.co.nz	fc552df4
 levis.com.au	97e5c747
 levisdiscountfurniture.com	97e5c747
-levisons.co.za	97e5c747
 levitara.lt	bbc58b40
 levitara.lv	97e5c747
 levitate-brand.myshopify.com	61e64875
@@ -128211,7 +128207,7 @@ mayert-douglas4935.myshopify.com	a9af6443
 mayethelabel.com	bbc58b40
 mayeur-cycling-apparel.myshopify.com	a9af6443
 mayfair-aesthetics.myshopify.com	a9af6443
-mayfairandfinch.co.uk	bbc58b40
+mayfairandfinch.co.uk	61e64875
 mayfairstockings.com	bbc58b40
 mayfairworktops.co.uk	bb34c1bd
 mayfeyr.com	bbc58b40
@@ -131732,7 +131728,7 @@ modcrate.myshopify.com	a9af6443
 moddedzone.com	2e2c1a57
 moddinggame.ir	05a9bb9e
 mode-bern.com	bbc58b40
-mode-falkenberg.de	bbc58b40
+mode-falkenberg.de	61e64875
 mode-klein.com	97e5c747
 mode-shop-2.myshopify.com	a9af6443
 modeautoconcepts.com	a8234137
@@ -141123,6 +141119,7 @@ onoffwallart.myshopify.com	a9af6443
 onokoon.shop	bbc58b40
 onomao.com	bbc58b40
 onomeus.ro	357f4ac8
+onomondo.com	da39a3ee
 ononhashgear.com	bb34c1bd
 onoto.com	bb34c1bd
 onpattison.myshopify.com	a9af6443
@@ -147456,7 +147453,7 @@ pointiraq.com	bbc58b40
 pointofgracestore.myshopify.com	a9af6443
 pointofscent.com	bb34c1bd
 pointon-picture-library.myshopify.com	a9af6443
-pointsyeah.com	a88649de
+pointsyeah.com	ab2accc5
 pointwestpv.com	bbc58b40
 pointzero.ca	bbc58b40
 poipusurf.myshopify.com	a9af6443
@@ -175632,7 +175629,6 @@ thejoyofherbal.com	bb34c1bd
 thejoyride.myshopify.com	a9af6443
 thejughandlemerch.myshopify.com	a9af6443
 thejuicingcompany.co.uk	bb34c1bd
-thejules.io	70a5ee9e
 thejuliaset.myshopify.com	a9af6443
 thejunkparlor.com	bb34c1bd
 thekamaliakhaddar.com	05a9bb9e
