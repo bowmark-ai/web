@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,752 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,756 sites, generated 2026-12-31.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -5784,7 +5784,6 @@
 = e87e9902 trouver_place_aujourdhui#b8752c66
 = e88b0211 bemmetal.get_site_info#daea6ffc bemmetal.search_products#b2a1c4e6 getProduct listCategories listProducts searchProducts
 = e88d87bb diagnose_resume#16a3520d parser_resume#bb839b0b update_resume#e5a2c6e6
-= e895a1b8 createCart#50771620 getAmGetGdprPolicyText#450f3084 getAmLabelSetting#36bfe66c getFacebookPixel#5966bae8 getListFeeItems#5966bae8 getPage#2281b221 getPixExpirationTime#5966bae8 getPrimePrice#3ed09101 getProduct#1f2df331 getProductsInfoOnStore#c61a8512 getSellerReview#badab36d getSellerReviewDetails#863d440c getStoreInfo#36bfe66c listAmGetGdprConsents#c1ee0ab9 listAmLabelProvider#757fa662 listAmMostviewedBundlePacks#c46a5c69 listAwFaqArticle#9481f184 listAwFaqCategory#9481f184 listAwHelpdesk2AvailableDepartmentsForCreateTicket#ec302bf7 listAwHelpdesk2TicketList#865ef83b listBundleChildrenItems#b3e481e8 listCategories#36bfe66c listCategoryProducts#f692c99c read#2eca0339 resolveUrl#2ae161e6 searchProducts#28889d32
 = e89af4d2 bookClass cancelBooking getClass getGym getMyProfile getPlan joinWaitlist listAppointmentTypes listClasses listCoaches listLocations listMyBookings listMyDocuments listMyInvoices listMyPlans listPlans signWaiver
 = e89d8be2 find_repository_diagrams#2cae6a42 get_explainer_video#c4c278c4 get_repository_diagram#c4c278c4
 = e8a66a3d getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listA3mMenus#1c481cc5 listA3mNodes#1c481cc5 listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1758fd07 listContentListLayoutGroups#1758fd07 listContentLists#d3d40be5 listContentTypeLayoutBlocks#1758fd07 listContentTypeLayoutFields#1758fd07 listContentTypeLayoutGroups#1758fd07 listContentTypes#d3d40be5 listContents#d3d40be5 listCustomFieldSets#1758fd07 listCustomFields#1758fd07 read#5cc50355 resolveUrl#2ae161e6 searchDeliveryLocations#2ca0bbb7 searchProducts#5ac04471
@@ -57738,6 +57737,7 @@ artarium.com	bbc58b40
 artarium.us	a9af6443
 artasiahandicrafts.myshopify.com	a9af6443
 artbarblog.com	05a9bb9e
+artbreeze.marketing	da39a3ee
 artbridge.shop	97e5c747
 artburo.com	05a9bb9e
 artbyalktra.myshopify.com	a9af6443
@@ -60677,6 +60677,7 @@ backcare.com.sa	ebd1e536
 backcountry-medical-supplies.myshopify.com	a9af6443
 backcountrypress.com	bb34c1bd
 backcountryskinz.myshopify.com	a9af6443
+backdoorpodcast.com	da39a3ee
 backdoorsneaker.myshopify.com	a9af6443
 backdropbanners.nyc	bb34c1bd
 backdropindia.in	bbc58b40
@@ -63359,7 +63360,7 @@ beobachter.ch	5a80fb4b
 beomindfulhealth.ie	bb34c1bd
 beoneshopone.com	bbc58b40
 beoriginaltours.com	bb34c1bd
-beosadia.com	bbc58b40
+beosadia.com	fc552df4
 beostore.myshopify.com	a9af6443
 beoutdoors.ie	bbc58b40
 beowald.com	bbc58b40
@@ -66758,7 +66759,7 @@ bookbindingaustralia.com.au	bb34c1bd
 bookblabber.co.in	bb34c1bd
 bookbubbles.co.uk	bb34c1bd
 bookbuzzz.com	bbc58b40
-bookcaseoasis.com	bbc58b40
+bookcaseoasis.com	61e64875
 bookcorner.com	bbc58b40
 bookcovers.com	05a9bb9e
 bookcurl.com	bbc58b40
@@ -74763,6 +74764,7 @@ ckbed.myshopify.com	a9af6443
 ckbeds.myshopify.com	a9af6443
 ckc-store.myshopify.com	a9af6443
 ckdivineflutes.com	bb34c1bd
+ckitchen.com	da39a3ee
 cklass.com	bbc58b40
 cklinternational.com	bbc58b40
 ckmath.net	bb34c1bd
@@ -83439,6 +83441,7 @@ discount-warehouses.myshopify.com	a9af6443
 discount.gay	bbc58b40
 discountappliances.com.au	bb34c1bd
 discountawnings.co.uk	bb34c1bd
+discountbowlingsupply.com	da39a3ee
 discountcentralonline.myshopify.com	a9af6443
 discountchemist.com.au	05a9bb9e
 discountdepotmart.com	a9af6443
@@ -95603,7 +95606,6 @@ fourth-element.co.nz	bb34c1bd
 fourthestateshop.myshopify.com	a9af6443
 fourthfrontier.com	bbc58b40
 fourwalls.in	bb34c1bd
-fovrived.com	e029e283
 fowanaturals.com	bb34c1bd
 fowers-games.myshopify.com	a9af6443
 fowl-plains.myshopify.com	a9af6443
@@ -131943,6 +131945,7 @@ modernsi.com	bb34c1bd
 modernspare.com	05a9bb9e
 moderntilesmacarthur.com.au	bb34c1bd
 moderntitus2women.com	bb34c1bd
+moderntreasury.com	da39a3ee
 moderntribe.com	bbc58b40
 modernveterinarytherapeutics.com	bb34c1bd
 modernwisdom.com.au	bb34c1bd
@@ -156607,7 +156610,6 @@ runningbath.co.uk	bb34c1bd
 runningbelts.com.au	bb34c1bd
 runninglab.com	bbc58b40
 runninglabstore.com	bbc58b40
-runningland.com.br	e895a1b8
 runninglane.myshopify.com	a9af6443
 runningmumsaustralia.com.au	bb34c1bd
 runnings.com	f2b386d0
@@ -167045,6 +167047,7 @@ sportyandrich.com	a8234137
 sportyfires.myshopify.com	61e64875
 sportysfishing.com.au	bb34c1bd
 sportzone.co	bbc58b40
+sporvol.com.tr	da39a3ee
 sposabellabridal.com.au	bb34c1bd
 spot-colors.myshopify.com	a9af6443
 spot-on-billiards.myshopify.com	a9af6443

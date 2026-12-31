@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02
-// 103 capabilities, 1395 providers, 8934 typed functions, 20 refused.
+// Manifest version: fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a
+// 103 capabilities, 1396 providers, 8936 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,280 sites under bowmark.sites, 681,724 functions, sharing 7,148 interface(s).
 //
@@ -3550,7 +3550,7 @@ interface CompanyJobsResult {
   boardUrl: string;
   detectedBy: "url" | "page" | "name" | "search"; // "name" = guessed by name and verified against the website, "search" = found by a web search
   detectedOn: string | null; // the page the ATS link was found on, or the search result
-  total: number; // open jobs on the board (or listed on the company's page), before query/location
+  total: number; // open jobs on the board (or listed on the company's page), before query/location; a Workday board stops counting at 2000
   jobs: CompanyJob[];
   alsoFound: { ats: string; boardToken: string; boardUrl: string; total: number }[];
   pagesChecked: string[];
@@ -7681,7 +7681,7 @@ interface FormField {
 }
 
 // type: a native input type, "choice"/"radio" for a tap-one row, or an ARIA role
-// ("combobox", "listbox") for a dropdown the page built itself — its choices are in options
+// ("combobox", "listbox") for a dropdown the page built itself — read its entries from field.options
 interface InspectedForm {
   action: string | null;
   method: string;
@@ -7784,47 +7784,48 @@ interface FormFillResult {
 }
 
   /**
-   * Inventories every field a web form asks for — label, name, type, choices and required-ness —
-   * including a booking or quote widget that only appears after a click and mounts in its own
-   * iframe. **Three limitations up front, before the rest:** a saved login (`connection`, an id
-   * from GET /v1/connections) is accepted, and the call then acts signed in on that login's
-   * site, on one exit — but a binding step (payment, booking, application, acceptance of terms)
-   * is never clicked: the result carries `stoppedFor`. It cannot see a field controlled by
-   * client-side JS/React — a page whose fields never appear in the fetched HTML needs
-   * `bowmark.browser_agent` instead. And on a form with session-based field naming (Oracle ADF
-   * Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load), `getFields` and `fillForm`
-   * make separate requests and can see DIFFERENT ids for the same field; if `getFields` finds a
-   * field `fillForm` then reports in `notFound`, that mismatch is why — try `bowmark.read.page`
-   * or a direct API/export instead. On any form reveal — a button, checkbox or other control —
-   * pass the same `open` text to `getFields` and `fillForm`. Each `fillForm` call starts from a
-   * fresh page load, so on a multi-step form resupply every earlier answer along with the new
-   * one. The result's `openedWith` says which control was clicked; that same control can also be
-   * the one that submits the form, so pass `submit: true` when you want to commit it.
-   * `getFields` is read-only. `fillForm` writes answers into those same fields and can click
-   * 'Next'/'Continue' to advance a multi-step flow, or the control that finally commits it — one
-   * call, one step; call it again for the next step. When a CAPTCHA appears, common kinds are
-   * solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha, DataDome, AWS WAF,
-   * image); a form whose CAPTCHA was not passed comes back `submitted: false` with the CAPTCHA
-   * named in `wall` or `warnings`. There is no link here for a person to solve it: open the form
-   * with `bowmark.browser_agent`, whose `watchUrl` lets your user answer it. **This is for a
-   * form — a booking widget, a quote calculator, an application — not for reading a static
-   * page.** A product listing, a search-results page, an article: those already show what you
-   * need, so `bowmark.read.page` is the right call, not this one.
+   * Inventories every field a web form asks for — label, name, type, required flag and dropdown
+   * options — including a booking or quote widget that only appears after a click and mounts in
+   * its own iframe. **Three limitations up front, before the rest:** a saved login
+   * (`connection`, an id from GET /v1/connections) is accepted, and the call then acts signed in
+   * on that login's site, on one exit — but a binding step (payment, booking, application,
+   * acceptance of terms) is never clicked: the result carries `stoppedFor`. It cannot see a
+   * field controlled by client-side JS/React — a page whose fields never appear in the fetched
+   * HTML needs `bowmark.browser_agent` instead. And on a form with session-based field naming
+   * (Oracle ADF Faces, JSF — fresh `jsessionid`/`jfwid`-bound ids per page load), `getFields`
+   * and `fillForm` make separate requests and can see DIFFERENT ids for the same field; if
+   * `getFields` finds a field `fillForm` then reports in `notFound`, that mismatch is why — try
+   * `bowmark.read.page` or a direct API/export instead. On any form reveal — a button, checkbox
+   * or other control — pass the same `open` text to `getFields` and `fillForm`. Each `fillForm`
+   * call starts from a fresh page load, so on a multi-step form resupply every earlier answer
+   * along with the new one. The result's `openedWith` says which control was clicked; that same
+   * control can also be the one that submits the form, so pass `submit: true` when you want to
+   * commit it. `getFields` is read-only. `fillForm` writes answers into those same fields and
+   * can click 'Next'/'Continue' to advance a multi-step flow, or the control that finally
+   * commits it — one call, one step; call it again for the next step. When a CAPTCHA appears,
+   * common kinds are solved automatically (reCAPTCHA v2/v3, Cloudflare, Turnstile, hCaptcha,
+   * DataDome, AWS WAF, image); a form whose CAPTCHA was not passed comes back `submitted: false`
+   * with the CAPTCHA named in `wall` or `warnings`. There is no link here for a person to solve
+   * it: open the form with `bowmark.browser_agent`, whose `watchUrl` lets your user answer it.
+   * **This is for a form — a booking widget, a quote calculator, an application — not for
+   * reading a static page.** A product listing, a search-results page, an article: those already
+   * show what you need, so `bowmark.read.page` is the right call, not this one.
    */
   interface Unit {
     /**
      * Reads a page and returns its forms plus a total field count, each field with its label,
-     * name, type, choices and required-ness. Takes a fast read first and does a full page load
-     * only when that finds no fields — then it clicks the control that reveals the form (a `Book
-     * Online` button, say) and reads the widget's own cross-origin iframe. It clicks exactly that
-     * one control: it never types, never picks an option and never submits, so a multi-step flow
-     * comes back as the visible step plus `multiStep: true`. A calendar date picker is read as one
-     * `type: "date"` field per visible month, carrying the month and year — each option's `value`
-     * is a real ISO date (`"2026-10-06"`), never the bare day-of-month a day button displays —
-     * plus a `type: "dateNav"` field naming its prev/next-month controls when the calendar has
-     * more than one visible month. A booking calendar of time-slot buttons (pick a time, no
-     * fields) has no form fields, so it comes back empty with a "no form elements" warning: read
-     * its slots with `bowmark.browser_agent` (billed) instead.
+     * name, type and required flag. Read dropdown entries from `field.options` (each has a label
+     * and value). Takes a fast read first and does a full page load only when that finds no fields
+     * — then it clicks the control that reveals the form (a `Book Online` button, say) and reads
+     * the widget's own cross-origin iframe. It clicks exactly that one control: it never types,
+     * never picks an option and never submits, so a multi-step flow comes back as the visible step
+     * plus `multiStep: true`. A calendar date picker is read as one `type: "date"` field per
+     * visible month, carrying the month and year — each option's `value` is a real ISO date
+     * (`"2026-10-06"`), never the bare day-of-month a day button displays — plus a `type:
+     * "dateNav"` field naming its prev/next-month controls when the calendar has more than one
+     * visible month. A booking calendar of time-slot buttons (pick a time, no fields) has no form
+     * fields, so it comes back empty with a "no form elements" warning: read its slots with
+     * `bowmark.browser_agent` (billed) instead.
      */
     getFields(url: string, options?: FormOptions): Promise<FormInspectionResult>;
 
@@ -16734,7 +16735,7 @@ interface AndstrSearchArgs {
   checkIn?: string;
   checkOut?: string;
   guests?: number;
-  bedrooms?: number;
+  bedrooms?: number; // at least this many
   priceMin?: number;
   priceMax?: number;
   propertyType?: string; // the site's own labels — read the values off a result, never guess one from prose
@@ -22755,12 +22756,12 @@ interface AvalonMalibuInsuranceForm {
 
   /**
    * Avalon Malibu's public insurance-verification form, with real field labels and select
-   * choices, read without submitting health or insurance data.
+   * options, read without submitting health or insurance data.
    */
   interface Unit {
     /**
      * Reads Avalon Malibu's /insurance verification form and returns its named fields, labels,
-     * types, required flags and select choices. It never submits the form.
+     * types, required flags and select options. It never submits the form.
      */
     getInsuranceForm(url?: string): Promise<AvalonMalibuInsuranceForm>;
   }
@@ -32792,7 +32793,7 @@ interface BoulevardPackagesAndMemberships {
 
     /**
      * The intake questions a business asks before it confirms a booking of one service at a
-     * location (label, whether required, answer type and choices). Many businesses ask none, which
+     * location (label, whether required, answer type and options). Many businesses ask none, which
      * returns an empty list. `serviceId` is listServices().categories[].services[].id.
      */
     listBookingQuestions(business: string, locationId: string, serviceId: string): Promise<BoulevardBookingQuestions>;
@@ -33320,7 +33321,7 @@ interface BritannicaHit {
 
 interface BritannicaSearchPage {
   results: BritannicaHit[];
-  total: number | null;
+  total: number | null; // Britannica's own count; it stops counting at 100
   page: number;
   pageCount: number | null;
   returned: number;
@@ -52764,7 +52765,7 @@ interface CrediblyEligibilityRequirements {
   interface Unit {
     /**
      * Returns every visible question on Credibly's public business-financing application — label,
-     * field type, required flag and select choices — plus the page URL and submit text. It only
+     * field type, required flag and select options — plus the page URL and submit text. It only
      * reads the published form definition; it never fills or submits an application.
      */
     getApplicationForm(): Promise<CrediblyApplicationForm>;
@@ -54606,7 +54607,7 @@ interface DailymotionChannel {
 interface DailymotionChannelSearchResult {
   query: string;
   page: number;
-  total: number;
+  total: number; // Dailymotion stops counting at 1000
   hasMore: boolean;
   channels: DailymotionChannel[];
 }
@@ -61175,7 +61176,7 @@ interface discordServerSearch {
   query: string;
   category: string | null;
   offset: number;
-  total: number | null;
+  total: number | null; // the directory's own count; for most words it stops at 50
   servers: discordDirectoryServer[];
   nextOffset: number | null;
   coverage: ListCoverage;
@@ -73379,7 +73380,7 @@ interface FarmaciasdirectSearchArgs {
 
 interface FarmaciasdirectSearchResult {
   query: string;
-  total: number;
+  total: number; // the shop stops counting at 1000
   results: FarmaciasdirectProduct[];
   warnings: string[];
 }
@@ -77235,7 +77236,7 @@ interface FmbPlace {
      * narrow by town or postcode, trade or builder name, plus availability, TrustMark, 4 stars+
      * and award filters.
      */
-    searchBuilders(args: {location?: string /* UK town as searchPlaces suggests, or a full postcode */, trade?: string /* a trade name or slug from listTrades */, name?: string /* part of a builder name; FMB searches the whole UK */, greatAvailability?: boolean, trustmarkOnly?: boolean, fourStarsPlus?: boolean, awardWinnersOnly?: boolean, page?: number /* from 1; 20 builders a page */}): Promise<FmbSearchResult>;
+    searchBuilders(args: {location?: string /* UK town as searchPlaces suggests, or a full postcode */, trade?: string /* a trade name or slug from listTrades */, name?: string /* part of a builder name; FMB searches the whole UK, location ignored */, greatAvailability?: boolean, trustmarkOnly?: boolean, fourStarsPlus?: boolean, awardWinnersOnly?: boolean, page?: number /* from 1; 20 builders a page */}): Promise<FmbSearchResult>;
 
     /**
      * Reads one FMB builder's profile: phone, website, socials, description, trades, where it is
@@ -80896,7 +80897,7 @@ interface GallupArticleHit {
 interface GallupArticleSearch {
   query: string;
   page: number;
-  total: number; // matches across all pages; 10 per page
+  total: number; // matches across all pages, 10 per page; Gallup stops counting at 200
   results: GallupArticleHit[];
 }
 
@@ -95558,8 +95559,8 @@ interface HistorymakerHomeSummary {
 interface HistorymakerSearchFilters {
   minPrice?: number;
   maxPrice?: number;
-  beds?: number;
-  baths?: number;
+  beds?: number; // at least this many
+  baths?: number; // at least this many
   minSqft?: number;
 }
 
@@ -135295,7 +135296,7 @@ interface NewsmaxArticle {
 
 interface NewsmaxArticleList {
   section: string;
-  total: number;
+  total: number; // articles in this answer; the feed holds a section's newest 20
   items: NewsmaxArticle[];
   coverage: ListCoverage;
 }
@@ -135316,7 +135317,7 @@ interface ListCoverage {
   interface Unit {
     /**
      * List the latest Newsmax headlines in one section (Politics, US, Economy, Health News...)
-     * from its public RSS feed.
+     * from its public RSS feed, which holds the newest 20.
      */
     listArticles(args: NewsmaxListArticlesArgs): Promise<NewsmaxArticleList>;
 
@@ -140332,7 +140333,7 @@ interface NytCookingGetAuthorRecipesArgs {
 
 interface NytCookingAuthorRecipes {
   recipes: unknown[];
-  totalRecipes: number;
+  totalRecipes: number; // NYT Cooking stops counting at 960
   warnings?: string[];
 }
 
@@ -140368,7 +140369,7 @@ interface NytCookingTopic {
   slug: string;
   title: string;
   recipes: unknown[];
-  totalRecipes: number;
+  totalRecipes: number; // NYT Cooking stops counting at 960
   page: number;
   warnings?: string[];
 }
@@ -140417,7 +140418,7 @@ interface NytCookingSeasonalGuide {
   title: string;
   summary: string | null;
   recipes: unknown[];
-  totalRecipes: number;
+  totalRecipes: number; // NYT Cooking stops counting at 960
   collections: NytCookingSeasonalGuideCollection[];
   warnings?: string[];
 }
@@ -144257,6 +144258,28 @@ interface ListCoverage {
      * browser launched.
      */
     listMyReservations(opts?: ConnectionOption): Promise<OpenTableMyReservations>;
+  }
+}
+
+declare namespace BowmarkProvider_opera {
+  // ── Opera — the unit's own declarations, verbatim ──
+
+
+  /** Opera, the web browser: its add-ons store and Opera account. */
+  interface Unit {
+    /**
+     * Makes a NEW Opera account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -160237,10 +160260,10 @@ interface SearchListingsResult {
      * Search rentals on rent.com in a US city (`{ location: "Chicago, IL", bedrooms: 2, maxPrice:
      * 2500 }`). Returns `total` matches for the city and one page (30; `page` to advance) of
      * listings: name, address, zip, property type, rent range, bed/bath/sqft text, units
-     * available, amenities, phone, coordinates and the rent.com link. `bedrooms` is "studio" or
-     * 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter by property-wide priceMin and
-     * priceMax. Use rentByBedroom for monthly floor plan prices (0 = studio). An unknown city is
-     * an input error.
+     * available, amenities, phone, coordinates and the rent.com link. `bedrooms` ("studio" or
+     * 1-5), `minPrice` and `maxPrice` are applied by rent.com itself, so `total` counts what fits;
+     * priceMin and priceMax cover every plan of a property. Use rentByBedroom for monthly floor
+     * plan prices (0 = studio). An unknown city is an input error.
      */
     searchListings(args: SearchListingsArgs): Promise<SearchListingsResult>;
   }
@@ -206025,8 +206048,8 @@ interface WellfoundSearchJobsArgs {
 
 interface WellfoundSearchCompaniesArgs {
   role?: string; // A role the company is hiring for, e.g. "software engineer". Slugified before the request. At least one of role or location is required.
-  location?: string; // A city, e.g. "New York". The search route when role is absent; a client-side post-filter when both are given.
-  page?: number; // 1-based. Only meaningful with role.
+  location?: string; // A city or country, e.g. "New York". With a role, companies hiring for that role there.
+  page?: number | string; // 1-based, or coverage.nextCursor of the answer before. With a market, headcount or activelyHiringOnly filter a page is five of Wellfound's.
   activelyHiringOnly?: boolean; // Keep only companies the site badges "Actively Hiring".
   market?: string; // Keep only companies carrying this market label, case-insensitive. Read the labels off the markets of a result row (e.g. "B2B", "B2C").
   minEmployees?: number; // Headcount bounds checked against the site's own companySize band; a company whose band cannot be decoded is kept.
@@ -206128,8 +206151,10 @@ interface wellfoundCompanyDetail {
      * same `/role/<slug>` and `/location/<slug>` search `searchJobs` reads, carrying headcount,
      * market (B2B/B2C), funding stage, the Actively-Hiring badge, the site's one-line pitch and
      * the roles it surfaces, plus the `slug` `getCompany` and `listCompanyJobs` take. Needs a
-     * `role` or a `location`. `market`, headcount bounds and `activelyHiringOnly` are client-side
-     * filters over the fields the search itself returns.
+     * `role`, a `location` or both, and searches with Wellfound's own search. 20 companies a page:
+     * `coverage.available` is how many Wellfound counts, `coverage.nextCursor` the next `page`.
+     * Wellfound has no filter for `market`, headcount or `activelyHiringOnly`: with one of them
+     * five pages are read and the companies that fit are given.
      */
     searchCompanies(args: WellfoundSearchCompaniesArgs): Promise<wellfoundCompanyRow[]>;
 
@@ -209310,7 +209335,7 @@ interface WixMemberProfile {
 
     /**
      * Returns the fields a customer must fill before booking one Wix service: each answer key,
-     * label, Wix input type, whether it is required and any allowed choices. Reads the service's
+     * label, Wix input type, whether it is required and any allowed options. Reads the service's
      * form schema directly; no calendar slot is selected and nothing is booked.
      */
     getBookingForm(args: GetBookingFormArgs): Promise<WixBookingForm>;
@@ -213418,8 +213443,8 @@ interface YahooFantasyTeamDetail {
      * Searches for a player by name alone across every league — NFL, NBA, MLB, NHL, college
      * football and basketball — with no team needed, off Yahoo's own sports search. Each match
      * carries league, position, current team, whether active, and the player's own URL for
-     * `getPlayer`. Optional league narrows it. Returns Yahoo's top suggestions (about ten), not an
-     * exhaustive list.
+     * `getPlayer`. Optional league narrows it, and finds more of that league's players. Returns
+     * Yahoo's top suggestions (20 at most for a word), not an exhaustive list.
      */
     searchPlayers(args: SearchPlayersArgs): Promise<YahooSportsPlayerSearchRow[]>;
 
@@ -1268497,6 +1268522,7 @@ interface BowmarkProviders {
   openrent: BowmarkProvider_openrent.Unit;
   openstreetmap: BowmarkProvider_openstreetmap.Unit;
   opentable: BowmarkProvider_opentable.Unit;
+  opera: BowmarkProvider_opera.Unit;
   ophanimus_com: BowmarkProvider_ophanimus_com.Unit;
   opticsplanet: BowmarkProvider_opticsplanet.Unit;
   oracle_recruiting: BowmarkProvider_oracle_recruiting.Unit;

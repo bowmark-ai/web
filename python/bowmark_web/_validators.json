@@ -1,5 +1,5 @@
 {
-  "version": "c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02",
+  "version": "fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a",
   "units": {
     "address_validation": {
       "defs": {
@@ -4621,8 +4621,8 @@
         ]
       },
       "digests": {
-        "search": "c10ce9c3c1675472",
-        "atCompany": "cf40fde1e6b8cf05"
+        "search": "f8d10aba8185581e",
+        "atCompany": "e7f2170e3ea0d9d3"
       }
     },
     "kenya_fuel_prices": {
@@ -10003,8 +10003,8 @@
         ]
       },
       "digests": {
-        "getFields": "b26d77340a2a8ee9",
-        "fillForm": "fc0c8169dc694802"
+        "getFields": "c0495f6b6df3b257",
+        "fillForm": "9e63c3667dce3a13"
       }
     },
     "wireless": {
@@ -22189,9 +22189,9 @@
         ]
       },
       "digests": {
-        "search": "81aa91970af9cade",
-        "getListing": "f1e4185a027d2c6f",
-        "getQuote": "c513183a46ce4281"
+        "search": "6fb18aff877a07d8",
+        "getListing": "6ee4a114b38588e1",
+        "getQuote": "d3d76b6a6ab42199"
       }
     },
     "providers.annuaire_entreprises": {
@@ -44170,8 +44170,8 @@
         ]
       },
       "digests": {
-        "searchArticles": "68adf48191410237",
-        "getArticle": "797799746f56132b"
+        "searchArticles": "41f592ff4c848206",
+        "getArticle": "444a3df6f42da1ef"
       }
     },
     "providers.brius": {
@@ -74754,45 +74754,45 @@
         ]
       },
       "digests": {
-        "searchVideos": "e259940c1dc83848",
-        "getVideo": "2ba1e27b2151adcc",
-        "searchChannels": "6136b14d89143445",
-        "getChannel": "167d23d3123b168f",
-        "listChannelVideos": "a1b595472ddfa286",
-        "listChannelPlaylists": "65ec64f4ab53e5f5",
-        "getPlaylist": "b2f46253bc54860b",
-        "listPlaylistVideos": "c569393984c239b5",
-        "searchPlaylists": "78e5c1a6f8d70633",
-        "listTrendingVideos": "d9e3a5ed30661be3",
-        "listCategories": "fd4e7f26a2e3c23f",
-        "listCategoryVideos": "13f3f5c875e8a11b",
-        "listLiveStreams": "f532d790d76bd025",
-        "listHashtagVideos": "92e91004a166615f",
-        "listRelatedVideos": "a1c81893c7c212a0",
-        "listCaptionTracks": "52ed18bce8dc9c21",
-        "getTranscript": "0dff396d6b80aa5e",
-        "getPlayback": "ef67e32026506adc",
-        "listStreamFormats": "40199c9a87ea5e91",
-        "getMyProfile": "82f83d20bd82d886",
-        "likeVideo": "28aaaa9219da5e55",
-        "followChannel": "71cf78800e77fc39",
-        "listMyLikedVideos": "58ba0e6a59f6bddc",
-        "listMyVideos": "59305dc0050f6165",
-        "listFollowedChannels": "2f75bbc39a1c168a",
-        "addToWatchLater": "8068361f7ecf4fec",
-        "listWatchLater": "b902d6269639b71f",
-        "listWatchHistory": "14e2cc62abb233dd",
-        "listFollowingFeed": "f35a69565a49ea88",
-        "addToPlaylist": "45ffbf42b58fef55",
-        "uploadVideo": "5ac2beac0d89d54e",
-        "updateVideo": "06705084f025df41",
-        "updateProfile": "1e7114ed2a618897",
-        "deleteVideo": "81fc9d757fc887a2",
-        "deletePlaylist": "6de1061f9d8b4595",
-        "createPlaylist": "33b789dc35628cd8",
-        "listMyPlaylists": "b4acd01e74d75a29",
-        "signup": "9f1ec31ddce12b7a",
-        "confirmSignup": "b8ab9037df8bd920"
+        "searchVideos": "326984dce1d78426",
+        "getVideo": "8695056d6d116e1d",
+        "searchChannels": "9ef74cebd12eae4d",
+        "getChannel": "bd436e8ebbe741c5",
+        "listChannelVideos": "529909919d4b51ff",
+        "listChannelPlaylists": "bd78e7134b23e23a",
+        "getPlaylist": "eccb7e3da56932c4",
+        "listPlaylistVideos": "c223ac00dd2a54f7",
+        "searchPlaylists": "51028d965e331fde",
+        "listTrendingVideos": "e41b400f618ec084",
+        "listCategories": "db32cbdfb5540980",
+        "listCategoryVideos": "40209e9499c9ce11",
+        "listLiveStreams": "3ae990d38f7d957e",
+        "listHashtagVideos": "d80c2b886b38f899",
+        "listRelatedVideos": "ae9f9a0199baa497",
+        "listCaptionTracks": "6a375f4d010bd489",
+        "getTranscript": "8b09ef5e981d73ed",
+        "getPlayback": "120b9be4f5282958",
+        "listStreamFormats": "7e1db21f195b3c74",
+        "getMyProfile": "fcbf18b8da25302d",
+        "likeVideo": "5d649b5f3f5c1e34",
+        "followChannel": "88c9610d299f4b35",
+        "listMyLikedVideos": "588814aa69dfd1cf",
+        "listMyVideos": "aa71d90ffbed5c4b",
+        "listFollowedChannels": "873b86ce63307ed4",
+        "addToWatchLater": "473a966ccd6f0480",
+        "listWatchLater": "55d2e7c9fb9404c3",
+        "listWatchHistory": "1d8ce6a17ed0f24c",
+        "listFollowingFeed": "1e55567eef27a51e",
+        "addToPlaylist": "7da3482ba2226c72",
+        "uploadVideo": "608f0d435792d609",
+        "updateVideo": "2c3e09a9b838ca52",
+        "updateProfile": "531e8dce6d96df42",
+        "deleteVideo": "d5cacb18bb5f6040",
+        "deletePlaylist": "c263f0db695a1162",
+        "createPlaylist": "0718bb7cc6ed279f",
+        "listMyPlaylists": "5795fe2949bfb116",
+        "signup": "437534fd1f21aa29",
+        "confirmSignup": "71a62bf9b4e61f6a"
       }
     },
     "providers.damai": {
@@ -83916,56 +83916,56 @@
         ]
       },
       "digests": {
-        "listDocPages": "4cb3672b33d42902",
-        "getDocPage": "37360936d12cf7fd",
-        "searchServers": "187d333763080c7b",
-        "listServerCategories": "26b627146ed18c23",
-        "listServers": "ff971a9375e3c072",
-        "getServer": "5649a412e1e9d9a1",
-        "getInvite": "274249744c40fcb4",
-        "listServerAnnouncements": "4fc32e40adc97087",
-        "getAnnouncement": "8ba8a876363534f1",
-        "listTrendingGames": "3ae98b9d2fde3f0a",
-        "getGame": "8e780b5529078c16",
-        "listBlogPosts": "cc396f177af7eab4",
-        "searchApps": "243963bf5a113760",
-        "getApp": "b38030dfe96c12a4",
-        "listAppCategories": "e2f0c98ace5ea704",
-        "listFeaturedApps": "61bc1e89b1d14533",
-        "listSimilarApps": "88b3a612b9f9b4cc",
-        "getMyProfile": "dec2d788aca2898f",
-        "listMyServers": "daf680d9058f5d4e",
-        "listMessages": "a6442fa042ad1fc3",
-        "listChannels": "d40d2872374abb08",
-        "listDirectMessages": "de63c45f53979b4e",
-        "listFriends": "86c28f2226bb2ac6",
-        "listFriendRequests": "e7790c681d2a48e7",
-        "getUserProfile": "3a67cffed9161cf9",
-        "listMentions": "1e9c53cafb3aa210",
-        "listPinnedMessages": "8a9888e43835f713",
-        "listThreads": "41f8d16e4a0e7954",
-        "searchServerMembers": "0247972f04ce728b",
-        "listServerEvents": "46f19052c9fed76f",
-        "sendMessage": "6b457a1f9eedc6a5",
-        "sendDirectMessage": "c92263705d7b1ccc",
-        "addReaction": "7fd59f1fefc2ae89",
-        "removeReaction": "7fd59f1fefc2ae89",
-        "editMessage": "ddf0b17a4a11747e",
-        "deleteMessage": "932fae2992af914e",
-        "joinServer": "cd72b9de0795d64c",
-        "leaveServer": "7acaf80114b16300",
-        "createServer": "c1d1aedcc27daf68",
-        "createInvite": "c0f40fe98b54e35f",
-        "sendFriendRequest": "8238fa527724353b",
-        "acceptFriendRequest": "6096f9237c874f50",
-        "removeFriend": "6096f9237c874f50",
-        "blockUser": "6096f9237c874f50",
-        "updateProfile": "025602f70c15c4d8",
-        "setAvatar": "200b2dbe3dc75d5e",
-        "setStatus": "ab030d0cd639e282",
-        "createThread": "4ac75afc70aca6ad",
-        "listQuests": "c20d169c16f53f05",
-        "searchMessages": "ee8f193437252569"
+        "listDocPages": "a9b08c2b032bd401",
+        "getDocPage": "aff078e12a1c9130",
+        "searchServers": "db4a9eab61be4860",
+        "listServerCategories": "f64569aca660a920",
+        "listServers": "290a9054785f20f4",
+        "getServer": "f352cc0fe138078d",
+        "getInvite": "5d5d759688f210c9",
+        "listServerAnnouncements": "59cb28cfe8e9ef68",
+        "getAnnouncement": "9372b8e44a3901cf",
+        "listTrendingGames": "8cf312167848c66e",
+        "getGame": "d318846d1cd97748",
+        "listBlogPosts": "6173d77d8604e3c0",
+        "searchApps": "6c9dd39f277a0d03",
+        "getApp": "99beaad60009c649",
+        "listAppCategories": "04ea0ca4a6ee20f2",
+        "listFeaturedApps": "29982902f7211148",
+        "listSimilarApps": "8d4f515d4fe4c250",
+        "getMyProfile": "a5ce1778b3ee8efe",
+        "listMyServers": "bee22e9bec7b470e",
+        "listMessages": "ad9662c88aee245d",
+        "listChannels": "2d817a7d19a26876",
+        "listDirectMessages": "faa1bc29ddbb7535",
+        "listFriends": "64b09ae9e217147f",
+        "listFriendRequests": "56091a073f852056",
+        "getUserProfile": "5a2f6d4675eb6506",
+        "listMentions": "833e94661e52e0a6",
+        "listPinnedMessages": "b7958ffeb224d893",
+        "listThreads": "c40dbae6863701a8",
+        "searchServerMembers": "a18177a538930236",
+        "listServerEvents": "2e5619c6d111195e",
+        "sendMessage": "2e1d068ed15673fe",
+        "sendDirectMessage": "df3de7ab1ff4bbb9",
+        "addReaction": "18d04c183e8be220",
+        "removeReaction": "18d04c183e8be220",
+        "editMessage": "5af0c9d6698e43af",
+        "deleteMessage": "eb26718de76db653",
+        "joinServer": "151f85428c825f12",
+        "leaveServer": "2166caabadda6b10",
+        "createServer": "67166ca29c0f2f45",
+        "createInvite": "79e52fb487b7483b",
+        "sendFriendRequest": "42ec70ac962e0096",
+        "acceptFriendRequest": "2fa0a6f70e633878",
+        "removeFriend": "2fa0a6f70e633878",
+        "blockUser": "2fa0a6f70e633878",
+        "updateProfile": "1598ce3444a1c71e",
+        "setAvatar": "bc7a9c23392e0bf5",
+        "setStatus": "5fae0948debdabcc",
+        "createThread": "5cbeb7e18de67153",
+        "listQuests": "64fa4151bc9bf0a5",
+        "searchMessages": "9cd0a28f776fe3aa"
       }
     },
     "providers.discounttire": {
@@ -102971,14 +102971,14 @@
         ]
       },
       "digests": {
-        "read": "0163eeb11f4e371e",
-        "cartCreate": "645f9cfbe62cc231",
-        "cartLinesAdd": "5810973f6b315a3c",
-        "cartLinesRemove": "e4f2b78236bd707b",
-        "cartLinesUpdate": "143bf518d5aec1b7",
-        "getProduct": "581852ece9a974e9",
-        "listPromotions": "a6a9369e90741eb0",
-        "search": "6d8db37bf40c930b"
+        "read": "eb4517d1484f4eec",
+        "cartCreate": "d04db41e75e3b1a4",
+        "cartLinesAdd": "f19a23ccf7b07870",
+        "cartLinesRemove": "39385e9939d9bf37",
+        "cartLinesUpdate": "f949cd01e5c37b6d",
+        "getProduct": "6af459b7bcc44345",
+        "listPromotions": "d7a42dc1f25a8e5e",
+        "search": "0902715166a932ca"
       }
     },
     "providers.faros": {
@@ -107915,7 +107915,7 @@
         ]
       },
       "digests": {
-        "searchBuilders": "b425dbe5b5213fa6",
+        "searchBuilders": "bda5e92a679425ad",
         "getBuilder": "d1c90d96f8a5c2ed",
         "listTrades": "b2c49459d957f734",
         "searchPlaces": "382a6ec1a2adca84"
@@ -113509,23 +113509,23 @@
         ]
       },
       "digests": {
-        "findCoach": "b6241846ba04795b",
-        "searchArticles": "9dcb4d82de7ab852",
-        "getArticle": "bb98aaa9ac19ca37",
-        "getChartData": "bb3dd6f629ed3a93",
-        "listLatestArticles": "251f9fe02391c257",
-        "listTopics": "10d6bd5b63453ea6",
-        "suggestTopics": "cbeebab374e47853",
-        "listTopicArticles": "765bea587b30bdb0",
-        "listTrendTopics": "b12af77c7fe3745e",
-        "getTrend": "f62685a964eea868",
-        "getPresidentialApproval": "bea581968352ccb1",
-        "listReports": "99f27d4cc322a497",
-        "getReport": "b909f681697e3c38",
-        "listStrengthsThemes": "0cd7a652a0d3b98f",
-        "getStrengthsTheme": "0d0c7b0630d372a0",
-        "signup": "42f6df95fd3f490d",
-        "confirmSignup": "16c5a9630c70ce7f"
+        "findCoach": "b6b4d6b031e5c710",
+        "searchArticles": "b6d8ff09b731a9b2",
+        "getArticle": "779adfebf1cc7dbf",
+        "getChartData": "72e2ee5f3bb77d32",
+        "listLatestArticles": "55f2bd1471e2c86b",
+        "listTopics": "c6a9d8c8edf670a6",
+        "suggestTopics": "f74744df6ff791d1",
+        "listTopicArticles": "8407b445a31ba7f2",
+        "listTrendTopics": "6b7ba8a1b910e9ec",
+        "getTrend": "58f08ce68cd2445a",
+        "getPresidentialApproval": "5a0e3ffefc553107",
+        "listReports": "8b4c2650932ce5ab",
+        "getReport": "eefdb5b43161ffbc",
+        "listStrengthsThemes": "9c14e215e3a1b71e",
+        "getStrengthsTheme": "64fe9058dc1d24ae",
+        "signup": "3aba84257fe046f0",
+        "confirmSignup": "bd4d78e81f3d8bbd"
       }
     },
     "providers.gamespot": {
@@ -134388,9 +134388,9 @@
         "listCommunities": []
       },
       "digests": {
-        "searchQuickMoveIns": "98d6b755ce646938",
-        "getHome": "f97a43f646656f19",
-        "listCommunities": "d35cedfbf27610ff"
+        "searchQuickMoveIns": "ba4d02119fd4824f",
+        "getHome": "5c3a7b2818f4ad38",
+        "listCommunities": "245c29279bbc31ef"
       }
     },
     "providers.hkexpress": {
@@ -197493,8 +197493,8 @@
         "listSections": []
       },
       "digests": {
-        "listArticles": "9e524a89176f497b",
-        "listSections": "93003fa89b3a8b07"
+        "listArticles": "581c5dc39eb4845e",
+        "listSections": "8ea78e9cc60dfeb4"
       }
     },
     "providers.newsweek": {
@@ -205752,43 +205752,43 @@
         ]
       },
       "digests": {
-        "searchRecipes": "0795cfd677a23f2a",
-        "getRecipe": "4cdbb7a73dbb7aef",
-        "getAuthorRecipes": "ab79d46fa89180c2",
-        "getCollection": "2068300d8fe3256e",
-        "listFeaturedCollections": "9e3deb21a4ea415f",
-        "getTopic": "da9d6e7e24a32ac0",
-        "listTopics": "45a89411add8f552",
-        "getArticle": "cfaa26bf6f16d1b7",
-        "getSeasonalGuide": "22a5f927a7c9bc18",
-        "getRecipeNotes": "ef65d01c32c58ad2",
-        "getRelatedRecipes": "286e882bcf9b4e67",
-        "getTrendingArticles": "d1a8ce89ff452afe",
-        "saveRecipe": "73a80ffbe890e20b",
-        "unsaveRecipe": "3f9254e5c104e0ee",
-        "rateRecipe": "37a9c9f09ea110a2",
-        "getMyRating": "f06456275e4c6d46",
-        "markRecipeCooked": "0d2b3efc9c89fb8c",
-        "getCookedRecipes": "93b21f5dbf709c9e",
-        "getGroceryList": "4c9a21d3c391e1d6",
-        "addToGroceryList": "0663ee9e816769d8",
-        "removeFromGroceryList": "ded518493d29cca3",
-        "clearGroceryList": "dd36b0caa749a3f9",
-        "listRecipeBoxFolders": "2c0c799aca0c90bf",
-        "createRecipeBoxFolder": "2b31db8f9bbc7404",
-        "renameRecipeBoxFolder": "92825796739e6d1f",
-        "deleteRecipeBoxFolder": "ebf11431cb4d877e",
-        "addRecipeToFolder": "cb6673d84998ffff",
-        "removeRecipeFromFolder": "1b0413855dfb752a",
-        "createRecipeNote": "a61aca7a51f696fd",
-        "getMyNotes": "8f0b901ab63858f6",
-        "updateRecipeNote": "af582b8c4a4b9928",
-        "getSavedRecipes": "0347973279916704",
-        "searchMyRecipeBox": "1d31dc64630babcb",
-        "getAccountProfile": "7c527415e9f596e6",
-        "deleteRecipeNote": "d3208b082d726834",
-        "signup": "6789b6bbf54c764b",
-        "confirmSignup": "7869f14eb5fecd74"
+        "searchRecipes": "75e1f7812f509612",
+        "getRecipe": "9e3ff7611fb003cf",
+        "getAuthorRecipes": "d2d07d15c2bb439c",
+        "getCollection": "515e669b9645ac3e",
+        "listFeaturedCollections": "b1ef6c3667c3e24c",
+        "getTopic": "f57fca99e80e13c7",
+        "listTopics": "da0250b8fcf2947e",
+        "getArticle": "cd9647f70376457a",
+        "getSeasonalGuide": "3b2becfccb99cb10",
+        "getRecipeNotes": "e64609edc6464e43",
+        "getRelatedRecipes": "4aae107ac578b017",
+        "getTrendingArticles": "d30ad21d3661d3a0",
+        "saveRecipe": "4f3dcc56e61bb6ec",
+        "unsaveRecipe": "f4000c8c25f49a2d",
+        "rateRecipe": "1f49f4e7ff4fdde5",
+        "getMyRating": "ac05d1950693fb2c",
+        "markRecipeCooked": "3e0ab9a29d82262b",
+        "getCookedRecipes": "be528a08e3dda30b",
+        "getGroceryList": "b03ba9315c7c0f61",
+        "addToGroceryList": "ca92975226b6988e",
+        "removeFromGroceryList": "1b8a1c98250958cd",
+        "clearGroceryList": "f907509ec8bc54d3",
+        "listRecipeBoxFolders": "e16f2682e7855a60",
+        "createRecipeBoxFolder": "28a2644cbf6ba37d",
+        "renameRecipeBoxFolder": "31a2c0057f6ecaec",
+        "deleteRecipeBoxFolder": "d460b48d62dd7d5d",
+        "addRecipeToFolder": "3c74dde8c9845dd8",
+        "removeRecipeFromFolder": "6039be3e5addc225",
+        "createRecipeNote": "34c050f45ffb4a0a",
+        "getMyNotes": "6d8a1810b267d629",
+        "updateRecipeNote": "71ffa569dea8c298",
+        "getSavedRecipes": "12f6cb538bd1b236",
+        "searchMyRecipeBox": "a59d90df24a53eaf",
+        "getAccountProfile": "f5f027ac7ab62bae",
+        "deleteRecipeNote": "2015c0c702d5fad0",
+        "signup": "298bd7d8215c46f9",
+        "confirmSignup": "9fd695afc8357dd6"
       }
     },
     "providers.nyt_games": {
@@ -210369,6 +210369,33 @@
         "cancelBooking": "925cd48efe098986",
         "getBooking": "b03a7359ea5f7b8b",
         "listMyReservations": "1f17e09134f201d4"
+      }
+    },
+    "providers.opera": {
+      "defs": {},
+      "functions": {
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "signup": "a96c888c1df78eb8",
+        "confirmSignup": "2f753165bb7bac5c"
       }
     },
     "providers.ophanimus_com": {
@@ -300155,7 +300182,15 @@
             {
               "name": "page",
               "schema": {
-                "k": "number"
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
               },
               "optional": true
             },
@@ -300290,10 +300325,10 @@
         ]
       },
       "digests": {
-        "searchJobs": "432584c1da461997",
-        "searchCompanies": "2fc63c02d2254d46",
-        "getCompany": "648f81dc1080619f",
-        "getJob": "ad0f804b33cb841e"
+        "searchJobs": "d204e4d136947be9",
+        "searchCompanies": "dbb544a3cfe4ccfc",
+        "getCompany": "c66d58ee264109df",
+        "getJob": "9c176ade17bb6683"
       }
     },
     "providers.wellnessliving": {

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c9b31ee1e12cd3ed37f31e8d6c3c86d3e39ee97f0ab40fb60550cf834b0a8e02
-# 103 capabilities, 1395 providers, 8906 typed functions, 20 refused.
+# Manifest version: fd24b4aa7c3c1b31258d45fed860a7781b3044c76af51b694b0771510a26c35a
+# 103 capabilities, 1396 providers, 8908 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -100308,6 +100308,46 @@ class Prv_opentable_OpenTableMyReservation_Out(TypedDict):
     upcoming: bool
     reservationUrl: str | None
 
+class Prv_opera_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_opera_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_opera_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_opera_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_opera_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_opera_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_opera_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_opera_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_ophanimus_com_ophanimus_comPageLink_Out(TypedDict):
     url: str
     lastModified: str | None
@@ -143897,7 +143937,7 @@ class Prv_wellfound_wellfoundRow_Out_company_Out(TypedDict):
 class Prv_wellfound_WellfoundSearchCompaniesArgs_In(TypedDict):
     role: NotRequired[str]
     location: NotRequired[str]
-    page: NotRequired[float]
+    page: NotRequired[float | str]
     activelyHiringOnly: NotRequired[bool]
     market: NotRequired[str]
     minEmployees: NotRequired[float]
@@ -154271,10 +154311,10 @@ class Cap_weather(Protocol):
         """
 
 class Cap_web_form_fields(Protocol):
-    """Inventories every field a web form asks for — label, name, type, choices and
-    required-ness — including a booking or quote widget that only appears after a click and
-    mounts in its own iframe. **Three limitations up front, before the rest:** a saved login
-    (`connection`, an id from GET /v1/connections) is accepted, and the call then acts
+    """Inventories every field a web form asks for — label, name, type, required flag and
+    dropdown options — including a booking or quote widget that only appears after a click
+    and mounts in its own iframe. **Three limitations up front, before the rest:** a saved
+    login (`connection`, an id from GET /v1/connections) is accepted, and the call then acts
     signed in on that login's site, on one exit — but a binding step (payment, booking,
     application, acceptance of terms) is never clicked: the result carries `stoppedFor`. It
     cannot see a field controlled by client-side JS/React — a page whose fields never appear
@@ -154303,18 +154343,18 @@ class Cap_web_form_fields(Protocol):
 
     async def getFields(self, url: str, options: Cap_web_form_fields_FormOptions_In | None = None, /) -> Cap_web_form_fields_FormInspectionResult_Out:
         """Reads a page and returns its forms plus a total field count, each field with its label,
-        name, type, choices and required-ness. Takes a fast read first and does a full page load
-        only when that finds no fields — then it clicks the control that reveals the form (a
-        `Book Online` button, say) and reads the widget's own cross-origin iframe. It clicks
-        exactly that one control: it never types, never picks an option and never submits, so a
-        multi-step flow comes back as the visible step plus `multiStep: true`. A calendar date
-        picker is read as one `type: "date"` field per visible month, carrying the month and
-        year — each option's `value` is a real ISO date (`"2026-10-06"`), never the bare
-        day-of-month a day button displays — plus a `type: "dateNav"` field naming its
-        prev/next-month controls when the calendar has more than one visible month. A booking
-        calendar of time-slot buttons (pick a time, no fields) has no form fields, so it comes
-        back empty with a "no form elements" warning: read its slots with
-        `bowmark.browser_agent` (billed) instead.
+        name, type and required flag. Read dropdown entries from `field.options` (each has a
+        label and value). Takes a fast read first and does a full page load only when that finds
+        no fields — then it clicks the control that reveals the form (a `Book Online` button,
+        say) and reads the widget's own cross-origin iframe. It clicks exactly that one control:
+        it never types, never picks an option and never submits, so a multi-step flow comes back
+        as the visible step plus `multiStep: true`. A calendar date picker is read as one `type:
+        "date"` field per visible month, carrying the month and year — each option's `value` is
+        a real ISO date (`"2026-10-06"`), never the bare day-of-month a day button displays —
+        plus a `type: "dateNav"` field naming its prev/next-month controls when the calendar has
+        more than one visible month. A booking calendar of time-slot buttons (pick a time, no
+        fields) has no form fields, so it comes back empty with a "no form elements" warning:
+        read its slots with `bowmark.browser_agent` (billed) instead.
         """
 
     async def fillForm(self, url: str, values: Mapping[str, str], options: Cap_web_form_fields_FormFillOptions_In | None = None, /) -> Cap_web_form_fields_FormFillResult_Out:
@@ -158975,12 +159015,12 @@ class Prv_autotrader(Protocol):
 
 class Prv_avalonmalibu_com(Protocol):
     """Avalon Malibu's public insurance-verification form, with real field labels and select
-    choices, read without submitting health or insurance data.
+    options, read without submitting health or insurance data.
     """
 
     async def getInsuranceForm(self, url: str | None = None, /) -> Prv_avalonmalibu_com_AvalonMalibuInsuranceForm_Out:
         """Reads Avalon Malibu's /insurance verification form and returns its named fields, labels,
-        types, required flags and select choices. It never submits the form.
+        types, required flags and select options. It never submits the form.
         """
 
 class Prv_avantstay(Protocol):
@@ -162156,7 +162196,7 @@ class Prv_boulevard(Protocol):
 
     async def listBookingQuestions(self, business: str, locationId: str, serviceId: str, /) -> Prv_boulevard_BoulevardBookingQuestions_Out:
         """The intake questions a business asks before it confirms a booking of one service at a
-        location (label, whether required, answer type and choices). Many businesses ask none,
+        location (label, whether required, answer type and options). Many businesses ask none,
         which returns an empty list. `serviceId` is listServices().categories[].services[].id.
         """
 
@@ -168371,7 +168411,7 @@ class Prv_credibly_com(Protocol):
 
     async def getApplicationForm(self, /) -> Prv_credibly_com_CrediblyApplicationForm_Out:
         """Returns every visible question on Credibly's public business-financing application —
-        label, field type, required flag and select choices — plus the page URL and submit text.
+        label, field type, required flag and select options — plus the page URL and submit text.
         It only reads the published form definition; it never fills or submits an application.
         """
 
@@ -194052,7 +194092,7 @@ class Prv_newsmax(Protocol):
 
     async def listArticles(self, args: Prv_newsmax_NewsmaxListArticlesArgs_In, /) -> Prv_newsmax_NewsmaxArticleList_Out:
         """List the latest Newsmax headlines in one section (Politics, US, Economy, Health News...)
-        from its public RSS feed.
+        from its public RSS feed, which holds the newest 20.
         """
 
     async def listSections(self, /) -> Prv_newsmax_NewsmaxSectionList_Out:
@@ -196533,6 +196573,21 @@ class Prv_opentable(Protocol):
         reservation's page link when OpenTable gives one. Needs the caller signed in to
         OpenTable (through Bowmark Buddy, or a saved sign-in); empty when they have none. One
         page read, no browser launched.
+        """
+
+class Prv_opera(Protocol):
+    """Opera, the web browser: its add-ons store and Opera account."""
+
+    async def signup(self, args: Any, /) -> Prv_opera_signup_return_u0_Out | Prv_opera_signup_return_u1_Out | Prv_opera_signup_return_u2_Out | Prv_opera_signup_return_u3_Out:
+        """Makes a NEW Opera account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_opera_confirmSignup_return_u0_Out | Prv_opera_confirmSignup_return_u1_Out | Prv_opera_confirmSignup_return_u2_Out | Prv_opera_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_ophanimus_com(Protocol):
@@ -201603,10 +201658,11 @@ class Prv_rent_com(Protocol):
         """Search rentals on rent.com in a US city (`{ location: "Chicago, IL", bedrooms: 2,
         maxPrice: 2500 }`). Returns `total` matches for the city and one page (30; `page` to
         advance) of listings: name, address, zip, property type, rent range, bed/bath/sqft text,
-        units available, amenities, phone, coordinates and the rent.com link. `bedrooms` is
-        "studio" or 1-5 and is applied by rent.com; `minPrice`/`maxPrice` filter by
-        property-wide priceMin and priceMax. Use rentByBedroom for monthly floor plan prices (0
-        = studio). An unknown city is an input error.
+        units available, amenities, phone, coordinates and the rent.com link. `bedrooms`
+        ("studio" or 1-5), `minPrice` and `maxPrice` are applied by rent.com itself, so `total`
+        counts what fits; priceMin and priceMax cover every plan of a property. Use
+        rentByBedroom for monthly floor plan prices (0 = studio). An unknown city is an input
+        error.
         """
 
 class Prv_rentmanager(Protocol):
@@ -215344,8 +215400,11 @@ class Prv_wellfound(Protocol):
         same `/role/<slug>` and `/location/<slug>` search `searchJobs` reads, carrying
         headcount, market (B2B/B2C), funding stage, the Actively-Hiring badge, the site's
         one-line pitch and the roles it surfaces, plus the `slug` `getCompany` and
-        `listCompanyJobs` take. Needs a `role` or a `location`. `market`, headcount bounds and
-        `activelyHiringOnly` are client-side filters over the fields the search itself returns.
+        `listCompanyJobs` take. Needs a `role`, a `location` or both, and searches with
+        Wellfound's own search. 20 companies a page: `coverage.available` is how many Wellfound
+        counts, `coverage.nextCursor` the next `page`. Wellfound has no filter for `market`,
+        headcount or `activelyHiringOnly`: with one of them five pages are read and the
+        companies that fit are given.
         """
 
     async def getCompany(self, args: Prv_wellfound_getCompany_args_In, /) -> Prv_wellfound_wellfoundCompanyDetail_Out:
@@ -216541,7 +216600,7 @@ class Prv_wix_bookings(Protocol):
 
     async def getBookingForm(self, args: Prv_wix_bookings_GetBookingFormArgs_In, /) -> Prv_wix_bookings_WixBookingForm_Out:
         """Returns the fields a customer must fill before booking one Wix service: each answer key,
-        label, Wix input type, whether it is required and any allowed choices. Reads the
+        label, Wix input type, whether it is required and any allowed options. Reads the
         service's form schema directly; no calendar slot is selected and nothing is booked.
         """
 
@@ -217933,8 +217992,8 @@ class Prv_yahoo_sports(Protocol):
         """Searches for a player by name alone across every league — NFL, NBA, MLB, NHL, college
         football and basketball — with no team needed, off Yahoo's own sports search. Each match
         carries league, position, current team, whether active, and the player's own URL for
-        `getPlayer`. Optional league narrows it. Returns Yahoo's top suggestions (about ten),
-        not an exhaustive list.
+        `getPlayer`. Optional league narrows it, and finds more of that league's players.
+        Returns Yahoo's top suggestions (20 at most for a word), not an exhaustive list.
         """
 
     async def getPlayer(self, args: Prv_yahoo_sports_GetPlayerArgs_In, /) -> Prv_yahoo_sports_YahooSportsPlayerDetail_Out:
@@ -220441,6 +220500,7 @@ class BowmarkProviders(Protocol):
     openrent: Prv_openrent
     openstreetmap: Prv_openstreetmap
     opentable: Prv_opentable
+    opera: Prv_opera
     ophanimus_com: Prv_ophanimus_com
     opticsplanet: Prv_opticsplanet
     oracle_recruiting: Prv_oracle_recruiting
