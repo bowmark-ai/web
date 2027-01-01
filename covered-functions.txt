@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,814 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,813 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -6076,7 +6076,6 @@
 = f1017693 create_upload_url#fc4ff621 get_account#fc4ff621 get_mockup#16235384 get_render#265af854 list_devices#fc4ff621 list_formats#fc4ff621 list_mockups#771041d2 list_renders#ad2fd1cf render_mockup#ac749bab render_mockup_advanced#669923f5 submit_feedback_to_mockuuups_team#c852605a upload_image_base64#d32a4edf
 = f104af4a query_docs_filesystem_model_context_protocol#1c279d62 search_model_context_protocol#d5bf627d submit_feedback#7fd329e5
 = f10b12c7 building_report#f0621b1a get_apartment#73355866 landlord_report#aaa9db40 nearby_apartments#ba9621e5 search_apartments#116b86f2
-= f12309fc createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#7ff5e22f resolveUrl#2ae161e6 searchProducts#5ac04471
 = f15467d7 get_offer_availability#56cb0629 get_offer_details#a404c5e0 get_search_filters#fc4ff621 get_search_main_filters#09d437d3 search_blog#ade67294 search_offers#86edb998 show_offer#54d8a9dc show_offers#a978c964
 = f1673312 cancel-optimization-run#cc3cdfa3 create-judge#216b78d6 create-judge-feedback#03e0f075 create-prompt-feedback#dfbd60a8 deploy-optimization-run#d31febb0 get-issue#fdce7ef9 get-judge#8219344e get-judge-criteria#606a0583 get-optimization-run#4eda7461 get-project-summary#b2c34058 get-prompt#b40567c5 get-trace#29bd5475 investigate-issue#afae4a4b investigate-judge-issues#9e5218f4 investigate-prompt-issues#ab819d3c link-judge-to-prompt#6d506e96 list-issues#094c2d34 list-judge-evaluations#f3d5fd57 list-judges#99a82ecf list-optimization-runs#786576b7 list-prompt-versions#7e29237d list-prompts#99a82ecf list-traces#1ceb3769 prepare-judge-optimization#0c774fd2 prepare-prompt-optimization#5928b94c preview-optimization-deploy#c80f0875 start-judge-optimization#2b5ef9a3 start-prompt-optimization#3f0793fe unlink-judge-from-prompt#40a76ed4
 = f16d382a batch#dada6750 batch_status#3c0d6017 cancel_batch#70dfc5a6 cancel_crawl#856a38a9 crawl#f6e96209 crawl_status#90d7335d extract#a4cae551 job#ca8e1acd jobs#c2a5913f map#173c3cd9 map_job#faa669b6 map_jobs#002bb24c search#bd579360 search_job#2e394b4e search_jobs#1849a3ac statistics#db80a755
@@ -121799,7 +121798,7 @@ liaorganic-t.myshopify.com	a9af6443
 liarnoise.myshopify.com	a9af6443
 liastublla.com	bb34c1bd
 liba-network.myshopify.com	a9af6443
-libaasekhass.store	bbc58b40
+libaasekhass.store	61e64875
 libas.in	61e64875
 libascollective.com	1d74bdb0
 libasghar.pk	05a9bb9e
@@ -128301,7 +128300,6 @@ maxifashion.bg	bbc58b40
 maxiferramentas.com.br	bbc58b40
 maxik.cz	bbc58b40
 maxikits.com	05a9bb9e
-maxill.com	f12309fc
 maxiloc.com.au	bb34c1bd
 maxiloudesigns.myshopify.com	a9af6443
 maxima.solar	bb34c1bd

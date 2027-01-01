@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,814 sites, generated 2027-01-01.
+# Every website Bowmark covers: 186,813 sites, generated 2027-01-01.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -64646,7 +64646,7 @@ capetools.co.za	Cape Tools Precision Tools & Equipment Cape Town, South Africa	6
 capezio.com	capezio.com	16
 capezio.eu	Capezio EU	22
 capfabricator.com	Cap Fabricator	6
-capgo.app	capgo.app	3
+capgo.app	capgo.app	4
 capichecaps.com	Capiche Caps	22
 capietra.com	Ca' Pietra	22
 capilanofeltco.myshopify.com	Capilano Felt and Craft Co.	10
@@ -97374,7 +97374,7 @@ hardwoodcraftsmen.com	Hardwood Craftsmen	6
 hardwoodrecords.myshopify.com	Hardwood Records Merch	10
 hardwoodsound.com	Hardwood Sound	6
 hardwoodstore.com	The Hardwood Store of North Carolina	6
-hardwork.cl	hardwork.cl	1
+hardwork.cl	hardwork.cl	14
 hardy-and-company.myshopify.com	Hardy and Company	10
 hardy-co-4.myshopify.com	Hardy Co.	10
 hardybrothers.com.au	Hardy Brothers Jewellers	24
@@ -99284,7 +99284,7 @@ highfragrance.com	High Fragrance	22
 highfy.pk	Highfy.pk	22
 highfytech.myshopify.com	Highfy Tech	10
 highgatebeauty.com	Highgate Beauty Supply	6
-highgeartoys.com	HighGearToys	9
+highgeartoys.com	HighGearToys	22
 highglossdolls.myshopify.com	HighGlossDolls	10
 highgrovebathrooms.com.au	Highgrove Bathrooms	22
 highgrovegardens.com	Highgrove	24
@@ -107390,7 +107390,7 @@ johnglover.com.au	John Glover Prize	6
 johngouldart.myshopify.com	John Gould Legacy Art	10
 johnhanly.com	John Hanly & Co	6
 johnhardy.com	John Hardy	22
-johnjacobseyewear.com	John Jacobs	9
+johnjacobseyewear.com	John Jacobs	22
 johnjpearson.myshopify.com	Cult of Pearson	10
 johnkelly1880.co.uk	John Kelly 1880+	6
 johnlewis.com	John Lewis	2
@@ -108431,7 +108431,7 @@ jvcde.myshopify.com	JVC	10
 jvcutzz.myshopify.com	JV CUTZZ	10
 jvepromotions.com	JVEPromotions	6
 jvintacraft.com	Jvintacraft	4
-jvlclassicware.com	JVL Classicware	22
+jvlclassicware.com	JVL Classicware	9
 jvnamusic.myshopify.com	JVNA Merch	10
 jvnhair.com	JVN Hair	22
 jvrinc.com	JVR Industries, Inc.®	6
@@ -109480,7 +109480,7 @@ kayakstore.se	Kayakstore.se	9
 kayali.com	KAYALI	24
 kayamoko.com	kayamoko	6
 kayandquekids.com	Kay and Que Kids	22
-kayaralabel.com	Kayara Label	22
+kayaralabel.com	Kayara Label	9
 kayascience.com	Kaya Science	22
 kayaunite.com	Kaya Unite	24
 kaybeauty.com	kaybeauty.com	14
@@ -115362,7 +115362,7 @@ liaorganic-t.myshopify.com	Liaorganic.T	10
 liarnoise.myshopify.com	liarnoise	10
 liastublla.com	LiaStublla	6
 liba-network.myshopify.com	Liba Network	10
-libaasekhass.store	Libaas e Khass	22
+libaasekhass.store	Libaas e Khass	8
 libas.in	Libas	8
 libascollective.com	libascollective.com	2
 libasghar.pk	Libasghar	4
@@ -121864,7 +121864,6 @@ maxifashion.bg	Maxifashion.bg	22
 maxiferramentas.com.br	Maxi Ferramentas.com.br	22
 maxik.cz	Maxik.cz	22
 maxikits.com	Maxikits	4
-maxill.com	maxill.com	10
 maxiloc.com.au	Maxiloc Industrial Supplies	6
 maxiloudesigns.myshopify.com	Maxi Lou	10
 maxima.solar	Maxima Solar	6
