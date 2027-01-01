@@ -79576,6 +79576,7 @@ curvewow.com	bbc58b40
 curvii.dk	e337726b
 curvlife.com	bbc58b40
 curvlya.com	bbc58b40
+curvo.eu	da39a3ee
 curvvvy.com	fc552df4
 curvy-butterfly.myshopify.com	a9af6443
 curvy.com.au	8b50d914
@@ -91676,7 +91677,7 @@ fablessmanufacturing.com	a8234137
 fablewood.myshopify.com	a9af6443
 fabloe.in	bbc58b40
 fablooks4u.com	bbc58b40
-fably.it	bbc58b40
+fably.it	61e64875
 fabm9n-rx.myshopify.com	a9af6443
 fabmattress.com.au	bb34c1bd
 fabniva.com	05a9bb9e
@@ -94321,7 +94322,7 @@ flairespresso.com	bbc58b40
 flairfutbol.com	bbc58b40
 flairno-menscosme.myshopify.com	a9af6443
 flakasurfing.com	bb34c1bd
-flakoniki.pl	bbc58b40
+flakoniki.pl	61e64875
 flaksa.com	bb34c1bd
 flalab.com	bb34c1bd
 flalingo.com	1348268f
@@ -118855,6 +118856,7 @@ kurohealth.de	bbc58b40
 kuron.com.pl	05a9bb9e
 kuronotokyo.com	bbc58b40
 kuros.style	bbc58b40
+kursi.lv	da39a3ee
 kursydomatury.pl	05a9bb9e
 kurt-deimer.myshopify.com	a9af6443
 kurt-owen-ministries.myshopify.com	a9af6443
@@ -138101,7 +138103,6 @@ nitropack.io	dfddb1f5
 nitrosnowboards.com	97e5c747
 nitrousgasaustralia.com	05a9bb9e
 nitrousoutlet.com	bbc58b40
-nitter.cf	94b6745c
 nitter.gq	94b6745c
 nityanandaethnic.com	05a9bb9e
 nivaaya.in	bbc58b40
@@ -160901,7 +160902,6 @@ sharperimage.com	8b50d914
 sharpeye-brazil.myshopify.com	61e64875
 sharpeye-store-japan.myshopify.com	61e64875
 sharpeyesurfboards.id	a8234137
-sharphyy.com	e029e283
 sharpknifeshop.com	a8234137
 sharpshooter-22lr-reloader.myshopify.com	a9af6443
 sharqiyatonline.com	bb34c1bd

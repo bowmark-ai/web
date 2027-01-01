@@ -73135,6 +73135,7 @@ curvewow.com	Curvewow	22
 curvii.dk	curvii.dk	11
 curvlife.com	CurvLife	22
 curvlya.com	Curvlya	22
+curvo.eu	curvo.eu	2
 curvvvy.com	Curvvvy	9
 curvy-butterfly.myshopify.com	Curvy Couture	10
 curvy.com.au	curvy.com.au	1
@@ -85235,7 +85236,7 @@ fablessmanufacturing.com	Fabless Manufacturing	24
 fablewood.myshopify.com	FableWood	10
 fabloe.in	Fabloein	22
 fablooks4u.com	FABLOOKS4U	22
-fably.it	Fably	22
+fably.it	Fably	8
 fabm9n-rx.myshopify.com	Compass - Positive Mindset Tools	10
 fabmattress.com.au	Fabulous Mattress	6
 fabniva.com	Fabniva	4
@@ -87880,7 +87881,7 @@ flairespresso.com	Flair Espresso	22
 flairfutbol.com	FLAIR	22
 flairno-menscosme.myshopify.com	FLAIRNO	10
 flakasurfing.com	Flaka Surfing	6
-flakoniki.pl	Flakoniki	22
+flakoniki.pl	Flakoniki	8
 flaksa.com	FLAKSA	6
 flalab.com	FlaLab.com	6
 flalingo.com	flalingo.com	5
@@ -112414,6 +112415,7 @@ kurohealth.de	Kuro Health	22
 kuron.com.pl	Kuron	4
 kuronotokyo.com	KURONO TOKYO	22
 kuros.style	kuros.style	22
+kursi.lv	kursi.lv	13
 kursydomatury.pl	Kursydomatury	4
 kurt-deimer.myshopify.com	Kurt Deimer	10
 kurt-owen-ministries.myshopify.com	Kurt Owen Ministries	10
@@ -130387,7 +130389,7 @@ neo-dental.myshopify.com	NEO IMPLANTS	10
 neo-smartpen.myshopify.com	Neo Smartpen	10
 neo-tokyo.no	Neo-tokyo	4
 neo4ic.com	neo4ic.com	16
-neoavant.com.br	NEO Avant	9
+neoavant.com.br	NEO Avant	22
 neobiotechnologies.com	NeoBiotechnologies	6
 neobulle.fr	Néobulle	22
 neocell.com	Neocell	24
@@ -131660,7 +131662,6 @@ nitropack.io	nitropack.io	3
 nitrosnowboards.com	nitrosnowboards.com	14
 nitrousgasaustralia.com	Nitrousgasaustralia	4
 nitrousoutlet.com	Nitrous Outlet	22
-nitter.cf	nitter.cf	2
 nitter.gq	nitter.gq	2
 nityanandaethnic.com	Nityanandaethnic	4
 nivaaya.in	Nivaaya.in	22
@@ -154460,7 +154461,6 @@ sharperimage.com	sharperimage.com	1
 sharpeye-brazil.myshopify.com	Sharpeye Brazil	8
 sharpeye-store-japan.myshopify.com	Sharpeye store Japan	8
 sharpeyesurfboards.id	SHARPEYE Surfboards Indonesia	9
-sharphyy.com	sharphyy.com	1
 sharpknifeshop.com	SHARP Knife Shop	24
 sharpshooter-22lr-reloader.myshopify.com	Sharpshooter 22LR Reloader	10
 sharqiyatonline.com	Sharqiyatonline.com	6
@@ -163206,7 +163206,7 @@ sun-valley.com	Sun Valley	22
 suna-cottons.myshopify.com	Suna Cotton	10
 sunaho.myshopify.com	sunaho ONLINE Store	10
 sunainatextile.pk	Sunaina Textile Pk	22
-sunandmoon.com	sunandmoon.com	143
+sunandmoon.com	sunandmoon.com	157
 sunandmooncouture.myshopify.com	Sun and Moon Couture	10
 sunbeamwireless.com	Sunbeamwireless	4
 sunbeauty.com	SUNBEAUTY	6
@@ -184039,7 +184039,7 @@ wth.org	Wth	4
 wtldistribution.com	WTL Distribution	6
 wtp.si	wtp.si	17
 wtpbiz-fabric.myshopify.com	wtpbiz-fabric	8
-wtr.sa	wtr.sa	17
+wtr.sa	wtr.sa	16
 wtsbooks.com	Westminster Bookstore	22
 wtstwtvalve.com	TWT VALVE	6
 wtt.biz	WTT	6
@@ -185753,7 +185753,7 @@ zacs-sweet-shop.myshopify.com	Zac's Sweet Shop	10
 zacshop.com	Zacshop	24
 zadako.com	ZK Enterprises	22
 zadamusic.myshopify.com	ZADA OFFICIAL	10
-zadarmo.com.ua	zadarmo.com.ua	1
+zadarmo.com.ua	zadarmo.com.ua	14
 zadig-et-voltaire.com	zadig-et-voltaire.com	14
 zadok.com	Zadok Jewelers	22
 zadoys.ch	Zadoys.ch	24
