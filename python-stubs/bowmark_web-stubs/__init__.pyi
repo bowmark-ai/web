@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7
-# 103 capabilities, 1400 providers, 8953 typed functions, 20 refused.
+# Manifest version: c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab
+# 103 capabilities, 1400 providers, 8955 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3022,6 +3022,7 @@ class Cap_phone_trade_in_PhoneTradeInEstimate_Out(TypedDict):
     storage: str
     condition: Literal["like_new"] | Literal["good"] | Literal["fair"] | Literal["broken"]
     quotes: list[Cap_phone_trade_in_TradeInQuote_Out]
+    creditCeiling: Cap_phone_trade_in_TradeInCreditCeiling_Out | None
     warnings: list[str]
 
 class Cap_phone_trade_in_TradeInQuote_Out(TypedDict):
@@ -3033,6 +3034,16 @@ class Cap_phone_trade_in_TradeInQuote_Out(TypedDict):
     freeShipping: bool
 
 class Cap_phone_trade_in_TradeInQuote_Out_price_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Cap_phone_trade_in_TradeInCreditCeiling_Out(TypedDict):
+    source: Literal["apple"]
+    device: str
+    amount: Cap_phone_trade_in_TradeInCreditCeiling_Out_amount_Out
+    kind: Literal["store_credit_ceiling"]
+
+class Cap_phone_trade_in_TradeInCreditCeiling_Out_amount_Out(TypedDict):
     amount: float
     currency: str
 
@@ -47862,6 +47873,46 @@ class Prv_etsy_EtsyShippingEstimate_Out(TypedDict):
     costText: str | None
     shipsFrom: str | None
     url: str
+
+class Prv_etsy_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_etsy_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_etsy_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_etsy_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_etsy_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_etsy_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_etsy_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_etsy_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_evag_listDisruptions_options_In(TypedDict):
     line: NotRequired[str]
@@ -154326,22 +154377,21 @@ class Cap_phone_price(Protocol):
         """
 
 class Cap_phone_trade_in(Protocol):
-    """Looks up the current buyback value of an iPhone — model, storage and condition — and
-    returns every vendor's live cash offer, highest first. Fans out across buyback
-    comparison sources; direct API, no browser.
+    """Looks up live iPhone buyback cash offers, highest first, and returns Apple's
+    store-credit ceiling in a separate field. Fans out across buyback comparison sources;
+    direct API, no browser.
     """
 
     async def estimate(self, query: Cap_phone_trade_in_estimate_query_u0_In | str, options: Cap_phone_trade_in_CallOptions_In | None = None, /) -> Cap_phone_trade_in_PhoneTradeInEstimate_Out:
-        """Looks up the current buyback value of an iPhone — `bowmark.phone_trade_in.estimate({
-        model: "iPhone 14 Pro", storage: "256GB", condition: "good" })` — and returns every
-        vendor's live cash offer, highest first. `condition` is one of "like_new" | "good" |
-        "fair" | "broken" (also accepts everyday synonyms like "mint" or "cracked"); defaults to
-        "good" when omitted. A shorthand string carrying a storage token also works, e.g.
-        `"iPhone 14 Pro 256GB"`. THROWS on a non-iPhone model (this capability covers Apple
-        devices only today) or a missing storage capacity — never guesses a capacity, because a
-        wrong guess would silently price the wrong device. `warnings` is always present and
-        names anything dropped, including a source that timed out or failed. `options.timeoutMs`
-        sets the per-source budget (default 30000).
+        """Looks up current iPhone buyback cash offers, highest first, and returns Apple's
+        store-credit ceiling separately as `creditCeiling` when available.
+        `bowmark.phone_trade_in.estimate({ model: "iPhone 14 Pro", storage: "256GB", condition:
+        "good" })`. `condition` is one of "like_new" | "good" | "fair" | "broken" (also accepts
+        everyday synonyms like "mint" or "cracked"); defaults to "good". A shorthand string
+        carrying storage also works, e.g. `"iPhone 14 Pro 256GB"`. Throws for non-iPhone models,
+        missing storage, or an iPhone SE name that cannot be matched to a verified SellCell
+        page. Warnings name any source that timed out or failed. `options.timeoutMs` sets the
+        per-source budget (default 30000).
         """
 
 class Cap_pricing(Protocol):
@@ -174719,6 +174769,18 @@ class Prv_etsy(Protocol):
         ZIP, or a country the listing ships to (its own name, e.g. "Canada") with an optional
         postal code. Returns Etsy's delivery window ("Nov 7-12"), the cost (0 when free), the
         cost line as Etsy wrote it, the destination it used and where the item ships from.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_etsy_signup_return_u0_Out | Prv_etsy_signup_return_u1_Out | Prv_etsy_signup_return_u2_Out | Prv_etsy_signup_return_u3_Out:
+        """Makes a NEW Etsy account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_etsy_confirmSignup_return_u0_Out | Prv_etsy_confirmSignup_return_u1_Out | Prv_etsy_confirmSignup_return_u2_Out | Prv_etsy_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_evag(Protocol):
@@ -199525,21 +199587,23 @@ class Prv_pinterest(Protocol):
         `PinterestInputError` on an empty or non-string pin id.
         """
 
-    async def listPinComments(self, aggregatedPinDataId: str, options: Prv_pinterest_listPinComments_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_pinterest_listPinComments_return_Out:
-        """The comments under a pin, taking the `aggregated_pin_data.id` that `getPin` returns, not
-        the pin id. Needs the caller signed in to Pinterest: `GET
-        /resource/UnifiedCommentsResource/get/` with `{ aggregated_pin_data: { id } }` and their
-        replayed session (logged out it answers 401 Authorization failed). THROWS
-        `PinterestInputError` on an empty or non-string id, and when the saved session is
-        refused (the run asks for a fresh sign-in).
+    async def listPinComments(self, pin: str | Prv_pinterest_PinterestPin_In, options: Prv_pinterest_listPinComments_options_In | None = None, /) -> Prv_pinterest_listPinComments_return_Out:
+        """The comments under a pin, in the order Pinterest's own page lists them, each with its
+        writer, date and `reply_count`. Takes what `getPin` takes (a numeric pin id or a whole
+        row), or the `aggregated_pin_data.id` that `getPin` returns. No sign-in. Up to 25 a
+        page; `bookmark` reads on. A pin whose owner turned comments off gives an empty list and
+        says so. `GET /resource/UnifiedCommentsResource/get/` with `{ aggregated_pin_id }`.
+        THROWS `PinterestInputError` on an empty or non-string id.
         """
 
     async def listRelatedProducts(self, pin: str | Prv_pinterest_PinterestPin_In, options: Prv_pinterest_listRelatedProducts_options_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_pinterest_listRelatedProducts_return_Out:
-        """The other products Pinterest shows beside a shoppable pin. Needs the caller signed in to
-        Pinterest: `GET /resource/RelatedModulesResource/get/` with `{ pin_id, page_size: 12,
-        is_pdp: true }` and their replayed session (logged out it answers 412 Login required).
-        Takes what `getPin` takes: a numeric pin id or a whole row. THROWS `PinterestInputError`
-        on an empty or non-string pin id, and when the saved session is refused.
+        """The other products Pinterest shows beside a shoppable pin: the rows of its related feed
+        that have a product behind them (Pinterest mixes ordinary pins in; they are left out and
+        counted in a note). Needs the caller signed in to Pinterest: `GET
+        /resource/RelatedModulesResource/get/` with `{ pin_id, page_size: 12, is_pdp: true }`
+        and their replayed session (logged out it answers 412 Login required). Takes what
+        `getPin` takes: a numeric pin id or a whole row. THROWS `PinterestInputError` on an
+        empty or non-string pin id, and when the saved session is refused.
         """
 
     async def listBoardPins(self, boardId: str, options: Prv_pinterest_listBoardPins_options_In | None = None, /) -> Prv_pinterest_listBoardPins_return_Out:

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7
-// 8953 checked, 20 unchecked.
+// Manifest version: c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab
+// 8955 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7",
+  "version": "c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab",
   "units": {
     "address_validation": {
       "defs": {
@@ -6131,7 +6131,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "estimate": "38cd9ea6a565d18c"
+        "estimate": "0985a3d9d9f96af6"
       }
     },
     "pricing": {
@@ -96368,6 +96368,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -96395,7 +96413,9 @@ export const VALIDATORS: ValidatorTable = {
         "browseCategory": "9f60bf73289f126b",
         "suggestSearches": "cfa47e637fb8fa98",
         "listTrendingSearches": "68500025b3ee4ced",
-        "estimateShipping": "7dbb98baa7ac5504"
+        "estimateShipping": "7dbb98baa7ac5504",
+        "signup": "358acc0e874c660f",
+        "confirmSignup": "a640a3269a76afa6"
       }
     },
     "providers.evag": {
@@ -220169,9 +220189,18 @@ export const VALIDATORS: ValidatorTable = {
         ],
         "listPinComments": [
           {
-            "name": "aggregatedPinDataId",
+            "name": "pin",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "PinterestPin"
+                }
+              ]
             },
             "optional": false
           },
@@ -220188,25 +220217,6 @@ export const VALIDATORS: ValidatorTable = {
                   "optional": true
                 }
               ]
-            },
-            "optional": true
-          },
-          {
-            "name": "opts",
-            "schema": {
-              "k": "object",
-              "props": [
-                {
-                  "name": "connection",
-                  "schema": {
-                    "k": "string"
-                  },
-                  "optional": true
-                }
-              ],
-              "index": {
-                "k": "any"
-              }
             },
             "optional": true
           }
@@ -221398,7 +221408,7 @@ export const VALIDATORS: ValidatorTable = {
         "listUserCreatedPins": "1e8cf7534032acc9",
         "getBoard": "e3dff8548ddcc07c",
         "listRelatedPins": "93582a18b73484b5",
-        "listPinComments": "9efab34646a5044b",
+        "listPinComments": "af5ef8dbcf85a770",
         "listRelatedProducts": "ba4c4828c5269580",
         "listBoardPins": "edf16194b75fd210",
         "listBoardSections": "5cecf22620005a6d",
