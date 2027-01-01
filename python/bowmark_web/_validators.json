@@ -1,5 +1,5 @@
 {
-  "version": "5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac",
+  "version": "1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2",
   "units": {
     "address_validation": {
       "defs": {
@@ -112105,22 +112105,124 @@
             },
             "optional": false
           }
+        ],
+        "listMyVehicles": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listMyOrders": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOrderStatus": [
+          {
+            "name": "orderNumber",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getServiceHistory": [
+          {
+            "name": "vin",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "findDealers": "b9455f47e242f95b",
-        "listNameplates": "7c219c630fe1aa5f",
-        "getOffers": "e030afb9c561ca69",
-        "getModelDetails": "9138245873bf5f5e",
-        "compareModels": "4cbe1e41ce0995a8",
-        "listColors": "74937c28cf92d906",
-        "searchInventory": "6b2e0f78f98ec11e",
-        "getVehicle": "a00b2ea8e6eec939",
-        "getMaintenanceSchedule": "cd7e1bc639ac8637",
-        "getFinanceEstimate": "8a2ea6e29c857574",
-        "buildAndPrice": "713590c5d1eed917",
-        "getOwnerManual": "11fbfb05d9325ff8",
-        "getRecalls": "b6d6bd2aa1114249"
+        "findDealers": "360057b680f3d0db",
+        "listNameplates": "58631848e71902c3",
+        "getOffers": "a60f0c3ba3f93ab7",
+        "getModelDetails": "f0874bec0d21aa93",
+        "compareModels": "28f6608e0d39090d",
+        "listColors": "8d9cccdda8cd54b5",
+        "searchInventory": "06f05dc91489fbc9",
+        "getVehicle": "5e0a93a01eed217f",
+        "getMaintenanceSchedule": "2f329f6d40517876",
+        "getFinanceEstimate": "3b724114130704f3",
+        "buildAndPrice": "48878f287981b372",
+        "getOwnerManual": "7755676975446b54",
+        "getRecalls": "c23e4722f54993d0",
+        "listMyVehicles": "33d9b4feb2a5fa2b",
+        "listMyOrders": "0407d44692515ba1",
+        "getOrderStatus": "8adde441e937011f",
+        "getServiceHistory": "a89bd75e9f35cfa2"
       }
     },
     "providers.formax": {
@@ -313777,22 +313879,22 @@
         ]
       },
       "digests": {
-        "searchSymbols": "c7e8e68cb417a2ab",
-        "getQuote": "01e8471ef81ee16b",
-        "getTrendingTickers": "4306bf2022f659ee",
-        "getMarketSummary": "3838f376a3ea703b",
-        "getHistoricalPrices": "62eeb7ae9a41b2f7",
-        "getAnalystEstimates": "540544de33f76a33",
-        "getNews": "860c97408331fde6",
-        "getHolders": "0601d690da6466c6",
-        "getFinancials": "339dfe7f82572a31",
-        "listCryptoPrices": "bcbb773c7cf3fad3",
-        "getOptionsChain": "ab17cb5976c18e92",
-        "getCompanyProfile": "23e1a998a0465319",
-        "getKeyStatistics": "e5c7e9a3a6fa6ebb",
-        "getEarningsDates": "9f47e6fafad60132",
-        "listWatchlists": "41a7e107f6e26b3e",
-        "addToWatchlist": "3ac814eb10dde904"
+        "searchSymbols": "c8458e43076f0fa5",
+        "getQuote": "db612e0f5f1248d6",
+        "getTrendingTickers": "264a8e42ce95e69d",
+        "getMarketSummary": "e8c694f22ce31e04",
+        "getHistoricalPrices": "5e352c7def9aa881",
+        "getAnalystEstimates": "0e37ff6bf328df69",
+        "getNews": "8c946c8345e14cf0",
+        "getHolders": "65e9f6275b74cd13",
+        "getFinancials": "0665200381c31b68",
+        "listCryptoPrices": "76616fe20585f5aa",
+        "getOptionsChain": "ba6b252aafb11b6e",
+        "getCompanyProfile": "3b6c617867cb3c75",
+        "getKeyStatistics": "52eb6c24f7c2e790",
+        "getEarningsDates": "6f1bc1c48bd8eefe",
+        "listWatchlists": "78fff76ce072e5d1",
+        "addToWatchlist": "026585386a3d7681"
       }
     },
     "providers.yahoo_mail": {

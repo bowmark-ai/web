@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac
-# 103 capabilities, 1400 providers, 8967 typed functions, 20 refused.
+# Manifest version: 1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2
+# 103 capabilities, 1400 providers, 8971 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54785,6 +54785,33 @@ class Prv_ford_fordVehicleRecalls_Out_counts_Out(TypedDict):
     recallsCount: float
     cspCount: float
     totalFsaCount: float
+
+class Prv_ford_fordGarage_Out(TypedDict):
+    vehicles: list[Prv_ford_fordGarageVehicle_Out]
+    coverage: Prv_ford_ListCoverage_Out
+
+class Prv_ford_fordGarageVehicle_Out(TypedDict):
+    vin: str
+    year: float | None
+    model: str | None
+    nickname: str | None
+
+class Prv_ford_fordOrderList_Out(TypedDict):
+    orders: list[Prv_ford_fordOrder_Out]
+    coverage: Prv_ford_ListCoverage_Out
+
+class Prv_ford_fordOrder_Out(TypedDict):
+    orderNumber: str
+    status: str
+
+class Prv_ford_fordServiceHistory_Out(TypedDict):
+    vin: str
+    records: list[Prv_ford_fordServiceRecord_Out]
+    coverage: Prv_ford_ListCoverage_Out
+
+class Prv_ford_fordServiceRecord_Out(TypedDict):
+    date: str
+    description: str
 
 class Prv_formax_FormaxProduct_Out(TypedDict):
     id: float
@@ -149516,7 +149543,13 @@ class Prv_yahoo_finance_getHistoricalPrices_options_In(TypedDict):
 class Prv_yahoo_finance_YahooFinanceHistoricalPrices_Out(TypedDict):
     symbol: str
     currency: str | None
+    splits: list[Prv_yahoo_finance_YahooFinanceSplit_Out]
     prices: list[Prv_yahoo_finance_YahooFinancePriceBar_Out]
+
+class Prv_yahoo_finance_YahooFinanceSplit_Out(TypedDict):
+    date: str
+    numerator: float
+    denominator: float
 
 class Prv_yahoo_finance_YahooFinancePriceBar_Out(TypedDict):
     date: str
@@ -177835,8 +177868,8 @@ class Prv_ford(Protocol):
     Satisfaction Programs Ford lists against a VIN — campaign number, issue date,
     description, safety risk and remedy for each — splitting regulator-mandated recalls from
     Ford's own goodwill FSAs, with `null` for a well-formed VIN Ford has no record of and an
-    empty result (no recalls, no FSAs) for a known VIN with no open actions. The other four
-    declared functions are still stubs.
+    empty result (no recalls, no FSAs) for a known VIN with no open actions. Signed in, it
+    reads the caller's garage and vehicle orders.
     """
 
     # UNTYPED, DELIBERATELY OMITTED — `findDealers` declares no types for its
@@ -177972,6 +178005,26 @@ class Prv_ford(Protocol):
         safety recalls). Each record carries the campaign number, title, date and `status`;
         safety recalls registered with the regulator also carry the description, safety risk and
         remedy. Completed campaigns are not listed. No sign-in.
+        """
+
+    async def listMyVehicles(self, opts: ConnectionOption | None = None, /) -> Prv_ford_fordGarage_Out:
+        """The signed-in caller's Ford Account garage: each vehicle's VIN, model year, model and
+        nickname.
+        """
+
+    async def listMyOrders(self, opts: ConnectionOption | None = None, /) -> Prv_ford_fordOrderList_Out:
+        """The signed-in caller's Ford vehicle orders and reservations: each order number with
+        Ford's own status words.
+        """
+
+    async def getOrderStatus(self, orderNumber: str, opts: ConnectionOption | None = None, /) -> Prv_ford_fordOrder_Out | None:
+        """Ford's status for one of the signed-in caller's orders, by order number from
+        listMyOrders; null when the history has no such order.
+        """
+
+    async def getServiceHistory(self, vin: str, opts: ConnectionOption | None = None, /) -> Prv_ford_fordServiceHistory_Out:
+        """Service records Ford holds for one of the signed-in caller's vehicles, by VIN from
+        listMyVehicles: each visit's date and description.
         """
 
 class Prv_formax(Protocol):
@@ -206735,8 +206788,10 @@ class Prv_skyscanner(Protocol):
         codes ("JFK", "LHR", "NYCA"). PAGED: `coverage` says how much of the itinerary list the
         answer is, and `coverage.nextCursor` passed back as `after` (same route, dates,
         travellers and cabin) runs the search again for the next cheapest flights not yet
-        returned; null at the end. Takes about 30-60 s per call: the site's bot check is cleared
-        in a real browser first.
+        returned; null at the end. Takes 10-60 s. In spells Skyscanner puts its bot check in
+        front of searches and a call can fail after about a minute. To compare fares for a route
+        without needing Skyscanner's own, call `bowmark.flights.search` (Google Flights, Kayak,
+        Momondo, Cheapflights).
         """
 
 class Prv_slack(Protocol):
@@ -219450,7 +219505,11 @@ class Prv_yahoo_finance(Protocol):
         own History tab does — the raw table an agent would otherwise have to read off a chart.
         Returns the currency and one row per bar, dated its first day on the exchange's own
         calendar, with OHLCV (open, high, low, close, volume) data, plus adjusted close; the
-        last bar runs up to now. An unknown or empty ticker throws before any request is sent.
+        last bar runs up to now. Open, high, low and close are SPLIT-ADJUSTED, as Yahoo's chart
+        restates them: a bar before a split shows a price about a tenth (for a 10-for-1 split)
+        of what traded that day. The `splits` list gives each split's date and ratio, so the
+        as-traded price is the bar's close multiplied by numerator/denominator for every bar
+        dated before the split. An unknown or empty ticker throws before any request is sent.
         """
 
     async def getAnalystEstimates(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceAnalystEstimates_Out:

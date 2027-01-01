@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac
-// 103 capabilities, 1400 providers, 8995 typed functions, 20 refused.
+// Manifest version: 1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2
+// 103 capabilities, 1400 providers, 8999 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,322 sites under bowmark.sites, 678,701 functions, sharing 7,241 interface(s).
 //
@@ -79136,6 +79136,48 @@ interface fordVehicleRecalls {
   warnings: string[];
 }
 
+interface fordGarageVehicle {
+  vin: string;
+  year: number | null;
+  model: string | null;
+  nickname: string | null;
+}
+
+interface fordGarage {
+  vehicles: fordGarageVehicle[];
+  coverage: ListCoverage;
+}
+
+interface fordOrder {
+  orderNumber: string;
+  status: string;
+}
+
+interface fordOrderList {
+  orders: fordOrder[];
+  coverage: ListCoverage;
+}
+
+interface fordServiceRecord {
+  date: string;
+  description: string;
+}
+
+interface fordServiceHistory {
+  vin: string;
+  records: fordServiceRecord[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
 interface fordModelDetails {
   nameplate: string;
   name: string;
@@ -79187,15 +79229,6 @@ interface fordColorList {
 interface fordColor {
   code: string;
   name: string;
-}
-
-interface ListCoverage {
-  returned: number; // rows in this answer
-  found: number; // rows the reader collected before `limit` cut the list
-  available: number | null; // the source's own total when it states one; null when it does not
-  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
-  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
-  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
 interface fordMaintenanceSchedule {
@@ -79317,8 +79350,8 @@ interface fordOwnerDocument {
    * recalls and Customer Satisfaction Programs Ford lists against a VIN — campaign number, issue
    * date, description, safety risk and remedy for each — splitting regulator-mandated recalls
    * from Ford's own goodwill FSAs, with `null` for a well-formed VIN Ford has no record of and
-   * an empty result (no recalls, no FSAs) for a known VIN with no open actions. The other four
-   * declared functions are still stubs.
+   * an empty result (no recalls, no FSAs) for a known VIN with no open actions. Signed in, it
+   * reads the caller's garage and vehicle orders.
    */
   interface Unit {
     // UNTYPED, DELIBERATELY OMITTED — `findDealers({ near, radiusMiles, limit })` declares no types for
@@ -79462,6 +79495,30 @@ interface fordOwnerDocument {
      * listed. No sign-in.
      */
     getRecalls(vin: string): Promise<fordVehicleRecalls | null>;
+
+    /**
+     * The signed-in caller's Ford Account garage: each vehicle's VIN, model year, model and
+     * nickname.
+     */
+    listMyVehicles(opts?: ConnectionOption): Promise<fordGarage>;
+
+    /**
+     * The signed-in caller's Ford vehicle orders and reservations: each order number with Ford's
+     * own status words.
+     */
+    listMyOrders(opts?: ConnectionOption): Promise<fordOrderList>;
+
+    /**
+     * Ford's status for one of the signed-in caller's orders, by order number from listMyOrders;
+     * null when the history has no such order.
+     */
+    getOrderStatus(orderNumber: string, opts?: ConnectionOption): Promise<fordOrder | null>;
+
+    /**
+     * Service records Ford holds for one of the signed-in caller's vehicles, by VIN from
+     * listMyVehicles: each visit's date and description.
+     */
+    getServiceHistory(vin: string, opts?: ConnectionOption): Promise<fordServiceHistory>;
   }
 }
 
@@ -172466,7 +172523,9 @@ interface ListCoverage {
      * codes ("JFK", "LHR", "NYCA"). PAGED: `coverage` says how much of the itinerary list the
      * answer is, and `coverage.nextCursor` passed back as `after` (same route, dates, travellers
      * and cabin) runs the search again for the next cheapest flights not yet returned; null at the
-     * end. Takes about 30-60 s per call: the site's bot check is cleared in a real browser first.
+     * end. Takes 10-60 s. In spells Skyscanner puts its bot check in front of searches and a call
+     * can fail after about a minute. To compare fares for a route without needing Skyscanner's
+     * own, call `bowmark.flights.search` (Google Flights, Kayak, Momondo, Cheapflights).
      */
     searchFlights(args: SkyscannerSearchArgs): Promise<SkyscannerSearchResult>;
   }
@@ -213675,6 +213734,7 @@ interface YahooFinancePriceBar {
 interface YahooFinanceHistoricalPrices {
   symbol: string;
   currency: string | null; // as on getQuote; "GBp" is pence
+  splits: YahooFinanceSplit[]; // every split in the range, oldest first; [] = none. Prices are split-adjusted: multiply a bar before a split's date by numerator/denominator for the as-traded price
   prices: YahooFinancePriceBar[];
 }
 
@@ -213853,6 +213913,12 @@ interface ListCoverage {
   nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
+interface YahooFinanceSplit {
+  date: string; // ISO date "YYYY-MM-DD", the first day the split applies to
+  numerator: number; // 10 for a 10-for-1 split
+  denominator: number; // 1 for a 10-for-1 split
+}
+
   /**
    * Reads Yahoo Finance's own quote, market and estimate pages — price, market cap, analyst
    * estimates, holders, news, trending tickers — off the site's own server-rendered markup, no
@@ -213908,7 +213974,11 @@ interface ListCoverage {
      * History tab does — the raw table an agent would otherwise have to read off a chart. Returns
      * the currency and one row per bar, dated its first day on the exchange's own calendar, with
      * OHLCV (open, high, low, close, volume) data, plus adjusted close; the last bar runs up to
-     * now. An unknown or empty ticker throws before any request is sent.
+     * now. Open, high, low and close are SPLIT-ADJUSTED, as Yahoo's chart restates them: a bar
+     * before a split shows a price about a tenth (for a 10-for-1 split) of what traded that day.
+     * The `splits` list gives each split's date and ratio, so the as-traded price is the bar's
+     * close multiplied by numerator/denominator for every bar dated before the split. An unknown
+     * or empty ticker throws before any request is sent.
      */
     getHistoricalPrices(symbol: string, options?: {range?: string /* how far back: "5d" (default), "1mo", "6mo", "1y", "5y", "ytd", "max" */, interval?: "1d" | "1wk" | "1mo" | "3mo" /* one row per day (default "1d"), week, month or quarter; Yahoo keeps month and quarter bars from 1985 on, day and week bars from the first trade */}): Promise<YahooFinanceHistoricalPrices>;
 

@@ -7,6 +7,391 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.189.0 (2027-01-01)
+
+**Websites**
+
+- +12 websites, +2,751 functions, -14 websites, -2,266 functions. 186,809 websites and 2,121,366 functions in all.
+
+Added:
+
+- 10 websites, functions not listed yet:
+  - agendabookshop.com
+  - birddogs.com
+  - gutenly.com
+  - maternelle.pe
+  - modamax.com.br
+  - shavers.co.uk
+  - sploitus.com
+  - theinia.com
+  - topimones.lt
+  - tripsy.app
+- kursi.lv: `addToCart`, `createCart`, `getCachedCurrency`, `getCustomform`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `read`, `removeFromCart`, `resolveUrl`, `searchProducts`
+- curvo.eu: `get_series`, `search`
+
+Changed:
+
+- 134 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aimsindustrial.com.au
+  - brishni.com
+  - championmexico.com.mx
+  - chantilly.cl
+  - ciudadmangacr.com
+  - cluberock.com.br
+  - coffeemais.com
+  - condottiwatch.com
+  - conectamexico.site
+  - coromandelwatchco.com
+  - cosmetihub.com
+  - craftandglory.in
+  - craftyle.com
+  - creator-store.jp
+  - creaturesofhabit.in
+  - cretastreetwear.com
+  - cstyle.co.il
+  - ctrl8.in
+  - custom-apparel.co.za
+  - czard.com
+  - danytech.com.pk
+  - delisse.pl
+  - deoc.store
+  - depofit.com
+  - dibelleza.cl
+  - dibu.cl
+  - diceunderwear.com
+  - distritoperfume.co
+  - ditchtheguilt.fit
+  - dithya.in
+  - donum.lt
+  - dorabella.com
+  - dragzone.bg
+  - editrow.com
+  - elfuerte.com.pa
+  - emsweets.ro
+  - ergorest.hr
+  - ethnicboutique.in
+  - finalsaga.com
+  - fudoon.fr
+  - futurixlabs.com
+  - haniandumaima.com
+  - harper-logan.com
+  - highsparksilver.com
+  - hoophello.com
+  - jagatpharma.com
+  - jetta.fr
+  - jperfumdeals.pk
+  - kamincentar.rs
+  - kaybu.co
+  - kofrabeauty.com
+  - lamaisahpink.com
+  - lcbeautycolombia.com
+  - leafguardia.shop
+  - linkcart.in
+  - lioreoficial.com.br
+  - lovechild.in
+  - loyalrosehair.com
+  - lstore.si
+  - luxehomme.co.za
+  - macstore.com.pa
+  - magnetclub.in
+  - maniadevestir.net.br
+  - maniko-nails.fr
+  - mantavya.co.in
+  - maraz.pe
+  - maxxxmoveis.com.br
+  - mayabyshrus.com
+  - medineeds.in
+  - miamantehair.bg
+  - miatui.com
+  - miiscosmetics.com
+  - mimosaforever.com
+  - mixgreen.cl
+  - mixperfume.com.ar
+  - mjbagscollections.store
+  - mlameh.com
+  - narayanivastra.in
+  - narmin.pk
+  - ndesignsonline.com
+  - neoavant.com.br
+  - nvx.com
+  - oggi.mx
+  - ohhfriday.com
+  - olim.pk
+  - pantynova.com
+  - paogi.com
+  - parasgalleryfabrics.com
+  - pasteleriasanjose.com
+  - pedalcity.cl
+  - phlabhair.com
+  - pirotecnicanolana.it
+  - playagainagain.com
+  - priyankascollection.in
+  - provogue.com
+  - pspeaches.com
+  - psychobunny.jp
+  - queuniverse.com
+  - rangrasiya.com.pk
+  - raven.co.il
+  - reshamjari.com
+  - richboyz.com
+  - rilastil.it
+  - rootburn.store
+  - roquia.com
+  - saisecrets.com
+  - sajficloset.com
+  - salaamatmotors.co.za
+  - scalviro.shop
+  - scarfsnscarf.pk
+  - scarpediem.eu
+  - seasar-official.shop
+  - senorita.pk
+  - shinzone.com
+  - shipracollection.com
+  - shopmontigo.com
+  - singhandbrothers.com
+  - sipca.ro
+  - snkrsmayoreo.com
+  - strykelapp.no
+  - sunohstudio.com
+  - thriveco.in
+  - tiendanaranjeros.com
+  - tiendanba.cl
+  - timecenter.jo
+  - timeconcept.com
+  - toppatsu.co.il
+  - torqueindia.co
+  - toykoo.in
+  - tresselosrocinante.com
+  - tribucare.com
+  - trifil.com.br
+  - urbranloot.com
+  - zadarmo.com.ua
+- 104 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - bark.co
+  - beastlife.in
+  - bydash.com
+  - cerezamayorista.com
+  - cherystyle.com
+  - clementparis.com
+  - clnathletics.se
+  - comprarenchile.cl
+  - crocodile.in
+  - curova.fr
+  - ddsteponline.ro
+  - dealkhazana.com
+  - desincha.com.br
+  - developingdecoders.com
+  - dhactive.com
+  - diadoraargentina.com
+  - dove-india.com
+  - dream2000.com
+  - dressedinwhite.com
+  - eshopsrbija.com
+  - feliway.it
+  - feriadelbrasier.com.co
+  - fitmarket.it
+  - fraganote.com
+  - franklord.in
+  - glamgirls.pk
+  - haag.com.br
+  - haby.com.co
+  - hairbiolabs.com
+  - hairbounce.in
+  - hairmedindia.com
+  - hanishop.co
+  - hiffin.in
+  - highimpact.com.mx
+  - hittersports.in
+  - hitz.co.in
+  - impressioncart.com
+  - impulsecoffees.com
+  - interwood.pk
+  - irion.cl
+  - jaihindsports.com
+  - juniorcrime.com
+  - lafeedelagourmandise.com
+  - laotraonline.cl
+  - leafstudios.in
+  - lecomptoirmaritime.com
+  - ledressingdesarahd.fr
+  - legrenier.ca
+  - lighthouseclothing.co.uk
+  - lorazzo.com
+  - lorenzari.com
+  - majska.com
+  - manmarzi.com
+  - manova.nl
+  - mariavalentinacancun.com
+  - maycosmetics.nl
+  - mayoreoenlinea.mx
+  - meenabazaar.shop
+  - mercules.es
+  - mesbahwatches.shop
+  - mightcinema-eg.com
+  - mikes-sports.com
+  - minders.com.mx
+  - minizayn.pk
+  - monky.com.co
+  - naklik.store
+  - namonarayana.com
+  - namyaa.in
+  - nothingbutcanna.net
+  - oxfordcity.tn
+  - pammys.com
+  - par2.sv
+  - parsapret.store
+  - preityssilks.com
+  - promoregalo.es
+  - provitamine.ro
+  - ptal.in
+  - punyete.co.za
+  - quithero.com.au
+  - quyastyle.com
+  - rajmahalsilks.com
+  - rampage.com.tr
+  - relojesw.com
+  - relxnow.co.id
+  - rialt.online
+  - ridge.com
+  - rkflife.pe
+  - ropestore.com.br
+  - roshcookwares.in
+  - rubber-mexico.com
+  - rumitrends.com
+  - saharonline.pk
+  - saintvenik.cl
+  - serlinolab.it
+  - skinfirstcosmetics.it
+  - sogohomestore.pk
+  - soleramoda.com
+  - takeitems.com
+  - taractara.com
+  - titanwatches.ae
+  - titanwatches.com.bd
+  - toryvic.com
+  - vitacost.com
+  - wayofwade.com
+- 23 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - csbyte.cl
+  - fiksilmiah.com
+  - harivubooks.com
+  - jolieprofumerie.com
+  - juhlamaailma.fi
+  - karminecorp.fr
+  - ladylifehyvinkaa.fi
+  - lafam.com.co
+  - lcsaccessories.com
+  - lylylacomtesse.fr
+  - marvell-lane.com
+  - mitec.ci
+  - mizojerseyhome.in
+  - oboticario.com.co
+  - quincemodas.com
+  - quirksmith.com
+  - rhama.co
+  - sakurajapan.com.ar
+  - seikoboutique.cl
+  - sweetterstore.es
+  - tiendadelarosa.com
+  - timeout.hn
+  - topeshop.pl
+- 23 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - cardinale.cl
+  - citybags.com
+  - clorophillashop.com
+  - crossmountain.cl
+  - dermotienda.cl
+  - flashy.com.co
+  - juniorrepublic.shop
+  - laelectronica.com.gt
+  - likenlike.in
+  - lilyvogue.ca
+  - lovelybystella.fr
+  - markiewkasklep.com
+  - naguirreshop.com.br
+  - nakshatrakids.com
+  - partisanandco.com
+  - perocili.co.za
+  - pinkcheeks.com.br
+  - psychobunny.com
+  - rainkiss.com
+  - relojin.com
+  - rocioosorno.com
+  - sharpeyesurfboards.id
+  - vintageofficial.pk
+- 10 websites, each changed `addToCart`, `removeFromCart`:
+  - buyvapo.eu
+  - drzeta.com.ar
+  - ezlivingfurniture.ie
+  - gabrielny.com
+  - hydrotekdev.site
+  - motoabbigliamento.it
+  - schottmusiclondon.com
+  - scosarg.ie
+  - sturm-miltec.com
+  - tonystrains.com
+- 5 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - dukan.me
+  - lebonheurperfumes.com
+  - nicheksa.store
+  - sayadnajd.com
+  - wtr.sa
+- 4 websites, each added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`:
+  - dewanaldahab.com.sa
+  - matchperfumes.com
+  - sahratec.com
+  - thnyan.com
+- 4 websites, each changed `catalog-brand-list`:
+  - okshopsa.com
+  - sbaik.sa
+  - sirfrancis.com
+  - tfaseel.sa
+- 4 websites, each changed `SearchInSite`:
+  - cetes.edu.pa
+  - comfenalco.com
+  - digipezeshk.com
+  - nusi.org.in
+- 3 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - addictedseoul.com
+  - fably.it
+  - flakoniki.pl
+- layer.ai: added `add_campaign_publications`, `create_campaign`, `delete_campaign_results_import`, `get_campaign`, `get_campaign_results`, `get_google_ads_instructions`, `get_meta_ads_instructions`, `get_reddit_ads_instructions`, `google_ads_ad_insights`, `google_ads_create_ad_group`, `google_ads_create_campaign`, `google_ads_recent_insights`, `import_campaign_results`, `link_publication_export`, `list_campaign_results_imports`, `list_campaigns`, `meta_ads_create_ad_set`, `meta_ads_create_campaign`, `meta_ads_list_ad_sets`, `meta_ads_list_ads`, `meta_ads_list_campaigns`, `read_campaign_results_file`, `reddit_ads_create_max_ad_group`, `reddit_ads_create_max_campaign`, `remove_campaign_publications`, `update_campaign`; changed `estimate_model_run_price`, `run_blender`, `run_model`
+- tboltusa.com: added `add_to_cart_10944`, `add_to_cart_11376`, `add_to_cart_2277`, `add_to_cart_4958`; removed `add_to_cart_1345`, `add_to_cart_271`, `add_to_cart_410`, `add_to_cart_525`
+- sunandmoon.com: added `get_alignment`, `get_birthday_moon`, `get_dark_sky`, `get_deep_space_network`, `get_hf_conditions`, `get_lightning`, `get_parker_probe`, `get_photo_view`, `get_satellite_passes`, `get_seeing`, `get_starlink_trains`, `get_tide_predictions`, `get_uv`, `get_weather`; changed `where_am_i`
+- ford.com: added `getOrderStatus`, `getServiceHistory`, `listMyOrders`, `listMyVehicles`
+- abais.co.uk: changed `addToCart`
+- fedsalary.com: changed `find_jobs`, `match_jobs`
+- lambgoat.com: changed `get_band`, `get_tour_dates`, `search_news`, `upcoming_shows`
+- rivetandhide.com: changed `getCachedCurrency`
+- sniffspot.com: changed `getDogRescuePage`, `getDogRescues`
+- vgn.at: changed `listCalculatorForms`, `searchCarBrands`, `searchCarads`
+- calibreapp.com: changed `listRumPacks`, `listTestPacks`
+- quotewise.io: changed `quote_relations`
+- workerstown.com: changed `search_jobs`
+- gathern.co: changed `search`
+- prathasarees.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 4 websites, each with `testcheckoutmcp20250101`:
+  - guidingcross.com
+  - mavelles.com
+  - mileseeygolf.com
+  - sharphyy.com
+- 3 websites, each with `get_post`, `get_profile`:
+  - nitter.cf
+  - nitter.gq
+  - teapawt.net
+- boutiquedassi.com.br: `add_products_to_cart`, `get_cart`, `remove_products_from_cart`, `search_product_attributes`, `search_products`
+- keenfootwear.com.au: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- businesssales.com.au: `compare_public_listings`, `get_public_listing`, `search_public_listings`, `start_confidentiality_agreement`
+- theglobalfund.org: `find_datasets`, `find_documents`, `get_country_overview`, `get_donor`, `get_eligibility`, `get_financial_totals`, `get_grant`, `get_operating_expenses`, `get_programmatic_results`, `get_web_page`, `list_web_items`, `lookup_codes`, `run_odata_query`, `search_funding_requests`, `search_grants`, `search_website`
+- verticalshorts.ai: `get_drama`, `list_genres`, `search_dramas`, `top_dramas`
+- fruitsfamily.com: `getAutocomplete`, `getCategoriesCached`, `getCheckSnsCode`, `getCollectionProducts`, `getCollectionsCached`, `getHomeBannersCached`, `getPopularKeywordsByFilterCached`, `getSeeProduct`, `getSeeProductResponse`, `getSimilarProducts`, `getSimilarProductsByBrandCached`, `getSizeValues`, `getSubcategoryMeasurementItems`, `getSuggestBrandsByTitle`, `getSuggestCategoriesByTitle`, `getSuggestPriceByProductInfo`, `read`, `searchBrands`, `searchMatchBrandByName`, `searchProducts`
+- psperformance.eu: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.188.0 (2027-01-01)
 
 **Websites**

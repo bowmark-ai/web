@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,810 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,809 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3334,7 +3334,6 @@
 = 85472d28 addFavorite checkAvailability checkIn findLocation findStudio getBillingHistory getBookingQuote getClass getClassReviews getCreditBalance getMyProfile getMySubscription getReservation getSchedule getStudio getStudioReviews getVideo listCategories listFavorites listMarkets listMyReservations listOnDemandVideos listSimilarStudios listStudioBranches listStudioClasses removeFavorite search
 = 854a9474 careclinic_account#fc4ff621 careclinic_capabilities#fc4ff621 careclinic_commit_log#bf54a66f careclinic_get_insights#e2c4f50b careclinic_preview_log#61b16f81 careclinic_recent_wellness#52e92a3f careclinic_search_catalog#db550c1d careclinic_today_schedule#fc4ff621
 = 8551cde4 crewai_developer_resources#99a82ecf crewai_list_blog_posts#e20d3d64 crewai_list_case_studies#269b5904 crewai_list_events#e20d3d64 crewai_list_webinars#e20d3d64
-= 85596c44 buildAndPrice compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOwnerManual getRecalls getVehicle listColors listNameplates searchInventory
 = 855b4415 get_resource_sheet#a0d58c26 get_service#83f78670 get_whats_on#01ae693f list_categories#99a82ecf search_services#1cc3f0bb suggest_listing#ddcefdf4 suggest_source#335c4425
 = 8560cee1 get_about#a6449078 get_content#1e180903 list_centers#a6449078 list_offices#12fd2744 request_consultation#4327376d search_contents#6109e7f5 search_lawyers#a0ecdebf
 = 8567c468 inspect_image_c2pa#4b9b055b scan_images_c2pa#946a9cf4
@@ -4097,7 +4096,6 @@
 = a20f3ea3 get_page_as_markdown#768447b8 get_site_overview#a6449078 get_sitemap#a6449078
 = a216d819 authenticate#62cfaf77 buy_credits#0c720d9d cancel_optimization#39824b09 compare_backtests#879dbf28 create_alert#443a51f3 create_api_key#1879a047 create_strategy#8415287f delete_alert#9266743e delete_strategy#9ed251ea demote_strategy#f7e00b4c fork_strategy#e225b55e get_alert_quota#99a82ecf get_backtest_result#58af3a2c get_credits#99a82ecf get_equity_curve#87fdd843 get_live_runtime_status#99a82ecf get_optimization#e2159fd2 get_pine_codegen_rules#99a82ecf get_recent_signals#70fbcce8 get_signal#a3ebcfff get_signal_dispatches#a3ebcfff get_signal_stats#fd23576f get_strategy#764c3e9c get_trades#b006cf68 list_active_alerts#99a82ecf list_alerts#99a82ecf list_optimizations#93c3dba5 list_strategies#fe195ca7 login#99a82ecf optimize_strategy#71b493e5 parse_strategy_inputs#a49a8dcc pause_alert#9266743e pause_strategy#b23eff2f plan_backtest_window#3b04a55f promote_strategy#02577625 propose_optimization_plan#97a23d5c quick_backtest#c10a9271 resume_alert#9266743e resume_strategy#1cd129b1 run_backtest#7f220faf search_perps#e409003c search_strategies#0efd0998 setup_alert#0c7660ef start_optimization#53b2d3ea test_alert#9266743e test_telegram_sink#1dbc1db4 update_alert#0ff16b9f update_strategy#42e3687d whoami#99a82ecf
 = a216f784 compareProducts#e4526791 searchProducts#728c950f topProducts#24ebd75f
-= a22de9be getAutocomplete#14fb610a getCategoriesCached#632e2895 getCheckSnsCode#2969cc2e getCollectionProducts#e73e55e3 getCollectionsCached#8dc4c5cc getHomeBannersCached#5966bae8 getPopularKeywordsByFilterCached#36bfe66c getSeeProduct#f42120d7 getSeeProductResponse#f42120d7 getSimilarProducts#2db9d886 getSimilarProductsByBrandCached#7a631147 getSizeValues#d662ca4f getSubcategoryMeasurementItems#a5f3f783 getSuggestBrandsByTitle#558beeae getSuggestCategoriesByTitle#1ca74237 getSuggestPriceByProductInfo#96253ed3 read#0a4d16fc searchBrands#422d5172 searchMatchBrandByName#14fb610a searchProducts#d4324ab0
 = a233bf2b get_course_details#21b39907 get_courses#5966bae8 get_episode#9e1fc88c get_episode_topics#60174159 get_episodes#5966bae8 get_next_livestream#5966bae8 get_recent_episodes#c03cc3ce get_transcript_for_episode#60174159 get_transcript_vtt#60174159 search_courses#dca2dbb8 search_episodes#11c62dd0 search_transcripts#6fd54a40
 = a23b180d design_trend_index#81b8a38f get_item#97b810c7 get_seller_profile#cc0a507f list_brands_designers#35b72fd9 list_categories#c9b8e950 search_catalog#9da0824c shipping_quote#2f131e4a similar_items#b6f68d09
 = a23ecf14 check_game#2f3cb27b get_boost_options#bf029188 get_launch_checklist#f6390a0c get_listing_link#f35ee6c1 submit_game#7dc7eea6
@@ -5797,6 +5795,7 @@
 = e5bfd618 archive_prompt#fa326f42 archive_reference#5141a0ff attach_prompt_media#18192704 attach_workspace_images#fecfd590 cancel_agent_run#44800618 cancel_instagram_post#6d5d450b classify_image#6c891768 compose_video_edit#a64caec0 create_reference#3d8425ff create_skill#a1d1c621 create_template#4d68fa18 create_upload#562fec4d create_workspace#4875ce82 detect_reference_regions#21601163 enhance_video#353f5833 estimate_generation#45984f65 generate_images#ed7a0cac generate_lookbook_images#4971a59d generate_music#e87f9287 generate_video#8e93caaf generation_references#8d4a9d37 get_agent_run#4f376d37 get_agent_run_view#ebb395fb get_generation_review#24614a15 get_instagram_capabilities#b3698b6b get_instagram_post#6d5d450b get_on_device_result#1dcc4ef8 get_profile#daea6ffc get_prompt#fb536d9a get_prompt_view#ebb395fb get_reference#4af085db get_skill#f7008117 get_template#aef5592c get_template_text#8d2f0ade get_video_inspection#0c623ab7 get_workspace#4af085db import_media#8fd49488 inspect_video#1d3328ee list_gallery_templates#e4e5d4a3 list_instagram_posts#f87c3a86 list_models#68cf2777 list_prompts#d29e66cf list_references#614eb529 list_skills#cff6034a list_templates#7d1deb06 list_workspaces#a95f5222 open_astria#dac6f639 publish_instagram_post#767dad49 quote_generation_review#e30469a2 recheck_instagram_post#6d5d450b replace_prompt_media#45e29755 reply_agent_run#0fdf9184 request_upload#3eab3152 retry_instagram_post#6d5d450b run_template#24e09e98 save_media_as_prompt#83aac6ae save_on_device_result#ff9ad7bc search_astria_references#b51a900a send_to_computer#53bcebf3 show_result#c732d6ee submit_generation#24614a15 update_instagram_post#73647caa update_prompt#576bf3b5 update_reference#d79e30cd update_skill#448ad3a2 update_template#06525166 update_workspace#bbf48577 upscale_image#40257fcc validate_generation#45984f65
 = e5c92bec cobertura_datos#cc8aae4d comparativo_interanual#a39b1e12 consultar_anticipacion#7caaeeba consultar_ocupacion#99201b95 consultar_ruta#dddd1687 consultar_ventas#c411bdf1 detectar_anomalia_estadistica#c21e7410 estimar_elasticidad_precio#1c8e5d02 listar_rutas#b29fbd57 pronosticar_demanda#cd60f7f5 recomendar_tarifa#dd6f831a recomendar_tarifa_escalera#693daf0e rendimiento_flota#722daef8 resumen_periodo#07b9573e tendencia_mensual#921d1fc6
 = e5cfa681 get_suite#582b972f list_destinations#258fcfbf search_available_suites#45212cb9 search_suites#3f72b053 show_suite_options#32125684
+= e5d5a1ef buildAndPrice compareModels findDealers getFinanceEstimate getMaintenanceSchedule getModelDetails getOffers getOrderStatus getOwnerManual getRecalls getServiceHistory getVehicle listColors listMyOrders listMyVehicles listNameplates searchInventory
 = e5d887db fetch#ccc2ee1f get_article#4612a51f list_recent_articles#2255c36c popular_content#6f54a8bb search#c27e5364 search_articles#61146546
 = e5e3adc1 get_city_guide#c0e957e8 get_geographical_indications#1fac6d4b get_local_services_directory#70aed49c plan_trip_experience#b3821b95 search_events_and_tickets#4f0668c0 search_places#9ec95dba
 = e5e4fbe7 get_content#bae26b4c get_site_info#a6449078 search_content#d6191588
@@ -6047,7 +6046,6 @@
 = ef9c1c69 casrai_ask#ca41db2e casrai_get_dictionary_term#35f5c264 casrai_get_nikolai_element#8fc1a90c casrai_lookup_credit_role#341ddc10 casrai_search_dictionary#f11ad212 casrai_search_nikolai#abbff6a4
 = efa660ad getCatalogItemsFront#2aba0ec5 getCatalogProductsById#da7d20f3 getCodesByTypeProductNew#7339df39 getModelsByProductType#ec92a5ae getTagsByTypeProduct#7339df39 getViewCodeFilter#bf8f111a getViewFilter#3465a56d getWarranty#eebb93b9 listCatalogYearFilter#73c2ee9d listCodeDirectoriesFront#7cbe52ab listCodePages#0a2b1607 listMakesByProductType#536d8899 read#f7f4a07f
 = efad4bac createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#48fb5c30 resolveUrl#2ae161e6 searchProducts#5ac04471
-= efc9a14f find_datasets#0cbc0ec3 find_documents#4bbc0c81 get_country_overview#cc84773e get_donor#27d0f1a6 get_eligibility#a79057a9 get_financial_totals#3d8d3617 get_grant#7e7e6bcf get_operating_expenses#9a516487 get_programmatic_results#8a093d2a get_web_page#b09de770 list_web_items#f93ff86c lookup_codes#8f00cfaa run_odata_query#599d9113 search_funding_requests#da6dbd2b search_grants#47e4cbd3 search_website#d6d55a24
 = efca0176 getAvailableStores#0228a6fd getCachedCurrency#36bfe66c getCustomDeliveryTime#36bfe66c getDeliveryTime#36bfe66c getHomePageSections#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryListByAttribute#1c3ab919 listCategoryProducts#f692c99c listFiles#6212791f listMfAlternateHreflang#846ce6dd listPostalCodeList#36bfe66c listPromoProducts#dc97b874 listSlider#f42120d7 listSliders#8baec2d0 listStorePickupList#5966bae8 read#e15b4826 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471 searchRecentViewedProducts#be6e8a38
 = efd55c95 getListing listMakes listModels searchUsedCars
 = efe90e41 get_snippet#dce6cc13 list_snippets_by_tag#2d04ad79 list_tags#e86cbe6d search_sccode#3c9ec008
@@ -52492,6 +52490,7 @@ agencyperformancepartners.com	05a9bb9e
 agencyperhour.com	05a9bb9e
 agencyspareparts.com.au	bb34c1bd
 agenda-women-gz4lv8kh.myshopify.com	61e64875
+agendabookshop.com	da39a3ee
 agende.co.uk	a8234137
 agensi.io	50d43cb1
 agent-browser.dev	11c785d5
@@ -95342,7 +95341,7 @@ forciano.com	bbc58b40
 forcisapparel.com	bbc58b40
 forcozy.pro	bbc58b40
 ford-wyatt.myshopify.com	a9af6443
-ford.com	85596c44
+ford.com	e5d5a1ef
 fordaysfordays.myshopify.com	a9af6443
 fordeal.ai	609ab2a2
 fordeer-labels-and-badges.myshopify.com	61e64875
@@ -96592,7 +96591,6 @@ fruitionseeds.com	bb34c1bd
 fruitlooppvd.myshopify.com	a9af6443
 fruitmarketbookshop.myshopify.com	a9af6443
 fruits-passion.com	bbc58b40
-fruitsfamily.com	a22de9be
 fruitsnfarebenalla.myshopify.com	a9af6443
 fruitwall.com	bb34c1bd
 frunkymanmusic.myshopify.com	a9af6443
@@ -102763,6 +102761,7 @@ gusvillajewelry.com	bbc58b40
 gut-aiderbichl.com	05a9bb9e
 gute-garne.de	fc552df4
 gutenbookpress.com	bb34c1bd
+gutenly.com	da39a3ee
 gutentagit.myshopify.com	a9af6443
 guter-geist.myshopify.com	a9af6443
 gutmutsaatgut.de	05a9bb9e
@@ -116099,7 +116098,6 @@ keenderson-miniatures.myshopify.com	a9af6443
 keenfootwear.ca	bbc58b40
 keenfootwear.co.uk	e6c30c75
 keenfootwear.com	8b50d914
-keenfootwear.com.au	97e5c747
 keenfootwear.jp	97e5c747
 keenielts.com	dad18f7a
 keensbuildings.com	05a9bb9e
@@ -128052,6 +128050,7 @@ materiali-sonori.myshopify.com	a9af6443
 materialkitchen.com	bbc58b40
 matericashop.it	bbc58b40
 materiel-de-pro.com	5979ce01
+maternelle.pe	da39a3ee
 matethelabel.com	2e2c1a57
 math-celebrity.myshopify.com	a9af6443
 math-giraffe-shop.myshopify.com	a9af6443
@@ -128214,7 +128213,6 @@ mavaja.fi	bb34c1bd
 mavala-usa.myshopify.com	a9af6443
 mavala.co.nz	bbc58b40
 mavanfk.myshopify.com	a9af6443
-mavelles.com	e029e283
 maven-publishing.myshopify.com	a9af6443
 maven.co	05a9bb9e
 mavencoffee.com	bb34c1bd
@@ -130686,7 +130684,6 @@ mileoff.com	bbc58b40
 miles-of-smiles-seat-covers.myshopify.com	a9af6443
 milesandcocoffee.co.uk	bb34c1bd
 milesback.co.uk	bb34c1bd
-mileseeygolf.com	e029e283
 milesfranklin.com	05a9bb9e
 milessa.com	bb34c1bd
 milestone-films.myshopify.com	a9af6443
@@ -131950,6 +131947,7 @@ modal-wines.myshopify.com	a9af6443
 modalai.com	bbc58b40
 modaleo.co.uk	bb34c1bd
 modamarepositano.com	bbc58b40
+modamax.com.br	da39a3ee
 modani.com	a8234137
 modapersonalizadard.myshopify.com	a9af6443
 modareultraconforto.com.br	05a9bb9e
@@ -150134,7 +150132,6 @@ psofsweden.com	bbc58b40
 psp.ae	bb34c1bd
 pspeaches.com	bbc58b40
 pspeptides.com	05a9bb9e
-psperformance.eu	357f4ac8
 psperu.com	bb34c1bd
 pspglobalwines.com	bb34c1bd
 psql.myshopify.com	a9af6443
@@ -160923,6 +160920,7 @@ shaun-murray.myshopify.com	a9af6443
 shauna-domalain.myshopify.com	a9af6443
 shaundowneyphotography.com	bb34c1bd
 shaverkeenkutter.myshopify.com	a9af6443
+shavers.co.uk	da39a3ee
 shaving-1004.myshopify.com	a9af6443
 shaving4u.com	05a9bb9e
 shaw-concepts.com	bbc58b40
@@ -172344,7 +172342,6 @@ teamyokomo.com	bbc58b40
 teaoc.art	a9af6443
 teapalaceltd.myshopify.com	a9af6443
 teapaw.org	94b6745c
-teapawt.net	94b6745c
 teapawt.org	94b6745c
 teapigs.co.uk	099cf1bb
 teapond.jp	bbc58b40
@@ -175563,7 +175560,6 @@ theglacstudio.myshopify.com	a9af6443
 theglamedition.com	bb34c1bd
 theglamorousartist.myshopify.com	61e64875
 theglitteredpalm.myshopify.com	a9af6443
-theglobalfund.org	efc9a14f
 theglobalwanderer.com	bbc58b40
 theglobenewcastle.bar	bb34c1bd
 theglowbags.com	bbc58b40
@@ -175830,6 +175826,7 @@ theindorug.com	a9af6443
 theindusvalley.in	bbc58b40
 theinfinencespot.myshopify.com	a9af6443
 theingroove.com	a8234137
+theinia.com	da39a3ee
 theinkedelephant.myshopify.com	a9af6443
 theinkeylist.com	2e2c1a57
 theinkfactory.myshopify.com	a9af6443
