@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a
-# 103 capabilities, 1406 providers, 9030 typed functions, 20 refused.
+# Manifest version: dbfa7971e2155f13479a9a95be085ecb195a77c28df1f62fc1f2819321fb8918
+# 103 capabilities, 1407 providers, 9032 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -53723,11 +53723,55 @@ class Prv_fiverr_FiverrSavedLists_Out_lists_item_Out(TypedDict):
 
 class Prv_fiverr_GetSavedListArgs_In(TypedDict):
     slug: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fiverr_FiverrSavedListDetail_Out(TypedDict):
     slug: str
     name: str | None
-    gigs: list[Prv_fiverr_FiverrGigSummary_Out]
+    description: str | None
+    owner: str | None
+    total: float | None
+    gigs: list[Prv_fiverr_FiverrSavedGig_Out]
+    sellers: list[Prv_fiverr_FiverrSavedListDetail_Out_sellers_item_Out]
+    coverage: Prv_fiverr_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_fiverr_FiverrSavedGig_Out(TypedDict):
+    gigId: float
+    title: str
+    url: str
+    status: str | None
+    priceFromUsd: float | None
+    image: str | None
+    seller: Prv_fiverr_FiverrListedSeller_Out
+    savedAt: str | None
+
+class Prv_fiverr_FiverrListedSeller_Out(TypedDict):
+    username: str
+    displayName: str | None
+    url: str
+    level: str | None
+    country: str | None
+    isPro: bool
+    rating: float | None
+    ratingsCount: float | None
+
+class Prv_fiverr_FiverrSavedListDetail_Out_sellers_item_Out(TypedDict):
+    username: str
+    displayName: str | None
+    url: str
+    level: str | None
+    country: str | None
+    isPro: bool
+    rating: float | None
+    ratingsCount: float | None
+    savedAt: str | None
+
+class Prv_fiverr_GetSharedListArgs_In(TypedDict):
+    url: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_fiverr_FiverrConversations_Out(TypedDict):
     coverage: Prv_fiverr_ListCoverage_Out
@@ -143707,6 +143751,33 @@ class Prv_vestiaire_collective_ListCoverage_Out(TypedDict):
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
 
+class Prv_vevor_VevorSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["popular"] | Literal["price_low"] | Literal["price_high"] | Literal["newest"]]
+
+class Prv_vevor_VevorSearchPage_Out(TypedDict):
+    results: list[Prv_vevor_VevorProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    searchUrl: str
+
+class Prv_vevor_VevorProduct_Out(TypedDict):
+    sku: str
+    title: str
+    url: str
+    imageUrl: str | None
+    rating: float | None
+    reviewCount: float | None
+    price: float | None
+    listPrice: float | None
+    currency: Literal["USD"]
+    inStock: bool | None
+    stock: float | None
+
 class Prv_viator_searchExperiences_args_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -151895,6 +151966,7 @@ class Prv_yelp_YelpBusiness_Out(TypedDict):
     paymentAccepted: list[str]
     photoUrl: str | None
     videoCount: float | None
+    warnings: NotRequired[list[str]]
 
 class Prv_yelp_YelpBusiness_Out_address_u0_Out(TypedDict):
     street: str | None
@@ -159136,9 +159208,9 @@ class Prv_alibaba(Protocol):
 
     async def listMessages(self, args: Prv_alibaba_alibabaListConversationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
         """The signed-in buyer's supplier messages, newest conversation first: the same rows as
-        listConversations (conversationId, supplier, last message, `lastFrom`, time, unread
-        count). To read all the messages of one, pass its conversationId to getThread. Pauses
-        for sign-in when needed.
+        listConversations (conversationId, `counterpart` (the supplier), last message,
+        `lastFrom`, time, unread count). To read all the messages of one, pass its
+        conversationId to getThread. Pauses for sign-in when needed.
         """
 
     async def listOrders(self, args: Prv_alibaba_alibabaListOrdersArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaOrderList_Out:
@@ -159194,11 +159266,11 @@ class Prv_alibaba(Protocol):
         """
 
     async def listConversations(self, args: Prv_alibaba_alibabaListConversationsArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaConversationList_Out:
-        """The signed-in buyer's supplier conversations, newest first: conversationId, the
-        supplier, last message, who wrote it (`lastFrom`), time and unread count. The answer
-        carries `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as
-        `cursor`) for the next `limit` conversations, null at the end. Pauses for sign-in when
-        needed.
+        """The signed-in buyer's supplier conversations, newest first: conversationId,
+        `counterpart` (the supplier), last message, who wrote it (`lastFrom`), time and unread
+        count. The answer carries `coverage`; pass `coverage.nextCursor` back as `after` (or
+        `nextCursor` as `cursor`) for the next `limit` conversations, null at the end. Pauses
+        for sign-in when needed.
         """
 
     async def getThread(self, args: Prv_alibaba_alibabaGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThread_Out:
@@ -178623,8 +178695,19 @@ class Prv_fiverr(Protocol):
         """
 
     async def getSavedList(self, args: Prv_fiverr_GetSavedListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSavedListDetail_Out:
-        """The gigs in one of the signed-in caller's Fiverr saved lists, by the slug listSavedLists
-        returns. Needs the caller signed in.
+        """The gigs and sellers in one of the signed-in caller's Fiverr saved lists, by the slug
+        listSavedLists returns: title, url, price in USD, Fiverr's status for the gig (a saved
+        gig can be gone), its seller and when it was saved, up to `limit` a call (default 48,
+        max 200). Pass coverage.nextCursor back as after for the next ones. Needs the caller
+        signed in.
+        """
+
+    async def getSharedList(self, args: Prv_fiverr_GetSharedListArgs_In, /) -> Prv_fiverr_FiverrSavedListDetail_Out:
+        """The gigs and sellers in a Fiverr list someone shared, by its link
+        (fiverr.com/workspace/freelance_network/<owner>/lists/<slug>), with no sign-in: title,
+        url, price in USD, Fiverr's status for the gig (a saved gig can be gone), its seller and
+        when it was saved, up to `limit` a call (default 48, max 200). Pass coverage.nextCursor
+        back as after for the next ones.
         """
 
     async def listConversations(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrConversations_Out:
@@ -217713,6 +217796,16 @@ class Prv_vestiaire_collective(Protocol):
         words for the others.
         """
 
+class Prv_vevor(Protocol):
+    """Search VEVOR (vevor.com) products by keyword and read each result's price and
+    availability: tools, equipment and home goods in USD.
+    """
+
+    async def searchProducts(self, args: Prv_vevor_VevorSearchArgs_In, /) -> Prv_vevor_VevorSearchPage_Out:
+        """Search vevor.com's tools and equipment by keyword: each product's live USD price, list
+        price, stock, rating and link, about 60 a page, sortable by price.
+        """
+
 class Prv_viator(Protocol):
     """viator.com tours, activities and attraction tickets: search by place or keyword, then
     read one listing's price, rating, duration, inclusions and cancellation terms.
@@ -221784,11 +221877,11 @@ class Prv_yelp(Protocol):
 
     async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
         """Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
-        browserless batch for core fields in well under three seconds; hours, amenities and
-        accepted payment are empty, videoCount and isClosed null. An old id Yelp has since moved
-        or merged answers with the business under its current `id`. Pass `{ light: false }` only
-        when those page-only fields are required; that path is slower and may meet Yelp's bot
-        wall. Read-only.
+        browserless batch for core fields in well under three seconds; hours and accepted
+        payment methods included; amenities are empty, videoCount and isClosed null. An old id
+        Yelp has since moved or merged answers with the business under its current `id`. Pass `{
+        light: false }` only when those page-only fields are required; that path is slower and
+        may meet Yelp's bot wall. Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
@@ -224535,6 +224628,7 @@ class BowmarkProviders(Protocol):
     vervecoffee: Prv_vervecoffee
     vessi: Prv_vessi
     vestiaire_collective: Prv_vestiaire_collective
+    vevor: Prv_vevor
     viator: Prv_viator
     vic_gov_au: Prv_vic_gov_au
     viewrail: Prv_viewrail

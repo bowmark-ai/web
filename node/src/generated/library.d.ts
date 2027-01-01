@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a
-// 103 capabilities, 1406 providers, 9058 typed functions, 20 refused.
+// Manifest version: dbfa7971e2155f13479a9a95be085ecb195a77c28df1f62fc1f2819321fb8918
+// 103 capabilities, 1407 providers, 9060 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,411 sites under bowmark.sites, 686,845 functions, sharing 7,267 interface(s).
 //
@@ -14424,9 +14424,9 @@ interface ListCoverage {
 
     /**
      * The signed-in buyer's supplier messages, newest conversation first: the same rows as
-     * listConversations (conversationId, supplier, last message, `lastFrom`, time, unread count).
-     * To read all the messages of one, pass its conversationId to getThread. Pauses for sign-in
-     * when needed.
+     * listConversations (conversationId, `counterpart` (the supplier), last message, `lastFrom`,
+     * time, unread count). To read all the messages of one, pass its conversationId to getThread.
+     * Pauses for sign-in when needed.
      */
     listMessages(args?: alibabaListConversationsArgs, opts?: ConnectionOption): Promise<alibabaConversationList>;
 
@@ -14489,10 +14489,10 @@ interface ListCoverage {
     getCart(opts?: ConnectionOption): Promise<alibabaCart>;
 
     /**
-     * The signed-in buyer's supplier conversations, newest first: conversationId, the supplier,
-     * last message, who wrote it (`lastFrom`), time and unread count. The answer carries
-     * `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`) for the
-     * next `limit` conversations, null at the end. Pauses for sign-in when needed.
+     * The signed-in buyer's supplier conversations, newest first: conversationId, `counterpart`
+     * (the supplier), last message, who wrote it (`lastFrom`), time and unread count. The answer
+     * carries `coverage`; pass `coverage.nextCursor` back as `after` (or `nextCursor` as `cursor`)
+     * for the next `limit` conversations, null at the end. Pauses for sign-in when needed.
      */
     listConversations(args?: alibabaListConversationsArgs, opts?: ConnectionOption): Promise<alibabaConversationList>;
 
@@ -42173,7 +42173,7 @@ interface KayakBookingOption {
   pricedPassengers: number;
   currency: string;
   deepLink: string | null; // absolute link into this seller's booking flow
-  carryOn: string | null; // "Included", "Not Included (+$55)", "Unknown"
+  carryOn: string | null; // the storefront's words, in its language: "Included", "Not Included (+$55)", "Unknown"
   checkedBag: string | null;
   carryOnIncluded: boolean | null; // null = the site says "Unknown"
   checkedBagIncluded: boolean | null;
@@ -77207,12 +77207,49 @@ interface FiverrSavedLists {
 
 interface GetSavedListArgs {
   slug: string;
+  limit?: number; // gigs and sellers a call, 1-200 (default 48)
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same list
+}
+
+interface GetSharedListArgs {
+  url: string; // the list's full address, "https://www.fiverr.com/workspace/freelance_network/<owner>/lists/<slug>"; for a short fiverr.com/s/ link, the address it lands on
+  limit?: number; // gigs and sellers a call, 1-200 (default 48)
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same list
+}
+
+interface FiverrListedSeller {
+  username: string;
+  displayName: string | null;
+  url: string;
+  level: string | null;
+  country: string | null;
+  isPro: boolean;
+  rating: number | null; // out of 5, over all the seller's gigs; null when nobody has rated them
+  ratingsCount: number | null; // ratings over all the seller's gigs
+}
+
+interface FiverrSavedGig {
+  gigId: number;
+  title: string;
+  url: string;
+  status: string | null; // Fiverr's own word: "APPROVED" is live; "DELETED", "DENIED", "BLOCKED" and "ATTENTION" gigs have no page any more; "ONHOLD" and "SUSPENDED" ones keep a page, and Fiverr counts them as inactive
+  priceFromUsd: number | null;
+  image: string | null;
+  seller: FiverrListedSeller;
+  savedAt: string | null; // when it was put in the list, UTC
 }
 
 interface FiverrSavedListDetail {
   slug: string;
   name: string | null;
-  gigs: FiverrGigSummary[];
+  description: string | null;
+  owner: string | null; // username of whoever made the list, null when Fiverr does not give it
+  total: number | null; // Fiverr's own count of what the list holds
+  gigs: FiverrSavedGig[];
+  // sellers saved as themselves, not for one gig
+  sellers: { username: string; displayName: string | null; url: string; level: string | null; country: string | null; isPro: boolean; rating: number | null /* out of 5, over all the seller's gigs; null when nobody has rated them */; ratingsCount: number | null /* ratings over all the seller's gigs */; savedAt: string | null /* when it was put in the list, UTC */ }[];
+  coverage: ListCoverage;
+  warnings: string[];
 }
 
 interface FiverrConversations {
@@ -77410,10 +77447,21 @@ interface ListCoverage {
     listSavedLists(opts?: ConnectionOption): Promise<FiverrSavedLists>;
 
     /**
-     * The gigs in one of the signed-in caller's Fiverr saved lists, by the slug listSavedLists
-     * returns. Needs the caller signed in.
+     * The gigs and sellers in one of the signed-in caller's Fiverr saved lists, by the slug
+     * listSavedLists returns: title, url, price in USD, Fiverr's status for the gig (a saved gig
+     * can be gone), its seller and when it was saved, up to `limit` a call (default 48, max 200).
+     * Pass coverage.nextCursor back as after for the next ones. Needs the caller signed in.
      */
     getSavedList(args: GetSavedListArgs, opts?: ConnectionOption): Promise<FiverrSavedListDetail>;
+
+    /**
+     * The gigs and sellers in a Fiverr list someone shared, by its link
+     * (fiverr.com/workspace/freelance_network/<owner>/lists/<slug>), with no sign-in: title, url,
+     * price in USD, Fiverr's status for the gig (a saved gig can be gone), its seller and when it
+     * was saved, up to `limit` a call (default 48, max 200). Pass coverage.nextCursor back as
+     * after for the next ones.
+     */
+    getSharedList(args: GetSharedListArgs): Promise<FiverrSavedListDetail>;
 
     /**
      * The signed-in caller's Fiverr inbox contacts: who, when the last message was, unread count
@@ -112587,7 +112635,7 @@ interface KayakBookingOption {
   pricedPassengers: number;
   currency: string;
   deepLink: string | null; // absolute link into this seller's booking flow
-  carryOn: string | null; // "Included", "Not Included (+$55)", "Unknown"
+  carryOn: string | null; // the storefront's words, in its language: "Included", "Not Included (+$55)", "Unknown"
   checkedBag: string | null;
   carryOnIncluded: boolean | null; // null = the site says "Unknown"
   checkedBagIncluded: boolean | null;
@@ -132745,7 +132793,7 @@ interface KayakBookingOption {
   pricedPassengers: number;
   currency: string;
   deepLink: string | null; // absolute link into this seller's booking flow
-  carryOn: string | null; // "Included", "Not Included (+$55)", "Unknown"
+  carryOn: string | null; // the storefront's words, in its language: "Included", "Not Included (+$55)", "Unknown"
   checkedBag: string | null;
   carryOnIncluded: boolean | null; // null = the site says "Unknown"
   checkedBagIncluded: boolean | null;
@@ -204777,6 +204825,51 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_vevor {
+  // ── VEVOR — the unit's own declarations, verbatim ──
+interface VevorSearchArgs {
+  query: string;
+  page?: number;
+  sort?: "popular" | "price_low" | "price_high" | "newest";
+}
+
+interface VevorProduct {
+  sku: string;
+  title: string;
+  url: string;
+  imageUrl: string | null;
+  rating: number | null; // out of 5
+  reviewCount: number | null;
+  price: number | null; // USD, what a signed-out visitor pays now
+  listPrice: number | null; // the struck-through price, only when higher
+  currency: "USD";
+  inStock: boolean | null;
+  stock: number | null; // units the site says it has
+}
+
+interface VevorSearchPage {
+  results: VevorProduct[];
+  total: number | null; // null when the site only says "100+"
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  searchUrl: string;
+}
+
+  /**
+   * Search VEVOR (vevor.com) products by keyword and read each result's price and availability:
+   * tools, equipment and home goods in USD.
+   */
+  interface Unit {
+    /**
+     * Search vevor.com's tools and equipment by keyword: each product's live USD price, list
+     * price, stock, rating and link, about 60 a page, sortable by price.
+     */
+    searchProducts(args: VevorSearchArgs): Promise<VevorSearchPage>;
+  }
+}
+
 declare namespace BowmarkProvider_viator {
   // ── Viator — the unit's own declarations, verbatim ──
 interface ViatorExperienceRow {
@@ -216934,9 +217027,10 @@ interface YelpBusiness {
   categories: string[]; // breadcrumb path, root first ("Restaurants", "Japanese", "Ramen")
   hours: { day: string; opens: string; closes: string }[];
   amenities: { name: string; value: boolean }[];
-  paymentAccepted: string[];
+  paymentAccepted: string[]; // the ways to pay Yelp says it takes: "Credit Card", "Apple Pay", "Android Pay", "Cash", "Cryptocurrency", "Venmo", "PayPal"; empty when Yelp does not say
   photoUrl: string | null;
   videoCount: number | null; // null by default; read with light: false
+  warnings?: string[]; // only when something could not be read: what is missing from this answer
 }
 
 interface YelpMenuItem {
@@ -217268,12 +217362,13 @@ interface YelpReviewPosted {
 
     /**
      * Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
-     * browserless batch for core fields in well under three seconds; hours, amenities and accepted
-     * payment are empty, videoCount and isClosed null. An old id Yelp has since moved or merged
-     * answers with the business under its current `id`. Pass `{ light: false }` only when those
-     * page-only fields are required; that path is slower and may meet Yelp's bot wall. Read-only.
+     * browserless batch for core fields in well under three seconds; hours and accepted payment
+     * methods included; amenities are empty, videoCount and isClosed null. An old id Yelp has
+     * since moved or merged answers with the business under its current `id`. Pass `{ light: false
+     * }` only when those page-only fields are required; that path is slower and may meet Yelp's
+     * bot wall. Read-only.
      */
-    getBusiness(ref: string, options?: {light?: boolean /* defaults true: answers without loading the page; amenities and paymentAccepted come back empty, videoCount and isClosed null. Set false only for page-only details */}): Promise<YelpBusiness>;
+    getBusiness(ref: string, options?: {light?: boolean /* defaults true: answers without loading the page; amenities come back empty, videoCount and isClosed null. Set false only for page-only details */}): Promise<YelpBusiness>;
 
     /**
      * Lists businesses near a latitude/longitude, the way Yelp Fusion's businesses/search does:
@@ -1298850,6 +1298945,7 @@ interface BowmarkProviders {
   vervecoffee: BowmarkProvider_vervecoffee.Unit;
   vessi: BowmarkProvider_vessi.Unit;
   vestiaire_collective: BowmarkProvider_vestiaire_collective.Unit;
+  vevor: BowmarkProvider_vevor.Unit;
   viator: BowmarkProvider_viator.Unit;
   vic_gov_au: BowmarkProvider_vic_gov_au.Unit;
   viewrail: BowmarkProvider_viewrail.Unit;

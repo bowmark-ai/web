@@ -7,6 +7,361 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.195.0 (2027-01-01)
+
+**Websites**
+
+- +27 websites, +2,789 functions, -4 websites, -1,599 functions. 187,025 websites and 2,131,205 functions in all.
+
+Added:
+
+- 19 websites, functions not listed yet:
+  - adamoda.ro
+  - airlinecomplaints.org
+  - carcody.com
+  - devon-devon.com
+  - ematraci.bg
+  - gowork.pl
+  - gymbeam.si
+  - headcovers.com
+  - herbivorebotanicals.com
+  - innovatemotorsports.com
+  - kainoteka.lt
+  - livenewschat.eu
+  - masiniautomatedespalat.ro
+  - myservice.pk
+  - overdrivestudio.com.co
+  - reinders.com
+  - spiffyspools.com
+  - strategy.com
+  - ultimus.ch
+- vonhaus.com: `addToCart`, `createCart`, `getNostoTaggingData`, `getPage`, `getProduct`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `removeFromCart`, `resolveUrl`, `searchProducts`
+- colegiosmaristas.com.br: `buscar_posts`, `buscar_unidades`, `detalhes_unidade`
+- foodtruckavenue.com: `check_availability`, `compare_options`, `discover_food_truck_catering`, `get_booking_link`, `get_menu_and_review_links`, `get_menus`, `get_truck_details`, `quote_event`, `search_trucks`
+- swampbooking.com: `getAgents`, `getArtist`, `listArtists`, `listEvents`
+- koganpage.com: `getCheckCriteria`, `getCountAccessGroups`, `getCountAccessRules`, `getCountAllImportData`, `getCountArticles`, `getCountAudits`, `getCountAuthors`, `getCountBanners`, `getCountBindingFormats`, `getCountCacheTtls`, `getCountCategories`, `getCountCollections`, `getCountContentHierarchies`, `getCountCurrencies`, `getCountCurrencyRates`, `getCountDocuments`, `getCountFiles`, `getCountGroups`, `getCountImports`, `getCountImprints`, `getCountInspectionCopies`, `getCountItemLists`, `getCountLevels`, `getCountPageBuilderTemplates`, `read`
+- sittercity.com: `listCaregivers`
+- urbanrepublic.com.my: `search_shop_policies_and_faqs`
+- vevor.com: `searchProducts`
+
+Changed:
+
+- 117 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - acquisitions.co.nz
+  - aliviadanny.com
+  - alofthobbies.com
+  - amavel.jp
+  - arearugco.com
+  - artgraph.jp
+  - atpatelier.com
+  - badassbeardcare.com
+  - barfgold.com
+  - bbqkitchenpros.com
+  - belezabrasileira.com.br
+  - bike-plus.com
+  - blackbybluebrave.com
+  - breatheeveryday.com
+  - bugsforgrowers.com
+  - california-motorcycles.shop
+  - caracole.com
+  - carrythefire.shop
+  - cerascreen.de
+  - chidiyaa.com
+  - clair.pk
+  - clubllondon.fr
+  - cohorted.co.uk
+  - colourpop.com
+  - coreproducts.com
+  - creatorsfriend.com.au
+  - cronos-fit.com
+  - denverformen.com
+  - diamonddomain.com
+  - docjohnson.com
+  - duradwell.com
+  - edona.com.br
+  - enluzia.com
+  - famprints.de
+  - fatcatcollectibles.in
+  - fizzygoblet.com
+  - forzasports.com
+  - gcioutdoor.com
+  - gongs-unlimited.com
+  - goodbuyz.com.au
+  - greatergood.com
+  - guardair.com
+  - hairshop-pro.de
+  - hatch-green-chile.com
+  - hawknesthammocks.ca
+  - healthsimulation.com.au
+  - herboristeriedeparis.com
+  - hobbyisthaven.com
+  - hyperclutch.com
+  - interscope.com
+  - invisawear.com
+  - jnlgame.com
+  - jonessportsco.com
+  - kia-charlotta.com
+  - kidsbarn.nl
+  - koeniggalerie.com
+  - korean-skincare.fr
+  - larbredeschakras.com
+  - liftow.com
+  - livetteswallpaper.com
+  - lonsdale.de
+  - lusetabeauty.com
+  - lux-case.de
+  - luxuryhomefurniture.net
+  - maebe.co.uk
+  - maggieframes.com
+  - mendeez.com
+  - mollyandmy.be
+  - mostik.de
+  - mr-joy.co.uk
+  - mrfiller.com
+  - murisbrand.com
+  - musicradiocreative.com
+  - myprisma.in
+  - navneetstore.com
+  - newbornk.pl
+  - nvgtn.com
+  - okmamericas.com
+  - oldglory.com
+  - onestopgermanshop.com
+  - opinel-usa.com
+  - pakistanhandicrafts.com
+  - petswarehouse.com
+  - pinkysstore.com
+  - pitshirts.in
+  - postermuseum.com
+  - preciadas.com
+  - rayconglobal.com
+  - realrelaxmassage.ca
+  - rebelcopenhagen.dk
+  - record-stop.com
+  - refash.sg
+  - restaurantstock.com
+  - roofing4us.com
+  - samapura.com
+  - shopnexoramarket.shop
+  - shukchok.com
+  - skybygramophone.com
+  - softdaystoy.com
+  - summitsoul.shop
+  - suspensionhouse.com
+  - sussex-vision.co.uk
+  - tennispro.es
+  - thepiematrix.com
+  - tieshop.com
+  - tile.co.uk
+  - tinypeople.com.au
+  - totallythomastown.com
+  - transforverse.eu
+  - ucon-acrobatics.com
+  - violatethedresscode.com
+  - viproermond.com
+  - visual-click.it
+  - wendellaboats.com
+  - weprintupress.com
+  - wheediez.com
+  - woodpeck.com
+- 71 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 1stxulie.com
+  - absolut-sport.com.br
+  - agood.com
+  - aldoshoes.com.tr
+  - anthonysgoods.com
+  - ao-grading.com
+  - aozoragear.com
+  - aravelia.com
+  - arthur-aston.com
+  - avirex.com
+  - beaumont-nice.fr
+  - bella-boutique.fr
+  - bench.ca
+  - bennettandlowe.com
+  - bronoir.de
+  - cabeau.com
+  - candydaddy.eu
+  - centurymartialarts.eu
+  - cfs.it
+  - chips-shop.com
+  - daveshomefurnishings.com
+  - dianeandgeordi.com
+  - dreamylily.com
+  - earlysettler.com.au
+  - earthrhythm.com
+  - euroelectronics.eu
+  - extremeperformance.nl
+  - firstlite.com
+  - fmexpressions.com
+  - foodsfridge.jp
+  - gettoderi.com
+  - grinentertainment.co.uk
+  - heights.com
+  - jillmartin.com
+  - joffreys.com
+  - konnichiwa.ca
+  - kuipers-fitness.de
+  - librarialuiandrei.de
+  - loft.watches
+  - logoofficial.com
+  - marleylilly.com
+  - massinart.ma
+  - mcombo.com
+  - mediaworld.co.jp
+  - mobileleb.com
+  - mohsinsaeedfabrics.pk
+  - mydartpfeil.com
+  - nailuxe.de
+  - nathansports.com
+  - oldcolemanparts.com
+  - oneillcanada.com
+  - onepoundeliquid.com
+  - playerscandc.com
+  - pourchet.com
+  - purenutrition.in
+  - selecteu.com
+  - sharkninja.in
+  - silvergoblin.cards
+  - skipper.org
+  - tallow-ash.com
+  - teddymaximus.com
+  - thechainauthority.com
+  - tissuspapi.com
+  - tracyfurnitureoutlet.com
+  - tryharitaki.com
+  - visual-click.com
+  - vitamart.ca
+  - waterboxaquariums.com
+  - wellnesfuel.com
+  - yarratrail.com.au
+  - yvettesports.com
+- 51 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aadyaa.com
+  - alignerco.com
+  - atlasstationers.com
+  - awesomediecast.com
+  - baianao.com.br
+  - blockshoptextiles.com
+  - buddhafightwear.com
+  - celebratefestivalinc.com
+  - clumsyoutdoors.com
+  - decotvframes.com
+  - dkhoun.com
+  - exercere.com
+  - ezvacuum.com
+  - farfalla.ch
+  - fitnessavenue.ca
+  - gamesenco.com
+  - havoc.mx
+  - imperfects.com
+  - jamsworld.com
+  - lab9.be
+  - lebos.com
+  - lepantalon.com
+  - mamasmateas.com
+  - manamarket.com.au
+  - margarethowell.co.uk
+  - metalmerch.com
+  - midlandusa.com
+  - milkytomato.com
+  - mygirlfriendsquiltshoppe.com
+  - naimies.com
+  - outdoordogsupply.com
+  - petso.com.au
+  - probablysmut.com
+  - replay-golf.co.uk
+  - rishiboutique.in
+  - shopcmss.com
+  - shoplabellaintimates.com
+  - spilforsyningen.dk
+  - stylishwodrobe.com
+  - swederm.pl
+  - teaandwhisk.com
+  - thedarktenor.com
+  - theeveryspace.com
+  - themagic5.com
+  - theroweboutique.com
+  - theshopindia.com
+  - thewoolroom.com
+  - tuxmat.ca
+  - woolyswheels.com.au
+  - xx-xyathletics.com
+  - youmustcreate.com
+- 24 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - adodsons.com
+  - aussieoffroad.com.au
+  - cobrasport.com
+  - daylily.com.tw
+  - dmesuperstore.com
+  - doranpackaging.co.uk
+  - goertz.de
+  - hellomoon-shop.com
+  - highpressureairsoft.co.uk
+  - iheartkpopaus.com.au
+  - itelhome.shop
+  - lakshmiboutique.co.in
+  - lejanbrand.com
+  - lucyandyak.com
+  - moomin.co.uk
+  - moonbikesrl.it
+  - navitoworld.com
+  - slowtide.co
+  - sprwmn.com
+  - surtisilk.com
+  - techforless.com
+  - themadhatterco.net
+  - tonymoly.us
+  - wildcoastflowerpreservation.com
+- 10 websites, each changed `addToCart`, `removeFromCart`:
+  - crossbreedholsters.com
+  - dutchbone.com
+  - edituracorint.ro
+  - foodservicedirect.com
+  - goldtime.ee
+  - ibb.uk
+  - jimsbits.co.uk
+  - lacasadelbebe.it
+  - olimpstore.de
+  - selby.com.au
+- 2 websites, each changed `listMenuItems`, `listMenus`:
+  - baltimoresun.com
+  - denverpost.com
+- 2 websites, each changed `SearchInSite`:
+  - hum.works
+  - iscar.cz
+- austinsdiving.com: added `addToCart`, `removeFromCart`
+- unitedpetclub.com: added `get_brand_kit`
+- fiverr.com: added `getSharedList`
+- secretbox.fr: changed `addToCart`
+- coversandall.com: changed `addToCart`, `createCart`, `read`, `removeFromCart`; removed `getAmGiftCardPreview`, `getAmGiftCardSetting`
+- ratoul.com: changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`
+- starryai.com: changed `create_video_with_model`, `lip_sync`, `my_creations`, `prepare_video_upload`, `video_studio`
+- corpuslaw.us: changed `formation.checkout`, `formation.handoff`
+- scoutbasketball.com: changed `get_game`, `get_player`, `get_team`, `list_competitions`
+- wallpapers.com: changed `get_image`, `search_image_tools`, `search_images`
+- fixando.de: changed `get_price_history`, `get_service_price_answer`
+- allsquaregolf.com: changed `getBannerViewTagsCount`, `getCategoriesCount`
+- visit-hannover.com: changed `getContent`
+- hark.de: changed `getDocumentModelSelection`, `getDocumentPredefinedModelSelection`, `listDocuments`
+- arrowfilms.com: changed `getFooter`, `getHeader`, `listFeatures`
+- graphcommons.com: changed `getHubViewsCount`
+- emmezeta.hr: changed `getStaticContent`, `listLatestBlogPosts`, `listLatestNews`
+- amazingtalker.co.kr: changed `listCurrencyExchangeRates`, `read`
+- topmusic.fr: changed `listRadiosHosts`
+- mooc.fi: changed `listStudyModules`, `searchTags`
+- fyndling.de: changed `search_recipes`
+- shieldblinds.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- chinaamc.com: `batch_find_latest_quote`, `data_cli_external`, `doc_search_external`, `fund_list_compare`, `get_cube_asset_detail`, `get_cube_period_list`, `get_cube_relevance`, `get_radar_chart`, `get_revenue_curve`, `get_special_market_info`, `get_tmp_cube_code`, `index_archives`, `index_archives_detail`, `index_compare_interval_change_percent`, `index_compare_market_value`, `index_compare_revenue_profit`, `index_compare_similarity`, `index_compare_valuation`, `index_compare_valuation_growth`, `index_get_maximum_drawdown`, `index_industry_distribution`, `index_match_result`, `index_performance_correlation`, `index_top_weight_stocks`, `search_by_condition`, `search_cube_products`, `search_securities`, `security_quote`
+- manoakcija.lt: `check_discount`, `get_deal`, `search_deals`
+- rocketlist.ai: `get_company`, `get_job`, `hiring_stats`, `search_companies`, `search_jobs`
+- special-mall.com: `testcheckoutmcp20250101`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.194.0 (2027-01-01)
 
 **Websites**
