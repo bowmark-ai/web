@@ -1,5 +1,5 @@
 {
-  "version": "b04e28269e38e558309ea394c96ff30088a2ce9efa71f0aab1acb8b7d0748292",
+  "version": "d10e65a8ae895d508612337373fb5e3c1effd72d78c21f63b97e2c6c862bf660",
   "units": {
     "address_validation": {
       "defs": {
@@ -34076,6 +34076,105 @@
             "optional": true
           }
         ],
+        "addToCart": [
+          {
+            "name": "sku",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "updateCartItem": [
+          {
+            "name": "lineId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "quantity",
+            "schema": {
+              "k": "number"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "lineId",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getOrder": [
           {
             "name": "orderId",
@@ -34439,6 +34538,38 @@
           }
         ],
         "listDeals": [],
+        "getStoreAvailability": [
+          {
+            "name": "sku",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "storeId",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "number"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "getStore": [
           {
             "name": "storeId",
@@ -34533,25 +34664,29 @@
         ]
       },
       "digests": {
-        "getAccountProfile": "c0f626546e6ae506",
-        "listSavedItems": "dd3d57c932d80c11",
-        "getRewards": "0b148021be452b5a",
-        "getCart": "5da3fe41af66f901",
-        "getOrder": "e3fd3e0e343b3c73",
-        "listOrders": "82c2a7d37cc1759c",
-        "getTradeInQuote": "3825cb70d9af234f",
-        "listOpenBoxOffers": "17fb4947bda73b66",
-        "browseCategory": "9d496c78a0b6b236",
-        "findStores": "d35d0bf9fbb38663",
-        "getProductQuestions": "d81eb2bba9ca960e",
-        "getProductReviews": "a82f23c000ef1fb1",
-        "listCategories": "8bcfde459a27239f",
-        "listDeals": "5d839e941aa3becb",
-        "getStore": "2d6eaab558ce0452",
-        "search": "ee92684d40ae5fbd",
-        "getProduct": "a64e134dc0ef493c",
-        "signup": "d8b82cba535bbbb9",
-        "confirmSignup": "fad0de4837fca083"
+        "getAccountProfile": "e54389e1d8088595",
+        "listSavedItems": "a597732c022efabe",
+        "getRewards": "e23100cf081baa89",
+        "getCart": "6c3717fa61b3700b",
+        "addToCart": "1e8a90d80366702f",
+        "updateCartItem": "4833dda45dd26b84",
+        "removeFromCart": "3ce6be0f4653bc42",
+        "getOrder": "87538353a8505055",
+        "listOrders": "7111e3f9a2eaf4a0",
+        "getTradeInQuote": "c251737523527ac1",
+        "listOpenBoxOffers": "317970bc161fda22",
+        "browseCategory": "8ae4114feecb3f0f",
+        "findStores": "9ddd0f94a059e641",
+        "getProductQuestions": "279a02f41a81c240",
+        "getProductReviews": "73c61b46c8818818",
+        "listCategories": "0c3a72e73b03a975",
+        "listDeals": "5b319feee213754d",
+        "getStoreAvailability": "96137aad6dc3dec4",
+        "getStore": "66f05048516eb674",
+        "search": "91005d852f53df03",
+        "getProduct": "bb752e3d2b148187",
+        "signup": "53e3a0923eb90759",
+        "confirmSignup": "5e8f06e2803e75ae"
       }
     },
     "providers.bestbuy_ca": {
@@ -119012,6 +119147,25 @@
             }
           ]
         },
+        "GettyImageSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "imageUrl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GettyListEventsArgs": {
           "k": "object",
           "props": [
@@ -119262,15 +119416,68 @@
               "optional": true
             }
           ]
+        },
+        "GettySoundEffectArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "subcategory",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "searchByImage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettyImageSearchArgs"
+            },
+            "optional": false
+          }
+        ],
         "searchMusic": [
           {
             "name": "args",
             "schema": {
               "k": "ref",
               "name": "GettySearchMusicArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchSoundEffects": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GettySoundEffectArgs"
             },
             "optional": false
           }
@@ -119369,18 +119576,20 @@
         ]
       },
       "digests": {
-        "searchMusic": "021e5463d32d6c89",
-        "listMusicPlaylists": "bc8a3c37f9561ae3",
-        "listCollections": "8cfe3ba5f85f4f5c",
-        "getPricing": "9d49cc6d8cfd8180",
-        "getSimilarImages": "e78a1de909e7ef7d",
-        "listPopularSearches": "addc82ba703d9b2e",
-        "getEvent": "12dcfce2bb12d8e5",
-        "listEditorialEvents": "856dd8377351dd7e",
-        "getImage": "1d8f2fa9345df8d6",
-        "getVideo": "64803a80b25ff24d",
-        "searchImages": "353b33723ee9edd2",
-        "searchVideos": "e489802a3f154d9e"
+        "searchByImage": "e59d99597469a2bc",
+        "searchMusic": "3859c05ab63c5d8e",
+        "searchSoundEffects": "bed2f84fd0e0b36c",
+        "listMusicPlaylists": "99bd7eb35f68840a",
+        "listCollections": "40d28b5c4763306a",
+        "getPricing": "326b55b2ad35caee",
+        "getSimilarImages": "a2889b3b085df3b8",
+        "listPopularSearches": "38a0fa2af6fbe2ae",
+        "getEvent": "d9d467d6ad6dc83b",
+        "listEditorialEvents": "dfcc0dccce9b9029",
+        "getImage": "83c73bebb0653e7a",
+        "getVideo": "d26ca566459043e6",
+        "searchImages": "948bf0e50a0a268e",
+        "searchVideos": "e0d9adde367d98e2"
       }
     },
     "providers.github": {
@@ -125679,6 +125888,76 @@
         }
       },
       "functions": {
+        "listMyFundraisers": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getFundraiserManage": [
+          {
+            "name": "fundraiser",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getMyImpact": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getMyAccount": [
           {
             "name": "opts",
@@ -125921,23 +126200,26 @@
         ]
       },
       "digests": {
-        "getMyAccount": "66b39d912346570c",
-        "listMyDonations": "eb9e386a2b678549",
-        "startDonation": "c4ea0f7b65d128c8",
-        "getProfile": "88e0051714c578ea",
-        "searchProfiles": "d725762ffff7e721",
-        "searchCommunities": "b022777e189a6604",
-        "searchFundraisers": "84bd252f4aec62e1",
-        "searchCharities": "c3b9bda08d0f7b62",
-        "getCharity": "69dd547f7c4e9a6d",
-        "getFundraiser": "33dfc83c0e19e9be",
-        "listFundraiserDonations": "c9e49cc0f6973dbb",
-        "listCategories": "88ab9e764637770b",
-        "listFundraiserComments": "ff21f80a5ea2a15a",
-        "listTrendingCities": "d4d6fd228f2bb1bd",
-        "listFundraiserUpdates": "341b852e5db6d45d",
-        "signup": "d4dc3e6fea139119",
-        "confirmSignup": "25a8982fe53b959e"
+        "listMyFundraisers": "f0916750d3fae6f0",
+        "getFundraiserManage": "ebdd55f5a0f8ee31",
+        "getMyImpact": "608a15dae6152c5e",
+        "getMyAccount": "37b8606474d98f5d",
+        "listMyDonations": "66a8008772e918bd",
+        "startDonation": "b31f85227fdd761d",
+        "getProfile": "7fe75e39f9f5a19a",
+        "searchProfiles": "1e97af74c86333d5",
+        "searchCommunities": "bf225f192b93e3b6",
+        "searchFundraisers": "393272ebe8fdefe9",
+        "searchCharities": "cbcc939217797c3f",
+        "getCharity": "f3ef622cd27b0cda",
+        "getFundraiser": "6e44a7617d4d7146",
+        "listFundraiserDonations": "a19e82684d67c50d",
+        "listCategories": "93bbcf8da78c4ec0",
+        "listFundraiserComments": "86e16fe86ed8fdfe",
+        "listTrendingCities": "f3739522d15a2109",
+        "listFundraiserUpdates": "4b01b623cd8955a5",
+        "signup": "7310799585e211ad",
+        "confirmSignup": "e46a3da63255ef38"
       }
     },
     "providers.goldin": {

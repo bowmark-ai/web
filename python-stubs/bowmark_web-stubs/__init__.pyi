@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b04e28269e38e558309ea394c96ff30088a2ce9efa71f0aab1acb8b7d0748292
-# 103 capabilities, 1401 providers, 8987 typed functions, 20 refused.
+# Manifest version: d10e65a8ae895d508612337373fb5e3c1effd72d78c21f63b97e2c6c862bf660
+# 103 capabilities, 1401 providers, 8996 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18243,6 +18243,22 @@ class Prv_bestbuy_bestbuyDealCategory_Out(TypedDict):
     id: str
     name: str
     url: str
+
+class Prv_bestbuy_bestbuyStoreAvailability_Out(TypedDict):
+    sku: str
+    storeId: str
+    storeName: str | None
+    zip: str | None
+    availableAtStore: bool
+    pickupDate: str | None
+    daysTillPickup: float | None
+    nearby: Prv_bestbuy_bestbuyStoreAvailability_Out_nearby_u0_Out | None
+
+class Prv_bestbuy_bestbuyStoreAvailability_Out_nearby_u0_Out(TypedDict):
+    storeId: str
+    storeName: str | None
+    distanceMiles: float | None
+    pickupDate: str | None
 
 class Prv_bestbuy_search_args_u1_In(TypedDict):
     query: str
@@ -58404,6 +58420,40 @@ class Prv_getdeploying_GetDeployingCloudPrice_Out(TypedDict):
     per: str
     url: str | None
 
+class Prv_gettyimages_GettyImageSearchArgs_In(TypedDict):
+    imageUrl: str
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettyImageSearchPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettyImageResult_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gettyimages_GettyImageResult_Out(TypedDict):
+    id: str
+    title: str | None
+    caption: str | None
+    url: str | None
+    thumbUrl: str | None
+    thumbWidth: float | None
+    thumbHeight: float | None
+    family: str | None
+    licenseType: str | None
+    editorialOnly: bool
+    mediaType: str | None
+    orientation: str | None
+    artist: str | None
+    collection: str | None
+    dateCreated: str | None
+    dateSubmitted: str | None
+    people: list[str]
+    releaseCode: str | None
+    eventName: str | None
+    eventId: str | None
+
 class Prv_gettyimages_GettySearchMusicArgs_In(TypedDict):
     query: NotRequired[str]
     genre: NotRequired[str]
@@ -58427,6 +58477,29 @@ class Prv_gettyimages_GettyMusicPage_Out_results_item_Out(TypedDict):
     genres: list[str]
     moods: list[str]
     explicit: bool
+
+class Prv_gettyimages_GettySoundEffectArgs_In(TypedDict):
+    query: NotRequired[str]
+    category: NotRequired[str]
+    subcategory: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_gettyimages_GettySoundEffectPage_Out(TypedDict):
+    results: list[Prv_gettyimages_GettySoundEffectPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_gettyimages_GettySoundEffectPage_Out_results_item_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    durationSeconds: float | None
+    categories: list[str]
+    keywords: list[str]
+    previewUrl: str | None
 
 class Prv_gettyimages_GettyMusicPlaylistsArgs_In(TypedDict):
     type: NotRequired[Literal["genre"] | Literal["mood"] | Literal["theme"] | Literal["decade"]]
@@ -58509,28 +58582,6 @@ class Prv_gettyimages_GettyEventPage_Out_event_Out(TypedDict):
     id: str
     name: str
     date: str | None
-
-class Prv_gettyimages_GettyImageResult_Out(TypedDict):
-    id: str
-    title: str | None
-    caption: str | None
-    url: str | None
-    thumbUrl: str | None
-    thumbWidth: float | None
-    thumbHeight: float | None
-    family: str | None
-    licenseType: str | None
-    editorialOnly: bool
-    mediaType: str | None
-    orientation: str | None
-    artist: str | None
-    collection: str | None
-    dateCreated: str | None
-    dateSubmitted: str | None
-    people: list[str]
-    releaseCode: str | None
-    eventName: str | None
-    eventId: str | None
 
 class Prv_gettyimages_GettyListEventsArgs_In(TypedDict):
     section: Literal["news"] | Literal["sport"] | Literal["entertainment"] | Literal["fashion"] | Literal["archival"]
@@ -61239,6 +61290,72 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     applyUrl: str
     requirements: NotRequired[list[str]]
 
+class Prv_gofundme_GofundmeMyFundraisers_Out(TypedDict):
+    fundraisers: list[Prv_gofundme_GofundmeMyFundraisers_Out_fundraisers_item_Out]
+    coverage: Prv_gofundme_ListCoverage_Out
+
+class Prv_gofundme_GofundmeMyFundraisers_Out_fundraisers_item_Out(TypedDict):
+    id: str
+    slug: str
+    title: str
+    url: str
+    isLaunched: bool
+    isDeleted: bool
+    awaitingBeneficiary: bool
+    goalAmount: float | None
+    amountRaised: float | None
+    country: str | None
+    createdAt: str | None
+    lastDonationAt: str | None
+
+class Prv_gofundme_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_gofundme_GofundmeFundraiserManage_Out(TypedDict):
+    id: str
+    slug: str
+    title: str | None
+    url: str
+    status: str
+    isPublished: bool
+    donationsEnabled: bool
+    commentsEnabled: bool
+    visibleInSearch: bool
+    withdrawalsLocked: bool | None
+    currentAmount: Prv_gofundme_GofundmeFundraiserManage_Out_currentAmount_Out
+    goalAmount: Prv_gofundme_GofundmeFundraiserManage_Out_goalAmount_u0_Out | None
+    updateCount: float | None
+    activeRecurringDonors: float | None
+    publishedAt: str | None
+
+class Prv_gofundme_GofundmeFundraiserManage_Out_currentAmount_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_gofundme_GofundmeFundraiserManage_Out_goalAmount_u0_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_gofundme_GofundmeImpact_Out(TypedDict):
+    donationCount: float | None
+    totalDonated: list[Prv_gofundme_GofundmeImpact_Out_totalDonated_item_Out]
+    fundraisersSupported: float | None
+    inspiredDonorCount: float | None
+    inspiredDonationAmounts: list[Prv_gofundme_GofundmeImpact_Out_inspiredDonationAmounts_item_Out]
+
+class Prv_gofundme_GofundmeImpact_Out_totalDonated_item_Out(TypedDict):
+    amount: float
+    currency: str
+
+class Prv_gofundme_GofundmeImpact_Out_inspiredDonationAmounts_item_Out(TypedDict):
+    amount: float
+    currency: str
+
 class Prv_gofundme_GofundmeAccount_Out(TypedDict):
     id: str
     userId: str | None
@@ -61270,14 +61387,6 @@ class Prv_gofundme_GofundmeMyDonations_Out_donations_item_Out_fundraiser_u0_Out(
     slug: str | None
     title: str | None
     url: str | None
-
-class Prv_gofundme_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_gofundme_startDonation_args_In(TypedDict):
     slug: str
@@ -162118,6 +162227,19 @@ class Prv_bestbuy(Protocol):
         price and fulfillment type, and the subtotal. Read only.
         """
 
+    async def addToCart(self, sku: str | float, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyCart_Out:
+        """Adds one unit of a SKU to the cart in the caller's own Best Buy session and returns the
+        cart. Never checks out.
+        """
+
+    async def updateCartItem(self, lineId: str, quantity: float, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyCart_Out:
+        """Sets the quantity of one cart line (`lineId` from getCart) and returns the cart. The
+        site may list the extra units as a second line. Never checks out.
+        """
+
+    async def removeFromCart(self, lineId: str, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyCart_Out:
+        """Removes one cart line (`lineId` from getCart) and returns the cart."""
+
     async def getOrder(self, orderId: str, opts: ConnectionOption | None = None, /) -> Prv_bestbuy_bestbuyOrderDetail_Out:
         """One of the signed-in shopper's Best Buy orders, by the `id` from listOrders: status,
         totals, items and tracking.
@@ -162180,6 +162302,12 @@ class Prv_bestbuy(Protocol):
     async def listDeals(self, /) -> Prv_bestbuy_bestbuyDeals_Out:
         """Lists the sale-event categories on Best Buy's Top Deals page (Apple, TVs, computers,
         outlet and more) with the id and sale-page URL of each.
+        """
+
+    async def getStoreAvailability(self, sku: str | float, storeId: str | float, /) -> Prv_bestbuy_bestbuyStoreAvailability_Out:
+        """Whether one SKU can be picked up at one Best Buy store, and when: pickup date, days
+        until pickup and, when that store has none, the nearest store that does. Takes a SKU and
+        a store id (findStores).
         """
 
     async def getStore(self, storeId: str | float, /) -> Prv_bestbuy_bestbuyStore_Out:
@@ -165277,13 +165405,14 @@ class Prv_camelcamelcamel(Protocol):
     async def getPriceHistory(self, asinOrUrl: str, /) -> Prv_camelcamelcamel_CamelPriceHistory_Out:
         """Reads camelcamelcamel's independently-tracked Amazon price history for one ASIN — the
         site's own lowest-ever/highest-ever/current/average figures, each dated, for the Amazon,
-        3rd-party-new and 3rd-party-used price types, plus the full-history chart image URL.
-        `amazon.current.price` is Amazon's own price today and is null when Amazon itself is not
-        selling it, which is an answer rather than a gap. These summary figures are ALL the
-        history the library has: there is no month-by-month series anywhere (the chart is an
-        image), so answer 'how has the price moved' from lowest/highest/average/current and do
-        not look for another source. Many ASINs at once is fine: send them in one run, in
-        parallel; they are read two at a time, about a second each.
+        3rd-party-new and 3rd-party-used price types, plus a chart image URL (Amazon's own line,
+        or all three types when Amazon has never sold the item). `amazon.current.price` is
+        Amazon's own price today and is null when Amazon itself is not selling it, which is an
+        answer rather than a gap. These summary figures are ALL the history the library has:
+        there is no month-by-month series anywhere (the chart is an image), so answer 'how has
+        the price moved' from lowest/highest/average/current and do not look for another source.
+        Many ASINs at once is fine: send them in one run, in parallel; they are read two at a
+        time, about a second each.
         """
 
 class Prv_campjellystone(Protocol):
@@ -180046,10 +180175,22 @@ class Prv_gettyimages(Protocol):
     one image's or clip's details.
     """
 
+    async def searchByImage(self, args: Prv_gettyimages_GettyImageSearchArgs_In, /) -> Prv_gettyimages_GettyImageSearchPage_Out:
+        """Finds Getty Images creative stock pictures that look like a picture you give it: pass
+        the https address of a JPG or PNG and it returns 60 a page (pages 1 to 5) in the same
+        row shape as searchImages.
+        """
+
     async def searchMusic(self, args: Prv_gettyimages_GettySearchMusicArgs_In, /) -> Prv_gettyimages_GettyMusicPage_Out:
         """Searches the royalty-free music on Getty Images (by Triple Scoop Music) by phrase, genre
         or mood, 40 tracks a page with the site's total: id, title, artist, length, BPM, genre
         and mood ids and an explicit flag. results is [] when nothing matches.
+        """
+
+    async def searchSoundEffects(self, args: Prv_gettyimages_GettySoundEffectArgs_In, /) -> Prv_gettyimages_GettySoundEffectPage_Out:
+        """Searches the sound effects on Getty Images (by Triple Scoop Music) by phrase or
+        category, 40 a page with the site's total: id, title, description, length, category ids,
+        keywords and preview url. results is [] when nothing matches.
         """
 
     async def listMusicPlaylists(self, args: Prv_gettyimages_GettyMusicPlaylistsArgs_In | None = None, /) -> Prv_gettyimages_GettyMusicPlaylists_Out:
@@ -181333,6 +181474,22 @@ class Prv_gofundme(Protocol):
     """GoFundMe, the US crowdfunding site: search public fundraisers and read their goal,
     progress, updates and donors. Donations stop at a checkout link; nothing is ever paid.
     """
+
+    async def listMyFundraisers(self, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeMyFundraisers_Out:
+        """Lists the signed-in caller's own fundraisers: title, link, whether launched or deleted,
+        goal and amount raised.
+        """
+
+    async def getFundraiserManage(self, fundraiser: str, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeFundraiserManage_Out:
+        """Reads the manage record of one of the signed-in caller's fundraisers by slug or url:
+        status, whether donations are on, withdrawals lock, goal, amount raised and recurring
+        donors.
+        """
+
+    async def getMyImpact(self, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeImpact_Out:
+        """Reads the signed-in caller's giving totals: donations made, amount given, fundraisers
+        supported and donors they inspired.
+        """
 
     async def getMyAccount(self, opts: ConnectionOption | None = None, /) -> Prv_gofundme_GofundmeAccount_Out:
         """Reads the signed-in caller's own GoFundMe account: id, first and last name and how many
