@@ -7,6 +7,18 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.191.0 (2027-01-01)
+
+**Websites**
+
+- +0 websites, +1 function. 186,815 websites and 1,636,356 functions in all.
+
+Changed:
+
+- crunchyroll.com: added `updateProfile`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.190.0 (2027-01-01)
 
 **Websites**

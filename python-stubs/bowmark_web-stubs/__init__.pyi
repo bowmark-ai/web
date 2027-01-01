@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bb349bfefcebbeba569be3a8e92d8b1bbe39bca02d46156275149196286b4fe6
-# 103 capabilities, 1400 providers, 8979 typed functions, 20 refused.
+# Manifest version: b234dccb948d5f6d1ae3f9bc2a3e053764eeb487bba47ab7b4f1cfb6f8086083
+# 103 capabilities, 1400 providers, 8972 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -30967,6 +30967,7 @@ class Prv_claude_ClaudeProject_Out(TypedDict):
     instructions: str
     docs: list[Prv_claude_ClaudeProjectDocument_Out]
     files: list[Prv_claude_ClaudeProjectFile_Out]
+    warnings: list[str]
 
 class Prv_claude_ClaudeProjectDocument_Out(TypedDict):
     id: str
@@ -36779,6 +36780,15 @@ class Prv_crunchbase_CrunchbaseOrganizationSearchHit_Out(TypedDict):
     slug: str
     shortDescription: str | None
     url: str
+
+class Prv_crunchyroll_CrunchyrollUpdateProfileArgs_In(TypedDict):
+    profileId: str
+    name: str
+
+class Prv_crunchyroll_CrunchyrollProfileUpdated_Out(TypedDict):
+    updated: bool
+    profileId: str
+    name: str
 
 class Prv_crunchyroll_CrunchyrollRateSeriesArgs_In(TypedDict):
     seriesId: str
@@ -43255,11 +43265,15 @@ class Prv_disney_plus_DisneyPlusDeletedProfile_Out(TypedDict):
 class Prv_disney_plus_DisneyPlusRow_Out(TypedDict):
     items: list[Prv_disney_plus_DisneyPlusRow_Out_items_item_Out]
     total: float
+    warnings: list[str]
 
 class Prv_disney_plus_DisneyPlusRow_Out_items_item_Out(TypedDict):
     id: str
     title: str | None
     type: str | None
+    year: str | None
+    rating: str | None
+    row: str | None
 
 class Prv_disney_plus_DisneyPlusWatchlistArgs_In(TypedDict):
     id: str
@@ -126794,8 +126808,14 @@ class Prv_stubhub_stubhubOrder_Out(TypedDict):
     id: str
     eventName: str | None
     eventUrl: str | None
+    eventDate: str | None
+    venue: str | None
+    city: str | None
     status: str | None
+    past: bool
     price: float | None
+    priceText: str | None
+    currency: str | None
     quantity: float | None
 
 class Prv_stubhub_stubhubFavoritesResult_Out(TypedDict):
@@ -126807,6 +126827,8 @@ class Prv_stubhub_stubhubFavorite_Out(TypedDict):
     name: str | None
     kind: str | None
     url: str | None
+    date: str | None
+    venue: str | None
 
 class Prv_stubhub_stubhubMyListingsResult_Out(TypedDict):
     listings: list[Prv_stubhub_stubhubMyListing_Out]
@@ -126816,8 +126838,14 @@ class Prv_stubhub_stubhubMyListing_Out(TypedDict):
     id: str
     eventName: str | None
     eventUrl: str | None
+    eventDate: str | None
+    venue: str | None
+    section: str | None
+    row: str | None
+    seats: str | None
     status: str | None
     price: float | None
+    currency: str | None
     quantity: float | None
 
 class Prv_stubhub_setFavorite_args_In(TypedDict):
@@ -126836,6 +126864,7 @@ class Prv_stubhub_updateListing_args_In(TypedDict):
 class Prv_stubhub_stubhubUpdateListingResult_Out(TypedDict):
     id: str
     price: float
+    currency: str | None
     warnings: list[str]
 
 class Prv_stubhub_deleteListing_args_In(TypedDict):
@@ -132837,7 +132866,7 @@ class Prv_threads_ThreadsMe_Out(TypedDict):
     username: str
     fullName: str | None
     profilePicUrl: str | None
-    isVerified: bool
+    isVerified: bool | None
     followerCount: float | None
     url: str
 
@@ -132847,6 +132876,7 @@ class Prv_threads_GetHomeFeedArgs_In(TypedDict):
 class Prv_threads_ThreadsHomeFeed_Out(TypedDict):
     feed: Literal["for_you"] | Literal["following"]
     posts: list[Prv_threads_ThreadsPost_Out]
+    hasMore: bool
 
 class Prv_threads_ThreadsPost_Out(TypedDict):
     id: str
@@ -132902,6 +132932,7 @@ class Prv_threads_ThreadsUpdateProfileResult_Out(TypedDict):
 
 class Prv_threads_ThreadsSavedPosts_Out(TypedDict):
     posts: list[Prv_threads_ThreadsPost_Out]
+    hasMore: bool
 
 class Prv_threads_ThreadsCustomFeeds_Out(TypedDict):
     feeds: list[Prv_threads_ThreadsCustomFeed_Out]
@@ -132918,6 +132949,7 @@ class Prv_threads_GetCustomFeedArgs_In(TypedDict):
 class Prv_threads_ThreadsCustomFeedPosts_Out(TypedDict):
     id: str
     posts: list[Prv_threads_ThreadsPost_Out]
+    hasMore: bool
 
 class Prv_threads_ThreadsActivity_Out(TypedDict):
     notifications: list[Prv_threads_ThreadsActivityItem_Out]
@@ -134963,62 +134995,6 @@ class Prv_tmobile_TmobileTradeInValue_Out(TypedDict):
     damagedConditionUsd: float | None
     note: str | None
     warnings: list[str]
-
-class Prv_tmobile_TmobileAccountSummary_Out(TypedDict):
-    sourceUrl: str
-    title: str
-    headings: list[str]
-    warnings: list[str]
-
-class Prv_tmobile_TmobileBill_Out(TypedDict):
-    sourceUrl: str
-    dueDate: str | None
-    charges: list[Prv_tmobile_TmobileBill_Out_charges_item_Out]
-    warnings: list[str]
-
-class Prv_tmobile_TmobileBill_Out_charges_item_Out(TypedDict):
-    label: str
-    amount: str
-
-class Prv_tmobile_TmobileLineList_Out(TypedDict):
-    sourceUrl: str
-    lines: list[Prv_tmobile_TmobileLineList_Out_lines_item_Out]
-    total: float
-
-class Prv_tmobile_TmobileLineList_Out_lines_item_Out(TypedDict):
-    phoneNumber: str
-    label: str | None
-
-class Prv_tmobile_TmobileUsage_Out(TypedDict):
-    sourceUrl: str
-    items: list[Prv_tmobile_TmobileUsage_Out_items_item_Out]
-
-class Prv_tmobile_TmobileUsage_Out_items_item_Out(TypedDict):
-    label: str
-    value: str
-
-class Prv_tmobile_TmobileBillHistory_Out(TypedDict):
-    sourceUrl: str
-    bills: list[Prv_tmobile_TmobileBillHistory_Out_bills_item_Out]
-    total: float
-
-class Prv_tmobile_TmobileBillHistory_Out_bills_item_Out(TypedDict):
-    date: str
-    amount: str
-
-class Prv_tmobile_TmobileUpgradeEligibility_Out(TypedDict):
-    sourceUrl: str
-    eligible: bool
-    statement: str
-
-class Prv_tmobile_TmobileOrderList_Out(TypedDict):
-    sourceUrl: str
-    orders: list[Prv_tmobile_TmobileOrderList_Out_orders_item_Out]
-    total: float
-
-class Prv_tmobile_TmobileOrderList_Out_orders_item_Out(TypedDict):
-    orderNumber: str
-    status: str | None
 
 class Prv_tmobile_getUpgradeOffer_arg_In(TypedDict):
     devicePath: str
@@ -151108,15 +151084,8 @@ class Prv_yelp_YelpOwnCollections_Out(TypedDict):
 class Prv_yelp_YelpOwnCollection_Out(TypedDict):
     id: str
     title: str
+    count: float | None
     url: str
-
-class Prv_yelp_YelpMessages_Out(TypedDict):
-    threads: list[Prv_yelp_YelpMessageThread_Out]
-
-class Prv_yelp_YelpMessageThread_Out(TypedDict):
-    id: str
-    url: str
-    preview: str
 
 class Prv_yelp_updateProfile_args_In(TypedDict):
     displayName: NotRequired[str]
@@ -151255,11 +151224,17 @@ class Prv_yelp_addToCollection_args_In(TypedDict):
 
 class Prv_yelp_YelpBookmarks_Out(TypedDict):
     bookmarks: list[Prv_yelp_YelpBookmark_Out]
+    warnings: list[str]
 
 class Prv_yelp_YelpBookmark_Out(TypedDict):
     alias: str
     name: str
     url: str
+    rating: float | None
+    reviewCount: float | None
+    categories: list[str]
+    city: str | None
+    savedOn: str | None
 
 class Prv_yogatreecollective_YogatreecollectiveSchedule_Out(TypedDict):
     classes: list[Prv_yogatreecollective_YtcScheduleClass_Out]
@@ -170356,6 +170331,9 @@ class Prv_crunchyroll(Protocol):
     genre and simulcast season; watchlist, history and lists for a signed-in caller.
     """
 
+    async def updateProfile(self, args: Prv_crunchyroll_CrunchyrollUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollProfileUpdated_Out:
+        """Renames one of the profiles on the signed-in caller's Crunchyroll account."""
+
     async def rateSeries(self, args: Prv_crunchyroll_CrunchyrollRateSeriesArgs_In, opts: ConnectionOption | None = None, /) -> Prv_crunchyroll_CrunchyrollSeriesRated_Out:
         """Gives a series a 1-5 star rating as the signed-in caller; it counts toward the public
         average.
@@ -173131,43 +173109,48 @@ class Prv_disney_plus(Protocol):
         """
 
     async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Reads the signed-in caller's own Disney+ watchlist: each title's id and name. Needs the
-        caller signed in.
+        """The signed-in caller's own Disney+ watchlist: each title's id, name, year and rating.
+        Needs the caller signed in, with a profile chosen.
         """
 
     async def getContinueWatching(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Reads the signed-in caller's Continue Watching row: each title's id and name. Needs the
-        caller signed in.
+        """The signed-in caller's Continue Watching row: each title's id, name, year and rating.
+        Needs the caller signed in, with a profile chosen.
         """
 
     async def getHomeFeed(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Reads the signed-in caller's personalised Disney+ home page rows: each title's id and
-        name. Needs the caller signed in.
+        """The rows of the signed-in caller's own Disney+ home page, the first 10 titles of each:
+        id, name, year, rating and the name of the `row`. Needs the caller signed in, with a
+        profile chosen.
         """
 
     async def getSimilarTitles(self, args: Prv_disney_plus_DisneyPlusIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Lists titles Disney+ suggests alongside a series or movie by its id, for the signed-in
-        caller. Needs the caller signed in.
+        """The titles Disney+ suggests beside a series or movie, by the id searchTitles gives, for
+        the signed-in caller's profile. Needs the caller signed in, with a profile chosen.
         """
 
     async def listCollections(self, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Lists Disney+'s brand and genre collections with the id browseCollection takes. Needs
-        the caller signed in.
+        """The brands and collections on the signed-in caller's Disney+ home page (Pixar, Marvel,
+        …), each with the id browseCollection takes. Needs the caller signed in, with a profile
+        chosen.
         """
 
     async def browseCollection(self, args: Prv_disney_plus_DisneyPlusIdArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusRow_Out:
-        """Lists the titles in one Disney+ collection by the id listCollections returns. Needs the
-        caller signed in.
+        """The titles on one Disney+ brand or collection page, by the id listCollections gives;
+        `row` names the row a title stands in. Needs the caller signed in, with a profile
+        chosen.
         """
 
     async def addToWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
-        """Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs
-        the caller signed in.
+        """Adds a series or movie to the signed-in caller's own Disney+ watchlist by the id
+        searchTitles gives, and looks at the title's page to see it there. Needs the caller
+        signed in, with a profile chosen.
         """
 
     async def removeFromWatchlist(self, args: Prv_disney_plus_DisneyPlusWatchlistArgs_In, opts: ConnectionOption | None = None, /) -> Prv_disney_plus_DisneyPlusWatchlistResult_Out:
-        """Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id.
-        Needs the caller signed in.
+        """Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id,
+        and looks at the title's page to see it gone. Needs the caller signed in, with a profile
+        chosen.
         """
 
     async def getArticle(self, args: Prv_disney_plus_getArticle_args_In, /) -> Prv_disney_plus_DisneyPlusArticle_Out:
@@ -209749,46 +209732,40 @@ class Prv_stubhub(Protocol):
         """
 
     async def listMyOrders(self, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubOrdersResult_Out:
-        """The signed-in caller's own order history — tickets bought and sold, each with its event,
-        price and status. NEEDS THE CALLER SIGNED IN. The signed-in page's exact fields are
-        UNMEASURED — no session has ever reached `/secure/myaccount/orders` in this container —
-        so this reads the page's own index-data blob and throws a clear error if the shape
-        differs from what it expects. Opens a browser, so expect 10-25s.
+        """The tickets the signed-in caller has bought on StubHub, current and past: order number,
+        event, date, venue, status, what was paid and how many tickets. Tickets they sold are
+        not in it. NEEDS THE CALLER SIGNED IN. Up to 100 current and 100 past orders; a warning
+        says when there are more.
         """
 
     async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubFavoritesResult_Out:
-        """The signed-in caller's followed performers, teams and venues. NEEDS THE CALLER SIGNED
-        IN. The signed-in page's exact fields are UNMEASURED — no session has ever reached
-        `/favorites` in this container — so this reads the page's own index-data blob and throws
-        a clear error if the shape differs from what it expects. Opens a browser, so expect
-        10-25s.
+        """The performers, teams and events the signed-in caller follows on StubHub, each with its
+        page; an event has its date and venue. StubHub's list holds no venues. NEEDS THE CALLER
+        SIGNED IN.
         """
 
     async def listMyListings(self, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubMyListingsResult_Out:
-        """The signed-in seller's own ticket listings — event, price, quantity and status — so a
-        seller can ask whether a listing is still up. NEEDS THE CALLER SIGNED IN. The signed-in
-        page's exact fields are UNMEASURED, so this reads the page's own index-data blob and
-        throws a clear error if the shape differs. Opens a browser, so expect 10-25s.
+        """The tickets the signed-in caller has up for sale on StubHub, whatever their state
+        (active, pending, deactivated, expired): event, seats, price per ticket, how many and
+        status. NEEDS THE CALLER SIGNED IN.
         """
 
     async def setFavorite(self, args: Prv_stubhub_setFavorite_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubSetFavoriteResult_Out:
-        """Follows or unfollows a performer, team or venue from its StubHub page url (a
-        findPerformers or findVenues url); `follow` defaults to true. NEEDS THE CALLER SIGNED
-        IN. The signed-in button is UNMEASURED, so this finds it by accessible name and throws a
-        clear error if absent. Opens a browser, so expect 10-25s.
+        """Follows or unfollows a performer, team, event or venue from its StubHub page url (a
+        findPerformers, findVenues or search url), and looks at the caller's favorites
+        afterwards; `follow` defaults to true. NEEDS THE CALLER SIGNED IN. Opens a browser, so
+        expect 10-25s.
         """
 
     async def updateListing(self, args: Prv_stubhub_updateListing_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubUpdateListingResult_Out:
-        """Changes the per-ticket price of the caller's own listing `id` (from listMyListings).
-        NEEDS THE CALLER SIGNED IN. The signed-in edit control is UNMEASURED, so this finds it
-        by accessible name and throws a clear error if absent. Opens a browser, so expect
-        10-25s.
+        """Sets the price per ticket of the caller's own listing `id` (from listMyListings), a
+        whole number from 1 to 1000000 in the currency that listing is priced in, and reads the
+        listing again to see the new price. NEEDS THE CALLER SIGNED IN.
         """
 
     async def deleteListing(self, args: Prv_stubhub_deleteListing_args_In, opts: ConnectionOption | None = None, /) -> Prv_stubhub_stubhubDeleteListingResult_Out:
-        """Takes the caller's own listing `id` (from listMyListings) down. NEEDS THE CALLER SIGNED
-        IN. The signed-in remove control is UNMEASURED, so this finds it by accessible name and
-        throws a clear error if absent. Opens a browser, so expect 10-25s.
+        """Takes the caller's own listing `id` (from listMyListings) down, and looks again to see
+        that it is gone. NEEDS THE CALLER SIGNED IN.
         """
 
     async def signup(self, args: Any, /) -> Prv_stubhub_signup_return_u0_Out | Prv_stubhub_signup_return_u1_Out | Prv_stubhub_signup_return_u2_Out | Prv_stubhub_signup_return_u3_Out:
@@ -213275,46 +213252,6 @@ class Prv_tmobile(Protocol):
         """Estimates what T-Mobile pays for a trade-in phone by driving t-mobile.com/trade-in:
         brand, exact model name as the site spells it (e.g. "iPhone 15 Pro"), and storage in GB.
         Returns the good-condition and damaged-condition estimates for any colour and carrier.
-        """
-
-    async def getAccountSummary(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileAccountSummary_Out:
-        """Reads the signed-in caller's T-Mobile account page (www.t-mobile.com/account): its title
-        and section headings. Needs the caller's own T-Mobile sign-in; a dead sign-in is
-        reported as such.
-        """
-
-    async def getBill(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileBill_Out:
-        """Reads the signed-in caller's T-Mobile bill page (/account/billing): the labelled dollar
-        amounts and the due date. Needs the caller's own T-Mobile sign-in; throws when the page
-        carries no amounts.
-        """
-
-    async def listLines(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileLineList_Out:
-        """Lists the phone numbers on the signed-in caller's T-Mobile account (/account/lines).
-        Needs the caller's own T-Mobile sign-in; throws when the page carries no phone numbers.
-        """
-
-    async def getUsage(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileUsage_Out:
-        """Reads the signed-in caller's T-Mobile usage page (/account/usage): labelled data, minute
-        and text amounts. Needs the caller's own T-Mobile sign-in; throws when the page carries
-        none.
-        """
-
-    async def listBillHistory(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileBillHistory_Out:
-        """Lists the signed-in caller's past T-Mobile bills (/account/billing/history) as date and
-        amount. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
-        """
-
-    async def getUpgradeEligibility(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileUpgradeEligibility_Out:
-        """Reads whether the signed-in caller's T-Mobile account is eligible for a phone upgrade
-        (/account/upgrade). Needs the caller's own T-Mobile sign-in; throws when the page states
-        neither.
-        """
-
-    async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_tmobile_TmobileOrderList_Out:
-        """Lists the order numbers (and status when stated) on the signed-in caller's T-Mobile
-        orders page (/account/orders). Needs the caller's own T-Mobile sign-in; throws when the
-        page carries no order numbers.
         """
 
     async def getUpgradeOffer(self, arg: Prv_tmobile_getUpgradeOffer_arg_In, /) -> Prv_tmobile_TmobileUpgradeOffer_Out:
@@ -220435,17 +220372,10 @@ class Prv_yelp(Protocol):
         """
 
     async def getCollections(self, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpOwnCollections_Out:
-        """Lists the signed-in caller's own Yelp collections (their My Collections page): each
-        one's id, title and url, in page order, [] when none; pass a url to getCollection for
-        the places in it. Needs the caller signed in to Yelp; runs through their own Chrome when
-        Bowmark Buddy is attached. Read-only.
-        """
-
-    async def getMessages(self, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpMessages_Out:
-        """Lists the threads in the signed-in caller's own Yelp inbox (/messaging/inbox): each
-        thread's id, url and the preview text the page shows, in page order, [] when empty.
-        Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is
-        attached. Read-only.
+        """The collections the signed-in caller has made on Yelp (My Collections): each one's id,
+        name, how many places it holds and its url, [] when there are none. Pass a url to
+        getCollection for the places in it. Needs the caller signed in to Yelp; runs through
+        their own Chrome when Bowmark Buddy is attached. Read-only.
         """
 
     async def updateProfile(self, args: Prv_yelp_updateProfile_args_In, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpProfileUpdated_Out:
@@ -220534,10 +220464,11 @@ class Prv_yelp(Protocol):
         """
 
     async def getBookmarks(self, opts: ConnectionOption | None = None, /) -> Prv_yelp_YelpBookmarks_Out:
-        """Lists the businesses the signed-in caller has bookmarked on Yelp (their own My Bookmarks
-        page): each business's alias, name and url, in the order the page shows them, [] when
-        nothing is saved. Needs the caller signed in to Yelp; runs through their own Chrome when
-        Bowmark Buddy is attached. Read-only.
+        """Everything the signed-in caller has bookmarked on Yelp (their own Bookmarks page),
+        newest first: each business's alias, name, url, rating, review count, categories, city
+        and the day it was saved; [] when nothing is saved. Up to 500, with a warning when there
+        are more. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark
+        Buddy is attached. Read-only.
         """
 
 class Prv_yogatreecollective(Protocol):

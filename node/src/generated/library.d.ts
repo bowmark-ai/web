@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bb349bfefcebbeba569be3a8e92d8b1bbe39bca02d46156275149196286b4fe6
-// 103 capabilities, 1400 providers, 9007 typed functions, 20 refused.
+// Manifest version: b234dccb948d5f6d1ae3f9bc2a3e053764eeb487bba47ab7b4f1cfb6f8086083
+// 103 capabilities, 1400 providers, 9000 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,325 sites under bowmark.sites, 679,271 functions, sharing 7,245 interface(s).
 //
@@ -45688,6 +45688,7 @@ interface ClaudeProject extends ClaudeProjectSummary {
   instructions: string;
   docs: ClaudeProjectDocument[];
   files: ClaudeProjectFile[];
+  warnings: string[];
 }
 
 interface ClaudeArtifactSummary {
@@ -54053,6 +54054,17 @@ interface CrunchyrollSeriesRated {
   stars: number;
 }
 
+interface CrunchyrollUpdateProfileArgs {
+  profileId: string; // id from listProfiles
+  name: string; // the new profile name
+}
+
+interface CrunchyrollProfileUpdated {
+  updated: boolean;
+  profileId: string;
+  name: string;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -54067,6 +54079,9 @@ interface ListCoverage {
    * and simulcast season; watchlist, history and lists for a signed-in caller.
    */
   interface Unit {
+    /** Renames one of the profiles on the signed-in caller's Crunchyroll account. */
+    updateProfile(args: CrunchyrollUpdateProfileArgs, opts?: ConnectionOption): Promise<CrunchyrollProfileUpdated>;
+
     /**
      * Gives a series a 1-5 star rating as the signed-in caller; it counts toward the public
      * average.
@@ -63127,8 +63142,9 @@ interface DisneyPlusDeletedProfile {
 }
 
 interface DisneyPlusRow {
-  items: { id: string; title: string | null; type: string | null }[];
-  total: number;
+  items: { id: string; title: string | null; type: string | null /* "title", or "collection" for a brand or collection page */; year: string | null; rating: string | null; row: string | null /* the name of the row it stands in */ }[];
+  total: number; // Disney+'s own count where more exist than are given
+  warnings: string[];
 }
 
 interface DisneyPlusIdArgs {
@@ -63178,50 +63194,52 @@ interface DisneyPlusIdArgs {
     deleteProfile(args: DisneyPlusIdArgs, opts?: ConnectionOption): Promise<DisneyPlusDeletedProfile>;
 
     /**
-     * Reads the signed-in caller's own Disney+ watchlist: each title's id and name. Needs the
-     * caller signed in.
+     * The signed-in caller's own Disney+ watchlist: each title's id, name, year and rating. Needs
+     * the caller signed in, with a profile chosen.
      */
     getWatchlist(opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Reads the signed-in caller's Continue Watching row: each title's id and name. Needs the
-     * caller signed in.
+     * The signed-in caller's Continue Watching row: each title's id, name, year and rating. Needs
+     * the caller signed in, with a profile chosen.
      */
     getContinueWatching(opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Reads the signed-in caller's personalised Disney+ home page rows: each title's id and name.
-     * Needs the caller signed in.
+     * The rows of the signed-in caller's own Disney+ home page, the first 10 titles of each: id,
+     * name, year, rating and the name of the `row`. Needs the caller signed in, with a profile
+     * chosen.
      */
     getHomeFeed(opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Lists titles Disney+ suggests alongside a series or movie by its id, for the signed-in
-     * caller. Needs the caller signed in.
+     * The titles Disney+ suggests beside a series or movie, by the id searchTitles gives, for the
+     * signed-in caller's profile. Needs the caller signed in, with a profile chosen.
      */
     getSimilarTitles(args: DisneyPlusIdArgs, opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Lists Disney+'s brand and genre collections with the id browseCollection takes. Needs the
-     * caller signed in.
+     * The brands and collections on the signed-in caller's Disney+ home page (Pixar, Marvel, …),
+     * each with the id browseCollection takes. Needs the caller signed in, with a profile chosen.
      */
     listCollections(opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Lists the titles in one Disney+ collection by the id listCollections returns. Needs the
-     * caller signed in.
+     * The titles on one Disney+ brand or collection page, by the id listCollections gives; `row`
+     * names the row a title stands in. Needs the caller signed in, with a profile chosen.
      */
     browseCollection(args: DisneyPlusIdArgs, opts?: ConnectionOption): Promise<DisneyPlusRow>;
 
     /**
-     * Adds a series or movie to the signed-in caller's own Disney+ watchlist by its id. Needs the
-     * caller signed in.
+     * Adds a series or movie to the signed-in caller's own Disney+ watchlist by the id
+     * searchTitles gives, and looks at the title's page to see it there. Needs the caller signed
+     * in, with a profile chosen.
      */
     addToWatchlist(args: DisneyPlusWatchlistArgs, opts?: ConnectionOption): Promise<DisneyPlusWatchlistResult>;
 
     /**
-     * Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id. Needs
-     * the caller signed in.
+     * Removes a series or movie from the signed-in caller's own Disney+ watchlist by its id, and
+     * looks at the title's page to see it gone. Needs the caller signed in, with a profile chosen.
      */
     removeFromWatchlist(args: DisneyPlusWatchlistArgs, opts?: ConnectionOption): Promise<DisneyPlusWatchlistResult>;
 
@@ -181656,8 +181674,14 @@ interface stubhubOrder {
   id: string;
   eventName: string | null;
   eventUrl: string | null;
+  eventDate: string | null; // at the venue
+  venue: string | null;
+  city: string | null;
   status: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  price: number | null;
+  past: boolean; // StubHub files it under past orders
+  price: number | null; // the whole order, in `currency`
+  priceText: string | null; // the total as StubHub writes it
+  currency: string | null;
   quantity: number | null;
 }
 
@@ -181669,16 +181693,24 @@ interface stubhubOrdersResult {
 interface stubhubFavorite {
   id: string;
   name: string | null;
-  kind: string | null;
+  kind: string | null; // "performer" (a team too) or "event"
   url: string | null;
+  date: string | null; // an event's
+  venue: string | null; // an event's
 }
 
 interface stubhubMyListing {
   id: string;
   eventName: string | null;
   eventUrl: string | null;
+  eventDate: string | null;
+  venue: string | null;
+  section: string | null;
+  row: string | null;
+  seats: string | null;
   status: string | null;
-  price: number | null;
+  price: number | null; // per ticket, in `currency`
+  currency: string | null;
   quantity: number | null;
 }
 
@@ -181696,6 +181728,7 @@ interface stubhubSetFavoriteResult {
 interface stubhubUpdateListingResult {
   id: string;
   price: number;
+  currency: string | null;
   warnings: string[];
 }
 
@@ -181835,49 +181868,44 @@ interface ListCoverage {
     createListing(args: {match: stubhubSellMatch | string, price: number, quantity: number}, opts?: ConnectionOption): Promise<stubhubListingResult>;
 
     /**
-     * The signed-in caller's own order history — tickets bought and sold, each with its event,
-     * price and status. NEEDS THE CALLER SIGNED IN. The signed-in page's exact fields are
-     * UNMEASURED — no session has ever reached `/secure/myaccount/orders` in this container — so
-     * this reads the page's own index-data blob and throws a clear error if the shape differs from
-     * what it expects. Opens a browser, so expect 10-25s.
+     * The tickets the signed-in caller has bought on StubHub, current and past: order number,
+     * event, date, venue, status, what was paid and how many tickets. Tickets they sold are not in
+     * it. NEEDS THE CALLER SIGNED IN. Up to 100 current and 100 past orders; a warning says when
+     * there are more.
      */
     listMyOrders(opts?: ConnectionOption): Promise<stubhubOrdersResult>;
 
     /**
-     * The signed-in caller's followed performers, teams and venues. NEEDS THE CALLER SIGNED IN.
-     * The signed-in page's exact fields are UNMEASURED — no session has ever reached `/favorites`
-     * in this container — so this reads the page's own index-data blob and throws a clear error if
-     * the shape differs from what it expects. Opens a browser, so expect 10-25s.
+     * The performers, teams and events the signed-in caller follows on StubHub, each with its
+     * page; an event has its date and venue. StubHub's list holds no venues. NEEDS THE CALLER
+     * SIGNED IN.
      */
     listFavorites(opts?: ConnectionOption): Promise<stubhubFavoritesResult>;
 
     /**
-     * The signed-in seller's own ticket listings — event, price, quantity and status — so a seller
-     * can ask whether a listing is still up. NEEDS THE CALLER SIGNED IN. The signed-in page's
-     * exact fields are UNMEASURED, so this reads the page's own index-data blob and throws a clear
-     * error if the shape differs. Opens a browser, so expect 10-25s.
+     * The tickets the signed-in caller has up for sale on StubHub, whatever their state (active,
+     * pending, deactivated, expired): event, seats, price per ticket, how many and status. NEEDS
+     * THE CALLER SIGNED IN.
      */
     listMyListings(opts?: ConnectionOption): Promise<stubhubMyListingsResult>;
 
     /**
-     * Follows or unfollows a performer, team or venue from its StubHub page url (a findPerformers
-     * or findVenues url); `follow` defaults to true. NEEDS THE CALLER SIGNED IN. The signed-in
-     * button is UNMEASURED, so this finds it by accessible name and throws a clear error if
-     * absent. Opens a browser, so expect 10-25s.
+     * Follows or unfollows a performer, team, event or venue from its StubHub page url (a
+     * findPerformers, findVenues or search url), and looks at the caller's favorites afterwards;
+     * `follow` defaults to true. NEEDS THE CALLER SIGNED IN. Opens a browser, so expect 10-25s.
      */
     setFavorite(args: {url: string, follow?: boolean}, opts?: ConnectionOption): Promise<stubhubSetFavoriteResult>;
 
     /**
-     * Changes the per-ticket price of the caller's own listing `id` (from listMyListings). NEEDS
-     * THE CALLER SIGNED IN. The signed-in edit control is UNMEASURED, so this finds it by
-     * accessible name and throws a clear error if absent. Opens a browser, so expect 10-25s.
+     * Sets the price per ticket of the caller's own listing `id` (from listMyListings), a whole
+     * number from 1 to 1000000 in the currency that listing is priced in, and reads the listing
+     * again to see the new price. NEEDS THE CALLER SIGNED IN.
      */
     updateListing(args: {id: string, price: number}, opts?: ConnectionOption): Promise<stubhubUpdateListingResult>;
 
     /**
-     * Takes the caller's own listing `id` (from listMyListings) down. NEEDS THE CALLER SIGNED IN.
-     * The signed-in remove control is UNMEASURED, so this finds it by accessible name and throws a
-     * clear error if absent. Opens a browser, so expect 10-25s.
+     * Takes the caller's own listing `id` (from listMyListings) down, and looks again to see that
+     * it is gone. NEEDS THE CALLER SIGNED IN.
      */
     deleteListing(args: {id: string}, opts?: ConnectionOption): Promise<stubhubDeleteListingResult>;
 
@@ -190422,7 +190450,7 @@ interface ThreadsMe {
   username: string; // the handle every profile function takes
   fullName: string | null;
   profilePicUrl: string | null;
-  isVerified: boolean;
+  isVerified: boolean | null;
   followerCount: number | null;
   url: string;
 }
@@ -190435,6 +190463,7 @@ interface GetHomeFeedArgs {
 interface ThreadsHomeFeed {
   feed: "for_you" | "following";
   posts: ThreadsPost[]; // first server-rendered page, in feed order
+  hasMore: boolean; // Threads holds more than this first page
 }
 
 // createPost / replyToPost / quotePost: publish a text thread as the caller
@@ -190485,7 +190514,8 @@ interface ThreadsUpdateProfileResult {
 
 // getSavedPosts: the signed-in caller's own saved posts
 interface ThreadsSavedPosts {
-  posts: ThreadsPost[]; // first server-rendered page, as /saved lists them
+  posts: ThreadsPost[]; // first server-rendered page, last saved first
+  hasMore: boolean; // Threads holds more than this first page
 }
 
 // listCustomFeeds: the signed-in caller's own custom feeds
@@ -190508,6 +190538,7 @@ interface GetCustomFeedArgs {
 interface ThreadsCustomFeedPosts {
   id: string;
   posts: ThreadsPost[]; // first server-rendered page
+  hasMore: boolean; // Threads holds more than this first page
 }
 
 // getActivity: the signed-in caller's own notifications
@@ -193330,49 +193361,6 @@ interface TmobileHomeInternetAvailability {
   businessAddress: boolean | null;
 }
 
-interface TmobileAccountSummary {
-  sourceUrl: string;
-  title: string;
-  headings: string[];
-  warnings: string[];
-}
-
-interface TmobileBill {
-  sourceUrl: string;
-  dueDate: string | null;
-  charges: { label: string; amount: string }[];
-  warnings: string[];
-}
-
-interface TmobileLineList {
-  sourceUrl: string;
-  lines: { phoneNumber: string; label: string | null }[];
-  total: number;
-}
-
-interface TmobileUsage {
-  sourceUrl: string;
-  items: { label: string; value: string }[];
-}
-
-interface TmobileBillHistory {
-  sourceUrl: string;
-  bills: { date: string; amount: string }[];
-  total: number;
-}
-
-interface TmobileUpgradeEligibility {
-  sourceUrl: string;
-  eligible: boolean;
-  statement: string;
-}
-
-interface TmobileOrderList {
-  sourceUrl: string;
-  orders: { orderNumber: string; status: string | null }[];
-  total: number;
-}
-
   /**
    * t-mobile.com's own device-page pricing call — real list price, real monthly financing, and
    * the site's own per-trade-in-device credit tiers, read through a real browser session (the
@@ -193450,52 +193438,6 @@ interface TmobileOrderList {
      * the good-condition and damaged-condition estimates for any colour and carrier.
      */
     getTradeInValue(arg: {brand: string, model: string, storageGb: number}): Promise<TmobileTradeInValue>;
-
-    /**
-     * Reads the signed-in caller's T-Mobile account page (www.t-mobile.com/account): its title and
-     * section headings. Needs the caller's own T-Mobile sign-in; a dead sign-in is reported as
-     * such.
-     */
-    getAccountSummary(opts?: ConnectionOption): Promise<TmobileAccountSummary>;
-
-    /**
-     * Reads the signed-in caller's T-Mobile bill page (/account/billing): the labelled dollar
-     * amounts and the due date. Needs the caller's own T-Mobile sign-in; throws when the page
-     * carries no amounts.
-     */
-    getBill(opts?: ConnectionOption): Promise<TmobileBill>;
-
-    /**
-     * Lists the phone numbers on the signed-in caller's T-Mobile account (/account/lines). Needs
-     * the caller's own T-Mobile sign-in; throws when the page carries no phone numbers.
-     */
-    listLines(opts?: ConnectionOption): Promise<TmobileLineList>;
-
-    /**
-     * Reads the signed-in caller's T-Mobile usage page (/account/usage): labelled data, minute and
-     * text amounts. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
-     */
-    getUsage(opts?: ConnectionOption): Promise<TmobileUsage>;
-
-    /**
-     * Lists the signed-in caller's past T-Mobile bills (/account/billing/history) as date and
-     * amount. Needs the caller's own T-Mobile sign-in; throws when the page carries none.
-     */
-    listBillHistory(opts?: ConnectionOption): Promise<TmobileBillHistory>;
-
-    /**
-     * Reads whether the signed-in caller's T-Mobile account is eligible for a phone upgrade
-     * (/account/upgrade). Needs the caller's own T-Mobile sign-in; throws when the page states
-     * neither.
-     */
-    getUpgradeEligibility(opts?: ConnectionOption): Promise<TmobileUpgradeEligibility>;
-
-    /**
-     * Lists the order numbers (and status when stated) on the signed-in caller's T-Mobile orders
-     * page (/account/orders). Needs the caller's own T-Mobile sign-in; throws when the page
-     * carries no order numbers.
-     */
-    listOrders(opts?: ConnectionOption): Promise<TmobileOrderList>;
 
     /**
      * Reads one t-mobile.com device page's own pricing call (list price, monthly financing, and
@@ -216001,26 +215943,21 @@ interface YelpReviewPage {
   coverage: ListCoverage; // how much of the filtered review list this page is: `available` is Yelp's own count for these filters, `nextCursor` (the same cursor, pass back as `after`) while Yelp has more, `complete` on the last page
 }
 
-// getMessages: the signed-in caller's own Yelp inbox
-interface YelpMessageThread {
-  id: string;
-  url: string;
-  preview: string; // the thread's visible text as the inbox shows it
-}
-
-interface YelpMessages {
-  threads: YelpMessageThread[]; // page order; [] when the inbox is empty
-}
-
 // getBookmarks: the signed-in caller's own "My Bookmarks"
 interface YelpBookmark {
   alias: string; // what getBusiness / getReviews take
   name: string;
   url: string;
+  rating: number | null;
+  reviewCount: number | null;
+  categories: string[];
+  city: string | null;
+  savedOn: string | null; // as Yelp writes it, "9/19/2026"
 }
 
 interface YelpBookmarks {
-  bookmarks: YelpBookmark[]; // page order; [] when nothing is saved
+  bookmarks: YelpBookmark[]; // newest first; [] when nothing is saved
+  warnings: string[];
 }
 
 // saveBusiness / addToCollection: a private write into the caller's own collection
@@ -216034,6 +215971,7 @@ interface YelpSaveResult {
 interface YelpOwnCollection {
   id: string;
   title: string;
+  count: number | null; // places in it
   url: string; // pass to getCollection
 }
 
@@ -216249,19 +216187,12 @@ interface YelpReviewPosted {
     getOwnProfile(opts?: ConnectionOption): Promise<YelpUser>;
 
     /**
-     * Lists the signed-in caller's own Yelp collections (their My Collections page): each one's
-     * id, title and url, in page order, [] when none; pass a url to getCollection for the places
-     * in it. Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy
-     * is attached. Read-only.
+     * The collections the signed-in caller has made on Yelp (My Collections): each one's id, name,
+     * how many places it holds and its url, [] when there are none. Pass a url to getCollection
+     * for the places in it. Needs the caller signed in to Yelp; runs through their own Chrome when
+     * Bowmark Buddy is attached. Read-only.
      */
     getCollections(opts?: ConnectionOption): Promise<YelpOwnCollections>;
-
-    /**
-     * Lists the threads in the signed-in caller's own Yelp inbox (/messaging/inbox): each thread's
-     * id, url and the preview text the page shows, in page order, [] when empty. Needs the caller
-     * signed in to Yelp; runs through their own Chrome when Bowmark Buddy is attached. Read-only.
-     */
-    getMessages(opts?: ConnectionOption): Promise<YelpMessages>;
 
     /**
      * Edits the signed-in caller's own Yelp profile: any of displayName, lastName, location,
@@ -216360,10 +216291,11 @@ interface YelpReviewPosted {
     addToCollection(args: {business: string, collectionId: string}, opts?: ConnectionOption): Promise<YelpSaveResult>;
 
     /**
-     * Lists the businesses the signed-in caller has bookmarked on Yelp (their own My Bookmarks
-     * page): each business's alias, name and url, in the order the page shows them, [] when
-     * nothing is saved. Needs the caller signed in to Yelp; runs through their own Chrome when
-     * Bowmark Buddy is attached. Read-only.
+     * Everything the signed-in caller has bookmarked on Yelp (their own Bookmarks page), newest
+     * first: each business's alias, name, url, rating, review count, categories, city and the day
+     * it was saved; [] when nothing is saved. Up to 500, with a warning when there are more. Needs
+     * the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is attached.
+     * Read-only.
      */
     getBookmarks(opts?: ConnectionOption): Promise<YelpBookmarks>;
   }
