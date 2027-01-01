@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,804 sites, generated 2026-12-31.
+# Every website Bowmark covers and the functions it has: 186,815 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1813,6 +1813,7 @@
 = 4678e8bd getDocPage searchDocs
 = 468e0740 query_docs_filesystem_graphify#1c279d62 search_graphify#58af85d0 submit_feedback#7fd329e5
 = 46b57939 find_pages#b6ecd55c get_site_overview#daea6ffc
+= 46bbdf27 findLocation getHome getHomeEstimate getMarketData searchHomes searchRentals searchSold
 = 46c54aff check_email#b73654f4 check_emailhash#76a94d14 check_ip#098ba359 check_multiple#e9b6b425 check_username#24cf9a0a
 = 46ca117a add_food_to_cart#6bf1d440 add_grocery_to_cart#9b330965 cancel_order#0949d30c check_serviceability#cd6b92f0 create_order#7c30d898 get_cart#99a82ecf get_food_item#4b74077a get_grocery_product#939564e3 get_payment_link#a7d0c8be get_restaurant#2c3dd233 get_service_status#99a82ecf list_grocery_categories#cd6b92f0 list_my_addresses#99a82ecf list_my_orders#99a82ecf quote_checkout#f4d4d082 remove_cart_item#c46f09c9 save_address#972ecb70 search_food#8b5ddb52 search_groceries#b70e211f track_order#382cddd7 update_cart_item#fa8230a0
 = 46e17e7c download_video#c13e121b get_account_credits#204ff45a get_conversion_status#c13e121b start_lottie_video_conversion#b0fcffc7 start_rive_video_conversion#b8b6e284 start_svg_video_conversion#6f6a50ee start_video_conversion#4652d14b upload_lottie_json_url#e1bf5b5c upload_lottie_zip_url#e0c49588 upload_rive_url#437edbb1 upload_svg_url#2a370fe1 upload_url#b07d58f4
@@ -2969,7 +2970,6 @@
 = 76609bbd createCart#89f67694 getAmBlogAuthor#05bd3e70 getAmBlogCategoriesWidget#3a0cbb23 getAmBlogCategory#383b6194 getAmBlogPost#06d9691c getAmBlogSetting#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBlogAuthors#36bfe66c listAmBlogCategories#36bfe66c listAmBlogChildCategories#9cc433a2 listAmBlogComments#2d309aec listAmBlogFeaturedPostsWidget#85ac7842 listAmBlogPosts#f753a599 listAmBlogPostsByCategoryId#e81fa474 listAmBlogPostsByIds#50c87116 listAmBlogRecentCommentsWidget#7bb96a88 listAmBlogRecentPostsWidget#28dc9ae1 listCategories#36bfe66c listCategoryProducts#f692c99c listPromotions#8ffb93eb read#688ef30f resolveUrl#fa962172 searchAmBlogPostsSearch#08ccc313 searchProducts#5ac04471
 = 7662562a createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#a729d4a9 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 7667b9e2 realistimo_deal_cost#8ba98edd realistimo_estimate_price#26d432ec realistimo_market_index#cd38eb20 realistimo_market_stats#ab630cf3 realistimo_neighbourhood_profile#271868d0 realistimo_new_construction_buildings#557ade31
-= 7682f3c6 average_time_to_move#9c469bcc get_assigned_candidates#834679cc get_call_directions#a6449078 get_call_outcomes#a6449078 get_call_types#a6449078 get_candidate_education#e937190e get_candidate_work_history#e937190e get_candidates#6b0f866b get_candidates_hotlists#a6449078 get_custom_field_options#a04039be get_custom_fields#0ba04bbc get_deals#4d222cf0 get_employment_types#a6449078 get_entity_detail#0be5b5bc get_entity_slug#17acf81c get_gender_types#a6449078 get_hiring_pipelines#a6449078 get_hiring_stages#a6449078 get_industry_types#a6449078 get_job_location_types#a6449078 get_job_statistics_report#b8f2f10a get_job_statuses#a6449078 get_jobs#3444c588 get_jobs_hotlists#a6449078 get_meeting_types#a6449078 get_note_types#a6449078 get_off_limit_statuses#a6449078 get_qualifications#a6449078 get_target_companies#059ccd86 get_task_statuses#a6449078 get_task_types#a6449078 get_teams#a6449078 get_users#a6449078 get_xml_feeds#a6449078
 = 7693414b get_policy#bb469c45 get_product#1bc30422 list_policies#bc693c3d quote_basket#96cf0df5 search_products#d75a9c9b suggest_queries#71f880c6
 = 76b260df breeze_help_moved#a6449078
 = 76dc954a listAgencies searchAdminCode
@@ -5915,7 +5915,6 @@
 = eb251585 listArchiveBlog#244eee01 listArchiveCareer#244eee01 listArchiveOfficeLocator#244eee01 listAuthors#65d08ae6 listBlogs#03e967c9 listCareers#49058a62 listPages#2bb78210 listRedirect#5966bae8 read#4edfe42d
 = eb255abc add_to_report#f96a18db apply_reconciliation#fdef2642 capture_receipt#8ad6ff0a close_report#6b394e26 create_report#ba924e19 expense_summary#d49f93b5 export_report#ba924e19 get_settings#fc4ff621 list_categories#fc4ff621 list_expenses#fb150aac list_merchants#fc4ff621 list_reports#fc4ff621 log_mileage#8d516d63 reconcile#d77154d5
 = eb2efe74 browse_items#a960824a browse_skins#98aa1aa9 build_server_config#0bacebe4 calculate_base_cost#92931e60 calculate_raid_cost#4346cc46 calculate_recycle_yield#f20d63ab call_tool#48ddb222 check_server_vanilla#13269716 compare_market#891b1730 create_map#fd352e32 explain_rust#0634faa9 find_skin_deals#26d608ae find_tools#30ee7eed find_where_to_sell#c0c390b7 get_best_defences#daea6ffc get_building_piece#dc69d0d2 get_game_data_changes#28db46a6 get_inventory#52962350 get_inventory_valuation#89acc0ac get_inventory_value_history#2d7260cb get_item#599b7251 get_item_full#5a6a67e0 get_item_store#daea6ffc get_item_store_history#397cc45f get_loot_table#2a44fc97 get_map#f73f856d get_map_job#e84096df get_market_index#ccd0695d get_monument#61e7ac12 get_monument_full#e5b66dd2 get_npc_vending#cede713b get_player_stats#cdd59b51 get_raid_costs#e62c71e7 get_recent_wipes#9c7cecdf get_server#1d06bfc1 get_server_config_presets#daea6ffc get_server_player_graph#069848f7 get_server_stats#daea6ffc get_server_wipe_schedule#13269716 get_skin#e5f2ff02 get_skin_orderbook#43500dbb get_skin_price#43500dbb get_skin_price_history#314b10fa get_stack_sizes#278a52be get_weapon_stats#577f765b get_world_entity#300562b3 list_loot_sources#d7ce5fb0 resolve_steam_profile#3780ce7e rust_glossary#fbe7d16e rust_overview#daea6ffc search#3ce5386d search_guides#7795454a search_items#508ad8c7 search_server_convars#5ee1b972 search_servers#bf3e2fd1 search_skins#81cb7a55 search_workshop#32e18576 skinlab_build_outfit#f0bfc27f skinlab_get_item#2c246181 skinlab_list_items#2cdf6bc4 whats_new_in_rust#daea6ffc
-= eb31869c findLocation getHome searchHomes
 = eb4573c5 getNode#eebb93b9 getPartnerByCoordinates#1611c258 getPartnerByRegion#267bba24 getShop#36bfe66c getShopSetting#5a3500ed listBrands#2aaea4ed listCategories#7084fb9c listContents#1a854877 listDocumentsSearch#38e7f481 listEventListType#5966bae8 listEventLists#18de0845 listInformationGroupFields#59d4fbf1 listNodes#3e8935c9 listPartners#f86901b6 listScripts#936ea569 listSellers#a2c668f7 read#e866c1b4
 = eb4793d5 check_availability#b22e5cb8 find_rail_passes#da621e51 get_activity_details#366ded6d get_hike_details#580e02ac get_place_details#6fdec623 get_point_of_interest#0ce59fe5 get_weather#045c3efa plan_free_time#4fceb789 plan_journey#322c85ef recommend_rail_pass#316d628e search_activities#4f783f36 search_hikes#fb6ffb31 search_places#f97a3b83 show_on_map#4447e782
 = eb4fb90d compare_offers#45a5b451 compare_plans#3632da76 fetch#b53443d6 get_commercial_policies#7334fc56 get_current_price#a8e16829 get_product_or_service#433f3dcc get_service_availability#9d2c06c8 get_service_guide#738eaca1 list_services#7334fc56 recommend_plans#3392b7c2 search#e0f17284 search_catalog#f1915e4d search_plans#687dd80e
@@ -50569,6 +50568,7 @@ aaawave.com	bbc58b40
 aab.org.uk	bb34c1bd
 aabcollection.com	bbc58b40
 aabhushanbymv.com	bb34c1bd
+aabworld.com	da39a3ee
 aac-online.co.uk	bb34c1bd
 aac515-4f.myshopify.com	a9af6443
 aacateringservices.co.uk	bb34c1bd
@@ -63350,6 +63350,7 @@ benedict-and-hott.myshopify.com	a9af6443
 benedigital.myshopify.com	a9af6443
 benefast.com	bb34c1bd
 beneficiarydirectory.com	bb34c1bd
+benekleed.com	da39a3ee
 benelec.au	05a9bb9e
 benellipro.com	05a9bb9e
 benelliusa.com	f1ba7abb
@@ -73008,6 +73009,7 @@ cftea.org	bb34c1bd
 cg-plus-sandbox.myshopify.com	a9af6443
 cg.no	bbc58b40
 cgaviation.co.uk	bb34c1bd
+cgbabyclub.co.uk	da39a3ee
 cgc-emporium.com	a8234137
 cgc-online.myshopify.com	a9af6443
 cgdino-com.myshopify.com	a9af6443
@@ -91499,6 +91501,7 @@ f3ea0c-5f.myshopify.com	a9af6443
 f3ea64.myshopify.com	a9af6443
 f3f521.myshopify.com	a9af6443
 f3itki-ez.myshopify.com	a9af6443
+f4.fund	da39a3ee
 f423be-3.myshopify.com	a9af6443
 f436e1-ae.myshopify.com	a9af6443
 f442b7-8d.myshopify.com	a9af6443
@@ -100893,6 +100896,7 @@ goodricketeaglobal.myshopify.com	a9af6443
 goodrxmedicins.us	bb34c1bd
 goodrxuse.com	bb34c1bd
 goods-store.net	97e5c747
+goodsania.com	da39a3ee
 goodsbazaar.in	bbc58b40
 goodseeco.com	bbc58b40
 goodsfromjapan.com	bbc58b40
@@ -104969,6 +104973,7 @@ helmind.gr	bb34c1bd
 helming-sohn.de	a9af6443
 helmitin.com	05a9bb9e
 help-me-choose-a-i-beauty-store.myshopify.com	61e64875
+helpcenter.io	da39a3ee
 helpemup.com	bbc58b40
 helpfirst.de	05a9bb9e
 helpfulhomesupplies.myshopify.com	a9af6443
@@ -109995,6 +110000,7 @@ infeeln.com	bbc58b40
 infernal-merchandising.myshopify.com	a9af6443
 infernal-shopping.myshopify.com	a9af6443
 inferno-tybee.myshopify.com	a9af6443
+inferse.com	da39a3ee
 infikiosk.myshopify.com	a9af6443
 infilux.myshopify.com	a9af6443
 infinechem.com	bb34c1bd
@@ -115643,6 +115649,7 @@ karunlife.cl	bbc58b40
 karupdesign.com	bbc58b40
 karuppaiahsculptures.com	bb34c1bd
 karuvadukadai.com	bbc58b40
+karwansaraypublishers.com	da39a3ee
 kas20.nl	a8234137
 kasalihair.myshopify.com	a9af6443
 kasaustralia.com	e6c30c75
@@ -120958,7 +120965,6 @@ leelee-knits.myshopify.com	a9af6443
 leeloactive.com	bbc58b40
 leelock.com	bb34c1bd
 leelongs.com	bb34c1bd
-leely.com	e029e283
 leemark-dental.myshopify.com	a9af6443
 leemathews.com.au	a8234137
 leemo-designs.myshopify.com	a9af6443
@@ -124716,6 +124722,7 @@ luftslott-records.myshopify.com	a9af6443
 luftunderstell.myshopify.com	a9af6443
 lugassy.net	2cc01c35
 luger.gg	bbc58b40
+lugg.com	da39a3ee
 luggage-shop-of-lubbock.myshopify.com	a9af6443
 luggagefactory.com	bbc58b40
 luggageforward.com	3572cd45
@@ -127203,6 +127210,7 @@ marentcrafts.com	bb34c1bd
 marenthookandloop.com	bb34c1bd
 maretech.gr	bb34c1bd
 marettisette.com	05a9bb9e
+mareus.ro	da39a3ee
 marevacollection.com	a8234137
 marfaauae.com	bb34c1bd
 marfar.com.au	bbc58b40
@@ -152692,7 +152700,7 @@ realsimgear.com	bbc58b40
 realtalkeducation.org	bb34c1bd
 realtap.app	7f884909
 realtechniques.com	bbc58b40
-realtor.com	eb31869c
+realtor.com	46bbdf27
 realtourvision.com	05a9bb9e
 realtrisquad.myshopify.com	a9af6443
 realtyna.com	05a9bb9e
@@ -152879,7 +152887,6 @@ recreationalpowersports.com	05a9bb9e
 recreeds.com	05a9bb9e
 recreonics.com	bb34c1bd
 recruit-oklahoma.myshopify.com	a9af6443
-recruitcrm.io	7682f3c6
 recruitee.com	f039f727
 recruitingheroes.myshopify.com	a9af6443
 recruitment-iwip.com	5f0966cb
@@ -156331,6 +156338,7 @@ rs-axora.myshopify.com	61e64875
 rs-guitarworks.myshopify.com	a9af6443
 rs-gymwear.myshopify.com	a9af6443
 rs-mangoshop.com	bbc58b40
+rs-online.com	fa32ea46
 rs3.wiki	74f7a5ca
 rs4z00-8t.myshopify.com	a9af6443
 rsaclothing.com	bb34c1bd
@@ -166000,7 +166008,6 @@ sotufab.tn	05a9bb9e
 sotyfamily.myshopify.com	a9af6443
 soudan-implant.com	fc552df4
 soudobro.com.br	c103b534
-soufeel.com	e029e283
 soukalras.ae	bbc58b40
 soukandwanderlust.com	bb34c1bd
 soul-beach-music-festival.myshopify.com	a9af6443
@@ -168065,6 +168072,7 @@ steigan.no	05a9bb9e
 steiger-gold.com	05a9bb9e
 steiger-naturals.de	bbc58b40
 stein-doktor-shop.myshopify.com	a9af6443
+stein-kram.de	da39a3ee
 steinair.com	bb34c1bd
 steinbok.com.au	bb34c1bd
 steinecker-living.myshopify.com	a9af6443
@@ -178992,6 +179000,7 @@ tooltechco.com	05a9bb9e
 tooltime.co.uk	a8234137
 tooltique.co.uk	05a9bb9e
 tooltruck-uk.com	bbc58b40
+toolup.com	da39a3ee
 toolworld.dk	97e5c747
 toolz4you.com	b956da39
 toomanygames.myshopify.com	a9af6443
@@ -183374,6 +183383,7 @@ utp-kabel.nl	02df619b
 utpanna.com	05a9bb9e
 utr-store.myshopify.com	a9af6443
 utrop.no	05a9bb9e
+utroruse.com	da39a3ee
 utrsports.net	bbc58b40
 utrtech.com	bb34c1bd
 utsaalumni.myshopify.com	a9af6443

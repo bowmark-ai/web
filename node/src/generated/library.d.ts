@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
-// 103 capabilities, 1399 providers, 8974 typed functions, 20 refused.
+// Manifest version: 4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7
+// 103 capabilities, 1400 providers, 8981 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,329 sites under bowmark.sites, 677,305 functions, sharing 7,217 interface(s).
 //
@@ -48791,7 +48791,7 @@ interface ListCoverage {
      * Follows a CNBC topic on the signed-in caller's account, by the follow id CNBC's Follow
      * button uses.
      */
-    followTopic(args: {followId: string, followType?: string, followName?: string}, opts?: ConnectionOption): Promise<{ followId: string; following: boolean }>;
+    followTopic(args: {followId: string, followType: "portfolio" | "author" | "biz_leader" | "topic" | "cnbc_talent", followName: string}, opts?: ConnectionOption): Promise<{ followId: string; following: boolean }>;
 
     /** Stops following a CNBC topic on the signed-in caller's account. */
     unfollowTopic(args: {followId: string}, opts?: ConnectionOption): Promise<{ followId: string; following: boolean }>;
@@ -81714,6 +81714,21 @@ interface GallupCoach {
      * description, how people strong in it describe themselves and ideas for applying it.
      */
     getStrengthsTheme(args: {theme: string}): Promise<GallupTheme>;
+
+    /**
+     * Signs in with the given credentials and saves a NEW connection — every call creates one,
+     * never replacing an existing login, unless `connection` names an existing id to sign back in
+     * to (its cookies replaced, its id and settings kept, a logged-out one revived). The returned
+     * `connection` is usable on the very next call in the same script or session. `warnings` names
+     * the account's other connections to this site. `username`, `password`, `totpCode` and
+     * `totpSeed` are plain values here; a caller on the run/session script surface instead passes
+     * each as a `bowmark.secret()` reference. Pass the returned `connection` id as `{ connection
+     * }` on a later signed-in call to act as this account. Optionally set `keepAlive: { everyHours
+     * }` (or `false` to turn it off) and/or `expiresAt` (an ISO date/datetime, a hard ceiling);
+     * both default to a 12-hour keep-alive and can be changed later with
+     * `bm.connections.update(id, …)`.
+     */
+    login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
 
     /**
      * Makes a NEW Gallup account with the person's own email and password, in a session. Pauses
@@ -158907,6 +158922,78 @@ interface RealtorHome {
   contacts: { type: string | null /* seller, agent, … */; name: string | null; email: string | null; office: string | null; phones: string[] }[];
 }
 
+interface RealtorRental {
+  propertyId: string;
+  listingId: string | null;
+  name: string | null; // the building's name, when it has one
+  url: string | null;
+  address: string | null;
+  city: string | null;
+  stateCode: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  propertyType: string | null;
+  rentMin: number | null; // monthly; equals rentMax for a single unit
+  rentMax: number | null;
+  bedsMin: number | null;
+  bedsMax: number | null;
+  bathsMin: number | null;
+  bathsMax: number | null;
+  sqftMin: number | null;
+  sqftMax: number | null;
+  catsAllowed: boolean | null;
+  dogsAllowed: boolean | null;
+  photoUrl: string | null;
+  listedAt: string | null;
+}
+
+interface RealtorSoldHome {
+  propertyId: string;
+  listingId: string | null;
+  status: string | null;
+  price: number | null;
+  listedAt: string | null;
+  url: string | null;
+  address: string | null;
+  city: string | null;
+  stateCode: string | null;
+  postalCode: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  beds: number | null;
+  baths: number | null;
+  sqft: number | null;
+  lotSqft: number | null;
+  yearBuilt: number | null;
+  propertyType: string | null;
+  photoUrl: string | null;
+  brokerage: string | null;
+  soldPrice: number | null; // null where the state does not disclose sale prices, such as Texas
+  soldDate: string | null;
+}
+
+interface RealtorHomeEstimate {
+  propertyId: string;
+  listPrice: number | null;
+  estimates: { source: string | null; value: number | null; low: number | null; high: number | null; date: string | null; isBest: boolean }[];
+  history: { source: string | null; points: { date: string | null; value: number | null }[] }[];
+  mortgage: { monthlyPayment: number | null; loanAmount: number | null; downPayment: number | null; totalPayment: number | null; interestRate: number | null /* a fraction: 0.07 is 7% */; loanType: string | null; monthlyBreakdown: { label: string | null; amount: number | null }[] } | null;
+}
+
+interface RealtorMarketData {
+  location: string;
+  slugId: string;
+  medianListPrice: number | null;
+  medianSoldPrice: number | null;
+  medianPricePerSqft: number | null;
+  medianDaysOnMarket: number | null;
+  medianRent: number | null;
+  listingCount: number | null;
+  listingCountChangePercent: number | null; // month over month
+  medianListPriceChangePercent: number | null; // month over month
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -158938,6 +159025,27 @@ interface ListCoverage {
      * features, HOA, price and tax history, and the listing agent and office.
      */
     getHome(args: {propertyId: string /* realtor.com's numeric id, from searchHomes' propertyId */}): Promise<RealtorHome>;
+
+    /**
+     * Read a property's home-value estimates from several valuation sources, their history, and
+     * the estimated monthly mortgage payment.
+     */
+    getHomeEstimate(args: {propertyId: string /* realtor.com's numeric id, from searchHomes' propertyId */}): Promise<RealtorHomeEstimate>;
+
+    /**
+     * Search US homes and apartments for rent in a city or ZIP, with rent, bed, bath and pet
+     * filters, sorting and pages.
+     */
+    searchRentals(args: {location: string /* "City, ST" or a 5-digit ZIP */, minPrice?: number /* monthly rent */, maxPrice?: number, minBeds?: number, minBaths?: number, cats?: boolean, dogs?: boolean, sort?: "newest" | "priceAsc" | "priceDesc", page?: number, limit?: number /* 1-200, default 42 */, after?: string /* coverage.nextCursor of an earlier answer for the same search; wins over page */}): Promise<{ location: string; total: number; page: number; hasMore: boolean; rentals: RealtorRental[]; coverage: ListCoverage /* Pass coverage.nextCursor back as after for the next page of the same search */ }>;
+
+    /** Search recently sold US homes in a city or ZIP, with sold price and date, newest sale first. */
+    searchSold(args: {location: string /* "City, ST" or a 5-digit ZIP */, minPrice?: number /* sold price */, maxPrice?: number, minBeds?: number, minBaths?: number, sort?: "soldDate" | "priceAsc" | "priceDesc", page?: number, limit?: number /* 1-200, default 42 */, after?: string /* coverage.nextCursor of an earlier answer for the same search; wins over page */}): Promise<{ location: string; total: number; page: number; hasMore: boolean; homes: RealtorSoldHome[]; coverage: ListCoverage /* Pass coverage.nextCursor back as after for the next page of the same search */ }>;
+
+    /**
+     * Read a city or ZIP's housing market: median list price, price per square foot, days on
+     * market, listing count and median rent.
+     */
+    getMarketData(args: {location: string /* "City, ST" or a 5-digit ZIP */}): Promise<RealtorMarketData>;
 
     /**
      * Makes a NEW Realtor.com account with the person's own email and password, in a session.
@@ -164448,6 +164556,90 @@ interface ListCoverage {
      * to.
      */
     searchCruises(args: royal_caribbeanSearchCruisesArgs): Promise<royal_caribbeanSearchResult>;
+  }
+}
+
+declare namespace BowmarkProvider_rs_online {
+  // ── RS Components — the unit's own declarations, verbatim ──
+interface RsProductRow {
+  stock_number: string; // getProduct takes it
+  title: string;
+  brand: string | null;
+  mpn: string | null; // the maker's part number
+  url: string;
+  price: number | null; // without VAT
+  currency: string;
+  priced_per: "unit" | "pack"; // what `price` buys: one piece, or one pack of `pack_size`
+  pack_size: number | null;
+  pack_price: number | null;
+  minimum_quantity: number | null;
+  availability: string | null; // RS's code for the shop's own shelf: IN_STOCK, LIMITED_STOCK, OUT_OF_STOCK, STOCKED_BY_MANUFACTURER, …
+  in_stock: boolean | null; // RS holds it now, in any warehouse; null when unknown, as on an OUT_OF_STOCK search row
+  category: string | null;
+  image: string | null;
+  specifications: { name: string; value: string }[];
+}
+
+interface RsSearchResults {
+  results: RsProductRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  market: string;
+  url: string;
+  direct_match: boolean; // RS went straight to one product; check its number is the one you meant
+}
+
+interface RsProduct {
+  stock_number: string;
+  title: string;
+  brand: string | null;
+  mpn: string | null; // the maker's part number
+  url: string;
+  market: string;
+  currency: string | null;
+  price: number | null; // without VAT, at the smallest quantity
+  price_inc_vat: number | null;
+  vat_percent: number | null;
+  priced_per: "unit" | "pack"; // what `price` buys: one piece, or one pack of `pack_size`
+  price_note: string | null;
+  price_breaks: { quantity: number | null; price: number | null; price_inc_vat: number | null }[]; // price from this quantity up, counted as `priced_per` says
+  pack_size: number | null;
+  pack_type: string | null;
+  minimum_quantity: number | null;
+  availability: string | null; // RS's code for the shop's own shelf: IN_STOCK, LIMITED_STOCK, OUT_OF_STOCK, STOCKED_BY_MANUFACTURER, …
+  availability_text: string | null;
+  in_stock: boolean | null; // RS holds it now, in any warehouse; null when unknown, as on an OUT_OF_STOCK search row
+  stock_quantity: number | null;
+  stock_schedule: { quantity: number | null; ships: string | null; text: string }[]; // how many ship and when, in the shop's language
+  can_backorder: boolean | null;
+  country_of_origin: string | null;
+  rohs: string | null;
+  categories: { name: string; url: string | null }[];
+  specifications: { name: string; value: string }[];
+  documents: { title: string; type: string | null; url: string }[];
+  images: string[];
+}
+
+  /**
+   * RS (RS Components), the industrial and electronic parts distributor, in 24 country shops
+   * (nl.rs-online.com, uk, de, fr, …): search products, and one product's price breaks and live
+   * stock.
+   */
+  interface Unit {
+    /**
+     * Products by words, maker's part number or RS stock number, 20 a page, with price and stock
+     * status.
+     */
+    searchProducts(args: string | {query: string, market?: string /* the shop, as in nl.rs-online.com; uk when left out */, page?: number, sort?: "relevance" | "price_low" | "price_high"}): Promise<RsSearchResults>;
+
+    /**
+     * One product by RS stock number or link: price with and without VAT, quantity breaks, stock
+     * count, specifications, datasheets.
+     */
+    getProduct(args: string | {product: string /* stock number or product link */, market?: string /* the shop, as in nl.rs-online.com; uk when left out */}): Promise<RsProduct>;
   }
 }
 
@@ -1284084,6 +1284276,7 @@ interface BowmarkProviders {
   rottentomatoes: BowmarkProvider_rottentomatoes.Unit;
   rover: BowmarkProvider_rover.Unit;
   royal_caribbean: BowmarkProvider_royal_caribbean.Unit;
+  rs_online: BowmarkProvider_rs_online.Unit;
   rtings: BowmarkProvider_rtings.Unit;
   rubygems_org: BowmarkProvider_rubygems_org.Unit;
   ruggable: BowmarkProvider_ruggable.Unit;

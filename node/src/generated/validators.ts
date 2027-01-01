@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
-// 8946 checked, 20 unchecked.
+// Manifest version: 4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7
+// 8953 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9",
+  "version": "4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7",
   "units": {
     "address_validation": {
       "defs": {
@@ -65649,16 +65649,38 @@ export const VALIDATORS: ValidatorTable = {
                 {
                   "name": "followType",
                   "schema": {
-                    "k": "string"
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "portfolio"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "author"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "biz_leader"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "topic"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "cnbc_talent"
+                      }
+                    ]
                   },
-                  "optional": true
+                  "optional": false
                 },
                 {
                   "name": "followName",
                   "schema": {
                     "k": "string"
                   },
-                  "optional": true
+                  "optional": false
                 }
               ]
             },
@@ -65959,7 +65981,7 @@ export const VALIDATORS: ValidatorTable = {
         "getWatchlist": "8454c76081653069",
         "addToWatchlist": "0d3d32d9f99b8eb0",
         "removeFromWatchlist": "a32296e056abd8ce",
-        "followTopic": "3aa89838def52f46",
+        "followTopic": "1a32f66611fe9f30",
         "unfollowTopic": "d8bf27166e47ab76",
         "subscribeToNewsletter": "a439aecd4f709a2a",
         "unsubscribeFromNewsletter": "a439aecd4f709a2a",
@@ -114828,6 +114850,84 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "login": [
+          {
+            "name": "creds",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "password",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpSeed",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keepAlive",
+                  "optional": true,
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "object",
+                        "props": [
+                          {
+                            "name": "everyHours",
+                            "schema": {
+                              "k": "number"
+                            },
+                            "optional": false
+                          }
+                        ]
+                      },
+                      {
+                        "k": "literal",
+                        "v": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "expiresAt",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -114863,6 +114963,7 @@ export const VALIDATORS: ValidatorTable = {
         "getReport": "eefdb5b43161ffbc",
         "listStrengthsThemes": "9c14e215e3a1b71e",
         "getStrengthsTheme": "64fe9058dc1d24ae",
+        "login": "696321e57a53e1bf",
         "signup": "3aba84257fe046f0",
         "confirmSignup": "bd4d78e81f3d8bbd"
       }
@@ -232674,6 +232775,232 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getHomeEstimate": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "propertyId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchRentals": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minBeds",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minBaths",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "cats",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "dogs",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceAsc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceDesc"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchSold": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "minPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "maxPrice",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minBeds",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "minBaths",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "soldDate"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceAsc"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "priceDesc"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getMarketData": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -232694,11 +233021,15 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findLocation": "095d02622cbc363b",
-        "searchHomes": "e43a366b4a8783f7",
-        "getHome": "5f68685a8b5e17e4",
-        "signup": "c6d7a6905c368b90",
-        "confirmSignup": "761448835f6c6964"
+        "findLocation": "c7c65fe2fddf3bb9",
+        "searchHomes": "4715733379c73f79",
+        "getHome": "ccda3f12dc916c61",
+        "getHomeEstimate": "4bcc150e4a4cab23",
+        "searchRentals": "bed03a3a0b4a12c3",
+        "searchSold": "1cc7af3b420b7b07",
+        "getMarketData": "f97f3de9f7fe1103",
+        "signup": "4ec7c8351af3e3dc",
+        "confirmSignup": "d81ba0d5bea8c5f4"
       }
     },
     "providers.recreation_gov": {
@@ -242341,6 +242672,109 @@ export const VALIDATORS: ValidatorTable = {
       },
       "digests": {
         "searchCruises": "a20907b0a970bd50"
+      }
+    },
+    "providers.rs_online": {
+      "defs": {},
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "query",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "market",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "page",
+                      "schema": {
+                        "k": "number"
+                      },
+                      "optional": true
+                    },
+                    {
+                      "name": "sort",
+                      "schema": {
+                        "k": "union",
+                        "of": [
+                          {
+                            "k": "literal",
+                            "v": "relevance"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "price_low"
+                          },
+                          {
+                            "k": "literal",
+                            "v": "price_high"
+                          }
+                        ]
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "product",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    },
+                    {
+                      "name": "market",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": true
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "08ab87d089855dbe",
+        "getProduct": "95390c51268517fd"
       }
     },
     "providers.rtings": {

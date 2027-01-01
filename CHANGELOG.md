@@ -7,6 +7,174 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.185.0 (2027-01-01)
+
+**Websites**
+
+- +19 websites, +834 functions, -14 websites, -670 functions. 186,815 websites and 2,119,292 functions in all.
+
+Added:
+
+- 16 websites, functions not listed yet:
+  - aabworld.com
+  - benekleed.com
+  - cgbabyclub.co.uk
+  - f4.fund
+  - finanvo.in
+  - goodsania.com
+  - helpcenter.io
+  - inferse.com
+  - karwansaraypublishers.com
+  - lugg.com
+  - mareus.ro
+  - menopause-zentrum.com
+  - stein-kram.de
+  - toolup.com
+  - tulsimala.in
+  - utroruse.com
+- itcode75.ru: `docker_check`, `exim_exact_search`, `find_paths`, `grep_text`, `grep_tree`, `host_check`, `inspect_target`, `journal_search`, `list_dir`, `local_check`, `mail_auth_activity`, `mail_trace_exact`, `probe_term`, `process_search`, `read_text_file`, `server_docker`, `server_logs`, `server_status`, `service_check`, `socket_listeners`, `stat_path`, `systemd_failed`, `systemd_list_units`, `tail_text_file`
+- rs-online.com: `getProduct`, `searchProducts`
+- wbbus.in: `search_west_bengal_buses`
+
+Changed:
+
+- 29 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 18jok.com
+  - anki.bot
+  - belcasi.de
+  - belleek.com
+  - bikespares.in
+  - birminghamwear.com
+  - creativebooster.net
+  - dillonprecision.com
+  - farmacievigorito.it
+  - hkrsolutions.com
+  - iscooterglobal.de
+  - jaeger-fishing.com
+  - kennedyblue.com
+  - lukeslobster.com
+  - luna-tide.com
+  - luxcanva.ro
+  - mini-mal.tokyo
+  - newhomegoods.com
+  - parentgiving.com
+  - paulfrank.com
+  - seekdiscomfort.com
+  - sextoythailand.com
+  - skincaremarket.net
+  - starsandhoney.com
+  - swadesh.ca
+  - tbdress.com
+  - urbanathletics.com.ph
+  - wolfcards.cl
+  - zusss.nl
+- 22 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - aircompressorzone.com
+  - allrags.com
+  - arighibianchi.co.uk
+  - drbrownsbaby.com
+  - fastmodelsports.com
+  - fontainesdc.com
+  - fredericsgermany.com
+  - hartford.fr
+  - hauck.de
+  - heppo.com
+  - outbacktrading.com
+  - pauljamesknitwear.com
+  - pelsbarn.org
+  - promixnutrition.com
+  - roxyaustralia.com.au
+  - silayipret.com
+  - spintend.com
+  - stayhard.com
+  - stillandslow.com
+  - torec.mx
+  - watsons.ae
+  - zagbijoux.fr
+- 9 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - biopejs-shop.dk
+  - helloasia.ch
+  - littlegreenradicals.com
+  - mapletattoosupply.com
+  - marywyattlondon.com
+  - matchbox.com.au
+  - operals.cl
+  - proenzaschouler.com
+  - wearebornandbred.com
+- 8 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - age-of-innocence.com
+  - akubra.com.au
+  - ceramed.ca
+  - kitefactory.surf
+  - myshop.pk
+  - orchardshop.com
+  - schwester-schwester.de
+  - simhq.com
+- 7 websites, each changed `addToCart`, `removeFromCart`:
+  - blacksheep.io
+  - burdastyle.com
+  - herbalista.cy
+  - holity.de
+  - monumentmetals.com
+  - sousvidetools.com
+  - wdlifestyle.it
+- 2 websites, each changed `SearchInSite`:
+  - bettomax.com
+  - monetixads.com
+- 2 websites, each removed `addToCart`, `createCart`, `removeFromCart`:
+  - shop-traub.de
+  - wilsonatacado.com.br
+- twilio.com: added `accounts__create_subaccount`, `accounts__get_account_details_by_sid`, `accounts__get_isv_classification`, `accounts__get_subaccount_count`, `accounts__invite_user`, `accounts__list_invitation_roles`, `accounts__save_use_case`, `accounts__validate_invitation`, `compliance__create_secondary_profile`, `messaging_v1__fetch_service`, `messaging_v1__fetch_us_app_to_person`, `messaging_v1__list_phone_number`, `messaging_v1__list_service`, `messaging_v1__list_us_app_to_person`, `phone_numbers__fetch_incoming_phone_number`, `phone_numbers__list_incoming_phone_number`, `skills__list_skills`, `skills__read_skill_file`, `skills__search_skills`, `support__get_support_options`, `tools__call_read_tool`, `tools__call_tool`, `tools__search_tools`, `trial__add_verified_tester`, `trial__create_messaging_webhook`, `trial__create_verified_tester`, `trial__create_voice_webhook`, `trial__create_whatsapp_webhook`, `trial__delete_messaging_webhook`, `trial__delete_verified_tester`, `trial__delete_whatsapp_webhook`, `trial__get_messaging_webhook`, `trial__get_trial_status`, `trial__get_voice_webhook`, `trial__get_whatsapp_webhook`, `trial__list_templates`, `trial__list_verified_testers`, `trial__update_messaging_webhook`, `trial__update_voice_webhook`, `trial__update_whatsapp_webhook`, `trial__verify_tester`, `trial_v1__check_trial_eligibility`, `trial_v1__create_trial_mail_send`, `trial_v1__email_logs_get_message_by_id`, `trial_v1__email_logs_get_messages_by_filter`, `voice__try_voice_use_case`, `voice__wait_for_trial_call`; removed `get_customer_stories`, `get_customer_story`, `get_product`, `list_products`, `list_use_cases`
+- life4rent.app: added `action_result`, `attach_chatgpt_photo`, `cancel_find_it`, `import_chatgpt_csv`, `import_inventory_table`, `inventory_progress`, `listing_photos_status`, `listing_requirements`, `map_inventory_sheet`, `my_account`, `my_calendar`, `my_delivery`, `my_find_it`, `my_inventory`, `my_listing`, `my_listing_draft`, `my_store`, `preview_delivery`, `preview_find_it`, `preview_inventory`, `preview_inventory_rows`, `retry_inventory`, `review_business_profile`, `review_calendar_block`, `review_calendar_unblock`, `review_inventory`, `review_inventory_rows`, `review_inventory_selection`, `review_listing_draft`, `review_listing_edit`, `review_listing_pause`, `save_business_draft`, `save_delivery`, `save_listing_draft`, `start_listing_photos`, `submit_find_it`; changed `prepare_listing_draft`
+- mondoconv.es: added `addToCart`, `createCart`, `removeFromCart`
+- jollein.nl: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- telnyx.com: added `billing_auto_recharge_setup`, `billing_create_billing_group`, `billing_create_stored_payment_transaction`, `billing_get_auto_recharge_preferences`, `billing_get_balance`, `billing_get_billing_group`, `billing_list_billing_groups`, `billing_overview`, `billing_preview_auto_recharge_update`, `billing_preview_billing_group_update`, `billing_preview_stored_payment_transaction`, `billing_query_usage`, `billing_stored_payment_top_up`, `billing_update_auto_recharge_preferences`, `billing_update_billing_group`, `billing_usage_report_options`; removed `get_api_endpoint_schema`, `invoke_api_endpoint`, `list_api_endpoints`, `open_number_intelligence`, `open_usage_cost_explorer`, `open_voice_monitor`
+- thecolony.ai: added `colony_email_link`; changed `colony_create_post`; removed `colony_org_pending_invitations`
+- astria.ai: added `estimate_generation`, `generation_references`, `get_generation_review`, `quote_generation_review`, `show_result`, `submit_generation`, `upscale_image`; changed `attach_prompt_media`, `create_skill`, `get_skill`, `list_skills`, `replace_prompt_media`, `save_media_as_prompt`, `update_skill`, `validate_generation`
+- thenmozhifabrics.com: added `get_business_info`, `get_product`, `list_categories`, `search_products`
+- kive.ai: added `getDiscoverPublishedStudioIds`; changed `read`; removed `listDiscoverSimilarItems`, `listIdeaPalette`, `listReelNewGallery`
+- equibles.com: added `GetEtfHoldingsHistory`, `GetEtfNavHistory`, `GetHistoricalListingFilings`, `GetHistoricalListingPrices`, `GetHistoricalUniverse`, `GetOptionOpenInterestHistory`, `SearchHistoricalListings`; changed `CompareFinancialFact`, `CompareMetricHistory`, `GetAllHolders`, `GetAnalystEstimates`, `GetBeneficialOwnership`, `GetCftcPositioning`, `GetCompanyKpis`, `GetCongressionalTrades`, `GetCrowdfundingOfferings`, `GetDividendHistory`, `GetEarningsCalendar`, `GetEarningsCallTranscript`, `GetEconomicIndicator`, `GetEtfHoldings`, `GetFailsToDeliver`, `GetFinancialFact`, `GetFinancialStatement`, `GetForm144ProposedSales`, `GetFormDOfferings`, `GetGovernmentContracts`, `GetHolderMix`, `GetHolderTargets`, `GetInsiderOwnership`, `GetInsiderTradingPlans`, `GetInsiderTransactions`, `GetInstitutionalOwnershipHistory`, `GetIntradayStockPrices`, `GetLatestCftcPositioning`, `GetLatestEconomicIndicators`, `GetMemberTrades`, `GetOffExchangeVolume`, `GetOwnershipSignals`, `GetOwnershipSummary`, `GetRevenueBreakdown`, `GetShortInterest`, `GetShortVolume`, `GetStockPrices`, `GetStockProfile`, `GetStockSplits`, `GetTechnicalIndicators`, `GetTopHolders`, `GetTopInstitutionalBuyersSellers`, `GetUpcomingInvestorEvents`, `ListFilings`, `ListInvestorEvents`, `ScreenStocks`, `SearchCftcMarkets`, `SearchDocuments`, `SearchEconomicIndicators`, `SearchEtfs`, `ShowScreenerResults`; removed `FindInReader`, `LoadReaderPart`, `ShowEarningsCall`, `ShowFiling`, `ShowSlideDeck`, `ShowUsageLimit`, `ShowValuationHistory`
+- realtor.com: added `getHomeEstimate`, `getMarketData`, `searchRentals`, `searchSold`
+- timeanddate.com: added `getNightSky`, `getSeasons`, `listFunHolidays`, `listMeteorShowers`
+- pixly.gg: added `getRelocationQuote`, `moveServer`, `runConsoleCommands`; changed `createServer`, `updateServer`
+- epstein-data.com: added `handwriting_lines`, `my_timeline_submissions`, `timeline_events`, `timeline_submit`
+- calendly.com: added `markNoShow`
+- simplicate.nl: added `search-custom-fields`, `submit-week`; changed `add-contact-person`, `convert-sale-to-project`, `create-crm-relation`, `create-project`, `list-crm-relations`, `list-open-workflows`, `list-projects`, `search-crm-options`, `update-crm-relation`, `update-project`, `update-project-service`
+- fixero.com: added `subscribe_newsletter`; removed `ask`
+- gluesticksuk.com: changed `addToCart`
+- gsm55.com: changed `addToCart`, `listBlogTags`, `listBrands`
+- ilpasso.ro: changed `addToCart`; removed `removeFromCart`
+- pixellab.ai: changed `animate_character`, `animate_object`, `create_1_direction_object`, `create_image_pixen`, `create_image_pixflux`, `create_image_pro`, `export_asset`, `place_map_tiles`, `view_map`
+- bbb.org: changed `get_accredited`, `get_listed`
+- onlinemalumat.com: changed `get_stock_financials`
+- valleymetro.org: changed `getEntry`, `listCollections`, `listEntries`, `listTaxonomies`
+- bateel.com: changed `getProduct`
+- dailycamera.com: changed `listCategories`, `listContentNodes`, `listContentTypes`, `listEntitlementRestrictions`, `listFeatures`, `listLocations`, `listMediaItems`, `listMenuItems`, `listMenus`
+- mesindesgalantes.com: changed `listCategories`, `searchProducts`
+- linkrunner.io: changed `query_ad_network`
+- teasa.ai: changed `search_stories`, `start_story`
+- zola.com: changed `zola_add_my_budget_item`, `zola_update_my_budget_item`
+
+Removed:
+
+- 10 websites, each with `testcheckoutmcp20250101`:
+  - bellabarnett.com
+  - eggka.com
+  - enotrail.com
+  - goodytee.com
+  - hljssy.com
+  - leely.com
+  - safehavenarmor.com
+  - soufeel.com
+  - teslaacessories.com
+  - xodyrz.com
+- bonprix.si: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- recruitcrm.io: `average_time_to_move`, `get_assigned_candidates`, `get_call_directions`, `get_call_outcomes`, `get_call_types`, `get_candidate_education`, `get_candidate_work_history`, `get_candidates`, `get_candidates_hotlists`, `get_custom_field_options`, `get_custom_fields`, `get_deals`, `get_employment_types`, `get_entity_detail`, `get_entity_slug`, `get_gender_types`, `get_hiring_pipelines`, `get_hiring_stages`, `get_industry_types`, `get_job_location_types`, `get_job_statistics_report`, `get_job_statuses`, `get_jobs`, `get_jobs_hotlists`, `get_meeting_types`, `get_note_types`, `get_off_limit_statuses`, `get_qualifications`, `get_target_companies`, `get_task_statuses`, `get_task_types`, `get_teams`, `get_users`, `get_xml_feeds`
+- remediumfarm.ro: `search_products`
+- play-ascend.com: `search`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.184.0 (2026-12-31)
 
 **Websites**

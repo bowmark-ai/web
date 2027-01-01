@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3397aeb46af51cc7d0448aed63077e84c703ff13391c83c04f17219a97c40bc9
-# 103 capabilities, 1399 providers, 8946 typed functions, 20 refused.
+# Manifest version: 4421985d597179ce31221d89fac8329af2c4a5612a8e2d40fb83705101698bb7
+# 103 capabilities, 1400 providers, 8953 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -32992,8 +32992,8 @@ class Prv_cnbc_com_removeFromWatchlist_return_Out(TypedDict):
 
 class Prv_cnbc_com_followTopic_args_In(TypedDict):
     followId: str
-    followType: NotRequired[str]
-    followName: NotRequired[str]
+    followType: Literal["portfolio"] | Literal["author"] | Literal["biz_leader"] | Literal["topic"] | Literal["cnbc_talent"]
+    followName: str
 
 class Prv_cnbc_com_followTopic_return_Out(TypedDict):
     followId: str
@@ -56388,6 +56388,12 @@ class Prv_gallup_GallupTheme_Out(TypedDict):
     description: str
     selfDescriptions: list[str]
     applyIdeas: list[str]
+
+class Prv_gallup_login_return_Out(TypedDict):
+    connection: str
+    account: str
+    expiresAt: str
+    warnings: NotRequired[list[str]]
 
 class Prv_gallup_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -110513,6 +110519,149 @@ class Prv_realtor_RealtorHome_Out_contacts_item_Out(TypedDict):
     office: str | None
     phones: list[str]
 
+class Prv_realtor_getHomeEstimate_args_In(TypedDict):
+    propertyId: str
+
+class Prv_realtor_RealtorHomeEstimate_Out(TypedDict):
+    propertyId: str
+    listPrice: float | None
+    estimates: list[Prv_realtor_RealtorHomeEstimate_Out_estimates_item_Out]
+    history: list[Prv_realtor_RealtorHomeEstimate_Out_history_item_Out]
+    mortgage: Prv_realtor_RealtorHomeEstimate_Out_mortgage_u0_Out | None
+
+class Prv_realtor_RealtorHomeEstimate_Out_estimates_item_Out(TypedDict):
+    source: str | None
+    value: float | None
+    low: float | None
+    high: float | None
+    date: str | None
+    isBest: bool
+
+class Prv_realtor_RealtorHomeEstimate_Out_history_item_Out(TypedDict):
+    source: str | None
+    points: list[Prv_realtor_RealtorHomeEstimate_Out_history_item_Out_points_item_Out]
+
+class Prv_realtor_RealtorHomeEstimate_Out_history_item_Out_points_item_Out(TypedDict):
+    date: str | None
+    value: float | None
+
+class Prv_realtor_RealtorHomeEstimate_Out_mortgage_u0_Out(TypedDict):
+    monthlyPayment: float | None
+    loanAmount: float | None
+    downPayment: float | None
+    totalPayment: float | None
+    interestRate: float | None
+    loanType: str | None
+    monthlyBreakdown: list[Prv_realtor_RealtorHomeEstimate_Out_mortgage_u0_Out_monthlyBreakdown_item_Out]
+
+class Prv_realtor_RealtorHomeEstimate_Out_mortgage_u0_Out_monthlyBreakdown_item_Out(TypedDict):
+    label: str | None
+    amount: float | None
+
+class Prv_realtor_searchRentals_args_In(TypedDict):
+    location: str
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBeds: NotRequired[float]
+    minBaths: NotRequired[float]
+    cats: NotRequired[bool]
+    dogs: NotRequired[bool]
+    sort: NotRequired[Literal["newest"] | Literal["priceAsc"] | Literal["priceDesc"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_realtor_searchRentals_return_Out(TypedDict):
+    location: str
+    total: float
+    page: float
+    hasMore: bool
+    rentals: list[Prv_realtor_RealtorRental_Out]
+    coverage: Prv_realtor_ListCoverage_Out
+
+class Prv_realtor_RealtorRental_Out(TypedDict):
+    propertyId: str
+    listingId: str | None
+    name: str | None
+    url: str | None
+    address: str | None
+    city: str | None
+    stateCode: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    propertyType: str | None
+    rentMin: float | None
+    rentMax: float | None
+    bedsMin: float | None
+    bedsMax: float | None
+    bathsMin: float | None
+    bathsMax: float | None
+    sqftMin: float | None
+    sqftMax: float | None
+    catsAllowed: bool | None
+    dogsAllowed: bool | None
+    photoUrl: str | None
+    listedAt: str | None
+
+class Prv_realtor_searchSold_args_In(TypedDict):
+    location: str
+    minPrice: NotRequired[float]
+    maxPrice: NotRequired[float]
+    minBeds: NotRequired[float]
+    minBaths: NotRequired[float]
+    sort: NotRequired[Literal["soldDate"] | Literal["priceAsc"] | Literal["priceDesc"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_realtor_searchSold_return_Out(TypedDict):
+    location: str
+    total: float
+    page: float
+    hasMore: bool
+    homes: list[Prv_realtor_RealtorSoldHome_Out]
+    coverage: Prv_realtor_ListCoverage_Out
+
+class Prv_realtor_RealtorSoldHome_Out(TypedDict):
+    propertyId: str
+    listingId: str | None
+    status: str | None
+    price: float | None
+    listedAt: str | None
+    url: str | None
+    address: str | None
+    city: str | None
+    stateCode: str | None
+    postalCode: str | None
+    latitude: float | None
+    longitude: float | None
+    beds: float | None
+    baths: float | None
+    sqft: float | None
+    lotSqft: float | None
+    yearBuilt: float | None
+    propertyType: str | None
+    photoUrl: str | None
+    brokerage: str | None
+    soldPrice: float | None
+    soldDate: str | None
+
+class Prv_realtor_getMarketData_args_In(TypedDict):
+    location: str
+
+class Prv_realtor_RealtorMarketData_Out(TypedDict):
+    location: str
+    slugId: str
+    medianListPrice: float | None
+    medianSoldPrice: float | None
+    medianPricePerSqft: float | None
+    medianDaysOnMarket: float | None
+    medianRent: float | None
+    listingCount: float | None
+    listingCountChangePercent: float | None
+    medianListPriceChangePercent: float | None
+
 class Prv_realtor_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -114488,6 +114637,102 @@ class Prv_royal_caribbean_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_rs_online_searchProducts_args_u1_In(TypedDict):
+    query: str
+    market: NotRequired[str]
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_low"] | Literal["price_high"]]
+
+class Prv_rs_online_RsSearchResults_Out(TypedDict):
+    results: list[Prv_rs_online_RsProductRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    market: str
+    url: str
+    direct_match: bool
+
+class Prv_rs_online_RsProductRow_Out(TypedDict):
+    stock_number: str
+    title: str
+    brand: str | None
+    mpn: str | None
+    url: str
+    price: float | None
+    currency: str
+    priced_per: Literal["unit"] | Literal["pack"]
+    pack_size: float | None
+    pack_price: float | None
+    minimum_quantity: float | None
+    availability: str | None
+    in_stock: bool | None
+    category: str | None
+    image: str | None
+    specifications: list[Prv_rs_online_RsProductRow_Out_specifications_item_Out]
+
+class Prv_rs_online_RsProductRow_Out_specifications_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_rs_online_getProduct_args_u1_In(TypedDict):
+    product: str
+    market: NotRequired[str]
+
+class Prv_rs_online_RsProduct_Out(TypedDict):
+    stock_number: str
+    title: str
+    brand: str | None
+    mpn: str | None
+    url: str
+    market: str
+    currency: str | None
+    price: float | None
+    price_inc_vat: float | None
+    vat_percent: float | None
+    priced_per: Literal["unit"] | Literal["pack"]
+    price_note: str | None
+    price_breaks: list[Prv_rs_online_RsProduct_Out_price_breaks_item_Out]
+    pack_size: float | None
+    pack_type: str | None
+    minimum_quantity: float | None
+    availability: str | None
+    availability_text: str | None
+    in_stock: bool | None
+    stock_quantity: float | None
+    stock_schedule: list[Prv_rs_online_RsProduct_Out_stock_schedule_item_Out]
+    can_backorder: bool | None
+    country_of_origin: str | None
+    rohs: str | None
+    categories: list[Prv_rs_online_RsProduct_Out_categories_item_Out]
+    specifications: list[Prv_rs_online_RsProduct_Out_specifications_item_Out]
+    documents: list[Prv_rs_online_RsProduct_Out_documents_item_Out]
+    images: list[str]
+
+class Prv_rs_online_RsProduct_Out_price_breaks_item_Out(TypedDict):
+    quantity: float | None
+    price: float | None
+    price_inc_vat: float | None
+
+class Prv_rs_online_RsProduct_Out_stock_schedule_item_Out(TypedDict):
+    quantity: float | None
+    ships: str | None
+    text: str
+
+class Prv_rs_online_RsProduct_Out_categories_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_rs_online_RsProduct_Out_specifications_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_rs_online_RsProduct_Out_documents_item_Out(TypedDict):
+    title: str
+    type: str | None
+    url: str
 
 class Prv_rtings_rtingsGetReviewArgs_In(TypedDict):
     url: NotRequired[str]
@@ -178152,6 +178397,20 @@ class Prv_gallup(Protocol):
         description, how people strong in it describe themselves and ideas for applying it.
         """
 
+    async def login(self, creds: LoginInput, /) -> Prv_gallup_login_return_Out:
+        """Signs in with the given credentials and saves a NEW connection — every call creates one,
+        never replacing an existing login, unless `connection` names an existing id to sign back
+        in to (its cookies replaced, its id and settings kept, a logged-out one revived). The
+        returned `connection` is usable on the very next call in the same script or session.
+        `warnings` names the account's other connections to this site. `username`, `password`,
+        `totpCode` and `totpSeed` are plain values here; a caller on the run/session script
+        surface instead passes each as a `bowmark.secret()` reference. Pass the returned
+        `connection` id as `{ connection }` on a later signed-in call to act as this account.
+        Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
+        `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
+        and can be changed later with `bm.connections.update(id, …)`.
+        """
+
     async def signup(self, args: Any, /) -> Prv_gallup_signup_return_u0_Out | Prv_gallup_signup_return_u1_Out | Prv_gallup_signup_return_u2_Out | Prv_gallup_signup_return_u3_Out:
         """Makes a NEW Gallup account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -201938,6 +202197,26 @@ class Prv_realtor(Protocol):
         photos, features, HOA, price and tax history, and the listing agent and office.
         """
 
+    async def getHomeEstimate(self, args: Prv_realtor_getHomeEstimate_args_In, /) -> Prv_realtor_RealtorHomeEstimate_Out:
+        """Read a property's home-value estimates from several valuation sources, their history,
+        and the estimated monthly mortgage payment.
+        """
+
+    async def searchRentals(self, args: Prv_realtor_searchRentals_args_In, /) -> Prv_realtor_searchRentals_return_Out:
+        """Search US homes and apartments for rent in a city or ZIP, with rent, bed, bath and pet
+        filters, sorting and pages.
+        """
+
+    async def searchSold(self, args: Prv_realtor_searchSold_args_In, /) -> Prv_realtor_searchSold_return_Out:
+        """Search recently sold US homes in a city or ZIP, with sold price and date, newest sale
+        first.
+        """
+
+    async def getMarketData(self, args: Prv_realtor_getMarketData_args_In, /) -> Prv_realtor_RealtorMarketData_Out:
+        """Read a city or ZIP's housing market: median list price, price per square foot, days on
+        market, listing count and median rent.
+        """
+
     async def signup(self, args: Any, /) -> Prv_realtor_signup_return_u0_Out | Prv_realtor_signup_return_u1_Out | Prv_realtor_signup_return_u2_Out | Prv_realtor_signup_return_u3_Out:
         """Makes a NEW Realtor.com account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -203779,6 +204058,22 @@ class Prv_royal_caribbean(Protocol):
         `limit` cruises, null at the end. from and to hold the day a trip starts: a cruisetour
         that starts on land is in the answer when its land part starts in range, so its sail
         date can be a few days past to.
+        """
+
+class Prv_rs_online(Protocol):
+    """RS (RS Components), the industrial and electronic parts distributor, in 24 country shops
+    (nl.rs-online.com, uk, de, fr, …): search products, and one product's price breaks and
+    live stock.
+    """
+
+    async def searchProducts(self, args: str | Prv_rs_online_searchProducts_args_u1_In, /) -> Prv_rs_online_RsSearchResults_Out:
+        """Products by words, maker's part number or RS stock number, 20 a page, with price and
+        stock status.
+        """
+
+    async def getProduct(self, args: str | Prv_rs_online_getProduct_args_u1_In, /) -> Prv_rs_online_RsProduct_Out:
+        """One product by RS stock number or link: price with and without VAT, quantity breaks,
+        stock count, specifications, datasheets.
         """
 
 class Prv_rtings(Protocol):
@@ -221725,6 +222020,7 @@ class BowmarkProviders(Protocol):
     rottentomatoes: Prv_rottentomatoes
     rover: Prv_rover
     royal_caribbean: Prv_royal_caribbean
+    rs_online: Prv_rs_online
     rtings: Prv_rtings
     rubygems_org: Prv_rubygems_org
     ruggable: Prv_ruggable
