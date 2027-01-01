@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 31dd8d5eb020c989bc84e750aedba0a47471fbaf830a53ee3c41f2148bdf831e
-# 103 capabilities, 1400 providers, 8958 typed functions, 20 refused.
+# Manifest version: 925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1
+# 103 capabilities, 1400 providers, 8961 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -15388,6 +15388,46 @@ class Prv_audible_AudibleFeaturedPage_Out(TypedDict):
 class Prv_audible_AudibleFeaturedPage_Out_sections_item_Out(TypedDict):
     heading: str
     items: list[Prv_audible_AudibleTitleRow_Out]
+
+class Prv_audible_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_audible_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_audible_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_audible_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_audible_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_audible_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_audible_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_audible_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_auspost_TrackingLinkArgs_In(TypedDict):
     trackingNumber: str
@@ -35531,6 +35571,19 @@ class Prv_costco_CostcoListAddition_Out(TypedDict):
     listId: str
     itemNumber: str
     quantity: float
+
+class Prv_costco_CostcoCart_Out(TypedDict):
+    items: list[Prv_costco_CostcoCart_Out_items_item_Out]
+    subtotal: float
+    currency: Literal["USD"]
+
+class Prv_costco_CostcoCart_Out_items_item_Out(TypedDict):
+    itemNumber: str
+    name: str
+    url: str | None
+    quantity: float
+    unitPrice: float
+    total: float
 
 class Prv_costco_addToCart_item_In(TypedDict):
     itemNumber: str
@@ -160201,6 +160254,18 @@ class Prv_audible(Protocol):
         heading.
         """
 
+    async def signup(self, args: Any, /) -> Prv_audible_signup_return_u0_Out | Prv_audible_signup_return_u1_Out | Prv_audible_signup_return_u2_Out | Prv_audible_signup_return_u3_Out:
+        """Makes a NEW Audible account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_audible_confirmSignup_return_u0_Out | Prv_audible_confirmSignup_return_u1_Out | Prv_audible_confirmSignup_return_u2_Out | Prv_audible_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_auspost(Protocol):
     """Australia Post (AusPost): get the auspost.com.au tracking link for a domestic or
     international parcel number.
@@ -169289,6 +169354,11 @@ class Prv_costco(Protocol):
     async def addToList(self, entry: Prv_costco_addToList_entry_In, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoListAddition_Out:
         """Adds a product, by item number (from findProducts) and quantity (default 1), to one of
         the signed-in member's shopping lists (listId from listShoppingLists).
+        """
+
+    async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoCart_Out:
+        """The signed-in member's current cart: each item's name, item number, quantity, unit price
+        and line total, and the subtotal. It changes nothing.
         """
 
     async def addToCart(self, item: Prv_costco_addToCart_item_In, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoCartAddition_Out:

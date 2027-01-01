@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 31dd8d5eb020c989bc84e750aedba0a47471fbaf830a53ee3c41f2148bdf831e
-// 8958 checked, 20 unchecked.
+// Manifest version: 925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1
+// 8961 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "31dd8d5eb020c989bc84e750aedba0a47471fbaf830a53ee3c41f2148bdf831e",
+  "version": "925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1",
   "units": {
     "address_validation": {
       "defs": {
@@ -7251,7 +7251,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "compare": "34c67d46c2c347f8"
+        "compare": "d07dd9e1b7d203bf"
       }
     },
     "reviews": {
@@ -29773,7 +29773,25 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
-        "getFeaturedPage": []
+        "getFeaturedPage": [],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
       },
       "digests": {
         "searchCatalog": "499faf8378ff5c13",
@@ -29785,7 +29803,9 @@ export const VALIDATORS: ValidatorTable = {
         "getSeries": "6ba8df9bc6e774ab",
         "getAuthor": "070cd70b0b4d3804",
         "listPodcastEpisodes": "614b9b1fb65be405",
-        "getFeaturedPage": "d52a3a0075b7a74c"
+        "getFeaturedPage": "d52a3a0075b7a74c",
+        "signup": "83448218fdedeed3",
+        "confirmSignup": "257456bcf3327983"
       }
     },
     "providers.auspost": {
@@ -57358,38 +57378,38 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "joinClub": "ef7575390a0f0227",
-        "listMyMessages": "705fda457fdc782b",
-        "listMyFriends": "ce3b23fa0e191a52",
-        "getMyProfile": "462cdf208bfdba8b",
-        "listCountryClubs": "443f4d1a2635d75a",
-        "getTournament": "9ddfa7f4289689ec",
-        "getCountry": "4d41d99965053d46",
-        "listClubMembers": "e24f8a0fd5dda953",
-        "listClubMatches": "8a86d72f8cab6958",
-        "listPlayerTournaments": "7f584eeecb6f2085",
-        "listPlayerMatches": "8df681911c13f7d7",
-        "searchPlayers": "1bf335cecb51aade",
-        "searchClubs": "d9db902e5f8e2a97",
-        "searchNews": "e6c2b04d5bcd1001",
-        "getArticle": "d20f7ed3167e91c7",
-        "explainOpening": "d7fc5127f152f39b",
-        "getTeamMatch": "9ecadbf81b960bfc",
-        "getRandomPuzzle": "d2a6af170a2785ab",
-        "listStreamers": "7bee2f3e78b47127",
-        "listTitledPlayers": "63973445396308da",
-        "getClub": "6f44ea034d297e08",
-        "getDailyPuzzle": "d2a6af170a2785ab",
-        "getLeaderboards": "a32246672fe2ffbd",
-        "getPlayer": "e8431ab46e32e9a4",
-        "getPlayerStats": "193ce9d36d1c6eb9",
-        "isPlayerOnline": "06f2b8b2ea227b13",
-        "listPlayerClubs": "fa55cd08afe9327d",
-        "listPlayerCurrentGames": "4c90eeff636cd17d",
-        "listPlayerGames": "69b51559206fd27d",
-        "getGame": "7317914244a92158",
-        "signup": "d59cd9ade4b353ac",
-        "confirmSignup": "a9b8deca489fc748"
+        "joinClub": "f739f69265ef06ed",
+        "listMyMessages": "95a5a35f40171482",
+        "listMyFriends": "9312d2617d9fdb2c",
+        "getMyProfile": "38228ddf7114c03d",
+        "listCountryClubs": "1a741e7eb50e2506",
+        "getTournament": "d33ff7eaf2ad59e2",
+        "getCountry": "8b236ddaab323002",
+        "listClubMembers": "9c8e72887f83a125",
+        "listClubMatches": "f834cde4c3c5a4f7",
+        "listPlayerTournaments": "7e3b096eb0e4f41e",
+        "listPlayerMatches": "ab978d418b501f12",
+        "searchPlayers": "8341706625ce37fb",
+        "searchClubs": "2074390ed5a2212a",
+        "searchNews": "a2ab30ec70bcab7d",
+        "getArticle": "39cd5e3292b88781",
+        "explainOpening": "fa05dcf5109d2632",
+        "getTeamMatch": "f3e452ca21c005cf",
+        "getRandomPuzzle": "419023683dc16a2a",
+        "listStreamers": "841a548b4cad7baf",
+        "listTitledPlayers": "11eaf4ed6dcb0427",
+        "getClub": "5fba2bd2248f7de3",
+        "getDailyPuzzle": "419023683dc16a2a",
+        "getLeaderboards": "b20e8ed6a5afe4f9",
+        "getPlayer": "361cf13067f36096",
+        "getPlayerStats": "cf76617c191dac73",
+        "isPlayerOnline": "a8e8d14e36dfec5f",
+        "listPlayerClubs": "a01a2a52a0c07779",
+        "listPlayerCurrentGames": "1b0873945f25f50c",
+        "listPlayerGames": "1c65a8e622908ad2",
+        "getGame": "eff26096d63d61db",
+        "signup": "06e8838917b700b3",
+        "confirmSignup": "2d81c57a850c99d5"
       }
     },
     "providers.chick_fil_a": {
@@ -69838,6 +69858,27 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getCart": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "addToCart": [
           {
             "name": "item",
@@ -70162,24 +70203,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listShoppingLists": "e373680287e928bb",
-        "addToList": "3a11d38199f6eebe",
-        "addToCart": "cf9c24f48ef43e1a",
-        "listAddresses": "16d39a9d61a86e7d",
-        "listWarehouseReceipts": "dff9bae944fc15ca",
-        "getOrder": "1f0708139c8b497d",
-        "getMembership": "1091d2f6b31aa5a2",
-        "listOrders": "61aa1bf377fd0033",
-        "search": "574b2125f74e357c",
-        "findProducts": "5386cd9980c12437",
-        "getProduct": "0f944c33ba7adba6",
-        "listCategories": "4e24954bc1fc2750",
-        "listGiftCards": "72d0f0bf2af0544a",
-        "findWarehouses": "7ca77b1fec4d58a8",
-        "getGasPrices": "13fee78ede16caa9",
-        "getMembershipPlans": "93216abe8dbdf96f",
-        "signup": "8201e54afb42e022",
-        "confirmSignup": "962250b82fbc9227"
+        "listShoppingLists": "d01ec013d75c2b0b",
+        "addToList": "fd802a675a657144",
+        "getCart": "cb645321c39bd702",
+        "addToCart": "0c088a2989a3e3eb",
+        "listAddresses": "6ed761865557962b",
+        "listWarehouseReceipts": "db01079f5139b0f6",
+        "getOrder": "52cabf7b6db50793",
+        "getMembership": "ef9053d74814259c",
+        "listOrders": "8bc89f5e0f205aa9",
+        "search": "54084fb1afc0c831",
+        "findProducts": "d25e932c4c289a55",
+        "getProduct": "cc6b3535d73f84b4",
+        "listCategories": "ea9d78ba93943e61",
+        "listGiftCards": "09937b435600f3ab",
+        "findWarehouses": "f7ea6ebf2de02ccb",
+        "getGasPrices": "2537282f518f6fa9",
+        "getMembershipPlans": "c7bde983baeda74e",
+        "signup": "31ff806ed965e9f8",
+        "confirmSignup": "fb34362b8b2aa4f6"
       }
     },
     "providers.costco_ca": {
@@ -95775,41 +95817,41 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listLeagues": "4b5d36a278b8d167",
-        "scoreboard": "93046db4c02aa995",
-        "getGame": "d4bd3f8bf52c2d4b",
-        "standings": "9fbf0dcfd8d3e8b4",
-        "injuries": "400eef89fc95fd20",
-        "listTeams": "9298e589d72c79c6",
-        "teamSchedule": "bc6baf8ee91bd941",
-        "teamRoster": "f0a47d9ede8376b3",
-        "search": "49545f1428dc03df",
-        "getPlayer": "46a5c812f3a7bc50",
-        "news": "ef7f1b446756a805",
-        "getTeam": "dc3cbcf1c032eeb6",
-        "teamStats": "f0b181632742f24b",
-        "statLeaders": "b64d385960815256",
-        "fantasyPlayers": "5a5231394033fd43",
-        "playerStats": "164b6e44cd4ff936",
-        "playerGameLog": "748720ae4805775b",
-        "getArticle": "01f3cefcb44791fb",
-        "getFantasyLeague": "d0cb1f71e5dac2b2",
-        "listVideos": "4a9a39d87dbedff0",
-        "getFantasyTeam": "142ae5101ce1711e",
-        "setFantasyLineup": "1b1a9fe1897335cf",
-        "addDropFantasyPlayer": "eb2f5b4a0aed24c0",
-        "proposeFantasyTrade": "fb83eaaba4663a4f",
-        "createFantasyLeague": "ef03570234338581",
-        "submitPicks": "4e2bfc9bb70e7e6a",
-        "addFavorite": "8400b379a69c1265",
-        "removeFavorite": "25918a885969f4ac",
-        "listFavorites": "6a14045a9dc4f548",
-        "listMyFantasyTeams": "f169e9fcfb391753",
-        "teamDepthChart": "8f0148b4c10050a5",
-        "transactions": "70025b8e7c400001",
-        "odds": "878b6772c859b2bf",
-        "draftPicks": "444dbe9de439e399",
-        "rankings": "6b76ea290053d33d"
+        "listLeagues": "38d0e3f792de8af2",
+        "scoreboard": "7b135794ccb53378",
+        "getGame": "b24e262c9877468b",
+        "standings": "5c9dcda45cf7845c",
+        "injuries": "da4353665e47d5f4",
+        "listTeams": "907c8c0de61c6cba",
+        "teamSchedule": "fef500a007d6c5f1",
+        "teamRoster": "c05ff3c8b7e35a9a",
+        "search": "be0275b8cf72345b",
+        "getPlayer": "eaa87bc612d1c70c",
+        "news": "b4c1b6623aa1217b",
+        "getTeam": "52cb13589f2a502e",
+        "teamStats": "c5f88d6e48972f4d",
+        "statLeaders": "17e3f7b6d2778a1e",
+        "fantasyPlayers": "0a1aade7f335c8c3",
+        "playerStats": "8ba9f11b839dab06",
+        "playerGameLog": "9995c7b32fc2dbd4",
+        "getArticle": "8598cb8dea3dbbe0",
+        "getFantasyLeague": "474339e80fd315a7",
+        "listVideos": "c7c87fba6b5bb9ac",
+        "getFantasyTeam": "824760f69f69f079",
+        "setFantasyLineup": "cb26bcf02667add8",
+        "addDropFantasyPlayer": "b32b4421c5ca5200",
+        "proposeFantasyTrade": "e42142211f7de47a",
+        "createFantasyLeague": "a3fb6c83c8f40ffe",
+        "submitPicks": "e2e8a86745b3118f",
+        "addFavorite": "28fac416f14fce2f",
+        "removeFavorite": "9cdb9c292eb3779e",
+        "listFavorites": "583eddca1ea55e86",
+        "listMyFantasyTeams": "be9a03bdaf944fa0",
+        "teamDepthChart": "b721b06b540c0e79",
+        "transactions": "8f604fa3f31487d8",
+        "odds": "eaf49e9ec005fbe3",
+        "draftPicks": "fea845483da6813f",
+        "rankings": "0e73ff06f27000a6"
       }
     },
     "providers.estes_express": {
