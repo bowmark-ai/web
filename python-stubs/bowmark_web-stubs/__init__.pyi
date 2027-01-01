@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b234dccb948d5f6d1ae3f9bc2a3e053764eeb487bba47ab7b4f1cfb6f8086083
-# 103 capabilities, 1400 providers, 8972 typed functions, 20 refused.
+# Manifest version: b04e28269e38e558309ea394c96ff30088a2ce9efa71f0aab1acb8b7d0748292
+# 103 capabilities, 1401 providers, 8987 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -12493,9 +12493,37 @@ class Prv_apnews_listNewsletters_return_Out(TypedDict):
     newsletters: list[Prv_apnews_ApNewsletter_Out]
 
 class Prv_apnews_ApNewsletter_Out(TypedDict):
+    id: str | None
+    membersOnly: bool
     title: str
     description: str | None
     frequency: str | None
+
+class Prv_apnews_SubscribeToNewsletterArgs_In(TypedDict):
+    email: str
+    newsletter: str
+    marketingOptIn: NotRequired[bool]
+
+class Prv_apnews_ApSubscribeResult_Out(TypedDict):
+    subscribed: bool
+    email: str
+    newsletter: Prv_apnews_ApSubscribeResult_Out_newsletter_Out
+
+class Prv_apnews_ApSubscribeResult_Out_newsletter_Out(TypedDict):
+    id: str
+    title: str
+
+class Prv_apnews_listNewsletterSubscriptions_return_Out(TypedDict):
+    subscriptions: list[str]
+    coverage: Prv_apnews_ListCoverage_Out
+
+class Prv_apnews_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_apnews_ListVideosArgs_In(TypedDict):
     limit: NotRequired[float]
@@ -12595,6 +12623,46 @@ class Prv_apnews_ApTodayInHistory_Out(TypedDict):
 class Prv_apnews_ApHistoryEvent_Out(TypedDict):
     year: float
     text: str
+
+class Prv_apnews_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_apnews_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_apnews_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_apnews_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_apnews_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_apnews_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_apnews_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_apnews_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_apod_nasa_gov_apodPictureArgs_In(TypedDict):
     date: NotRequired[str]
@@ -44291,6 +44359,54 @@ class Prv_doordash_DoordashRetailSearch_Out_products_item_Out(TypedDict):
     price: float | None
     image: str | None
 
+class Prv_doras_searchProducts_args_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_doras_DorasSearchResults_Out(TypedDict):
+    query: str
+    results: list[Prv_doras_DorasProductRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_doras_DorasProductRow_Out(TypedDict):
+    sku: str
+    name: str
+    brand: str | None
+    manufacturerReference: str | None
+    url: str
+    unit: str | None
+    stockUnits: float | None
+    branchesWithStock: float | None
+    categories: list[str]
+    imageUrl: str | None
+
+class Prv_doras_getProduct_args_In(TypedDict):
+    product: str
+
+class Prv_doras_DorasProduct_Out(TypedDict):
+    sku: str
+    name: str
+    manufacturerReference: str | None
+    url: str
+    stockUnits: float | None
+    breadcrumbs: list[str]
+    description: str | None
+    specifications: list[Prv_doras_DorasProduct_Out_specifications_item_Out]
+    documents: list[Prv_doras_DorasProduct_Out_documents_item_Out]
+    imageUrl: str | None
+
+class Prv_doras_DorasProduct_Out_specifications_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_doras_DorasProduct_Out_documents_item_Out(TypedDict):
+    title: str
+    url: str
+
 class Prv_dpd_co_uk_DpdSearchAddressesArgs_In(TypedDict):
     query: str
     countryISO: NotRequired[str]
@@ -47878,6 +47994,10 @@ class Prv_etsy_EtsyPurchase_Out(TypedDict):
 class Prv_etsy_EtsyFavoriteItems_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartItem_Out]
     empty: bool
+    url: str
+
+class Prv_etsy_EtsyAccount_Out(TypedDict):
+    userId: str
     url: str
 
 class Prv_etsy_EtsyCollections_Out(TypedDict):
@@ -72753,6 +72873,7 @@ class Prv_indeed_IndeedJobResult_Out(TypedDict):
     company: str
     location: str
     remote: bool
+    hybrid: bool
     salary: Prv_indeed_IndeedSalary_Out | None
     postedRelative: str | None
     postedAt: str | None
@@ -72774,6 +72895,7 @@ class Prv_indeed_IndeedJobDetails_Out(TypedDict):
     company: str
     location: str
     remote: bool
+    hybrid: bool
     salary: Prv_indeed_IndeedSalary_Out | None
     postedRelative: str | None
     description: str | None
@@ -86287,6 +86409,119 @@ class Prv_mapquest_MapquestSuggestion_Out(TypedDict):
     latitude: float | None
     longitude: float | None
     url: str | None
+
+class Prv_mapquest_MapquestCategoryArgs_In(TypedDict):
+    query: str
+    near: NotRequired[Prv_mapquest_MapquestCategoryArgs_In_near_In]
+
+class Prv_mapquest_MapquestCategoryArgs_In_near_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestCategories_Out(TypedDict):
+    categories: list[Prv_mapquest_MapquestCategories_Out_categories_item_Out]
+
+class Prv_mapquest_MapquestCategories_Out_categories_item_Out(TypedDict):
+    code: str
+    name: str
+    matchingPlaces: float
+
+class Prv_mapquest_MapquestNearbyArgs_In(TypedDict):
+    id: str
+    category: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_mapquest_MapquestNearby_Out(TypedDict):
+    place: Prv_mapquest_MapquestNearby_Out_place_u0_Out | None
+    results: list[Prv_mapquest_MapquestNearby_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mapquest_MapquestNearby_Out_place_u0_Out(TypedDict):
+    id: str
+    name: str
+
+class Prv_mapquest_MapquestNearby_Out_results_item_Out(TypedDict):
+    id: str
+    name: str
+    type: str
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+    phone: str | None
+    website: str | None
+    price: str | None
+    closed: bool | None
+    rating: float | None
+    ratingSource: str | None
+    reviewCount: float | None
+    categories: list[str]
+    distanceMeters: float | None
+
+class Prv_mapquest_MapquestRecommendedArgs_In(TypedDict):
+    near: Prv_mapquest_MapquestRecommendedArgs_In_near_In
+    category: str
+    page: NotRequired[float]
+
+class Prv_mapquest_MapquestRecommendedArgs_In_near_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestRecommended_Out(TypedDict):
+    results: list[Prv_mapquest_MapquestRecommended_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mapquest_MapquestRecommended_Out_results_item_Out(TypedDict):
+    id: str
+    name: str
+    type: str
+    address: str | None
+    latitude: float | None
+    longitude: float | None
+    url: str | None
+    phone: str | None
+    website: str | None
+    price: str | None
+    closed: bool | None
+    rating: float | None
+    ratingSource: str | None
+    reviewCount: float | None
+    categories: list[str]
+    distanceMeters: float | None
+
+class Prv_mapquest_MapquestRadioArgs_In(TypedDict):
+    near: Prv_mapquest_MapquestRadioArgs_In_near_In
+
+class Prv_mapquest_MapquestRadioArgs_In_near_In(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_mapquest_MapquestRadioStations_Out(TypedDict):
+    stations: list[Prv_mapquest_MapquestRadioStations_Out_stations_item_Out]
+    coverage: Prv_mapquest_ListCoverage_Out
+
+class Prv_mapquest_MapquestRadioStations_Out_stations_item_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    logo: str | None
+    streamUrl: str
+
+class Prv_mapquest_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_mapquest_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -112457,6 +112692,7 @@ class Prv_rei_ReiProduct_Out(TypedDict):
     onSale: bool
     percentOff: float | None
     clearance: bool
+    partialClearance: bool
     available: bool
     rating: float | None
     reviewCount: float | None
@@ -116912,6 +117148,91 @@ class Prv_schwab_SchwabMarginRates_Out_tiers_item_Out(TypedDict):
     spreadPercent: float
     effectiveRatePercent: float
 
+class Prv_schwab_SchwabMarketSummary_Out(TypedDict):
+    index: Prv_schwab_SchwabMarketSummary_Out_index_Out
+    mostActiveExchange: str
+    mostActive: list[Prv_schwab_SchwabMarketSummary_Out_mostActive_item_Out]
+    sectors: list[Prv_schwab_SchwabMarketSummary_Out_sectors_item_Out]
+    url: str
+
+class Prv_schwab_SchwabMarketSummary_Out_index_Out(TypedDict):
+    name: str
+    value: float
+    change: float | None
+    changePercent: float | None
+
+class Prv_schwab_SchwabMarketSummary_Out_mostActive_item_Out(TypedDict):
+    symbol: str
+    name: str
+    price: float | None
+    change: float | None
+    changePercent: float | None
+    volume: float | None
+
+class Prv_schwab_SchwabMarketSummary_Out_sectors_item_Out(TypedDict):
+    name: str
+    changePercent: float
+
+class Prv_schwab_getTradingActivityIndex_args_In(TypedDict):
+    month: NotRequired[str]
+    months: NotRequired[float]
+
+class Prv_schwab_SchwabTradingActivityIndex_Out(TypedDict):
+    date: str
+    staxScore: float
+    scoreChange: float | None
+    scoreChangePercent: float | None
+    sp500: float
+    sp500ChangePercent: float | None
+    trendDirection: str | None
+    summary: str | None
+    history: list[Prv_schwab_SchwabTradingActivityIndex_Out_history_item_Out]
+    url: str
+
+class Prv_schwab_SchwabTradingActivityIndex_Out_history_item_Out(TypedDict):
+    date: str
+    staxScore: float
+    sp500: float
+
+class Prv_schwab_findBranch_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_schwab_SchwabBranchList_Out(TypedDict):
+    results: list[Prv_schwab_SchwabBranchLink_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_schwab_SchwabBranchLink_Out(TypedDict):
+    name: str
+    branchId: str
+    url: str
+
+class Prv_schwab_getBranch_args_In(TypedDict):
+    url: str
+
+class Prv_schwab_SchwabBranch_Out(TypedDict):
+    branchId: str
+    name: str
+    street: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    hours: list[Prv_schwab_SchwabBranch_Out_hours_item_Out]
+    notice: str | None
+    url: str
+
+class Prv_schwab_SchwabBranch_Out_hours_item_Out(TypedDict):
+    day: str
+    opens: str
+    closes: str
+
 class Prv_scottfraser_co_uk_ScottFraserListing_Out(TypedDict):
     reference: str
     url: str
@@ -118030,6 +118351,7 @@ class Prv_serper_SerperWebSearchOptions_In(TypedDict):
     gl: NotRequired[str]
     hl: NotRequired[str]
     after: NotRequired[str]
+    addresses: NotRequired[bool]
 
 class Prv_serper_SerperSearchResult_Out(TypedDict):
     query: str
@@ -147872,6 +148194,7 @@ class Prv_workday_WorkdayBoard_Out(TypedDict):
     careerSiteUrl: str
     total: float
     postings: list[Prv_workday_WorkdayPosting_Out]
+    requiresAccountToApply: bool | None
     coverage: Prv_workday_ListCoverage_Out
     warnings: list[str]
 
@@ -159291,6 +159614,17 @@ class Prv_apnews(Protocol):
         send frequency), in page order.
         """
 
+    async def subscribeToNewsletter(self, args: Prv_apnews_SubscribeToNewsletterArgs_In, /) -> Prv_apnews_ApSubscribeResult_Out:
+        """Subscribes an email address to one AP newsletter. `newsletter` is an id or title from
+        listNewsletters; `marketingOptIn` (default false) also accepts AP's marketing mail. No
+        sign-in needed.
+        """
+
+    async def listNewsletterSubscriptions(self, opts: ConnectionOption | None = None, /) -> Prv_apnews_listNewsletterSubscriptions_return_Out:
+        """Lists the newsletters the signed-in caller is subscribed to, as the ids listNewsletters
+        returns. Needs the caller signed in to apnews.com.
+        """
+
     async def listVideos(self, args: Prv_apnews_ListVideosArgs_In | None = None, /) -> Prv_apnews_listVideos_return_Out:
         """Lists the videos on apnews.com/video right now (title, video page url, mm:ss duration),
         in page order. `limit` defaults to 30, max 200.
@@ -159322,6 +159656,18 @@ class Prv_apnews(Protocol):
     async def getTodayInHistory(self, args: Prv_apnews_GetTodayInHistoryArgs_In, /) -> Prv_apnews_ApTodayInHistory_Out:
         """Reads AP's Today in History page for a calendar day (`month` 1-12, `day` 1-31): the
         headline, the lead item and each dated event (year and text).
+        """
+
+    async def signup(self, args: Any, /) -> Prv_apnews_signup_return_u0_Out | Prv_apnews_signup_return_u1_Out | Prv_apnews_signup_return_u2_Out | Prv_apnews_signup_return_u3_Out:
+        """Makes a NEW AP News account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_apnews_confirmSignup_return_u0_Out | Prv_apnews_confirmSignup_return_u1_Out | Prv_apnews_confirmSignup_return_u2_Out | Prv_apnews_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_apod_nasa_gov(Protocol):
@@ -173546,6 +173892,23 @@ class Prv_doordash(Protocol):
         match count and a `nextCursor` for the next page (up to 30 per page). Read-only.
         """
 
+class Prv_doras(Protocol):
+    """Doras (doras.fr), the French building materials merchant: search its catalogue and read
+    one product with stock, specifications and documents. Prices need a Doras account and
+    are not returned.
+    """
+
+    async def searchProducts(self, args: Prv_doras_searchProducts_args_In, /) -> Prv_doras_DorasSearchResults_Out:
+        """Searches Doras's building-materials catalogue by keyword (French), 24 per `page`, with
+        sku, brand, manufacturer reference, stock count and category. No prices: the site shows
+        them only to account holders.
+        """
+
+    async def getProduct(self, args: Prv_doras_getProduct_args_In, /) -> Prv_doras_DorasProduct_Out:
+        """One Doras product by sku or url: stock count, description, technical specifications and
+        document PDFs. No price.
+        """
+
 class Prv_dpd_co_uk(Protocol):
     """DPD UK's Send portal (parcel courier): UK postcode and address lookup, the countries it
     delivers to with postcode rules and cheapest prices, and the portal's settings (cut-off,
@@ -175247,6 +175610,12 @@ class Prv_etsy(Protocol):
     async def listFavoriteItems(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyFavoriteItems_Out:
         """The listings the signed-in caller has favorited, newest first. Needs the caller's Etsy
         sign-in; a signed-out session is refused, never read as an empty favorites list.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyAccount_Out:
+        """The Etsy account the caller's connection is signed in as: its numeric user id. Needs the
+        caller's Etsy sign-in; a signed-out session is refused. Display name, email and settings
+        are not read.
         """
 
     async def listCollections(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyCollections_Out:
@@ -192382,6 +192751,29 @@ class Prv_mapquest(Protocol):
         categories? (default true) }.
         """
 
+    async def findCategory(self, args: Prv_mapquest_MapquestCategoryArgs_In, /) -> Prv_mapquest_MapquestCategories_Out:
+        """Turn words such as "bbq" or "urgent care" into the category codes listNearbyPlaces and
+        getRecommendedPlaces take, from the categories of the places MapQuest matches near a
+        point. { query, near?: { latitude, longitude } }. Up to 10, best name match first.
+        """
+
+    async def listNearbyPlaces(self, args: Prv_mapquest_MapquestNearbyArgs_In, /) -> Prv_mapquest_MapquestNearby_Out:
+        """List businesses near one business (not a town), optionally of one category, 10 per page
+        and at most 50. { id, category?, page? }: id from searchPlaces, category a code from
+        findCategory. Each row has its straight-line distance in meters.
+        """
+
+    async def getRecommendedPlaces(self, args: Prv_mapquest_MapquestRecommendedArgs_In, /) -> Prv_mapquest_MapquestRecommended_Out:
+        """List MapQuest's recommended businesses of one category near a point, 10 per page and at
+        most 40. { near: { latitude, longitude }, category, page? }: category is a code from
+        findCategory, such as "5812" for restaurants.
+        """
+
+    async def listRadioStations(self, args: Prv_mapquest_MapquestRadioArgs_In, /) -> Prv_mapquest_MapquestRadioStations_Out:
+        """List the radio stations near a point (up to 100) with their live stream links. { near: {
+        latitude, longitude } }.
+        """
+
     async def signup(self, args: Any, /) -> Prv_mapquest_signup_return_u0_Out | Prv_mapquest_signup_return_u1_Out | Prv_mapquest_signup_return_u2_Out | Prv_mapquest_signup_return_u3_Out:
         """Makes a NEW MapQuest account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -205511,6 +205903,24 @@ class Prv_schwab(Protocol):
         """Reads Schwab's published margin interest rates: base rate and effective rate by debit
         balance.
         """
+
+    async def getMarketSummary(self, /) -> Prv_schwab_SchwabMarketSummary_Out:
+        """Reads Schwab's U.S. markets page: the headline index, most active stocks and sector
+        performance.
+        """
+
+    async def getTradingActivityIndex(self, args: Prv_schwab_getTradingActivityIndex_args_In | None = None, /) -> Prv_schwab_SchwabTradingActivityIndex_Out:
+        """Reads the Schwab Trading Activity Index (STAX), a monthly retail investor sentiment
+        score, with its report and history.
+        """
+
+    async def findBranch(self, args: Prv_schwab_findBranch_args_In | None = None, /) -> Prv_schwab_SchwabBranchList_Out:
+        """Finds Schwab branches by city or neighbourhood name (not ZIP or state). The door for
+        getBranch.
+        """
+
+    async def getBranch(self, args: Prv_schwab_getBranch_args_In, /) -> Prv_schwab_SchwabBranch_Out:
+        """Reads one Schwab branch: address, phone, opening hours, location and closure notice."""
 
 class Prv_scottfraser_co_uk(Protocol):
     """Scott Fraser, the Oxfordshire estate and letting agent: list its rental listing links
@@ -222102,6 +222512,7 @@ class BowmarkProviders(Protocol):
     donate_torproject_org: Prv_donate_torproject_org
     donsappliances: Prv_donsappliances
     doordash: Prv_doordash
+    doras: Prv_doras
     dpd_co_uk: Prv_dpd_co_uk
     drafthouse: Prv_drafthouse
     drive_google: Prv_drive_google
