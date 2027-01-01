@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f
-// 103 capabilities, 1403 providers, 9048 typed functions, 20 refused.
+// Manifest version: cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9
+// 103 capabilities, 1404 providers, 9050 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,376 sites under bowmark.sites, 682,643 functions, sharing 7,254 interface(s).
 //
@@ -88641,6 +88641,40 @@ interface GetJobDetailsArgs {
 
     /** Get full details for a specific job posting, including description and apply link. */
     getJobDetails(args: GetJobDetailsArgs): Promise<JobDetails>;
+  }
+}
+
+declare namespace BowmarkProvider_godaddy {
+  // ── GoDaddy — the unit's own declarations, verbatim ──
+interface GoDaddyDomain {
+  domain: string;
+  available: boolean; // false: taken, or an ending GoDaddy does not sell
+  firstTermPrice: number | null; // price of the first term; null when not available
+  renewalPrice: number | null; // per year; null when not available
+  minYears: number | null; // years the first-term price requires
+  currency: string;
+  premium: boolean; // a premium, reseller-priced name
+  url: string; // GoDaddy link that starts the purchase
+}
+
+  /**
+   * GoDaddy (godaddy.com) domain search: suggested domain names for keywords or a name, and
+   * whether specific domains can be registered, with GoDaddy's first-year and renewal prices.
+   * Read-only, through GoDaddy's own MCP.
+   */
+  interface Unit {
+    /**
+     * GoDaddy's domain search: give keywords, a business description or a domain name and get
+     * suggested available names with first-year and renewal price. When the query is a domain
+     * name, `exact` says whether that name itself is available.
+     */
+    getDomainSuggestions(args: {query: string, currency?: string /* "USD" (default), "EUR", … */}): Promise<{ query: string; exact: GoDaddyDomain | null /* null unless query is a domain name */; suggestions: GoDaddyDomain[] }>;
+
+    /**
+     * Says whether each domain name given can be registered at GoDaddy, with first-year and
+     * renewal price.
+     */
+    checkDomains(args: {domains: string[] /* 1-100 full names */, currency?: string}): Promise<{ results: GoDaddyDomain[]; skipped: string[] /* names GoDaddy gave no answer for */; warnings: string[] }>;
   }
 }
 
@@ -1295184,6 +1295218,7 @@ interface BowmarkProviders {
   gname: BowmarkProvider_gname.Unit;
   gnu_org: BowmarkProvider_gnu_org.Unit;
   gobrightwing: BowmarkProvider_gobrightwing.Unit;
+  godaddy: BowmarkProvider_godaddy.Unit;
   gofundme: BowmarkProvider_gofundme.Unit;
   goldin: BowmarkProvider_goldin.Unit;
   goldsky: BowmarkProvider_goldsky.Unit;

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f
-# 103 capabilities, 1403 providers, 9020 typed functions, 20 refused.
+# Manifest version: cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9
+# 103 capabilities, 1404 providers, 9022 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -61529,6 +61529,34 @@ class Prv_gobrightwing_JobDetails_Out(TypedDict):
     description: str
     applyUrl: str
     requirements: NotRequired[list[str]]
+
+class Prv_godaddy_getDomainSuggestions_args_In(TypedDict):
+    query: str
+    currency: NotRequired[str]
+
+class Prv_godaddy_getDomainSuggestions_return_Out(TypedDict):
+    query: str
+    exact: Prv_godaddy_GoDaddyDomain_Out | None
+    suggestions: list[Prv_godaddy_GoDaddyDomain_Out]
+
+class Prv_godaddy_GoDaddyDomain_Out(TypedDict):
+    domain: str
+    available: bool
+    firstTermPrice: float | None
+    renewalPrice: float | None
+    minYears: float | None
+    currency: str
+    premium: bool
+    url: str
+
+class Prv_godaddy_checkDomains_args_In(TypedDict):
+    domains: Sequence[str]
+    currency: NotRequired[str]
+
+class Prv_godaddy_checkDomains_return_Out(TypedDict):
+    results: list[Prv_godaddy_GoDaddyDomain_Out]
+    skipped: list[str]
+    warnings: list[str]
 
 class Prv_gofundme_GofundmeMyFundraisers_Out(TypedDict):
     fundraisers: list[Prv_gofundme_GofundmeMyFundraisers_Out_fundraisers_item_Out]
@@ -182112,6 +182140,23 @@ class Prv_gobrightwing(Protocol):
     async def getJobDetails(self, args: Prv_gobrightwing_GetJobDetailsArgs_In, /) -> Prv_gobrightwing_JobDetails_Out:
         """Get full details for a specific job posting, including description and apply link."""
 
+class Prv_godaddy(Protocol):
+    """GoDaddy (godaddy.com) domain search: suggested domain names for keywords or a name, and
+    whether specific domains can be registered, with GoDaddy's first-year and renewal
+    prices. Read-only, through GoDaddy's own MCP.
+    """
+
+    async def getDomainSuggestions(self, args: Prv_godaddy_getDomainSuggestions_args_In, /) -> Prv_godaddy_getDomainSuggestions_return_Out:
+        """GoDaddy's domain search: give keywords, a business description or a domain name and get
+        suggested available names with first-year and renewal price. When the query is a domain
+        name, `exact` says whether that name itself is available.
+        """
+
+    async def checkDomains(self, args: Prv_godaddy_checkDomains_args_In, /) -> Prv_godaddy_checkDomains_return_Out:
+        """Says whether each domain name given can be registered at GoDaddy, with first-year and
+        renewal price.
+        """
+
 class Prv_gofundme(Protocol):
     """GoFundMe, the US crowdfunding site: search public fundraisers and read their goal,
     progress, updates and donors. Donations stop at a checkout link; nothing is ever paid.
@@ -223525,6 +223570,7 @@ class BowmarkProviders(Protocol):
     gname: Prv_gname
     gnu_org: Prv_gnu_org
     gobrightwing: Prv_gobrightwing
+    godaddy: Prv_godaddy
     gofundme: Prv_gofundme
     goldin: Prv_goldin
     goldsky: Prv_goldsky

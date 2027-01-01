@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f
-// 9020 checked, 20 unchecked.
+// Manifest version: cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9
+// 9022 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f",
+  "version": "cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9",
   "units": {
     "address_validation": {
       "defs": {
@@ -126146,6 +126146,68 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "searchJobs": "854ff4965fa4cee2",
         "getJobDetails": "276dec73373d8639"
+      }
+    },
+    "providers.godaddy": {
+      "defs": {},
+      "functions": {
+        "getDomainSuggestions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "currency",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "checkDomains": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "domains",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "currency",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getDomainSuggestions": "d03bb1511e4f0e8d",
+        "checkDomains": "cc359c00a9daa261"
       }
     },
     "providers.gofundme": {

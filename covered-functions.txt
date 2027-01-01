@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,995 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,997 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -3429,7 +3429,6 @@
 = 88673a32 get_attorney#5f19d10d get_case#eaa6c31f get_court#f5603e3d get_judge#31809f2b search#7e88fa48
 = 886c4846 categories findGame platforms
 = 8877b869 compare_products#0e05e036 create_cart_link#39bf528a find_similar_products#5e6fd5ab get_category_filters#ad806123 get_product#a1fa0f16 get_related_products#245dbb7c get_store_info#2a983692 list_categories#18386296 search_products#9d8e7e32 show_water_scheme#8888e874
-= 887cd806 add_store_collection_products#ff0ccc5c add_store_product_media#253ef672 add_store_product_to_collections#0af1bedd add_store_variant_attribute_values#cb1045d0 adjust_store_inventory#cdbf1c0c archive_store_collection#276a2e3d archive_store_product#1700072d archive_store_variant#ac1b78e0 archive_store_variants#8994c0de check_domain_availability#ea30cb40 check_mailbox_eligibility#6bcbbec9 commit_store_inventory#c1dbcc19 create_cart#de465ce6 create_mailbox#e29e8dcf create_store_collection#f7f35984 create_store_location#4c58b64a create_store_product#97013b33 create_store_products#b495ec6d create_store_variant#4162e6f7 create_store_variant_price#33adea49 create_store_variants#0d0f5a6e enable_store_app#50a81dd5 get_cart#f1c99358 get_domain#e6737fb3 get_mailbox#4e049f2e get_product#a9947a57 get_store#2da0ab51 get_store_collection#80af4c63 get_store_inventory_count#52ea1586 get_store_location#1db9b033 get_store_order#30065126 get_store_product#f30eb7e0 get_store_variant#ce31ab0b list_domains#edc2d715 list_mailboxes#23642000 list_store_app_enablements#81ee818c list_store_channels#ff2bf4e9 list_stores#fc4ff621 lookup_catalog#a4b14f83 release_store_inventory#02f367c4 remove_store_collection_products#ef11286a remove_store_product_from_collections#85cb9fa1 remove_store_product_media#4ad2e43a search_catalog#5766605f search_store_collections#cbd440af search_store_inventory_counts#ae27bb6b search_store_locations#ab88d06f search_store_orders#417f36c1 search_store_products#6dddf273 search_store_variants#18b57867 stock_store_inventory#90b546ff suggest_domains#091aabb2 update_cart#aa9986cf update_store_collection#c60a4b79 update_store_product#e5fee6d6 update_store_variant#3bb06f6e update_store_variant_price#858d5d33
 = 888392b0 find_public_information#eaf0c1ce
 = 8891ba18 get_book#975762c1 get_page#e8904a34 list_authors#072658b0 list_books#ddcfa195 list_categories#072658b0 list_libraries#dc129195 search#3cdd60f7
 = 88a7be1e checkout#db270b99 find_related_products#324de01e get_cart#1b06c9cc get_order_status#b2ec67b9 get_product#324de01e list_shops#a6449078 search_products#6be44dcc set_cart#0cb9a28a
@@ -5603,6 +5602,7 @@
 = dd351e86 add_chapter#79b78bd8 add_character#63a6e586 add_episode#5eaf06eb add_scene#761af4a7 attach_scene_video#db1a2ca0 cancel_operation#a3b708be clear_scene_transitions#6b4a1fc6 create_project#ea21c53c duplicate_scene#b4e7764b generate_bgm#8315d37d generate_character_images#c0c95190 generate_characters#c0c95190 generate_first_frame_image#6f32766b generate_image#16d5bc1a generate_plot#c0c95190 generate_scene_images#c0c95190 generate_scene_videos#d2e0ee95 generate_ui#27659df2 generate_video#acec1639 get_account#daea6ffc get_chapter_lock#a652b133 get_character_image_history#0ac0ea7e get_characters#5217a8d3 get_creation_options#83160cf2 get_credit_balance#daea6ffc get_first_frame_image_history#a6f6d463 get_media_asset#528afefa get_operation#c56f5402 get_plot_outline#5217a8d3 get_project#13a89536 get_project_status#13a89536 get_publish_status#13a89536 get_scene_image_history#a6f6d463 get_scene_video_history#a6f6d463 get_scenes#5217a8d3 get_story#13a89536 get_ui_history#d14f975e list_available_tools#6fe9c737 list_media_assets#e8633cca list_operations#c76870ab list_projects#637b4dac list_workflow_asset_versions#8ebb6d25 move_scenes#400e7fc2 publish_project#b5a56766 regenerate_character_image#d69ab27f regenerate_character_sheet#f8539e99 regenerate_scene_image#6f32766b regenerate_scene_video#b91ea6bb remove_chapter#eb62bc4b remove_character#da980f02 remove_episode#1330c8d0 remove_scene#58c0c411 remove_scenes#6b4a1fc6 render_creation_menu#1d27b5ab reorder_scene#4afd5b1a select_asset_version#338ec6cb set_chapter_lock#48a5d772 set_chapter_start_episode#577c77e8 synthesize_dialogue#2896a79d update_chapter#37c5ceb0 update_character#c90d7f04 update_episode#5a3b6210 update_episode_positions#3ad31844 update_generation_config#900492f3 update_project_title#6fa4b302 update_scene#3eae9164 update_scene_positions#3ad31844 update_story#413b2390 update_ui_config#f0b5c971 validate_publish#13a89536
 = dd3cf2fc add_to_cart_8441971638556#a6449078 add_to_cart_8451202646300#a6449078 add_to_cart_8456613396764#a6449078 add_to_cart_8535802937628#a6449078 add_to_cart_9419499176220#a6449078 getCollection getProduct getProducts getSetEvidence listCollections listProducts localization-form--sections--26170412073244__think27_footer-country#a6449078 resolveProductUrl search search_store#bd5c6647 search_store_suggestions#bd5c6647 subscribe_newsletter#83f7a07f
 = dd41fcdf about_premium#daea6ffc find_tapping#9ff5982c get_tapping#a75769ac list_tapping_topics#daea6ffc
+= dd4627d1 add_store_collection_products#ff0ccc5c add_store_product_media#253ef672 add_store_product_to_collections#0af1bedd add_store_variant_attribute_values#cb1045d0 adjust_store_inventory#cdbf1c0c archive_store_collection#276a2e3d archive_store_product#1700072d archive_store_variant#ac1b78e0 archive_store_variants#8994c0de checkDomains check_domain_availability#ea30cb40 check_mailbox_eligibility#6bcbbec9 commit_store_inventory#c1dbcc19 create_cart#de465ce6 create_mailbox#e29e8dcf create_store_collection#f7f35984 create_store_location#4c58b64a create_store_product#97013b33 create_store_products#b495ec6d create_store_variant#4162e6f7 create_store_variant_price#33adea49 create_store_variants#0d0f5a6e enable_store_app#50a81dd5 getDomainSuggestions get_cart#f1c99358 get_domain#e6737fb3 get_mailbox#4e049f2e get_product#a9947a57 get_store#2da0ab51 get_store_collection#80af4c63 get_store_inventory_count#52ea1586 get_store_location#1db9b033 get_store_order#30065126 get_store_product#f30eb7e0 get_store_variant#ce31ab0b list_domains#edc2d715 list_mailboxes#23642000 list_store_app_enablements#81ee818c list_store_channels#ff2bf4e9 list_stores#fc4ff621 lookup_catalog#a4b14f83 release_store_inventory#02f367c4 remove_store_collection_products#ef11286a remove_store_product_from_collections#85cb9fa1 remove_store_product_media#4ad2e43a search_catalog#5766605f search_store_collections#cbd440af search_store_inventory_counts#ae27bb6b search_store_locations#ab88d06f search_store_orders#417f36c1 search_store_products#6dddf273 search_store_variants#18b57867 stock_store_inventory#90b546ff suggest_domains#091aabb2 update_cart#aa9986cf update_store_collection#c60a4b79 update_store_product#e5fee6d6 update_store_variant#3bb06f6e update_store_variant_price#858d5d33
 = dd492528 getPage#2281b221 getProduct#ad1c7cc1 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#42aa7925 resolveUrl#2ae161e6 searchProducts#4396e7f9
 = dd5303a8 quiqqer_capability_get#ad94333c quiqqer_capability_list#c9fbc7f9 quiqqer_capability_providers#ad94333c quiqqer_capability_search#6916dbf3 quiqqer_mcp_skill_get#3083c576 quiqqer_mcp_skill_list#9603af5c quiqqer_skill_get#3083c576 quiqqer_skill_list#9603af5c
 = dd543b64 list_job_sources#9395c667 list_pricing_plans#122db74e search_jobs#cab4003e
@@ -71348,6 +71348,7 @@ cardboardpeople.myshopify.com	a9af6443
 cardbot.com.au	bbc58b40
 cardbrawlers.com	99ceb26b
 cardbuddys.de	a8234137
+cardcastergames.com	da39a3ee
 cardcaverntradingcards.com	bbc58b40
 cardcenter.no	a8234137
 cardcenteringtool.com	de0573b6
@@ -96503,6 +96504,7 @@ fridge-magnet-world.myshopify.com	a9af6443
 fridge-seal.com.au	05a9bb9e
 fridge.com	d83a4025
 fridgebeats.com	e029e283
+fridgefreezerdirect.co.uk	da39a3ee
 friedatheres.com	05a9bb9e
 friedchen-store.myshopify.com	a9af6443
 friedelsheim.com	bb34c1bd
@@ -100434,7 +100436,7 @@ god-is-woke.myshopify.com	a9af6443
 god-scent-soap.myshopify.com	a9af6443
 god-selection-xxx.myshopify.com	a9af6443
 goda.co	bbc58b40
-godaddy.com	887cd806
+godaddy.com	dd4627d1
 godaintpetty.com	bbc58b40
 godavarivantillu.com	bbc58b40
 godbodyorganics.myshopify.com	a9af6443

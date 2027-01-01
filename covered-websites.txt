@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,995 sites, generated 2027-01-01.
+# Every website Bowmark covers: 186,997 sites, generated 2027-01-01.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -64889,6 +64889,7 @@ cardboardpeople.myshopify.com	Cardboard People	10
 cardbot.com.au	Card Bot	22
 cardbrawlers.com	Card Brawlers	26
 cardbuddys.de	CardBuddys	24
+cardcastergames.com	cardcastergames.com	16
 cardcaverntradingcards.com	Card Cavern Trading Cards, LLC	22
 cardcenter.no	Cardcenter	24
 cardcenteringtool.com	cardcenteringtool.com	9
@@ -78857,7 +78858,7 @@ drink-trip.com	TRIP	22
 drink2shrink-zone.myshopify.com	Drink2shrink Zone	10
 drinkag1.com	AG1 (US)	10
 drinkandpaint.de	drink&paint	22
-drinkarizona.com	DrinkAriZona	9
+drinkarizona.com	DrinkAriZona	24
 drinkbrez.com	BRĒZ	22
 drinkcandycorn.myshopify.com	Dehner Distillery	10
 drinkcann.com	Cann	22
@@ -90044,6 +90045,7 @@ fridge-magnet-world.myshopify.com	Fridge Magnet World	10
 fridge-seal.com.au	Fridge-seal	4
 fridge.com	fridge.com	21
 fridgebeats.com	fridgebeats.com	1
+fridgefreezerdirect.co.uk	fridgefreezerdirect.co.uk	28
 friedatheres.com	Friedatheres	4
 friedchen-store.myshopify.com	Friedchen & Friede	10
 friedelsheim.com	Friedelsheim	6
@@ -93975,7 +93977,7 @@ god-is-woke.myshopify.com	God is Woke	10
 god-scent-soap.myshopify.com	God Scent Soap	10
 god-selection-xxx.myshopify.com	GOD SELECTION XXX	10
 goda.co	GODA	22
-godaddy.com	godaddy.com	57
+godaddy.com	GoDaddy	59
 godaintpetty.com	God Ain't Petty But I Am	22
 godavarivantillu.com	Godavari Vantillu	22
 godbodyorganics.myshopify.com	GodBodyOrganics	10
@@ -151616,7 +151618,7 @@ samratinteriors.com	Samrat Furniture & Interior	6
 sams-creative-cure-212d.myshopify.com	Sam's Creative Cure	10
 samsclub.com	Sam's Club	8
 samshop.pk	SamShop.pk	6
-samsjewelers.com	samsjewelers.com	11
+samsjewelers.com	samsjewelers.com	13
 samskip-gamasala.myshopify.com	Samskip gamasala	10
 samsonbicycles.myshopify.com	Samson Bicycles	10
 samsonhistorical.com	Samson Historical	24
