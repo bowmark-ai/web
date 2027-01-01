@@ -7,6 +7,276 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.187.0 (2027-01-01)
+
+**Websites**
+
+- +7 websites, +1,985 functions, -7 websites, -1,546 functions. 186,814 websites and 2,120,406 functions in all.
+
+Added:
+
+- 7 websites, functions not listed yet:
+  - borla.com
+  - hellogravel.com
+  - ls.graphics
+  - mishimoto.com
+  - remediumfarm.ro
+  - rottefella.com
+  - ultra.by
+
+Changed:
+
+- 81 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 89thandmadison.com
+  - aallandcreate.com
+  - achate.com
+  - amotopart.com
+  - baskoniaalavesstore.com
+  - batpower.com
+  - bdfurnituredecor.com
+  - bedplanet.com
+  - berndwolf.de
+  - birthdayadjp.shop
+  - blackdiamondsnewyork.com
+  - blueair.com
+  - bswbeautyca.com
+  - celebritips.com
+  - colorsoutlet.it
+  - computermania.co.za
+  - desieradenconcurrent.nl
+  - dorel.com
+  - estesrockets.com
+  - eunorau-ebike.com
+  - fdbmobler.dk
+  - fila.com.au
+  - filterfinder.dk
+  - foliagedreams.com
+  - francesconibike.com
+  - ganzitos.com
+  - gardenstatepetcenter.com
+  - gerryweber.de
+  - ghelter.com
+  - good.store
+  - guadalupecid.com
+  - happystaffyco.com
+  - hollow-press.net
+  - immortals.com
+  - keralaayurveda.com
+  - kinghouse.com.br
+  - kyteliving.com
+  - lab401.com
+  - landpark-shop.de
+  - life-shop.jp
+  - loveandgreen.fr
+  - luxskinofficial.com
+  - masterpiecesinc.com
+  - mixcord.co
+  - namebubbles.com
+  - newbooksnbooks.pk
+  - nilabangles.com
+  - padelshop.com
+  - paladoshoes.com
+  - premieryarns.com
+  - puresilks.us
+  - rebelsmarket.com
+  - redragon.com
+  - reebok.ae
+  - righteousbabe.com
+  - ringke.co.in
+  - rocknromancevintage.com
+  - rossobrunello.com
+  - shopbrickcraft.com
+  - shopglade.com
+  - somethingnicecompany.com
+  - southeasternfurniture.com
+  - soyaconcept.com
+  - stornfield.co.uk
+  - supplystore.com.au
+  - thefreshmarketdubai.com
+  - theskincarelibrary.com
+  - thornbridgebrewery.co.uk
+  - tiamont.de
+  - tiendavitalica.com
+  - tresmode.com
+  - tsprof.us
+  - uhren4you.de
+  - vapourdeal.co.uk
+  - vihaavastra.com
+  - whipl.de
+  - wollplatz.de
+  - wondolla.com
+  - wopilo.com
+  - yarnsfromitaly.com
+  - zwiesel-glas.co.jp
+- 59 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - 34stjohn.com
+  - aspectled.com
+  - aukey.com
+  - berobrewing.com
+  - brembatistores.com
+  - chasebrasil.com
+  - chicoryhome.com
+  - coalheadwear.com
+  - computify.in
+  - deathwishcoffee.com
+  - decantified.com
+  - detailking.com
+  - earthwardrobe.com
+  - effie.store
+  - elitestore.pk
+  - eurofood.com.au
+  - femina.co.il
+  - foldstudioscarves.com
+  - freertool.com
+  - gemsofeastafrica.com
+  - generik.fr
+  - giftbasketstore.com
+  - gimmenow.com
+  - housedoctor.com
+  - insectshield.com
+  - kalenderwinkel.nl
+  - kewlioo.com
+  - lalilina.it
+  - ledgrowlightsdepot.com
+  - leishape.com
+  - lestyleparfait.com
+  - makani-germany.de
+  - mangoal.com
+  - marryshe.com
+  - missbeauty.com.pk
+  - mojkrajtakipiekny.com
+  - mymedicaloutlet.com
+  - necoa.dev
+  - nextdaypaint.co.uk
+  - orangehardwares.com
+  - paciotti.com
+  - pawezy.com.au
+  - pchshopping.com
+  - reellworld.com
+  - refcountry.com
+  - royalcoffee.com
+  - schoollocker.com.au
+  - strikegently.co
+  - thefirstscent.com
+  - tothemoongaminggifts.com
+  - truspeedperformance.com
+  - tryrovina.com
+  - tulips.com.pk
+  - valabasas.com
+  - venalisa.com
+  - verillas.com
+  - welcomebabyeg.com
+  - wiljan.nl
+  - woodchuckswood.com
+- 38 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - antonesrecordshop.com
+  - beringer.com
+  - buffbunny.com
+  - cardcenter.no
+  - carnivero.com
+  - chocolats-pralus.com
+  - chrisandsons.co.uk
+  - dadiemattoncini.it
+  - dennistheripper.de
+  - dolcevesta.com
+  - flagandanthem.com
+  - flagsbythedozen.com
+  - harveynormanlighting.com.au
+  - hophopshop.rs
+  - junees.com
+  - kptll.com
+  - mayflower.dk
+  - naitnait.com
+  - nooworks.com
+  - oka.com
+  - overthemoon.com
+  - photospecialist.es
+  - plantex.in
+  - platatac.com
+  - propmoney.com
+  - reboots.com
+  - rubynz.com
+  - sagaconcepts.com
+  - sellierknightsbridge.com
+  - signorajewels.com
+  - sisicph.dk
+  - speedcubeshop.com
+  - tallmenshoes.com
+  - thanviboutique.com
+  - udiscover.mx
+  - vellamoda.com
+  - viktoriaandwoods.com.au
+  - xn--gewrzkontor-vhb.de
+- 18 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - bbcicecream.com
+  - blackwellswines.com
+  - cartouchescertifiees.com
+  - cleobella.com
+  - darich.shop
+  - ellerebel.com
+  - gflock.lk
+  - homefire.co.uk
+  - kaif.co
+  - lifeunplugged.com
+  - lizzardonline.com
+  - matiere-premiere.com
+  - nastypig.com
+  - party-expert.com
+  - sachadrake.com
+  - thornebros.com
+  - weavergreen.com
+  - wideshoes.com
+- 7 websites, each changed `addToCart`, `removeFromCart`:
+  - altom.pl
+  - calzafino.com
+  - itech.info
+  - kamaayurveda.com
+  - solarvillage.africa
+  - styluxe.com
+  - uttermost.com
+- 6 websites, each changed `catalog_lookup`, `catalog_search`, `get_product`, `lookup_catalog`, `search_catalog`:
+  - banafaforoud.com
+  - iblackstores.com
+  - sadal-ksa.com
+  - season.sa
+  - sour-sweets.com
+  - vlamoursa.com
+- 4 websites, each removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - antonioherato.com
+  - babupearlskakinada.com
+  - bottlebarn.com
+  - screwlooseshop.com
+- 2 websites, each added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - alshiaka.com
+  - blancoparfumes.com
+- orkidastore.com: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- checkleaked.cc: added `checkleaked_deep_report_create`, `checkleaked_deep_report_deliver`, `checkleaked_deep_report_pdf`, `checkleaked_deep_report_send`, `checkleaked_deep_search_history`; changed `checkleaked_leaks_search`, `checkleaked_osint_lookup`, `checkleaked_site_breach_get`, `checkleaked_site_breach_search`, `checkleaked_site_info_get`, `checkleaked_stealer_files_search`, `checkleaked_stealer_search`
+- gravitus.com: added `get_lift_history`, `get_saved_workout`, `get_training_summary`, `list_saved_workouts`, `list_workouts`, `plan_workout`, `save_program`, `save_template`, `search_exercises`
+- asmc-unlimited.com: added `lookup_locations`, `search_locations`
+- infrarabbit.com: added `price_history`; changed `get_history`, `get_index`
+- fourdco.com: added `query_giftcard`, `query_promogiftcard`
+- travelbags.de: changed `addToCart`, `getDayOfWeek`, `listAttributeList`, `removeFromCart`
+- gsm55.de: changed `addToCart`, `listBlogTags`
+- khatoonjewelry.com: changed `catalog-brand-list`
+- espeleoworld.com: changed `caves_get`, `caves_rank`, `caves_search`
+- autoverzekering.nl: changed `compare-car-insurance`
+- montero.ec: changed `getProduct`
+- afbudsrejser.dk: changed `search_holidays`
+- rkauctioneers.co.za: changed `SearchInSite`
+
+Removed:
+
+- 5 websites, each with `testcheckoutmcp20250101`:
+  - chaorenbuy.com
+  - coraliemarot.com
+  - futelle.com
+  - muvena-mode.com
+  - skxmod.com
+- xitter.cf: `get_post`, `get_profile`
+- pcauto.com.cn: `gv_alert_hit_ai_analysis`, `gv_alert_hit_record_detail`, `gv_alert_hit_record_detail_items`, `gv_alert_hit_record_list`, `gv_alert_hit_record_statistics`, `gv_alert_rule_config`, `gv_alert_rule_detail`, `gv_alert_rule_list`, `gv_competitor_entity_cards`, `gv_competitor_entity_chart`, `gv_competitor_entity_compare_analysis`, `gv_competitor_entity_config`, `gv_competitor_entity_detail`, `gv_competitor_entity_list`, `gv_homepage_alerts`, `gv_homepage_brand_keyword_config`, `gv_homepage_chart`, `gv_homepage_config`, `gv_homepage_data_refresh`, `gv_homepage_overview`, `gv_homepage_rank_notifies`, `gv_monitor_task_account_page`, `gv_monitor_task_ai_interpretation`, `gv_monitor_task_config`, `gv_monitor_task_content_page`, `gv_monitor_task_detail`, `gv_monitor_task_focus_topic`, `gv_monitor_task_overview`, `gv_monitor_task_overview_config`, `gv_monitor_task_page`, `gv_monitor_task_path_analysis`, `gv_monitor_task_quota`, `gv_monitor_task_search_index_config`, `gv_monitor_task_search_index_overview`, `gv_monitor_task_search_index_ranking`, `gv_monitor_task_user_voice_comment_page`, `gv_monitor_task_user_voice_summary`, `gv_monitor_task_user_voice_view`, `pk_account_ad_dealer_page`, `pk_account_ad_page`, `pk_account_auth_invalid_count`, `pk_account_auth_time_check`, `pk_account_dealer_auth_invalid_count`, `pk_account_dealer_page`, `pk_account_diag_period`, `pk_account_diag_rank`, `pk_account_diag_recommend`, `pk_account_diag_summary`, `pk_account_live_page`, `pk_account_media_dealer_page`, `pk_account_media_page`, `pk_account_media_summary`, `pk_account_tags`, `pk_ad_all_rank_statistics`, `pk_ad_car_analysis`, `pk_ad_index_analysis`, `pk_ad_overview`, `pk_ad_rank_all`, `pk_ad_rank_changan`, `pk_ad_rank_dept`, `pk_ad_rank_list`, `pk_ad_rank_province`, `pk_ad_rank_top`, `pk_base_ad_finish_time`, `pk_base_auth_info`, `pk_base_buttons`, `pk_base_changan_networks`, `pk_base_changan_products`, `pk_base_changan_staff`, `pk_base_clue_serial_names`, `pk_base_clue_series`, `pk_base_dealer_buttons`, `pk_base_dealer_changan_networks`, `pk_base_dealer_changan_products`, `pk_base_dealer_clue_serial_names`, `pk_base_dealer_clue_series`, `pk_base_dealer_function_info`, `pk_base_dealer_live_schedule_notice`, `pk_base_dealer_market_refresh_time`, `pk_base_dealer_options_set`, `pk_base_dealer_platforms`, `pk_base_dealer_provinces`, `pk_base_dealer_refresh_time`, `pk_base_dealer_review_fields`, `pk_base_dealer_selling_points`, `pk_base_dealer_user_brands`, `pk_base_feature_switches`, `pk_base_function_info`, `pk_base_manufacturer_changan_staff`, `pk_base_market_refresh_time`, `pk_base_menu_tree`, `pk_base_options_set`, `pk_base_options_summary`, `pk_base_platforms`, `pk_base_provinces`, `pk_base_rank_fields`, `pk_base_refresh_time`, `pk_base_review_fields`, `pk_base_selling_points`, `pk_base_theme`, `pk_base_user_brands`, `pk_clue_dealer_page`, `pk_clue_douyin_pool`, `pk_clue_market_page`, `pk_clue_push_page`, `pk_clue_rank_account`, `pk_clue_rank_account_export`, `pk_clue_rank_dealer`, `pk_clue_rank_dealer_account_export`, `pk_clue_rank_dealer_export`, `pk_clue_rank_type`, `pk_clue_rank_type_export`, `pk_creative_cut_config`, `pk_creative_material_dealer_music_page`, `pk_creative_material_dealer_picture_page`, `pk_creative_material_dealer_serials`, `pk_creative_material_dealer_video_page`, `pk_creative_material_dealer_word_page`, `pk_creative_material_music_page`, `pk_creative_material_picture_page`, `pk_creative_material_serials`, `pk_creative_material_video_page`, `pk_creative_material_word_page`, `pk_creative_popup`, `pk_creative_statistics`, `pk_creative_tagging_tasks`, `pk_galois_button_click`, `pk_galois_button_rank`, `pk_galois_card_query`, `pk_galois_org_summary`, `pk_galois_page_list`, `pk_galois_page_pv`, `pk_galois_page_rank`, `pk_galois_traffic_trend`, `pk_galois_traffic_trend_page`, `pk_galois_user_dealer_rank`, `pk_galois_user_summary`, `pk_galois_uv_summary`, `pk_notice_list`, `pk_notice_user_list`, `pk_order_dealer_page`, `pk_order_page`, `pk_order_store_page`, `pk_rank_account_area`, `pk_rank_account_city`, `pk_rank_account_list`, `pk_rank_account_province`, `pk_rank_account_summary`, `pk_rank_dealer_list`, `pk_rank_dealer_list_compact`, `pk_rank_dealer_summary`, `pk_rank_live_account`, `pk_rank_live_area`, `pk_rank_live_calendar`, `pk_rank_live_changan`, `pk_rank_live_changan_deleted`, `pk_rank_live_city`, `pk_rank_live_district`, `pk_rank_live_list`, `pk_rank_live_province`, `pk_rank_live_summary`, `pk_rank_live_summary_changan`, `pk_rank_pmsg_area`, `pk_rank_pmsg_list`, `pk_rank_video_account`, `pk_rank_video_area`, `pk_rank_video_changan`, `pk_rank_video_changan_deleted`, `pk_rank_video_city`, `pk_rank_video_district`, `pk_rank_video_list`, `pk_rank_video_province`, `pk_rank_video_summary`, `pk_rank_video_summary_changan`, `pk_task_completion_aggregate`, `pk_task_dealer_detail`, `pk_task_dealer_list`, `pk_task_dept_progress`, `pk_task_detail`, `pk_task_interactive_dealer_detail`, `pk_task_interactive_dealer_page`, `pk_task_interactive_dealer_process`, `pk_task_interactive_dealer_summary`, `pk_task_interactive_detail`, `pk_task_interactive_page`, `pk_task_interactive_rank`, `pk_task_interactive_summary`, `pk_task_list`, `pk_task_live_invalid_page`, `pk_task_live_member_progress`, `pk_task_live_progress_desc`, `pk_task_live_progress_summary`, `pk_task_video_invalid_page`, `pk_task_video_member_progress`, `pk_task_video_progress_desc`, `pk_task_video_progress_summary`, `pk_user_areas`, `pk_user_dealers`, `pk_user_districts`, `pk_user_zones`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.186.0 (2027-01-01)
 
 **Websites**

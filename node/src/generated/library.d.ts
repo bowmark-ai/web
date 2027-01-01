@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92
+// Manifest version: 31dd8d5eb020c989bc84e750aedba0a47471fbaf830a53ee3c41f2148bdf831e
 // 103 capabilities, 1400 providers, 8986 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,332 sites under bowmark.sites, 677,892 functions, sharing 7,232 interface(s).
@@ -102660,13 +102660,17 @@ interface IkeaSearchProduct {
 }
 
 interface SearchProductsArgs {
-  query: string;
+  query: string; // In the shop's language: a German shop files a bookcase under Regal.
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
+  language?: string; // A language that country's shop has, e.g. "fr" for "ch"; default its main one.
   limit?: number; // How many products, default 50, at most 1000 in one answer.
-  after?: string; // coverage.nextCursor of an earlier answer for the same query
+  after?: string; // coverage.nextCursor of an earlier answer for the same query and country
 }
 
 interface SuggestSearchTermsArgs {
   query: string; // What the caller has typed so far, e.g. "sof".
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
+  language?: string; // A language that country's shop has, e.g. "fr" for "ch"; default its main one.
 }
 
 interface IkeaSearchSuggestions {
@@ -102689,6 +102693,8 @@ interface IkeaProductRatings {
 
 interface GetProductRatingsArgs {
   itemNo: string; // An itemNo from searchProducts, e.g. "20522046".
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
+  language?: string; // A language that country's shop has, e.g. "fr" for "ch"; default its main one.
 }
 
 interface IkeaProductDocument {
@@ -102700,6 +102706,8 @@ interface IkeaProductDocument {
 
 interface GetProductDocumentsArgs {
   itemNo: string; // An itemNo from searchProducts, e.g. "20522046".
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
+  language?: string; // A language that country's shop has, e.g. "fr" for "ch"; default its main one.
 }
 
 interface IkeaProductMaterial {
@@ -102726,6 +102734,8 @@ interface IkeaProduct {
 
 interface GetProductArgs {
   itemNo: string;
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
+  language?: string; // A language that country's shop has, e.g. "fr" for "ch"; default its main one.
 }
 
 interface IkeaStoreHours {
@@ -102755,7 +102765,8 @@ interface IkeaStore {
 
 interface FindStoresArgs {
   zip?: string; // A 5-digit US ZIP; stores come back nearest first with distanceMiles.
-  state?: string; // Two-letter state, e.g. "CA".
+  state?: string; // Two-letter state, e.g. "CA"; in another country, a `state` its stores come back with.
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
   limit?: number;
 }
 
@@ -102777,6 +102788,7 @@ interface IkeaAvailability {
 interface GetProductAvailabilityArgs {
   itemNos: string | string[]; // One item number, or several.
   storeId?: string; // Only this store's row (a storeId from findStores).
+  country?: string; // Which country's IKEA, by code or English name, e.g. "de"; default "us".
 }
 
 interface GetDeliveryOptionsArgs {
@@ -103112,54 +103124,59 @@ interface IkeaSearchSupportArticlesArgs {
 type IkeaSearchSupportArticlesResult = { content: string /* The article’s full text. */; description: string /* A brief summary of the article. */; title: string /* The article’s title. */; vetaGuid: string /* The unique identifier for the article. */ }[];
 
   /**
-   * IKEA's US store: search the catalogue, read a product's price, dimensions and assembly PDFs,
-   * check stock at each store, find stores, and manage a cart; with the caller signed in, read
-   * their purchases and IKEA Family offers.
+   * IKEA's shops in the US and 49 other countries: search the catalogue, read a product's price,
+   * dimensions and assembly PDFs, check stock at each store and find stores (pass `country`,
+   * default US); manage a US cart; with the caller signed in, read their purchases and IKEA
+   * Family offers.
    */
   interface Unit {
     /**
-     * Searches IKEA's US catalogue by keyword and returns each product's item number, name, type,
-     * price, rating, colour variants and product-page URL, 50 at a time (`limit` up to 1000).
-     * `coverage.available` is IKEA's own total; pass `coverage.nextCursor` back as `after` for the
-     * rest.
+     * Searches one country's IKEA catalogue by keyword (`country`, default US) and returns each
+     * product's item number, name, type, price, rating, colour variants and product-page URL, 50
+     * at a time (`limit` up to 1000). `coverage.available` is IKEA's own total; pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     searchProducts(args: SearchProductsArgs): Promise<IkeaSearchProduct[]>;
 
     /**
      * Returns IKEA's own search-as-you-type suggestions for a partial query (e.g. 'sof' → 'sofa
      * bed', 'sofa sleeper') plus the categories it offers for it, so a caller can find the name
-     * IKEA files a product under.
+     * IKEA files a product under. `country` picks the shop, default US.
      */
     suggestSearchTerms(args: SuggestSearchTermsArgs): Promise<IkeaSearchSuggestions>;
 
     /**
-     * Reads one product page by item number or URL: name, price, description, dimensions, colour,
-     * materials, care instructions, package count and weight, rating and images.
+     * Reads one product page by item number (with `country`, default US) or URL: name, price,
+     * description, dimensions, colour, materials, care instructions, package count and weight,
+     * rating and images.
      */
     getProduct(args: GetProductArgs): Promise<IkeaProduct>;
 
     /**
      * Reads a product's customer rating summary — average stars, rating count, the per-star
      * distribution, per-aspect scores (assembly, quality, value) and recommend counts; null when
-     * nobody has rated it.
+     * nobody has rated it. `country` picks the shop, default US.
      */
     getProductRatings(args: GetProductRatingsArgs): Promise<IkeaProductRatings | null>;
 
     /**
      * Lists a product's documents — assembly instructions, care manuals, declarations and other
-     * PDFs — with direct download links, one per part for a combination.
+     * PDFs — with direct download links, one per part for a combination. `country` picks the shop,
+     * default US.
      */
     getProductDocuments(args: GetProductDocumentsArgs): Promise<IkeaProductDocument[]>;
 
     /**
-     * Lists IKEA's US stores, optionally nearest a ZIP code or in one state, with address,
-     * coordinates, opening hours, holiday closures and the storeId the stock check takes.
+     * Lists IKEA's stores in one country (`country`, default US), optionally in one state or
+     * nearest a US ZIP code, with address, coordinates, opening hours, holiday closures and the
+     * storeId the stock check takes.
      */
     findStores(args: FindStoresArgs): Promise<IkeaStore[]>;
 
     /**
-     * Checks whether items are in stock at each US IKEA store and for home delivery: shelf
-     * quantity, stock band, click-and-collect and the aisle/bin to pick it from.
+     * Checks whether items are in stock at each IKEA store of one country (`country`, default US)
+     * and for home delivery: shelf quantity, stock band, click-and-collect and the aisle/bin to
+     * pick it from.
      */
     getProductAvailability(args: GetProductAvailabilityArgs): Promise<IkeaAvailability[]>;
 
@@ -172505,8 +172522,9 @@ interface SleepyEndListing {
   interface Unit {
     /**
      * Lists the MapleStory Classic player-shop listings sleepy-end has recorded: price in mesos,
-     * quantity, Free Market room and channel, shop title, seller and when seen. Filter by item
-     * name query or category (equip, use, setup, etc, cash).
+     * quantity, Free Market room and channel, shop title, seller and when seen. Takes no arguments
+     * to list the latest recorded listings; optionally filter by item name query or category
+     * (equip, use, setup, etc, cash).
      */
     listMarketListings(args?: {query?: string, category?: string, page?: number, limit?: number}): Promise<{ results: SleepyEndListing[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; notes?: string[] }>;
 
@@ -216810,18 +216828,20 @@ interface ListCoverage {
 
     /**
      * Links a plain HTML `<video>` element can play for one ordinary uploaded video: signed
-     * googlevideo.com files, valid until `expiresAt` (about six hours) and playable from any
-     * address. For a few videos YouTube still hands out one file with picture and sound (360p):
-     * then `url` is all there is to play and `audioUrl` is null. For most it no longer does (since
-     * December 2026): then `url` is the picture alone (360p H.264) and `audioUrl` its sound,
-     * played together in a `<video>` and an `<audio>`, or joined by ffmpeg; `hlsUrl` has both in
-     * one link for a player that reads HLS. For a bigger picture take `getPlayback`. `video` is a
-     * bare 11-character id or any watch/shorts/embed/youtu.be URL, as `getTranscript` takes it.
-     * The bytes stream from YouTube straight to whoever plays the link; the call itself moves
-     * about 10 KB. Throws for a video YouTube will not play to anyone, and when YouTube hands out
-     * no whole file (a live stream, an age-gated video, one made for kids): fall back to YouTube's
-     * own embed player then. Not for downloading: the link is the stream, not a file Bowmark
-     * saves.
+     * googlevideo.com files, valid until `expiresAt` (about six hours) and playable from any home
+     * or phone connection (YouTube answers 403 to many cloud servers, so a link your own sandbox
+     * cannot open may still play for the person; to look inside a video pass `url` to
+     * `vision.ask`). For a few videos YouTube still hands out one file with picture and sound
+     * (360p): then `url` is all there is to play and `audioUrl` is null. For most it no longer
+     * does (since December 2026): then `url` is the picture alone (360p H.264) and `audioUrl` its
+     * sound, played together in a `<video>` and an `<audio>`, or joined by ffmpeg; `hlsUrl` has
+     * both in one link for a player that reads HLS. For a bigger picture take `getPlayback`.
+     * `video` is a bare 11-character id or any watch/shorts/embed/youtu.be URL, as `getTranscript`
+     * takes it. The bytes stream from YouTube straight to whoever plays the link; the call itself
+     * moves about 10 KB. Throws for a video YouTube will not play to anyone, and when YouTube
+     * hands out no whole file (a live stream, an age-gated video, one made for kids): fall back to
+     * YouTube's own embed player then. Not for downloading: the link is the stream, not a file
+     * Bowmark saves.
      */
     getPlayableStream(input: {video: string}): Promise<YoutubePlayableStream>;
 
@@ -216835,17 +216855,18 @@ interface ListCoverage {
      * The embed is a last resort, only when `files` is empty (a live stream, members-only,
      * age-restricted or DRM'd video) or the files fail to play. Inside a jig page, the page kit's
      * `player.mount(box, menu, { mode, quality })` plays any of these and keeps a pair in sync (a
-     * jig helper, not a library function). The file URLs play from any address, need no particular
-     * Referer, and expire at `expiresAt` (about six hours). The bytes go from YouTube straight to
-     * the player; the call moves about 12 KB. A live, age-gated, region- or members-blocked video
-     * comes back with empty `files`, the embed, and a `warnings` line saying why. Throws only for
-     * a removed or private video. `getPlayableStream` is the one-call shortcut to one small
-     * picture (360p) with its sound. The files play whole for most videos; where YouTube hands out
-     * none that does (videos made for kids), a `warnings` line says that `videoOnly` and
-     * `audioOnly` may stop after about the first minute. Bowmark Buddy passes `poToken` and
-     * `visitorData`, a proof-of-origin token minted in the person's own Chrome, and its files play
-     * only from that Chrome (the URLs are signed to its address). Anything wrong with the token
-     * falls back to the menu without one.
+     * jig helper, not a library function). The file URLs play from any home or phone connection
+     * (YouTube answers 403 to many cloud servers, so a 403 in your own sandbox does not mean the
+     * person cannot play them), need no particular Referer, and expire at `expiresAt` (about six
+     * hours). The bytes go from YouTube straight to the player; the call moves about 12 KB. A
+     * live, age-gated, region- or members-blocked video comes back with empty `files`, the embed,
+     * and a `warnings` line saying why. Throws only for a removed or private video.
+     * `getPlayableStream` is the one-call shortcut to one small picture (360p) with its sound. The
+     * files play whole for most videos; where YouTube hands out none that does (videos made for
+     * kids), a `warnings` line says that `videoOnly` and `audioOnly` may stop after about the
+     * first minute. Bowmark Buddy passes `poToken` and `visitorData`, a proof-of-origin token
+     * minted in the person's own Chrome, and its files play only from that Chrome (the URLs are
+     * signed to its address). Anything wrong with the token falls back to the menu without one.
      */
     getPlayback(input: {video: string, poToken?: string, visitorData?: string}): Promise<YoutubePlayback>;
 

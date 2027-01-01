@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92
+# Manifest version: 31dd8d5eb020c989bc84e750aedba0a47471fbaf830a53ee3c41f2148bdf831e
 # 103 capabilities, 1400 providers, 8958 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -71249,6 +71249,8 @@ class Prv_ihg_confirmSignup_return_u3_Out(TypedDict):
 
 class Prv_ikea_SearchProductsArgs_In(TypedDict):
     query: str
+    country: NotRequired[str]
+    language: NotRequired[str]
     limit: NotRequired[float]
     after: NotRequired[str]
 
@@ -71278,6 +71280,8 @@ class Prv_ikea_IkeaSearchProduct_Out_offer_u0_Out(TypedDict):
 
 class Prv_ikea_SuggestSearchTermsArgs_In(TypedDict):
     query: str
+    country: NotRequired[str]
+    language: NotRequired[str]
 
 class Prv_ikea_IkeaSearchSuggestions_Out(TypedDict):
     terms: list[str]
@@ -71291,6 +71295,8 @@ class Prv_ikea_IkeaSearchSuggestions_Out_categories_item_Out(TypedDict):
 
 class Prv_ikea_GetProductArgs_In(TypedDict):
     itemNo: str
+    country: NotRequired[str]
+    language: NotRequired[str]
 
 class Prv_ikea_IkeaProduct_Out(TypedDict):
     itemNo: str
@@ -71323,6 +71329,8 @@ class Prv_ikea_IkeaProductMaterial_Out(TypedDict):
 
 class Prv_ikea_GetProductRatingsArgs_In(TypedDict):
     itemNo: str
+    country: NotRequired[str]
+    language: NotRequired[str]
 
 class Prv_ikea_IkeaProductRatings_Out(TypedDict):
     itemNo: str
@@ -71347,6 +71355,8 @@ class Prv_ikea_IkeaProductRatings_Out_aspects_item_Out(TypedDict):
 
 class Prv_ikea_GetProductDocumentsArgs_In(TypedDict):
     itemNo: str
+    country: NotRequired[str]
+    language: NotRequired[str]
 
 class Prv_ikea_IkeaProductDocument_Out(TypedDict):
     type: str
@@ -71357,6 +71367,7 @@ class Prv_ikea_IkeaProductDocument_Out(TypedDict):
 class Prv_ikea_FindStoresArgs_In(TypedDict):
     zip: NotRequired[str]
     state: NotRequired[str]
+    country: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_ikea_IkeaStore_Out(TypedDict):
@@ -71391,6 +71402,7 @@ class Prv_ikea_IkeaStore_Out_exceptions_item_Out(TypedDict):
 class Prv_ikea_GetProductAvailabilityArgs_In(TypedDict):
     itemNos: str | Sequence[str]
     storeId: NotRequired[str]
+    country: NotRequired[str]
 
 class Prv_ikea_IkeaAvailability_Out(TypedDict):
     itemNo: str
@@ -185011,48 +185023,53 @@ class Prv_ihg(Protocol):
         """
 
 class Prv_ikea(Protocol):
-    """IKEA's US store: search the catalogue, read a product's price, dimensions and assembly
-    PDFs, check stock at each store, find stores, and manage a cart; with the caller signed
-    in, read their purchases and IKEA Family offers.
+    """IKEA's shops in the US and 49 other countries: search the catalogue, read a product's
+    price, dimensions and assembly PDFs, check stock at each store and find stores (pass
+    `country`, default US); manage a US cart; with the caller signed in, read their
+    purchases and IKEA Family offers.
     """
 
     async def searchProducts(self, args: Prv_ikea_SearchProductsArgs_In, /) -> list[Prv_ikea_IkeaSearchProduct_Out]:
-        """Searches IKEA's US catalogue by keyword and returns each product's item number, name,
-        type, price, rating, colour variants and product-page URL, 50 at a time (`limit` up to
-        1000). `coverage.available` is IKEA's own total; pass `coverage.nextCursor` back as
-        `after` for the rest.
+        """Searches one country's IKEA catalogue by keyword (`country`, default US) and returns
+        each product's item number, name, type, price, rating, colour variants and product-page
+        URL, 50 at a time (`limit` up to 1000). `coverage.available` is IKEA's own total; pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
     async def suggestSearchTerms(self, args: Prv_ikea_SuggestSearchTermsArgs_In, /) -> Prv_ikea_IkeaSearchSuggestions_Out:
         """Returns IKEA's own search-as-you-type suggestions for a partial query (e.g. 'sof' →
         'sofa bed', 'sofa sleeper') plus the categories it offers for it, so a caller can find
-        the name IKEA files a product under.
+        the name IKEA files a product under. `country` picks the shop, default US.
         """
 
     async def getProduct(self, args: Prv_ikea_GetProductArgs_In, /) -> Prv_ikea_IkeaProduct_Out:
-        """Reads one product page by item number or URL: name, price, description, dimensions,
-        colour, materials, care instructions, package count and weight, rating and images.
+        """Reads one product page by item number (with `country`, default US) or URL: name, price,
+        description, dimensions, colour, materials, care instructions, package count and weight,
+        rating and images.
         """
 
     async def getProductRatings(self, args: Prv_ikea_GetProductRatingsArgs_In, /) -> Prv_ikea_IkeaProductRatings_Out | None:
         """Reads a product's customer rating summary — average stars, rating count, the per-star
         distribution, per-aspect scores (assembly, quality, value) and recommend counts; null
-        when nobody has rated it.
+        when nobody has rated it. `country` picks the shop, default US.
         """
 
     async def getProductDocuments(self, args: Prv_ikea_GetProductDocumentsArgs_In, /) -> list[Prv_ikea_IkeaProductDocument_Out]:
         """Lists a product's documents — assembly instructions, care manuals, declarations and
-        other PDFs — with direct download links, one per part for a combination.
+        other PDFs — with direct download links, one per part for a combination. `country` picks
+        the shop, default US.
         """
 
     async def findStores(self, args: Prv_ikea_FindStoresArgs_In, /) -> list[Prv_ikea_IkeaStore_Out]:
-        """Lists IKEA's US stores, optionally nearest a ZIP code or in one state, with address,
-        coordinates, opening hours, holiday closures and the storeId the stock check takes.
+        """Lists IKEA's stores in one country (`country`, default US), optionally in one state or
+        nearest a US ZIP code, with address, coordinates, opening hours, holiday closures and
+        the storeId the stock check takes.
         """
 
     async def getProductAvailability(self, args: Prv_ikea_GetProductAvailabilityArgs_In, /) -> list[Prv_ikea_IkeaAvailability_Out]:
-        """Checks whether items are in stock at each US IKEA store and for home delivery: shelf
-        quantity, stock band, click-and-collect and the aisle/bin to pick it from.
+        """Checks whether items are in stock at each IKEA store of one country (`country`, default
+        US) and for home delivery: shelf quantity, stock band, click-and-collect and the
+        aisle/bin to pick it from.
         """
 
     async def getDeliveryOptions(self, args: Prv_ikea_GetDeliveryOptionsArgs_In, /) -> Prv_ikea_IkeaDeliveryOptions_Out:
@@ -206536,8 +206553,9 @@ class Prv_sleepy_end(Protocol):
 
     async def listMarketListings(self, args: Prv_sleepy_end_listMarketListings_args_In | None = None, /) -> Prv_sleepy_end_listMarketListings_return_Out:
         """Lists the MapleStory Classic player-shop listings sleepy-end has recorded: price in
-        mesos, quantity, Free Market room and channel, shop title, seller and when seen. Filter
-        by item name query or category (equip, use, setup, etc, cash).
+        mesos, quantity, Free Market room and channel, shop title, seller and when seen. Takes
+        no arguments to list the latest recorded listings; optionally filter by item name query
+        or category (equip, use, setup, etc, cash).
         """
 
     async def searchItems(self, args: Prv_sleepy_end_searchItems_args_In | None = None, /) -> Prv_sleepy_end_searchItems_return_Out:
@@ -220164,7 +220182,9 @@ class Prv_youtube(Protocol):
     async def getPlayableStream(self, input: Prv_youtube_getPlayableStream_input_In, /) -> Prv_youtube_YoutubePlayableStream_Out:
         """Links a plain HTML `<video>` element can play for one ordinary uploaded video: signed
         googlevideo.com files, valid until `expiresAt` (about six hours) and playable from any
-        address. For a few videos YouTube still hands out one file with picture and sound
+        home or phone connection (YouTube answers 403 to many cloud servers, so a link your own
+        sandbox cannot open may still play for the person; to look inside a video pass `url` to
+        `vision.ask`). For a few videos YouTube still hands out one file with picture and sound
         (360p): then `url` is all there is to play and `audioUrl` is null. For most it no longer
         does (since December 2026): then `url` is the picture alone (360p H.264) and `audioUrl`
         its sound, played together in a `<video>` and an `<audio>`, or joined by ffmpeg;
@@ -220188,17 +220208,18 @@ class Prv_youtube(Protocol):
         members-only, age-restricted or DRM'd video) or the files fail to play. Inside a jig
         page, the page kit's `player.mount(box, menu, { mode, quality })` plays any of these and
         keeps a pair in sync (a jig helper, not a library function). The file URLs play from any
-        address, need no particular Referer, and expire at `expiresAt` (about six hours). The
-        bytes go from YouTube straight to the player; the call moves about 12 KB. A live,
-        age-gated, region- or members-blocked video comes back with empty `files`, the embed,
-        and a `warnings` line saying why. Throws only for a removed or private video.
-        `getPlayableStream` is the one-call shortcut to one small picture (360p) with its sound.
-        The files play whole for most videos; where YouTube hands out none that does (videos
-        made for kids), a `warnings` line says that `videoOnly` and `audioOnly` may stop after
-        about the first minute. Bowmark Buddy passes `poToken` and `visitorData`, a
-        proof-of-origin token minted in the person's own Chrome, and its files play only from
-        that Chrome (the URLs are signed to its address). Anything wrong with the token falls
-        back to the menu without one.
+        home or phone connection (YouTube answers 403 to many cloud servers, so a 403 in your
+        own sandbox does not mean the person cannot play them), need no particular Referer, and
+        expire at `expiresAt` (about six hours). The bytes go from YouTube straight to the
+        player; the call moves about 12 KB. A live, age-gated, region- or members-blocked video
+        comes back with empty `files`, the embed, and a `warnings` line saying why. Throws only
+        for a removed or private video. `getPlayableStream` is the one-call shortcut to one
+        small picture (360p) with its sound. The files play whole for most videos; where YouTube
+        hands out none that does (videos made for kids), a `warnings` line says that `videoOnly`
+        and `audioOnly` may stop after about the first minute. Bowmark Buddy passes `poToken`
+        and `visitorData`, a proof-of-origin token minted in the person's own Chrome, and its
+        files play only from that Chrome (the URLs are signed to its address). Anything wrong
+        with the token falls back to the menu without one.
         """
 
     async def listHashtagVideos(self, input: Prv_youtube_listHashtagVideos_input_In, /) -> list[Prv_youtube_YoutubeSearchVideo_Out]:
