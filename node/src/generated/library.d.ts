@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2
-// 103 capabilities, 1400 providers, 8999 typed functions, 20 refused.
+// Manifest version: 2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e
+// 103 capabilities, 1400 providers, 9002 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,322 sites under bowmark.sites, 678,701 functions, sharing 7,241 interface(s).
 //
@@ -203166,6 +203166,58 @@ interface VerizonSupportRef {
   slug?: string;
 }
 
+interface VerizonStore {
+  storeNumber: string;
+  name: string;
+  url: string; // the store's page path, which getStore takes
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  phone: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  hours: Record<string, string>; // by day, as the site states it, e.g. Mon: "10:00 AM 08:00 PM"
+  verizonOwned: boolean; // false for an authorized retailer
+  acceptsAppointments: boolean;
+  sellsFios: boolean;
+}
+
+interface VerizonStoreQuery {
+  city: string; // e.g. "Austin"
+  state: string; // US state code or name, e.g. "TX"
+}
+
+interface VerizonStoreSearch {
+  stores: VerizonStore[];
+  total: number;
+  coverage: ListCoverage; // the city page lists at most ten stores
+}
+
+interface VerizonStoreRef {
+  url: string; // a store `url` from findStores
+}
+
+interface VerizonHomeInternetQuery {
+  type?: "fios" | "5g"; // both when omitted
+}
+
+interface VerizonHomeInternetPlan {
+  type: "fios" | "5g";
+  name: string;
+  monthlyPriceUsd: number; // with Auto Pay, and for 5G Home with a Verizon mobile plan
+  monthlyPriceWithoutMobileUsd: number;
+  originalPriceUsd: number | null;
+  features: string[];
+}
+
+interface VerizonHomeInternetPlans {
+  plans: VerizonHomeInternetPlan[];
+  total: number;
+  priceNotes: string[]; // conditions printed under the plans
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -203241,6 +203293,26 @@ interface ListCoverage {
      * the text of an article.
      */
     getSupportArticle(article: VerizonSupportRef): Promise<VerizonSupportArticle>;
+
+    /**
+     * Find Verizon stores in a US city ({ city, state }): address, phone, opening hours,
+     * coordinates and whether it is Verizon's own store or an authorized retailer. Verizon's page
+     * lists at most ten.
+     */
+    findStores(options: VerizonStoreQuery): Promise<VerizonStoreSearch>;
+
+    /**
+     * Read one Verizon store by the url from findStores: address, phone, opening hours,
+     * coordinates, appointments and Fios sales.
+     */
+    getStore(options: VerizonStoreRef): Promise<VerizonStore>;
+
+    /**
+     * List Verizon's Fios and 5G Home internet plans: speed and features, monthly price with and
+     * without a Verizon mobile plan, the crossed-out price and the discount conditions. Whether an
+     * address can get them is not checked.
+     */
+    listHomeInternetPlans(options?: VerizonHomeInternetQuery): Promise<VerizonHomeInternetPlans>;
   }
 }
 

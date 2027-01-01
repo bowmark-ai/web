@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,809 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,807 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -2430,7 +2430,6 @@
 = 5fb8679b getAccessRequestStatus
 = 5fbd12fd getProduct get_cart#1f3203e2 get_free_shipping_promotions#628f963f get_payment_methods#2a88179c get_promotions#0aa82f7b get_shipping_methods#4b9dfa8c listCategories listProducts order_tracking#aee28126 searchProducts search_products#7e7a5d8a update_cart#caa062bc
 = 5fc61aeb getAlternativeJobById#6f5928cb getJobById#6f5928cb getOfficeByCompleetId#40773834 getOfficeById#acf75f97 getOfficeByOe#1b3b00ca getOfficeByShortcut#7d1a1eb4 getOffices#36bfe66c getOfficesByRegion#361b2cb8 read#5ddc8f9e search#22c6c2cd searchAutofill#22c6c2cd searchCMS#30cf7bfc searchInformation#1888057e searchLocation#e74bf500 searchLocationAutofill#5e152c22
-= 5fc668c9 getAccessory getDevice getDeviceReviews getSupportArticle listDeals listPlanPerks searchAccessories searchDevices searchPhones
 = 5fdbb72d getSkill listSkills
 = 5fea6455 getAvailability listCommunities
 = 5febecf6 ask#5482ea0f get_page#078d0c20 get_product_details#1d2eb7ae list_categories#8ccf8cfc list_pages#53679dbb search_content#4783315d search_products#bee8a7e1
@@ -2936,7 +2935,6 @@
 = 748b248f getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#568db2d9 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 74995ca2 alternatives#50c0b8ab compare#f3d3c9d9 get_tool#cd8df9c3 search_tools#675ac007
 = 749f00bf getAppReceipt#5966bae8 getCollageTag#fcaef562 listCollageTagList#4580510b listFeed#36bfe66c listPromotions#d9946c81 read#8fefe60b
-= 74a0cbe9 county_stats#87285bac late_interest_calc#6916db93 lease_production#870b9f42 mineral_buyer_check#68c5b048 operator_profile#1ac085e9 wells_near#b3f6daf2
 = 74b2fb1a accept_organization_invitation#cf625235 build_amazon_deeplink#d206db88 bulk_archive_deeplinks#6b1d95f3 bulk_create_deeplinks#69dc628a cancel_organization_invitation#cf625235 create_deeplink#1d0eca1b create_folder#d669c629 create_organization#0b489257 delete_folder#1706f098 delete_organization#22f9430f export_deeplinks#620f1bed get_account_overview#def44578 get_account_settings#a95f5222 get_analytics#08606634 get_custom_domain_status#daea6ffc get_deeplink_details#ec315e38 get_organization#daea6ffc get_support_messages#daea6ffc invite_organization_member#2656a48f list_deeplinks#45225e1c list_folders#1b072244 move_deeplinks_to_folder#ae48b2db remove_custom_domain#a95f5222 remove_organization_domain#a95f5222 remove_organization_member#f87d461e rename_folder#fa462075 rename_organization#0b489257 reset_deeplink_statistics#b8567e2f revoke_account_session#789148bc save_custom_domain#d4a0844b save_organization_domain#d4a0844b send_feedback#09c3c2bc send_support_message#4861b1f3 update_account_timezone#6450057b update_deeplink#d32a9bd7 update_deeplink_preview#b7a7aab1 verify_custom_domain#a95f5222 verify_organization_domain#a95f5222
 = 74bc827d firecrawl_parse#c43c6e6e firecrawl_scrape#942bbb49 firecrawl_search#014c611f getProvider getTool listProviders
 = 74cd236c add_to_cart_10944#a6449078 add_to_cart_11376#a6449078 add_to_cart_12808#a6449078 add_to_cart_12809#a6449078 add_to_cart_12810#a6449078 add_to_cart_12812#a6449078 add_to_cart_12813#a6449078 add_to_cart_12814#a6449078 add_to_cart_12816#a6449078 add_to_cart_12817#a6449078 add_to_cart_12819#a6449078 add_to_cart_12820#a6449078 add_to_cart_12821#a6449078 add_to_cart_12826#a6449078 add_to_cart_2277#a6449078 add_to_cart_4958#a6449078 search_parts#dacb7ed9
@@ -6061,6 +6059,7 @@
 = f05c20d8 get_data_model#a6449078 get_shortcuts#a6449078 get_tool#4daaedc3 get_tutorial#10f18236 how_to#fd2c3584 list_catalog#0c453557 list_tools#a6449078 list_tutorials#a6449078 search_docs#c7a5eeaa
 = f067b913 addToCart#208ad75e createCart#50771620 getDayOfWeek#36bfe66c getPage#2281b221 getPaynlGetTransaction#5994f20e getPostcode#d26893e3 getProduct#1f2df331 getRedirectResolver#16b05852 getStoreInfo#36bfe66c getVatCheck#274ebb32 listAmProductOptionsProvider#b909b1b9 listAttributeList#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listDeliveryDates#073c685d listPickupLocations#c8bb71b4 listRedirects#5966bae8 listServicePoints#af2276e1 listStockData#e0472085 listTtGetDeliveryPromise#a49b062d read#04734f1b removeFromCart#811363f3 resolveUrl#2ae161e6 searchProducts#28889d32
 = f06bac5d convert_currency#724cd52e get_coin_info#35c54e48 get_coin_price#b1369190 get_market_movers#e8151276 get_market_overview#a6449078 get_price_history#30ee4c19 list_funding_rounds#362633ab list_largest_icos#0eed7ac7 list_top_coins#87f08112 search_coins#d727dbf9 search_crypto_funds#2c1c0293
+= f06fdd68 findStores getAccessory getDevice getDeviceReviews getStore getSupportArticle listDeals listHomeInternetPlans listPlanPerks searchAccessories searchDevices searchPhones
 = f078a616 fetch#6ef060c1 search#760b76b6
 = f08088db findReservation getHotel getHotelRates getHotelReviews getLoyaltyAccount getPointsActivity getProfile listBrands listOffers listStays search searchDestinations
 = f08547d8 ads_campaign_metrics#49dbfb1f ads_campaign_metrics_aggregated#42517259 brand_competitors#b83687e6 brand_topic_trend#1ed5e077 brand_trackers#48f85729 domains_for_brand#8f6d8433 domains_for_topic#5f9f5f66 domains_for_tracker#2930e7f9 entity_sentiment_for_tracker#7fc55eb9 example_responses#75444e95 fact_checker_accuracy#35535c97 fact_checker_claim_evidence#85a12826 fact_checker_inaccurate_claims#424907ba fact_checker_inaccurate_sources#c178f7eb favorite_urls_for_brand#1b01eaa7 find_entity#553396ff keyword_sentiment_breakdown#f4b33e99 keyword_sentiment_for_tracker#6063c1d9 list_brands#bccdf851 list_intercom_articles#8faa6342 openai_ads_account#57f1976c openai_ads_account_insights#8da0e795 openai_ads_ad#85a53dc7 openai_ads_ad_group#bb3da22f openai_ads_ad_group_insights#f95e1a99 openai_ads_ad_groups#0b3b4be6 openai_ads_ad_insights#5b0736e9 openai_ads_ads#d2c515d1 openai_ads_campaign#dfe278b3 openai_ads_campaign_insights#84c790b3 openai_ads_campaigns#59440128 prompt_content#44cb363f prompt_scores_for_topic#0c97ae78 response_content#f06ff043 search_intercom_articles#c70e309c shopping_frequency#1bb8f349 shopping_product_prices#99b88838 shopping_products#50c03d01 shopping_retailer_urls#83735fac shopping_retailers#63776d7a source_seen_ages#2fc8ef9c topic_scores_vs_competitors#ec93f925 topics_for_tracker#41833c2a tracker_scores_vs_competitors#78498bc7 urls_for_brand#7fef4a64 urls_for_topic#055b431f urls_for_tracker#f686228e word_association_keywords_for_brand#441a3b90 word_association_keywords_for_tracker#ef783522
@@ -73104,6 +73103,7 @@ chaiya-decor.myshopify.com	a9af6443
 chaiz.com	b62bd23f
 chakan-online.myshopify.com	a9af6443
 chakoors.com	bbc58b40
+chakra-ui.com	da39a3ee
 chakra.co.nz	bb34c1bd
 chakraangel.com.au	bb34c1bd
 chakril.myshopify.com	61e64875
@@ -95990,7 +95990,6 @@ frankieballard.myshopify.com	a9af6443
 frankiecollective.ca	97e5c747
 frankielenceriamayorista.com	05a9bb9e
 frankielynngiftsllc.myshopify.com	a9af6443
-frankiemountain.com	357f4ac8
 frankiephotographymi.myshopify.com	a9af6443
 frankiequinones.myshopify.com	a9af6443
 frankiesautoelectrics.com.au	a8234137
@@ -98740,7 +98739,6 @@ gesswein.com	bbc58b40
 gestalte-deine-wand.de	a9af6443
 gestalten.com	a8234137
 gestempelt-und-gedruckt.ch	bb34c1bd
-gesthet.com	e029e283
 gestimas.com.mx	05a9bb9e
 gestureoverseas.com	bb34c1bd
 gesund-vital-ratgeber.org	bbc58b40
@@ -101001,6 +100999,7 @@ gopro-motorplex.myshopify.com	a9af6443
 gopure.com	97e5c747
 gopure.sg	bb34c1bd
 goquadros.com.br	bbc58b40
+goradar.ru	da39a3ee
 gorbrossolutions.com	bb34c1bd
 gorchicbags.com	bbc58b40
 gorcm.org	bb34c1bd
@@ -120003,6 +120002,7 @@ lapsa-lab.fr	fad97456
 lapstoneandhammer.com	bbc58b40
 lapstorefix.myshopify.com	a9af6443
 laptop-doctor.com	bb34c1bd
+laptop.bg	da39a3ee
 laptop.lk	bbc58b40
 laptop251.com	2d1b4417
 laptoparena.co.ke	bb34c1bd
@@ -156265,7 +156265,6 @@ royaltechco.com	bbc58b40
 royaltoiletry.com	bb34c1bd
 royaltropics.myshopify.com	a9af6443
 royaltuning.hu	05a9bb9e
-royaltyclerk.com	74a0cbe9
 royaltyind.com.ar	06f08d57
 royaltypreciousmetals.com	bb34c1bd
 royaluxcompetitions.co.uk	05a9bb9e
@@ -163195,7 +163194,6 @@ silvia-tcherassi.myshopify.com	a9af6443
 silviabes.myshopify.com	a9af6443
 silviafernandez.com	05a9bb9e
 silviagnecchi.myshopify.com	a9af6443
-silviax.com	e029e283
 silvinac.com.ar	05a9bb9e
 silvios-guitar-store.myshopify.com	a9af6443
 silwy-magnet.com	bbc58b40
@@ -165874,6 +165872,7 @@ sons-of-sawdust.myshopify.com	a9af6443
 sonshineleatherstore.myshopify.com	a9af6443
 sonsofgotham.com	bbc58b40
 sonsoflibertygw.com	bb34c1bd
+sonsofsamhorn.net	da39a3ee
 sonsofwrenches.myshopify.com	a9af6443
 sontec-tienda-shop.myshopify.com	a9af6443
 sontoyastation.myshopify.com	a9af6443
@@ -172341,8 +172340,6 @@ teamwavelength.com	bb34c1bd
 teamyokomo.com	bbc58b40
 teaoc.art	a9af6443
 teapalaceltd.myshopify.com	a9af6443
-teapaw.org	94b6745c
-teapawt.org	94b6745c
 teapigs.co.uk	099cf1bb
 teapond.jp	bbc58b40
 teapro.co.uk	bb34c1bd
@@ -184629,7 +184626,7 @@ veriteshop.myshopify.com	a9af6443
 verito-01.myshopify.com	a9af6443
 verival.at	97e5c747
 verivide.com	bb34c1bd
-verizon.com	5fc668c9
+verizon.com	f06fdd68
 verkehrte-welt.myshopify.com	a9af6443
 verlag-am-sprachheilzentrum.myshopify.com	a9af6443
 verlagmnell.de	05a9bb9e

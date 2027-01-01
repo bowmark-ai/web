@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2
-# 103 capabilities, 1400 providers, 8971 typed functions, 20 refused.
+# Manifest version: 2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e
+# 103 capabilities, 1400 providers, 8974 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -142342,6 +142342,51 @@ class Prv_verizon_VerizonSupportArticle_Out_faqs_item_Out(TypedDict):
     question: str
     answer: str
 
+class Prv_verizon_VerizonStoreQuery_In(TypedDict):
+    city: str
+    state: str
+
+class Prv_verizon_VerizonStoreSearch_Out(TypedDict):
+    stores: list[Prv_verizon_VerizonStore_Out]
+    total: float
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_VerizonStore_Out(TypedDict):
+    storeNumber: str
+    name: str
+    url: str
+    address: str
+    city: str
+    state: str
+    zip: str
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    hours: Mapping[str, str]
+    verizonOwned: bool
+    acceptsAppointments: bool
+    sellsFios: bool
+
+class Prv_verizon_VerizonStoreRef_In(TypedDict):
+    url: str
+
+class Prv_verizon_VerizonHomeInternetQuery_In(TypedDict):
+    type: NotRequired[Literal["fios"] | Literal["5g"]]
+
+class Prv_verizon_VerizonHomeInternetPlans_Out(TypedDict):
+    plans: list[Prv_verizon_VerizonHomeInternetPlan_Out]
+    total: float
+    priceNotes: list[str]
+    coverage: Prv_verizon_ListCoverage_Out
+
+class Prv_verizon_VerizonHomeInternetPlan_Out(TypedDict):
+    type: Literal["fios"] | Literal["5g"]
+    name: str
+    monthlyPriceUsd: float
+    monthlyPriceWithoutMobileUsd: float
+    originalPriceUsd: float | None
+    features: list[str]
+
 class Prv_vervecoffee_VervecoffeeSubscription_Out(TypedDict):
     id: str
     handle: str
@@ -215870,6 +215915,23 @@ class Prv_verizon(Protocol):
     async def getSupportArticle(self, article: Prv_verizon_VerizonSupportRef_In, /) -> Prv_verizon_VerizonSupportArticle_Out:
         """Read one Verizon support page by URL or slug: the questions and answers of an FAQ page,
         or the text of an article.
+        """
+
+    async def findStores(self, options: Prv_verizon_VerizonStoreQuery_In, /) -> Prv_verizon_VerizonStoreSearch_Out:
+        """Find Verizon stores in a US city ({ city, state }): address, phone, opening hours,
+        coordinates and whether it is Verizon's own store or an authorized retailer. Verizon's
+        page lists at most ten.
+        """
+
+    async def getStore(self, options: Prv_verizon_VerizonStoreRef_In, /) -> Prv_verizon_VerizonStore_Out:
+        """Read one Verizon store by the url from findStores: address, phone, opening hours,
+        coordinates, appointments and Fios sales.
+        """
+
+    async def listHomeInternetPlans(self, options: Prv_verizon_VerizonHomeInternetQuery_In | None = None, /) -> Prv_verizon_VerizonHomeInternetPlans_Out:
+        """List Verizon's Fios and 5G Home internet plans: speed and features, monthly price with
+        and without a Verizon mobile plan, the crossed-out price and the discount conditions.
+        Whether an address can get them is not checked.
         """
 
 class Prv_vervecoffee(Protocol):

@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2
-// 8971 checked, 20 unchecked.
+// Manifest version: 2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e
+// 8974 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "1cf219bd5a108bab8c6fefea9ab1c5be431a3664b25362be98071781a740b4b2",
+  "version": "2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e",
   "units": {
     "address_validation": {
       "defs": {
@@ -297647,6 +297647,28 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "VerizonHomeInternetQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "fios"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "5g"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "VerizonPhoneQuery": {
           "k": "object",
           "props": [
@@ -297684,6 +297706,37 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "VerizonStoreQuery": {
+          "k": "object",
+          "props": [
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "VerizonStoreRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -297788,18 +297841,51 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "findStores": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonStoreQuery"
+            },
+            "optional": false
+          }
+        ],
+        "getStore": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonStoreRef"
+            },
+            "optional": false
+          }
+        ],
+        "listHomeInternetPlans": [
+          {
+            "name": "options",
+            "schema": {
+              "k": "ref",
+              "name": "VerizonHomeInternetQuery"
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "searchPhones": "8062f106a78300ca",
-        "searchDevices": "a7b1d7c72a69ce21",
-        "listDeals": "11d56af3df0c0ab2",
-        "listPlanPerks": "d19f4020c66011fc",
-        "getDevice": "de40c9a863541337",
-        "getDeviceReviews": "99a3dc4ec4bb6d03",
-        "searchAccessories": "10bbb5f32af355f2",
-        "getAccessory": "31ae7d1251dbc4e3",
-        "getSupportArticle": "00886866dcc36b6c"
+        "searchPhones": "99d4f99e4131340e",
+        "searchDevices": "83e837d6e0879b54",
+        "listDeals": "1f9fc3f86d375334",
+        "listPlanPerks": "10f9967556bf53b0",
+        "getDevice": "80536a465c5c0144",
+        "getDeviceReviews": "f0685405fb303c6c",
+        "searchAccessories": "a3922d22cf7073cf",
+        "getAccessory": "93d2c3f66961a887",
+        "getSupportArticle": "bd36b91e046dede8",
+        "findStores": "555f73e2f62eb93c",
+        "getStore": "6bd873b7b26d8010",
+        "listHomeInternetPlans": "ed9fcb56e11c0db3"
       }
     },
     "providers.vervecoffee": {
