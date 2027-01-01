@@ -1,5 +1,5 @@
 {
-  "version": "925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1",
+  "version": "5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac",
   "units": {
     "address_validation": {
       "defs": {
@@ -28438,6 +28438,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -28464,8 +28471,8 @@
         ]
       },
       "digests": {
-        "getPage": "c1aaa57b848f3b17",
-        "listPages": "c35ff21110f3e047"
+        "getPage": "b65be74a34e05436",
+        "listPages": "96d5648146f454c7"
       }
     },
     "providers.atida": {
@@ -123305,6 +123312,84 @@
             "optional": true
           }
         ],
+        "login": [
+          {
+            "name": "creds",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "username",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "password",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpCode",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "totpSeed",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keepAlive",
+                  "optional": true,
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "object",
+                        "props": [
+                          {
+                            "name": "everyHours",
+                            "schema": {
+                              "k": "number"
+                            },
+                            "optional": false
+                          }
+                        ]
+                      },
+                      {
+                        "k": "literal",
+                        "v": false
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "expiresAt",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -123354,6 +123439,7 @@
         "pauseMembership": "74d6a7095c7fcad3",
         "cancelMembership": "51e25e66ff60363e",
         "changePassword": "e85fa1ca4758b192",
+        "login": "9f86d36916a9f473",
         "signup": "dbd6d290029feaee",
         "confirmSignup": "664c1a6e204d7e5e"
       }
@@ -168241,6 +168327,68 @@
             }
           ]
         },
+        "LegoListOrdersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LegoReplacementArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "set",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "issue",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "missing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "broken"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "locale",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "LegoWishlistChangeArgs": {
           "k": "object",
           "props": [
@@ -168896,30 +169044,91 @@
             },
             "optional": true
           }
+        ],
+        "listOrders": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoListOrdersArgs"
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "requestReplacementPart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LegoReplacementArgs"
+            },
+            "optional": false
+          }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "060d17c43e8758a1",
-        "getProduct": "a5d858e49f157166",
-        "listThemes": "173e3808d9fdf045",
-        "listThemeProducts": "d19033b60bed3f15",
-        "listDeals": "797f1232de020782",
-        "getBuildingInstructions": "cf2e0e446ef415a4",
-        "getProductReviews": "4f4c10009021803b",
-        "searchPickABrickParts": "13ab03a838adcc7a",
-        "listNewAndRetiring": "65d9b5062cfd0ec9",
-        "listInsidersRewards": "387d6fc460e8b1a1",
-        "findStores": "9c724cd5e3316806",
-        "getStore": "46ca56827592a226",
-        "searchIdeas": "40a4bb49ab911f82",
-        "getIdeasProject": "34179f0daa0f6d28",
-        "addToBag": "263dbaa3903eaf0f",
-        "getBag": "2bc402328e62428a",
-        "listWishlist": "3ac982ad7759a1d3",
-        "addToWishlist": "30bcaf1d8b281da4",
-        "removeFromWishlist": "30bcaf1d8b281da4",
-        "getInsidersPoints": "115a09140bc0a22d",
-        "getOrder": "8e5b1d583b751307"
+        "searchProducts": "a12183e528338fb0",
+        "getProduct": "eb4033aae2a6291b",
+        "listThemes": "8bcc6f7d2bcc03d8",
+        "listThemeProducts": "1ef373da0405f884",
+        "listDeals": "c765ee2d42660c3a",
+        "getBuildingInstructions": "12028eb1681c5239",
+        "getProductReviews": "383e904ef1fe06ff",
+        "searchPickABrickParts": "7118f36167d1d4b8",
+        "listNewAndRetiring": "724a28bfdedc15c6",
+        "listInsidersRewards": "d2ad6e975b263d38",
+        "findStores": "6837a7621a3e6757",
+        "getStore": "d783e7bfb476aaa9",
+        "searchIdeas": "c8480eb52d3ded37",
+        "getIdeasProject": "83031390aac2132d",
+        "addToBag": "5e41af6fca2a5db2",
+        "getBag": "413a1f0baf0e382a",
+        "listWishlist": "7d7b91bc12b5f371",
+        "addToWishlist": "0290dc6bdbfcc58a",
+        "removeFromWishlist": "0290dc6bdbfcc58a",
+        "getInsidersPoints": "bcb42efd9d34ee88",
+        "getOrder": "40eb9d87718a4726",
+        "listOrders": "dfcd77bdf4b8f00e",
+        "requestReplacementPart": "107427ded71661d4",
+        "signup": "815b10418d59e2a1",
+        "confirmSignup": "a3ea3074b37f6e81"
       }
     },
     "providers.lemlist": {
@@ -185201,6 +185410,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         }
@@ -185218,7 +185434,7 @@
         ]
       },
       "digests": {
-        "latestArticles": "0d3ae0a706e2622a"
+        "latestArticles": "3ae5c4d5c9ae88de"
       }
     },
     "providers.meowdb": {
@@ -256149,6 +256365,13 @@
                 "k": "number"
               },
               "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
             }
           ]
         },
@@ -256734,30 +256957,30 @@
         ]
       },
       "digests": {
-        "listRegions": "abac41d943f9a09b",
-        "listStudios": "d546cf8cae078284",
-        "findStudio": "6d6ba2b90c9e865d",
-        "getStudioSchedule": "0b445f2b2315b099",
-        "getClassAvailability": "d7c5b8e72b382eb2",
-        "listSeries": "85a4c387ec827b51",
-        "listInstructors": "68c95ac59b1a4c5b",
-        "getInstructor": "efbc2a2d21bd3eb6",
-        "getStudio": "3b8a4eae97f0302c",
-        "listShopProducts": "1fa260957616126b",
-        "listMyBookings": "88673195e0b04dc4",
-        "listClassHistory": "6420c452a0071c12",
-        "listMyBookmarks": "6420c452a0071c12",
-        "getMyCredits": "bdd41cff20f9c025",
-        "getSoulJourney": "bc501ff8044ff70d",
-        "getBikeMap": "c02d5fc8fa2c889e",
-        "bookBike": "c0257517ff60eb5f",
-        "joinWaitlist": "b1c67d90c4448856",
-        "cancelBooking": "60bd2ece9a4ac5f1",
-        "setFavoriteStudio": "ad7859b6e2c834b9",
-        "setFavoriteInstructor": "20ffcfaabf830974",
-        "setSeriesTransfer": "948afe875fadcdc8",
-        "redeemReferralCredits": "8e27212a6bca4f13",
-        "updatePreferences": "f5214af5498b2564"
+        "listRegions": "554028ff98f6689d",
+        "listStudios": "9300af8e29a7f7a4",
+        "findStudio": "64843d3c38e66ee5",
+        "getStudioSchedule": "161850b2aff20728",
+        "getClassAvailability": "fc538a614b168033",
+        "listSeries": "d9242fb09cf24e41",
+        "listInstructors": "75f81c34caaef4f6",
+        "getInstructor": "3cd06b45f5b65a25",
+        "getStudio": "4ce75e4a7b040b4b",
+        "listShopProducts": "57e1feffc7e3957b",
+        "listMyBookings": "1b0db29259b2e8b8",
+        "listClassHistory": "e5934ad4226e90a6",
+        "listMyBookmarks": "e5934ad4226e90a6",
+        "getMyCredits": "ce9e0d50e3749205",
+        "getSoulJourney": "f11c5fd5dc593573",
+        "getBikeMap": "cf11a4853d0d12a2",
+        "bookBike": "94a18f71cc21d526",
+        "joinWaitlist": "4a1460b796c6d185",
+        "cancelBooking": "3df690c4eb3c2e0d",
+        "setFavoriteStudio": "c038a092d3797b94",
+        "setFavoriteInstructor": "a09469cf86432921",
+        "setSeriesTransfer": "f63a407c17eb4c70",
+        "redeemReferralCredits": "27e7712e4b64fa15",
+        "updatePreferences": "f80b8f4679678cee"
       }
     },
     "providers.soundcloud": {
@@ -274755,6 +274978,27 @@
             "optional": true
           }
         ],
+        "cancelSubscription": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getSubscription": [
           {
             "name": "opts",
@@ -275021,6 +275265,7 @@
         "updateAccount": "31db5a0ea3653159",
         "unsubscribeFromNewsletter": "2f597991f3ed2478",
         "createGiftLink": "bd8c558086a99417",
+        "cancelSubscription": "f3d0eef415896acd",
         "getSubscription": "85892745df140519",
         "listDigitalEditions": "85242f22550e6c4b",
         "changePassword": "7abfae7fb8b62787",

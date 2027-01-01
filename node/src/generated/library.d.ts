@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1
-// 103 capabilities, 1400 providers, 8989 typed functions, 20 refused.
+// Manifest version: 5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac
+// 103 capabilities, 1400 providers, 8995 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,330 sites under bowmark.sites, 678,286 functions, sharing 7,239 interface(s).
 //
@@ -21812,12 +21812,23 @@ interface athenahealthListPage {
   pageCount: number | null;
   returned: number;
   warnings: string[];
+  coverage: ListCoverage;
 }
 
 interface athenahealthListArgs {
   section?: string; // path prefix: "resources/blog", "resources/case-studies", "about/press-releases"
   query?: string; // every word must appear in the page url
   limit?: number; // default 50
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same section and query
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -21835,7 +21846,8 @@ interface athenahealthListArgs {
 
     /**
      * Lists www.athenahealth.com pages from the site's own sitemap.xml, newest first, narrowed by
-     * section and by words in the url. No argument lists the 50 most recently modified pages.
+     * section and by words in the url. No argument lists the 50 most recently modified pages. 50
+     * rows unless `limit` says otherwise; pass `coverage.nextCursor` back as `after` for the rest.
      */
     listPages(args?: athenahealthListArgs): Promise<athenahealthListPage>;
   }
@@ -87016,6 +87028,21 @@ interface glofoxFacilitySlotPage {
     changePassword(args: glofoxChangePasswordArgs, opts?: ConnectionOption): Promise<glofoxChangePasswordResult>;
 
     /**
+     * Signs in with the given credentials and saves a NEW connection — every call creates one,
+     * never replacing an existing login, unless `connection` names an existing id to sign back in
+     * to (its cookies replaced, its id and settings kept, a logged-out one revived). The returned
+     * `connection` is usable on the very next call in the same script or session. `warnings` names
+     * the account's other connections to this site. `username`, `password`, `totpCode` and
+     * `totpSeed` are plain values here; a caller on the run/session script surface instead passes
+     * each as a `bowmark.secret()` reference. Pass the returned `connection` id as `{ connection
+     * }` on a later signed-in call to act as this account. Optionally set `keepAlive: { everyHours
+     * }` (or `false` to turn it off) and/or `expiresAt` (an ISO date/datetime, a hard ceiling);
+     * both default to a 12-hour keep-alive and can be changed later with
+     * `bm.connections.update(id, …)`.
+     */
+    login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
+
+    /**
      * Makes a NEW Glofox account with the person's own email and password, in a session. Pauses
      * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
      * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
@@ -116701,6 +116728,33 @@ interface LegoInsidersPoints {
   membershipId: string | null;
 }
 
+interface LegoListOrdersArgs {
+  limit?: number; // 1-25, default 10
+  after?: string; // coverage.nextCursor from the previous answer
+  locale?: string; // e.g. "en-US" (default)
+}
+
+interface LegoOrderList {
+  orders: { orderNumber: string; date: string | null; status: string | null; total: number | null; currency: string | null; itemCount: number | null }[];
+  coverage: ListCoverage; // pass coverage.nextCursor back as after
+}
+
+interface LegoReplacementArgs {
+  set: string; // set number, e.g. "75192"
+  issue?: "missing" | "broken"; // default "missing"
+  locale?: string;
+}
+
+// Switch on `status`; a status you do not recognise means "show the person `url` and stop".
+interface LegoCheckoutHandoff {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string; // the https page to open on lego.com
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page";
+  account: { site: string; hint: string };
+  summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string } | null;
+  warnings: string[];
+}
+
 interface LegoGetOrderArgs {
   orderId: string; // the id in the order's confirmation link
   locale?: string; // e.g. "en-US" (default)
@@ -116876,6 +116930,26 @@ interface LegoIdea {
 
     /** Read one of the caller's LEGO orders by id: items, totals and shipping method. */
     getOrder(args: LegoGetOrderArgs, opts?: ConnectionOption): Promise<LegoOrder>;
+
+    /** List the caller's past LEGO orders with status and total. */
+    listOrders(args?: LegoListOrdersArgs, opts?: ConnectionOption): Promise<LegoOrderList>;
+
+    /** Hand the person a link to request a missing or broken piece for a set. Submits nothing. */
+    requestReplacementPart(args: LegoReplacementArgs): Promise<LegoCheckoutHandoff>;
+
+    /**
+     * Makes a NEW LEGO account with the person's own email and password, in a session. Pauses with
+     * `needs_code` / `needs_phone` whenever the site wants something only the person has; continue
+     * with `confirmSignup` in the same session. Ends `signed_up` with the login saved and the
+     * credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -127471,6 +127545,7 @@ interface LatestArticlesArgs {
   query?: string; // keyword(s), all must appear in the title, summary, categories or text
   category?: string; // a category of the newest articles, e.g. "Health", "Entertainment", "Sports", "Style", "Gear"
   limit?: number; // default 50
+  after?: string; // `coverage.nextCursor` of an earlier answer for the same query and category
 }
 
 interface MensJournalArticle {
@@ -127488,6 +127563,16 @@ interface LatestArticles {
   articles: MensJournalArticle[];
   total: number; // matches before limit
   feedSize: number; // articles in the feed (the newest ~50 only)
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
 }
 
   /**
@@ -127497,7 +127582,8 @@ interface LatestArticles {
   interface Unit {
     /**
      * Men's Journal's newest ~50 articles with full text, optionally filtered by keyword or
-     * category. Covers recent articles only, not the archive.
+     * category. Covers recent articles only, not the archive. When `limit` cuts the list, pass
+     * `coverage.nextCursor` back as `after` for the rest.
      */
     latestArticles(args?: LatestArticlesArgs): Promise<LatestArticles>;
   }
@@ -131708,16 +131794,16 @@ interface MomenceCheckoutField {
     getCheckoutFields(studio: string | number): Promise<MomenceCheckoutField[]>;
 
     /**
-     * Get the signed-in caller's own account information at a studio. Takes the same host id or
-     * studio website getStudio does. An authFunction, returned raw — no fleet-held Momence session
-     * exists to pin the signed-in shape.
+     * Get the signed-in caller's own record at a studio: name and email, the classes they booked
+     * (`bookings`), the ones they wait for (`waitlistBookings`), their memberships
+     * (`subscriptions`) and `credits` left. Takes the same host id or studio website getStudio
+     * does; one Momence sign-in answers for every studio. Returned as Momence sends it.
      */
     getUserInfo(studio: string | number, opts?: ConnectionOption): Promise<unknown>;
 
     /**
      * Get the signed-in caller's available booking options and pricing for one session (the id a
-     * prior getSessions/getSessionDetails call returned). An authFunction, returned raw for the
-     * same reason as getUserInfo.
+     * prior getSessions/getSessionDetails call returned). Returned as Momence sends it.
      */
     getBookingOptions(studio: string | number, sessionId: string | number, opts?: ConnectionOption): Promise<unknown>;
 
@@ -131725,16 +131811,15 @@ interface MomenceCheckoutField {
      * Book a session for the signed-in caller, spending an existing membership or pass
      * (boughtMembershipIds, from getBookingOptions/getSessionPlans) — never a new charge, so no
      * money moves through this function. roomSpotId picks a seat on a pick-a-spot class;
-     * addToWaitlist falls through to the waitlist when the session is full. An authFunction,
-     * returned raw for the same reason as getUserInfo.
+     * addToWaitlist falls through to the waitlist when the session is full. Returned as Momence
+     * sends it.
      */
     bookSession(studio: string | number, sessionId: string | number, options?: {roomSpotId?: string | number, boughtMembershipIds?: (string | number)[], addToWaitlist?: boolean}, opts?: ConnectionOption): Promise<unknown>;
 
     /**
      * Join the waitlist for a full session as the signed-in caller — the same book door
      * bookSession calls, with addToWaitlist forced true. Spends an existing membership or pass the
-     * same way bookSession does; never a new charge. An authFunction, returned raw for the same
-     * reason as getUserInfo.
+     * same way bookSession does; never a new charge. Returned as Momence sends it.
      */
     joinWaitlist(studio: string | number, sessionId: string | number, options?: {roomSpotId?: string | number, boughtMembershipIds?: (string | number)[]}, opts?: ConnectionOption): Promise<unknown>;
 
@@ -164101,8 +164186,9 @@ interface rockautoCatalogPage {
      * (`level`: root, make, year, model, engine, category or partType) and lists that node's
      * `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015, model:
      * 'civic' } returns level 'model' with children that are engines, so pick an engine from
-     * `children` and call again with its path. A part-type node is named for the site's category
-     * (e.g. 'Brake Pad', 'Oil Filter'), so 'front brake pads' is the 'Brake Pad' node: front or
+     * `children` and call again with its path. Brakes sit under an engine's 'Brake & Wheel Hub'
+     * category, and the part types under it are named for the site (e.g. 'Brake Pad', 'Oil
+     * Filter'), so 'front brake pads' is the 'Brake Pad' node under 'Brake & Wheel Hub': front or
      * rear is written in each listing's `notes`, not in the node name. A part-type node returns
      * `parts` that fit, with brand, part number, notes and price. Call with {} for every make, or
      * { make, year, model }, or a path such as 'honda,2015,civic'. No account needed.
@@ -174774,7 +174860,8 @@ interface SoulcycleStudioDetail {
 
 interface ListShopProductsArgs {
   limit?: number; // 1-250, default 50
-  page?: number; // 1-based
+  page?: number; // 1-based; or `after`, not both
+  after?: string; // `coverage.nextCursor` of an earlier answer
 }
 
 interface SoulcycleShopProduct {
@@ -174923,6 +175010,15 @@ interface SoulcycleInstructor extends SoulcycleInstructorSummary {
   classes: { classId: number; startTime: string /* ISO 8601 with the studio's offset */; classType: string; durationMinutes?: number; seatsAvailable?: number; capacity?: number; isOpen?: boolean; studio: { title: string; address?: string; timezone?: string } }[];
 }
 
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * SoulCycle indoor cycling: find a studio, read its weekly class schedule, live bike
    * availability, instructors and series prices, and (signed in) book a bike, join a waitlist,
@@ -174994,10 +175090,11 @@ interface SoulcycleInstructor extends SoulcycleInstructorSummary {
 
     /**
      * Lists the SoulCycle merch store's products (apparel, accessories) with price range,
-     * variants, stock and image, a page at a time. Read only. Example:
+     * variants, stock and image, 50 at a time unless `limit` says otherwise, with the store's own
+     * total. Pass `coverage.nextCursor` back as `after` for the rest. Read only. Example:
      * `bowmark.providers.soulcycle.listShopProducts({ limit: 50, page: 1 })`.
      */
-    listShopProducts(args?: ListShopProductsArgs): Promise<{ products: SoulcycleShopProduct[] }>;
+    listShopProducts(args?: ListShopProductsArgs): Promise<{ products: SoulcycleShopProduct[]; total: number | null /* products the store says it publishes; null when it could not be read */; coverage: ListCoverage }>;
 
     /**
      * Lists the signed-in rider's upcoming booked classes. Needs the caller signed in — the run
@@ -187640,6 +187737,9 @@ interface AtlanticComment {
      * someone without a subscription can read it.
      */
     createGiftLink(request: {articleUrl: string}, opts?: ConnectionOption): Promise<{ url: string; key: string; dateIssued: string | null; giftedThisMonth: number | null; warnings: string[] }>;
+
+    /** Cancels the signed-in caller's Atlantic subscription without taking a retention offer. */
+    cancelSubscription(opts?: ConnectionOption): Promise<{ cancelled: true; status: string; alreadyCancelled: boolean }>;
 
     /** Reads the signed-in caller's Atlantic subscription: plan type, status and start date. */
     getSubscription(opts?: ConnectionOption): Promise<{ status: string | null; type: string | null; startDate: string | null; fields: Record<string, string | number | boolean | null> }>;

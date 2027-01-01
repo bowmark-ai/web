@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 925c7037ce446468f4c747b5ddf7e8e988a71eaecd1a0240d62a955cb1e6f1b1
-# 103 capabilities, 1400 providers, 8961 typed functions, 20 refused.
+# Manifest version: 5f72bf4de521e3c6ab8c350cc8b9099c419cc70b74958de4a3b8161a84f887ac
+# 103 capabilities, 1400 providers, 8967 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14747,6 +14747,7 @@ class Prv_athenahealth_athenahealthListArgs_In(TypedDict):
     section: NotRequired[str]
     query: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_athenahealth_athenahealthListPage_Out(TypedDict):
     results: list[Prv_athenahealth_athenahealthPageLink_Out]
@@ -14755,12 +14756,21 @@ class Prv_athenahealth_athenahealthListPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    coverage: Prv_athenahealth_ListCoverage_Out
 
 class Prv_athenahealth_athenahealthPageLink_Out(TypedDict):
     url: str
     section: str
     slug: str
     lastModified: str | None
+
+class Prv_athenahealth_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_atida_AtidaSearchArgs_In(TypedDict):
     query: str
@@ -60285,6 +60295,12 @@ class Prv_glofox_glofoxChangePasswordResult_Out(TypedDict):
     studio: str
     changed: bool
 
+class Prv_glofox_login_return_Out(TypedDict):
+    connection: str
+    account: str
+    expiresAt: str
+    warnings: NotRequired[list[str]]
+
 class Prv_glofox_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -81184,6 +81200,92 @@ class Prv_lego_LegoOrder_Out_items_item_Out(TypedDict):
     quantity: float
     lineTotal: str | None
 
+class Prv_lego_LegoListOrdersArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+    locale: NotRequired[str]
+
+class Prv_lego_LegoOrderList_Out(TypedDict):
+    orders: list[Prv_lego_LegoOrderList_Out_orders_item_Out]
+    coverage: Prv_lego_ListCoverage_Out
+
+class Prv_lego_LegoOrderList_Out_orders_item_Out(TypedDict):
+    orderNumber: str
+    date: str | None
+    status: str | None
+    total: float | None
+    currency: str | None
+    itemCount: float | None
+
+class Prv_lego_LegoReplacementArgs_In(TypedDict):
+    set: str
+    issue: NotRequired[Literal["missing"] | Literal["broken"]]
+    locale: NotRequired[str]
+
+class Prv_lego_LegoCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    account: Prv_lego_LegoCheckoutHandoff_Out_account_Out
+    summary: Prv_lego_LegoCheckoutHandoff_Out_summary_u0_Out | None
+    warnings: list[str]
+
+class Prv_lego_LegoCheckoutHandoff_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+
+class Prv_lego_LegoCheckoutHandoff_Out_summary_u0_Out(TypedDict):
+    items: list[Prv_lego_LegoCheckoutHandoff_Out_summary_u0_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_lego_LegoCheckoutHandoff_Out_summary_u0_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+
+class Prv_lego_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lego_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lego_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lego_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_lego_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lego_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lego_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lego_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_lemlist_LemlistCampaignList_Out(TypedDict):
     campaigns: list[Prv_lemlist_LemlistCampaign_Out]
 
@@ -88455,11 +88557,13 @@ class Prv_mensjournal_LatestArticlesArgs_In(TypedDict):
     query: NotRequired[str]
     category: NotRequired[str]
     limit: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_mensjournal_LatestArticles_Out(TypedDict):
     articles: list[Prv_mensjournal_MensJournalArticle_Out]
     total: float
     feedSize: float
+    coverage: Prv_mensjournal_ListCoverage_Out
 
 class Prv_mensjournal_MensJournalArticle_Out(TypedDict):
     title: str
@@ -88470,6 +88574,14 @@ class Prv_mensjournal_MensJournalArticle_Out(TypedDict):
     categories: list[str]
     imageUrl: str | None
     text: str
+
+class Prv_mensjournal_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_meowdb_listGames_options_In(TypedDict):
     limit: NotRequired[float]
@@ -121772,9 +121884,12 @@ class Prv_soulcycle_SoulcycleStudioDetail_Out_instructors_item_Out(TypedDict):
 class Prv_soulcycle_ListShopProductsArgs_In(TypedDict):
     limit: NotRequired[float]
     page: NotRequired[float]
+    after: NotRequired[str]
 
 class Prv_soulcycle_listShopProducts_return_Out(TypedDict):
     products: list[Prv_soulcycle_SoulcycleShopProduct_Out]
+    total: float | None
+    coverage: Prv_soulcycle_ListCoverage_Out
 
 class Prv_soulcycle_SoulcycleShopProduct_Out(TypedDict):
     id: float
@@ -121797,6 +121912,14 @@ class Prv_soulcycle_SoulcycleShopProduct_Out_variants_item_Out(TypedDict):
     price: float | None
     available: bool
     sku: NotRequired[str]
+
+class Prv_soulcycle_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_soulcycle_listMyBookings_return_Out(TypedDict):
     bookings: list[Prv_soulcycle_SoulcycleBooking_Out]
@@ -131011,6 +131134,11 @@ class Prv_theatlantic_createGiftLink_return_Out(TypedDict):
     dateIssued: str | None
     giftedThisMonth: float | None
     warnings: list[str]
+
+class Prv_theatlantic_cancelSubscription_return_Out(TypedDict):
+    cancelled: Literal[True]
+    status: str
+    alreadyCancelled: bool
 
 class Prv_theatlantic_getSubscription_return_Out(TypedDict):
     status: str | None
@@ -159941,7 +160069,8 @@ class Prv_athenahealth(Protocol):
     async def listPages(self, args: Prv_athenahealth_athenahealthListArgs_In | None = None, /) -> Prv_athenahealth_athenahealthListPage_Out:
         """Lists www.athenahealth.com pages from the site's own sitemap.xml, newest first, narrowed
         by section and by words in the url. No argument lists the 50 most recently modified
-        pages.
+        pages. 50 rows unless `limit` says otherwise; pass `coverage.nextCursor` back as `after`
+        for the rest.
         """
 
 class Prv_atida(Protocol):
@@ -180243,6 +180372,20 @@ class Prv_glofox(Protocol):
     async def changePassword(self, args: Prv_glofox_glofoxChangePasswordArgs_In, opts: ConnectionOption | None = None, /) -> Prv_glofox_glofoxChangePasswordResult_Out:
         """Signed in: change the member's password at that studio."""
 
+    async def login(self, creds: LoginInput, /) -> Prv_glofox_login_return_Out:
+        """Signs in with the given credentials and saves a NEW connection — every call creates one,
+        never replacing an existing login, unless `connection` names an existing id to sign back
+        in to (its cookies replaced, its id and settings kept, a logged-out one revived). The
+        returned `connection` is usable on the very next call in the same script or session.
+        `warnings` names the account's other connections to this site. `username`, `password`,
+        `totpCode` and `totpSeed` are plain values here; a caller on the run/session script
+        surface instead passes each as a `bowmark.secret()` reference. Pass the returned
+        `connection` id as `{ connection }` on a later signed-in call to act as this account.
+        Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
+        `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
+        and can be changed later with `bm.connections.update(id, …)`.
+        """
+
     async def signup(self, args: Any, /) -> Prv_glofox_signup_return_u0_Out | Prv_glofox_signup_return_u1_Out | Prv_glofox_signup_return_u2_Out | Prv_glofox_signup_return_u3_Out:
         """Makes a NEW Glofox account with the person's own email and password, in a session.
         Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
@@ -189225,6 +189368,24 @@ class Prv_lego(Protocol):
     async def getOrder(self, args: Prv_lego_LegoGetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoOrder_Out:
         """Read one of the caller's LEGO orders by id: items, totals and shipping method."""
 
+    async def listOrders(self, args: Prv_lego_LegoListOrdersArgs_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_lego_LegoOrderList_Out:
+        """List the caller's past LEGO orders with status and total."""
+
+    async def requestReplacementPart(self, args: Prv_lego_LegoReplacementArgs_In, /) -> Prv_lego_LegoCheckoutHandoff_Out:
+        """Hand the person a link to request a missing or broken piece for a set. Submits nothing."""
+
+    async def signup(self, args: Any, /) -> Prv_lego_signup_return_u0_Out | Prv_lego_signup_return_u1_Out | Prv_lego_signup_return_u2_Out | Prv_lego_signup_return_u3_Out:
+        """Makes a NEW LEGO account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_lego_confirmSignup_return_u0_Out | Prv_lego_confirmSignup_return_u1_Out | Prv_lego_confirmSignup_return_u2_Out | Prv_lego_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_lemlist(Protocol):
     """List lemlist outreach campaigns and look up leads with the caller's own lemlist API key."""
 
@@ -192988,7 +193149,8 @@ class Prv_mensjournal(Protocol):
 
     async def latestArticles(self, args: Prv_mensjournal_LatestArticlesArgs_In | None = None, /) -> Prv_mensjournal_LatestArticles_Out:
         """Men's Journal's newest ~50 articles with full text, optionally filtered by keyword or
-        category. Covers recent articles only, not the archive.
+        category. Covers recent articles only, not the archive. When `limit` cuts the list, pass
+        `coverage.nextCursor` back as `after` for the rest.
         """
 
 class Prv_meowdb(Protocol):
@@ -194237,30 +194399,29 @@ class Prv_momence(Protocol):
         """
 
     async def getUserInfo(self, studio: str | float, opts: ConnectionOption | None = None, /) -> Any:
-        """Get the signed-in caller's own account information at a studio. Takes the same host id
-        or studio website getStudio does. An authFunction, returned raw — no fleet-held Momence
-        session exists to pin the signed-in shape.
+        """Get the signed-in caller's own record at a studio: name and email, the classes they
+        booked (`bookings`), the ones they wait for (`waitlistBookings`), their memberships
+        (`subscriptions`) and `credits` left. Takes the same host id or studio website getStudio
+        does; one Momence sign-in answers for every studio. Returned as Momence sends it.
         """
 
     async def getBookingOptions(self, studio: str | float, sessionId: str | float, opts: ConnectionOption | None = None, /) -> Any:
         """Get the signed-in caller's available booking options and pricing for one session (the id
-        a prior getSessions/getSessionDetails call returned). An authFunction, returned raw for
-        the same reason as getUserInfo.
+        a prior getSessions/getSessionDetails call returned). Returned as Momence sends it.
         """
 
     async def bookSession(self, studio: str | float, sessionId: str | float, options: Prv_momence_bookSession_options_In | None = None, opts: ConnectionOption | None = None, /) -> Any:
         """Book a session for the signed-in caller, spending an existing membership or pass
         (boughtMembershipIds, from getBookingOptions/getSessionPlans) — never a new charge, so
         no money moves through this function. roomSpotId picks a seat on a pick-a-spot class;
-        addToWaitlist falls through to the waitlist when the session is full. An authFunction,
-        returned raw for the same reason as getUserInfo.
+        addToWaitlist falls through to the waitlist when the session is full. Returned as
+        Momence sends it.
         """
 
     async def joinWaitlist(self, studio: str | float, sessionId: str | float, options: Prv_momence_joinWaitlist_options_In | None = None, opts: ConnectionOption | None = None, /) -> Any:
         """Join the waitlist for a full session as the signed-in caller — the same book door
         bookSession calls, with addToWaitlist forced true. Spends an existing membership or pass
-        the same way bookSession does; never a new charge. An authFunction, returned raw for the
-        same reason as getUserInfo.
+        the same way bookSession does; never a new charge. Returned as Momence sends it.
         """
 
     async def signup(self, args: Any, /) -> Prv_momence_signup_return_u0_Out | Prv_momence_signup_return_u1_Out | Prv_momence_signup_return_u2_Out | Prv_momence_signup_return_u3_Out:
@@ -204111,9 +204272,10 @@ class Prv_rockauto(Protocol):
         is AT (`level`: root, make, year, model, engine, category or partType) and lists that
         node's `children`, with `childrenAre` naming what they are: { make: 'honda', year: 2015,
         model: 'civic' } returns level 'model' with children that are engines, so pick an engine
-        from `children` and call again with its path. A part-type node is named for the site's
-        category (e.g. 'Brake Pad', 'Oil Filter'), so 'front brake pads' is the 'Brake Pad'
-        node: front or rear is written in each listing's `notes`, not in the node name. A
+        from `children` and call again with its path. Brakes sit under an engine's 'Brake &
+        Wheel Hub' category, and the part types under it are named for the site (e.g. 'Brake
+        Pad', 'Oil Filter'), so 'front brake pads' is the 'Brake Pad' node under 'Brake & Wheel
+        Hub': front or rear is written in each listing's `notes`, not in the node name. A
         part-type node returns `parts` that fit, with brand, part number, notes and price. Call
         with {} for every make, or { make, year, model }, or a path such as 'honda,2015,civic'.
         No account needed.
@@ -207306,7 +207468,8 @@ class Prv_soulcycle(Protocol):
 
     async def listShopProducts(self, args: Prv_soulcycle_ListShopProductsArgs_In | None = None, /) -> Prv_soulcycle_listShopProducts_return_Out:
         """Lists the SoulCycle merch store's products (apparel, accessories) with price range,
-        variants, stock and image, a page at a time. Read only. Example:
+        variants, stock and image, 50 at a time unless `limit` says otherwise, with the store's
+        own total. Pass `coverage.nextCursor` back as `after` for the rest. Read only. Example:
         `bowmark.providers.soulcycle.listShopProducts({ limit: 50, page: 1 })`.
         """
 
@@ -211015,6 +211178,9 @@ class Prv_theatlantic(Protocol):
         """Makes a gift link to one story from the signed-in subscriber's monthly gift allowance,
         so someone without a subscription can read it.
         """
+
+    async def cancelSubscription(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_cancelSubscription_return_Out:
+        """Cancels the signed-in caller's Atlantic subscription without taking a retention offer."""
 
     async def getSubscription(self, opts: ConnectionOption | None = None, /) -> Prv_theatlantic_getSubscription_return_Out:
         """Reads the signed-in caller's Atlantic subscription: plan type, status and start date."""
