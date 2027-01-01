@@ -1,5 +1,5 @@
 {
-  "version": "14dee3f16df202c0dddbdcc55e91d5ae4cd348503bc5107f1bcea39b8722ade9",
+  "version": "41f716aff1d05562de7f5adaa756d6f9d4237ef306aeb4de1e1c4526d043e717",
   "units": {
     "address_validation": {
       "defs": {
@@ -242534,6 +242534,48 @@
             "optional": true
           }
         ],
+        "listSharedUsers": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getPlan": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "search": [
           {
             "name": "args",
@@ -242809,24 +242851,26 @@
         ]
       },
       "digests": {
-        "listDevices": "dba417872ef13071",
-        "getDevice": "19c35f93432f2ba2",
-        "listEvents": "769142b0ccc87770",
-        "search": "bd67fa20b67f7c0e",
-        "getProduct": "512e134194c3b39b",
-        "listCollections": "e2e036c6cd248db4",
-        "listCollection": "7c5ba2f59fee79e2",
-        "getPlans": "c76828a0c0bfe366",
-        "compareProducts": "31f23ea85b7b6ffe",
-        "addToCart": "d9bcc09958dfe8ef",
-        "getCart": "9c0c86fcf073c292",
-        "removeFromCart": "66674dd545521707",
-        "getProductReviews": "5605ba8994bdd1d8",
-        "findRetailer": "6c9a643f88d4ce22",
-        "searchSupport": "0b21239a02bcf572",
-        "getSupportArticle": "0aa2cd57fb516dcb",
-        "signup": "34e9d895b657c70e",
-        "confirmSignup": "ce6f7ad153825da4"
+        "listDevices": "5c2144dbcd56f0cd",
+        "getDevice": "39ab521afab00357",
+        "listEvents": "bf9536c3eda86866",
+        "listSharedUsers": "91844d8ab68990e9",
+        "getPlan": "6f14c70d5d3810f6",
+        "search": "7dd3f6a31d9ece1e",
+        "getProduct": "ed1cf31406c50170",
+        "listCollections": "11711e213f785402",
+        "listCollection": "765bbbc87013d2b1",
+        "getPlans": "f0c8141d679bf5cb",
+        "compareProducts": "35839dd3344359df",
+        "addToCart": "23ae7b6bd5cc6f47",
+        "getCart": "6ab484e416f17cb6",
+        "removeFromCart": "44c2edd556e1206c",
+        "getProductReviews": "50a19725a0db49c4",
+        "findRetailer": "6844e0c7ebce87f8",
+        "searchSupport": "48cdddae5125737e",
+        "getSupportArticle": "7957ee2fbcc4f1d0",
+        "signup": "f13db31442ffa9de",
+        "confirmSignup": "8688fa2efd5046be"
       }
     },
     "providers.rippling": {

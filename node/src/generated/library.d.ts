@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 14dee3f16df202c0dddbdcc55e91d5ae4cd348503bc5107f1bcea39b8722ade9
-// 103 capabilities, 1402 providers, 9043 typed functions, 20 refused.
+// Manifest version: 41f716aff1d05562de7f5adaa756d6f9d4237ef306aeb4de1e1c4526d043e717
+// 103 capabilities, 1402 providers, 9045 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,376 sites under bowmark.sites, 682,643 functions, sharing 7,254 interface(s).
 //
@@ -164366,6 +164366,18 @@ interface RingEvent {
   deviceName: string | null;
 }
 
+interface RingSharedUser {
+  id: string;
+  email: string | null;
+  firstName: string | null;
+  lastName: string | null;
+}
+
+interface RingAccountPlan {
+  subscribed: boolean;
+  subscriptions: Record<string, unknown>[];
+}
+
   /**
    * Searches Ring's smart doorbell, camera, alarm and accessory catalog, then reads a product's
    * live price, availability and technical specifications. No key, no browser.
@@ -164377,11 +164389,17 @@ interface RingEvent {
     /** Read one of the signed-in account's Ring devices. */
     getDevice(args: {deviceId: string}, opts?: ConnectionOption): Promise<RingDevice>;
 
-    /**
-     * List the doorbell and motion events the signed-in dashboard loads first; not the whole
-     * history.
-     */
+    /** List the signed-in account's newest doorbell and motion events, up to 100. */
     listEvents(opts?: ConnectionOption): Promise<RingEvent[]>;
+
+    /**
+     * List the people the signed-in account has shared its Ring locations with. The array also
+     * carries `coverage`: always all of them.
+     */
+    listSharedUsers(opts?: ConnectionOption): Promise<RingSharedUser[]>;
+
+    /** Read the signed-in account's Ring Protect subscriptions, or that it has none. */
+    getPlan(opts?: ConnectionOption): Promise<RingAccountPlan>;
 
     /**
      * Search Ring products by name or product family. The array also carries `coverage`: every

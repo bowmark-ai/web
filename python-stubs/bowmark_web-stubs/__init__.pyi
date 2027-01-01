@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 14dee3f16df202c0dddbdcc55e91d5ae4cd348503bc5107f1bcea39b8722ade9
-# 103 capabilities, 1402 providers, 9015 typed functions, 20 refused.
+# Manifest version: 41f716aff1d05562de7f5adaa756d6f9d4237ef306aeb4de1e1c4526d043e717
+# 103 capabilities, 1402 providers, 9017 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -114754,6 +114754,16 @@ class Prv_ring_RingEvent_Out(TypedDict):
     deviceId: str | None
     deviceName: str | None
 
+class Prv_ring_RingSharedUser_Out(TypedDict):
+    id: str
+    email: str | None
+    firstName: str | None
+    lastName: str | None
+
+class Prv_ring_RingAccountPlan_Out(TypedDict):
+    subscribed: bool
+    subscriptions: list[Mapping[str, Any]]
+
 class Prv_ring_RingSearchArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -205442,9 +205452,15 @@ class Prv_ring(Protocol):
         """Read one of the signed-in account's Ring devices."""
 
     async def listEvents(self, opts: ConnectionOption | None = None, /) -> list[Prv_ring_RingEvent_Out]:
-        """List the doorbell and motion events the signed-in dashboard loads first; not the whole
-        history.
+        """List the signed-in account's newest doorbell and motion events, up to 100."""
+
+    async def listSharedUsers(self, opts: ConnectionOption | None = None, /) -> list[Prv_ring_RingSharedUser_Out]:
+        """List the people the signed-in account has shared its Ring locations with. The array also
+        carries `coverage`: always all of them.
         """
+
+    async def getPlan(self, opts: ConnectionOption | None = None, /) -> Prv_ring_RingAccountPlan_Out:
+        """Read the signed-in account's Ring Protect subscriptions, or that it has none."""
 
     async def search(self, args: Prv_ring_RingSearchArgs_In, /) -> list[Prv_ring_RingSearchResult_Out]:
         """Search Ring products by name or product family. The array also carries `coverage`: every
