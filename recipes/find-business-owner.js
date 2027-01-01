@@ -148,28 +148,78 @@ if (companyRef) {
 }
 
 // 2b. Without LinkedIn: the business's own pages. JSON-LD founder/employee first, then a
-// "Name, Owner" or "Owner: Name" line on its about/team pages.
+// "Name, Owner", "Owner: Name" or "Name founded <the company>" line on the home page, the about,
+// story and team pages the site itself links, and the usual addresses for them.
 if (!owner && !useLinkedin && domain) {
   const NAME = "[A-Z][a-zA-Z'’.-]+(?: [A-Z][a-zA-Z'’.-]+){1,2}";
   const ROLE = "(?:Co-?Founder|Founder|Owner|Co-?Owner|President|CEO|Chief Executive Officer|Managing Director|General Manager|Principal|Proprietor)";
   const titled = [new RegExp(`(${NAME})\\s*[,|\\-–—:(]\\s*(${ROLE})\\b`, "g"), new RegExp(`\\b(${ROLE})\\s*[:\\-–—|,]\\s*(${NAME})`, "g")];
+  // "George Barton founded Barton Staffing" / "Acme was founded in 1998 by Jane Doe". Strict on
+  // purpose: a wrong name is worse than none. The whole company name (or "the company") has to be what
+  // was founded, and the name has to open its clause and read as a person.
+  const anyCase = (w) => [...w].map((c) => (/[a-z]/.test(c) ? `[${c}${c.toUpperCase()}]` : escape(c))).join("");
+  const filler = [...new Set([...GENERIC, ...words(company)])].filter((w) => w !== distinct[0]).map(anyCase).join("|");
+  // Case follows the page, since "Barton Memorial Hospital" and "Barton County" are not "Barton".
+  const ourName = distinct[0]
+    ? `${distinct.map(anyCase).join("[ &]+")}(?:,? (?:${filler})(?![a-z])\\.?)*`
+    : words(company).map(anyCase).join(" +");
+  const PERSON = "(?!(?:When|While|After|Since|And|But|Then|Today|The|Our|In) )[A-Z][a-z'’][A-Za-z'’-]*(?: [A-Z]\\.)?(?: [A-Z][a-z'’][A-Za-z'’-]*){1,2}";
+  const OPENS = "(?<=^|[.!?:] |\\n *|, |(?:When|While|After|Since|And) |In \\d{4} )";
+  const ENDS = "(?=\\s*(?:[.,;!?)]|$)| (?:in \\d{4}|back in|more than|over \\d)\\b)";
+  const founderDid = new RegExp(`${OPENS}(${PERSON}) (?:first )?(?:co-)?founded (?:${ourName}|(?:the|our|this) (?:company|business|firm|agency))${ENDS}`, "g");
+  const foundedBy = new RegExp(`(?:${OPENS}(?:The|Our|This) (?:company|business|firm|agency)|${ourName}) was (?:first )?(?:co-)?(?:founded|started)(?: in \\d{4})? by (${PERSON})(?=\\s*(?:[.,;!?)]|$)| (?:in|and|who|after|as)\\b)`, "g");
+  // Capitalised words that open a sentence or name a place, a department or a group, not a person.
+  const NOT_A_NAME = /^(?:When|While|After|Before|Since|In|And|But|Then|Today|The|Our|As|Hill|Hills|County|City|Valley|Park|Veterans?|Veteran-Owned|Family|Human|Resources|Business|Owned|Staffing|Solutions|Services|Group|Company|Inc|LLC)$/;
+  const founder = (name) => (name.split(" ").some((w) => NOT_A_NAME.test(w)) ? null : name);
+  // A page of the site's own about itself, by its last path part; never a client's or a job's.
+  const ABOUT_PAGE = /^(?:about(?:-[a-z0-9-]+)?|our-(?:story|team|history|founders?)|story|history|leadership|founders?|team|meet-[a-z0-9-]+|who-we-are)$/i;
+  const NOT_OURS = /client|customer|success|case-stud|testimonial|job|career|news|event|blog|press|\/(?:19|20)\d\d\//i;
+  const pathOf = (u) => u.replace(/^https?:\/\/[^/]+/i, "").replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase();
   const found = [];
   const seen = new Set();
-  for (const path of ["", "/about", "/about-us", "/team", "/our-team", "/leadership", "/contact"]) {
-    const url = `https://${domain}${path}`;
+  const urls = ["", "/about", "/about-us", "/team", "/our-team", "/leadership", "/contact"].map((path) => `https://${domain}${path}`);
+  for (let i = 0; i < urls.length; i++) {
+    // The guessed addresses often 404; the site's own links say where its story is.
+    if (i === 1 && bowmark.read.contacts) {
+      try {
+        const links = (await bowmark.read.contacts(urls[0]))?.links ?? [];
+        const seenPaths = new Set(urls.map(pathOf));
+        const own = [];
+        for (const l of links) {
+          const u = String(l.url).replace(/[?#].*$/, "");
+          const host = u.match(/^https?:\/\/(?:www\.)?([^/]+)/i)?.[1].toLowerCase();
+          const path = pathOf(u);
+          if (host !== domain || NOT_OURS.test(`${path}/`) || !ABOUT_PAGE.test(path.split("/").pop()) || seenPaths.has(path)) continue;
+          seenPaths.add(path);
+          own.push(u);
+        }
+        const story = (u) => (/story|founder|leadership|about(-us)?$/.test(pathOf(u)) ? 0 : 1);
+        urls.splice(1, 0, ...own.sort((a, b) => story(a) - story(b) || a.length - b.length).slice(0, 3));
+      } catch (e) {
+        warnings.push(`Could not list ${domain}'s links: ${String(e?.message ?? e)}`);
+      }
+    }
+    const next = urls[i];
     let body = "";
     try {
-      const page = await bowmark.read.page(url);
+      const page = await bowmark.read.page(next);
       body = page?.ok === false ? "" : String(page?.content ?? "");
     } catch (e) {
       continue;
     }
     if (!body || seen.has(body.length)) continue;
     seen.add(body.length);
-    for (const m of body.matchAll(/"@type"\s*:\s*"Person"[^}]*?"name"\s*:\s*"([^"]+)"[^}]*?"jobTitle"\s*:\s*"([^"]+)"/g)) found.push({ name: m[1], title: m[2], url });
+    for (const m of body.matchAll(/"@type"\s*:\s*"Person"[^}]*?"name"\s*:\s*"([^"]+)"[^}]*?"jobTitle"\s*:\s*"([^"]+)"/g)) found.push({ name: m[1], title: m[2], url: next });
     titled[0].lastIndex = titled[1].lastIndex = 0;
-    for (const m of body.matchAll(titled[0])) found.push({ name: m[1], title: m[2], url });
-    for (const m of body.matchAll(titled[1])) found.push({ name: m[2], title: m[1], url });
+    for (const m of body.matchAll(titled[0])) found.push({ name: m[1], title: m[2], url: next });
+    for (const m of body.matchAll(titled[1])) found.push({ name: m[2], title: m[1], url: next });
+    const plain = body.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*|__|^#+ */gm, "");
+    for (const re of [founderDid, foundedBy]) {
+      for (const m of plain.matchAll(re)) {
+        const name = founder(m[1]);
+        if (name) found.push({ name, title: "Founder", url: next });
+      }
+    }
     if (found.some((f) => rankOf(f.title)?.score === 0)) break;
     if (found.length >= 3) break;
   }
@@ -187,7 +237,11 @@ if (!owner && !useLinkedin && domain) {
 let email = null;
 if (owner?.name && domain && owner.name !== "LinkedIn Member") {
   try {
-    const lead = await bowmark.leads.enrich({ name: owner.name, company, domain, linkedin: owner.linkedin });
+    // Only a work email is wanted here, so the searches for their GitHub, talks and events are off.
+    const lead = await bowmark.leads.enrich(
+      { name: owner.name, company, domain, linkedin: owner.linkedin },
+      { githubSearch: false, xGuess: false, talks: false, events: false, ...(useLinkedin ? {} : { linkedin: false }) },
+    );
     const work = (lead.emails ?? []).filter((e) => e.kind === "work");
     const pick = work.find((e) => e.verified) ?? work[0];
     if (pick) email = { address: pick.address, status: pick.verified ? "verified" : pick.status ?? "unverified", source: pick.citation?.url ?? pick.method ?? null };

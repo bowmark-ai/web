@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 9bb52ef1d6087741ed7731672be13c14b12cf1196ac5131ab8f2fd56d4dfd184
+# Manifest version: 3721cda29f6397cd5ac40259f64f34e2e8ae931cdaf7501cfd92f2adfad90957
 # 103 capabilities, 1402 providers, 9015 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -21721,6 +21721,7 @@ class Prv_booksy_booksyVariant_Out(TypedDict):
     durationMinutes: float | None
     price: float | None
     priceText: str | None
+    currency: str | None
     deposit: float | None
     prepayment: float | None
     staff: list[Prv_booksy_booksyVariant_Out_staff_item_Out]
@@ -32209,6 +32210,7 @@ class Prv_cloudbeds_CloudbedsCalendarArgs_In(TypedDict):
 class Prv_cloudbeds_CloudbedsCalendarResult_Out(TypedDict):
     propertyCode: str
     propertyId: str
+    currency: str | None
     days: list[Prv_cloudbeds_CloudbedsCalendarResult_Out_days_item_Out]
 
 class Prv_cloudbeds_CloudbedsCalendarResult_Out_days_item_Out(TypedDict):
@@ -32260,6 +32262,7 @@ class Prv_cloudbeds_CloudbedsAddonsResult_Out(TypedDict):
     propertyCode: str
     propertyId: str
     roomTypeId: str
+    currency: str | None
     addons: list[Prv_cloudbeds_CloudbedsAddon_Out]
 
 class Prv_cloudbeds_CloudbedsAddon_Out(TypedDict):
@@ -36138,6 +36141,7 @@ class Prv_craigslist_CraigslistListing_Out(TypedDict):
     title: str
     price: str | None
     priceAmount: float | None
+    currency: str | None
     location: str | None
     url: str
     description: str | None
@@ -41477,6 +41481,8 @@ class Prv_direct_book_DirectBookPropertyRef_Out(TypedDict):
     bookingUrl: str
     defaultNights: float | None
     defaultGuests: float | None
+    currency: str | None
+    convertsTo: list[str]
     foundOn: str | None
 
 class Prv_direct_book_PropertyArgs_In(TypedDict):
@@ -41702,6 +41708,7 @@ class Prv_direct_book_DirectBookExtras_Out(TypedDict):
     channelCode: str
     checkIn: str
     checkOut: str
+    currency: str | None
     extras: list[Prv_direct_book_DirectBookExtra_Out]
 
 class Prv_direct_book_DirectBookExtra_Out(TypedDict):
@@ -41858,6 +41865,7 @@ class Prv_direct_book_DirectBookCancelledReservation_Out(TypedDict):
     active: bool | None
     cancelled: bool | None
     allowGuestCancellation: bool | None
+    currency: str | None
     grandTotal: float | None
     outstandingBalance: float | None
     errors: list[Prv_direct_book_DirectBookCancelledReservation_Out_errors_item_Out]
@@ -44185,6 +44193,7 @@ class Prv_doordash_DoordashSearchResult_Out(TypedDict):
     deliveryFee: float | None
     promoDeliveryFee: float | None
     deliveryFeeLabel: str | None
+    currency: str | None
     rating: float | None
     etaMinutes: float | None
     storeId: NotRequired[str]
@@ -44253,6 +44262,7 @@ class Prv_doordash_DoordashMenu_Out(TypedDict):
     storeId: str
     menuId: str | None
     name: str | None
+    currency: str | None
     categories: list[Prv_doordash_DoordashMenu_Out_categories_item_Out]
 
 class Prv_doordash_DoordashMenu_Out_categories_item_Out(TypedDict):
@@ -44273,6 +44283,7 @@ class Prv_doordash_DoordashMenuItemDetail_Out(TypedDict):
     name: str
     description: str | None
     basePrice: float | None
+    currency: str | None
     warnings: list[str]
 
 class Prv_doordash_browseStores_args_In(TypedDict):
@@ -44314,6 +44325,7 @@ class Prv_doordash_DoordashDishResult_Out(TypedDict):
     item: str
     description: str | None
     price: float | None
+    currency: str | None
     storeId: str
     storeName: str | None
     storeUrl: str | None
@@ -44424,6 +44436,7 @@ class Prv_doordash_DoordashRetailStore_Out_products_item_Out(TypedDict):
     menuId: str | None
     name: str
     price: float | None
+    currency: str | None
     image: str | None
 
 class Prv_doordash_searchStoreProducts_args_In(TypedDict):
@@ -44444,6 +44457,7 @@ class Prv_doordash_DoordashRetailSearch_Out_products_item_Out(TypedDict):
     menuId: str | None
     name: str
     price: float | None
+    currency: str | None
     image: str | None
 
 class Prv_doras_searchProducts_args_In(TypedDict):
@@ -47027,6 +47041,7 @@ class Prv_eq3_Eq3SofaListing_Out(TypedDict):
     name: str
     regularPrice: float
     salePrice: float
+    currency: str | None
     isCustomMade: bool
     coloursAvailable: bool
     optionsAvailable: bool
@@ -47038,6 +47053,7 @@ class Prv_eq3_Eq3SofaConfiguration_Out(TypedDict):
     name: str
     regularPrice: float
     sellingPrice: float
+    currency: str | None
     discountPercent: float | None
     availability: Literal["available"] | Literal["unavailable"]
     canonicalUrl: str
@@ -58709,6 +58725,7 @@ class Prv_gettyimages_GettyPricing_Out_plans_item_Out(TypedDict):
     monthlyPrice: float | None
     priceText: str | None
     pricePerImage: float | None
+    currency: str | None
     billing: str | None
     highlights: list[str]
     url: str | None
@@ -60320,6 +60337,7 @@ class Prv_glofox_glofoxMembershipPage_Out(TypedDict):
     page: float
     hasMore: bool
     totalCount: float | None
+    currency: str | None
     memberships: list[Prv_glofox_glofoxMembership_Out]
 
 class Prv_glofox_glofoxMembership_Out(TypedDict):
@@ -60350,6 +60368,7 @@ class Prv_glofox_glofoxClassTypePage_Out(TypedDict):
     page: float
     hasMore: bool
     totalCount: float | None
+    currency: str | None
     classTypes: list[Prv_glofox_glofoxClassType_Out]
 
 class Prv_glofox_glofoxClassType_Out(TypedDict):
@@ -60483,6 +60502,7 @@ class Prv_glofox_glofoxCoursePage_Out(TypedDict):
     page: float
     hasMore: bool
     totalCount: float | None
+    currency: str | None
     courses: list[Prv_glofox_glofoxCourse_Out]
 
 class Prv_glofox_glofoxCourse_Out(TypedDict):
@@ -87432,6 +87452,7 @@ class Prv_marketwatch_WatchlistItem_Out(TypedDict):
     name: str | None
     type: str | None
     price: float | None
+    currency: str | None
     change: float | None
     changePercent: float | None
     volume: float | None
@@ -87569,6 +87590,7 @@ class Prv_marketwatch_Quote_Out(TypedDict):
     name: str
     exchange: str | None
     price: float
+    currency: str | None
     change: float
     changePercent: float
     open: float
@@ -105399,6 +105421,7 @@ class Prv_pike13_Pike13PlanProduct_Out(TypedDict):
     position: float | None
     commitment_unit: str | None
     product: Prv_pike13_Pike13PlanProduct_Out_product_Out
+    currency: str | None
     services: list[Prv_pike13_Pike13PlanProduct_Out_services_item_Out]
 
 class Prv_pike13_Pike13PlanProduct_Out_product_Out(TypedDict):
@@ -105543,6 +105566,7 @@ class Prv_pike13_Pike13PlanDetail_Out(TypedDict):
     commitment_unit: str | None
     terms_acceptance_type: str | None
     product: Prv_pike13_Pike13PlanDetail_Out_product_Out
+    currency: str | None
     services: list[Prv_pike13_Pike13PlanDetail_Out_services_item_Out]
     billing: Prv_pike13_Pike13PlanDetail_Out_billing_Out
 
@@ -114529,6 +114553,7 @@ class Prv_rezdy_GetAvailabilityArgs_In(TypedDict):
 class Prv_rezdy_RezdyAvailability_Out(TypedDict):
     operator: str
     productId: str
+    currency: str | None
     sessions: list[Prv_rezdy_RezdySessionRow_Out]
     firstDate: str | None
 
@@ -114583,6 +114608,7 @@ class Prv_rezdy_RezdyPickupList_Out(TypedDict):
     sessionId: str
     date: str
     time: str | None
+    currency: str | None
     pickups: list[Prv_rezdy_RezdyPickupLocation_Out]
 
 class Prv_rezdy_RezdyPickupLocation_Out(TypedDict):
@@ -118896,6 +118922,7 @@ class Prv_setmore_SetmoreBusinessDetail_Out_paymentsConfig_u0_Out(TypedDict):
     currency: str | None
 
 class Prv_setmore_SetmoreServiceList_Out(TypedDict):
+    currency: str | None
     services: list[Prv_setmore_SetmoreService_Out]
     categories: list[Prv_setmore_SetmoreServiceCategory_Out]
 
@@ -119004,6 +119031,7 @@ class Prv_setmore_SetmoreBooking_Out(TypedDict):
     endsAt: str | None
     timeZone: str | None
     cost: float | None
+    currency: str | None
     transactionId: str | None
     notes: str | None
     isDeleted: bool
@@ -119023,6 +119051,7 @@ class Prv_setmore_SetmoreBookClassArgs_In(TypedDict):
 
 class Prv_setmore_SetmoreClassList_Out(TypedDict):
     companyId: str
+    currency: str | None
     classes: list[Prv_setmore_SetmoreClass_Out]
     sessions: list[Prv_setmore_SetmoreClassSessionRef_Out]
 
@@ -119057,6 +119086,7 @@ class Prv_setmore_SetmoreClassSession_Out(TypedDict):
     endsAt: str | None
     timeZone: str | None
     cost: float | None
+    currency: str | None
     availableSeats: float | None
     staffId: str | None
     isVideoCall: bool
@@ -124925,6 +124955,7 @@ class Prv_square_appointments_SquareCreditPack_Out(TypedDict):
     creditPackageId: str
     name: str | None
     priceCents: float | None
+    currency: str | None
 
 class Prv_square_online_SiteArgs_In(TypedDict):
     site: str
@@ -124996,6 +125027,7 @@ class Prv_square_online_MenuItemsArgs_In(TypedDict):
 
 class Prv_square_online_SquareOnlineMenuItemList_Out(TypedDict):
     site: str
+    currency: str | None
     items: list[Prv_square_online_SquareOnlineMenuItemSummary_Out]
     page: float
     perPage: float
@@ -125020,6 +125052,7 @@ class Prv_square_online_MenuItemArgs_In(TypedDict):
     itemId: str
 
 class Prv_square_online_SquareOnlineMenuItem_Out(TypedDict):
+    currency: str | None
     id: str
     siteProductId: str | None
     name: str
@@ -125246,6 +125279,7 @@ class Prv_squire_SquireService_Out(TypedDict):
     name: str
     description: str | None
     priceCents: float | None
+    currency: str | None
     priceRangeCents: Prv_squire_SquireService_Out_priceRangeCents_u0_Out | None
     durationMins: float | None
     categories: list[str]
@@ -125440,6 +125474,7 @@ class Prv_squire_SquireReservation_Out(TypedDict):
     barber: Prv_squire_SquireReservation_Out_barber_u0_Out | None
     services: list[Prv_squire_SquireReservation_Out_services_item_Out]
     totalCents: float | None
+    currency: str | None
     raw: Mapping[str, Any]
 
 class Prv_squire_SquireReservation_Out_shop_u0_Out(TypedDict):
@@ -136147,6 +136182,7 @@ class Prv_toast_ToastOrderingOptions_Out_schedule_item_Out_days_item_Out(TypedDi
 
 class Prv_toast_ToastMenu_Out(TypedDict):
     restaurantGuid: str
+    currency: str | None
     menus: list[Prv_toast_ToastMenu_Out_menus_item_Out]
 
 class Prv_toast_ToastMenu_Out_menus_item_Out(TypedDict):
@@ -136174,6 +136210,7 @@ class Prv_toast_ToastMenuItemSummary_Out(TypedDict):
 
 class Prv_toast_ToastMenuItemDetail_Out(TypedDict):
     guid: str
+    currency: str | None
     itemGroupGuid: str
     name: str
     description: str | None
@@ -136207,6 +136244,7 @@ class Prv_toast_ToastMenuSearchItem_Out(TypedDict):
     name: str
     description: str | None
     price: float | None
+    currency: str | None
     outOfStock: bool
     imageUrl: str | None
     group: Prv_toast_ToastMenuSearchItem_Out_group_u0_Out | None
@@ -136219,6 +136257,7 @@ class Prv_toast_ToastPopularItem_Out(TypedDict):
     guid: str
     name: str
     price: float | None
+    currency: str | None
     imageUrl: str | None
 
 class Prv_toast_ToastRestaurantLocations_Out(TypedDict):
@@ -136525,12 +136564,14 @@ class Prv_tock_getAvailableTimes_return_item_Out(TypedDict):
     time: str
     partySize: float
     priceCents: float | None
+    currency: str | None
 
 class Prv_tock_searchVenueTimes_return_item_Out(TypedDict):
     experienceId: float
     time: str
     partySize: float
     priceCents: float | None
+    currency: str | None
 
 class Prv_tock_TockAccolade_Out(TypedDict):
     accolade: str
@@ -142336,6 +142377,7 @@ class Prv_vagaro_VagaroBusiness_Out_offers_Out(TypedDict):
 
 class Prv_vagaro_VagaroServiceList_Out(TypedDict):
     business: Prv_vagaro_VagaroBusinessRef_Out
+    currency: str | None
     categories: list[str]
     services: list[Prv_vagaro_VagaroService_Out]
     staff: list[Prv_vagaro_VagaroServiceList_Out_staff_item_Out]
@@ -142373,6 +142415,7 @@ class Prv_vagaro_VagaroServiceDetail_Out(TypedDict):
     promotionDiscountPercent: float | None
     staff: list[Prv_vagaro_VagaroServiceDetail_Out_staff_item_Out]
     business: Prv_vagaro_VagaroBusinessRef_Out
+    currency: str | None
 
 class Prv_vagaro_VagaroServiceDetail_Out_staff_item_Out(TypedDict):
     staffId: str
@@ -142411,6 +142454,7 @@ class Prv_vagaro_OpenTimesArgs_In(TypedDict):
 
 class Prv_vagaro_VagaroOpenTimesResult_Out(TypedDict):
     businessId: str
+    currency: str | None
     requestedDate: str | None
     date: str | None
     slots: list[Prv_vagaro_VagaroOpenTimesResult_Out_slots_item_Out]
@@ -142465,6 +142509,7 @@ class Prv_vagaro_VagaroCategory_Out(TypedDict):
 class Prv_vagaro_VagaroAddOnList_Out(TypedDict):
     businessId: str
     slug: str
+    currency: str | None
     addOns: list[Prv_vagaro_VagaroAddOn_Out]
 
 class Prv_vagaro_VagaroAddOn_Out(TypedDict):
@@ -142483,6 +142528,7 @@ class Prv_vagaro_GetStaffMemberArgs_In(TypedDict):
 class Prv_vagaro_VagaroStaffProfile_Out(TypedDict):
     businessId: str
     slug: str
+    currency: str | None
     staffId: str
     name: str | None
     photo: str | None
@@ -142577,6 +142623,7 @@ class Prv_vagaro_VagaroPhoto_Out(TypedDict):
 class Prv_vagaro_VagaroProductList_Out(TypedDict):
     businessId: str
     slug: str
+    currency: str | None
     total: float | None
     products: list[Prv_vagaro_VagaroProduct_Out]
 
@@ -142613,6 +142660,7 @@ class Prv_vagaro_VagaroGiftCardDesign_Out(TypedDict):
 class Prv_vagaro_VagaroClassList_Out(TypedDict):
     businessId: str
     slug: str
+    currency: str | None
     categories: list[str]
     classes: list[Prv_vagaro_VagaroClass_Out]
     instructors: list[Prv_vagaro_VagaroClassList_Out_instructors_item_Out]
@@ -142651,6 +142699,7 @@ class Prv_vagaro_VagaroClassDetail_Out(TypedDict):
     staff: list[Prv_vagaro_VagaroClassDetail_Out_staff_item_Out]
     businessId: str
     slug: str
+    currency: str | None
 
 class Prv_vagaro_VagaroClassDetail_Out_staff_item_Out(TypedDict):
     staffId: str
@@ -144068,6 +144117,7 @@ class Prv_vrbo_VrboRental_Out(TypedDict):
     previousPrice: str | None
     totalPrice: str | None
     totalAmount: float | None
+    currency: str | None
     nights: float | None
     feesIncluded: bool
     cancellation: str | None
@@ -148522,6 +148572,7 @@ class Prv_wodify_WodifyMembership_Out(TypedDict):
     name: str
     kind: Literal["plan"] | Literal["pack"] | Literal["dropIn"] | Literal["freeTrial"]
     price: float | None
+    currency: str | None
     includes: str
     programs: list[str]
     description: str | None
@@ -148638,6 +148689,7 @@ class Prv_wodify_WodifyBooking_Out(TypedDict):
     isDropIn: bool
     lateCancellationFee: float | None
     noShowFee: float | None
+    currency: str | None
 
 class Prv_wodify_getMyMembership_args_In(TypedDict):
     gymHost: str
@@ -150431,6 +150483,7 @@ class Prv_xola_XolaAvailability_Out(TypedDict):
     experienceId: str
     sessions: list[Prv_xola_XolaSession_Out]
     pricing: list[Prv_xola_XolaDemographicPrice_Out]
+    currency: str | None
 
 class Prv_xola_XolaSession_Out(TypedDict):
     date: str
@@ -150583,6 +150636,7 @@ class Prv_yahoo_finance_YahooFinanceTrendingTicker_Out(TypedDict):
     changePercent: float | None
     trendingScore: float
     quoteType: str
+    currency: str | None
 
 class Prv_yahoo_finance_YahooFinanceMarketSummary_Out(TypedDict):
     marketState: str | None
@@ -150607,6 +150661,7 @@ class Prv_yahoo_finance_YahooFinanceMover_Out(TypedDict):
     changePercent: float | None
     marketCap: str | None
     volume: float | None
+    currency: str | None
 
 class Prv_yahoo_finance_getHistoricalPrices_options_In(TypedDict):
     range: NotRequired[str]
@@ -150722,6 +150777,7 @@ class Prv_yahoo_finance_YahooFinanceOptionContract_Out(TypedDict):
     lastTradeDate: str | None
     impliedVolatility: float | None
     inTheMoney: bool
+    currency: str | None
 
 class Prv_yahoo_finance_YahooFinanceCompanyProfile_Out(TypedDict):
     symbol: str
@@ -150773,6 +150829,7 @@ class Prv_yahoo_finance_YahooFinanceWatchlistItem_Out(TypedDict):
     price: float | None
     change: float | None
     changePercent: float | None
+    currency: str | None
 
 class Prv_yahoo_mail_ListFoldersArgs_In(TypedDict):
     credentials: Prv_yahoo_mail_MailboxCredentials_In
@@ -153288,6 +153345,7 @@ class Prv_zenoti_ZenotiService_Out(TypedDict):
     tax: float | None
     hasVariants: bool
     categoryName: str | None
+    currency: str | None
 
 class Prv_zenoti_ZenotiServiceCategory_Out(TypedDict):
     id: str
@@ -153304,6 +153362,7 @@ class Prv_zenoti_ZenotiServiceDetail_Out(TypedDict):
     tax: float | None
     hasVariants: bool
     categoryName: str | None
+    currency: str | None
     categoryId: str | None
     canBook: bool
     depositRequired: bool
@@ -153317,12 +153376,14 @@ class Prv_zenoti_ZenotiProvider_Out(TypedDict):
     firstName: str | None
     price: float | None
     durationMinutes: float | None
+    currency: str | None
 
 class Prv_zenoti_ZenotiClassSessionList_Out(TypedDict):
     tenant: str
     centerId: str
     startDate: str
     endDate: str
+    currency: str | None
     sessions: list[Prv_zenoti_ZenotiClassSession_Out]
 
 class Prv_zenoti_ZenotiClassSession_Out(TypedDict):
@@ -153417,6 +153478,7 @@ class Prv_zenoti_ZenotiGiftCard_Out(TypedDict):
     value: float | None
     validityDays: float | None
     canBeSold: bool
+    currency: str | None
 
 class Prv_zenoti_updateMyProfile_args_In(TypedDict):
     tenant: str
@@ -174347,20 +174409,20 @@ class Prv_doordash(Protocol):
 
     async def search(self, args: Prv_doordash_DoordashSearchArgs_In, /) -> list[Prv_doordash_DoordashSearchResult_Out]:
         """Runs DoorDash's own store search for a cuisine, dish or store and returns real,
-        currently-listed stores with rating, ETA and what the card says about delivery cost.
-        DoorDash shows a signed-out search no standing fee: a "$0 delivery fee" is its
-        first-order offer (`promoDeliveryFee`) and `deliveryFee` stays null. Pass `address`
-        ("San Francisco, CA", a ZIP or a street address) for stores delivering THERE: a query
-        ending in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is read the same
-        way. An unscoped pool search is refused rather than answered for Bowmark's own exit; the
-        caller's Buddy browser may answer from its own location. The array also carries
-        `coverage` (how many stores came back and why it stopped; DoorDash states no total): an
-        address-scoped search pages DoorDash's own feed, so pass `rows.coverage?.nextCursor`
-        back as `after`, with the same query and address, for the next stores, none repeated;
-        null at the feed's end. A search with no delivery place reads the results page in the
-        caller's own Chrome: its first answer is the page's first screen, and the same cursor
-        gives the rest of its list. `coverage` does not survive `JSON.stringify(rows)`, so read
-        it before returning the rows. Read-only.
+        currently-listed stores with rating, ETA and what the card says about delivery cost
+        (fees are in `currency`). DoorDash shows a signed-out search no standing fee: a "$0
+        delivery fee" is its first-order offer (`promoDeliveryFee`) and `deliveryFee` stays
+        null. Pass `address` ("San Francisco, CA", a ZIP or a street address) for stores
+        delivering THERE: a query ending in a city/state ("pad thai austin tx") or ZIP ("tacos
+        78704") is read the same way. An unscoped pool search is refused rather than answered
+        for Bowmark's own exit; the caller's Buddy browser may answer from its own location. The
+        array also carries `coverage` (how many stores came back and why it stopped; DoorDash
+        states no total): an address-scoped search pages DoorDash's own feed, so pass
+        `rows.coverage?.nextCursor` back as `after`, with the same query and address, for the
+        next stores, none repeated; null at the feed's end. A search with no delivery place
+        reads the results page in the caller's own Chrome: its first answer is the page's first
+        screen, and the same cursor gives the rest of its list. `coverage` does not survive
+        `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
         """
 
     async def getStore(self, args: Prv_doordash_getStore_args_In, /) -> Prv_doordash_DoordashStore_Out:
@@ -174378,14 +174440,15 @@ class Prv_doordash(Protocol):
 
     async def getMenu(self, args: Prv_doordash_getMenu_args_In, /) -> Prv_doordash_DoordashMenu_Out:
         """Returns one DoorDash restaurant's full current menu by store id or store URL:
-        categories, and each item's name, description and price in dollars. Read-only.
+        categories, and each item's name, description and price, with the `currency` the store
+        page names. Read-only.
         """
 
     async def getMenuItem(self, args: Prv_doordash_DoordashGetMenuItemArgs_In, /) -> Prv_doordash_DoordashMenuItemDetail_Out:
-        """Opens one menu item's own detail card (name, description, price) by store and item name,
-        exactly as getMenu returned it. For an item requiring a choice before DoorDash settles a
-        price, the option groups are not yet parsed — warnings says so rather than guessing.
-        Read-only.
+        """Opens one menu item's own detail card (name, description, price and its `currency`) by
+        store and item name, exactly as getMenu returned it. For an item requiring a choice
+        before DoorDash settles a price, the option groups are not yet parsed — warnings says so
+        rather than guessing. Read-only.
         """
 
     async def browseStores(self, args: Prv_doordash_browseStores_args_In, /) -> list[Prv_doordash_DoordashCityStore_Out]:
@@ -174403,11 +174466,12 @@ class Prv_doordash(Protocol):
     async def searchDishes(self, args: Prv_doordash_DoordashSearchDishesArgs_In, /) -> list[Prv_doordash_DoordashDishResult_Out]:
         """Searches for a DISH rather than a restaurant ("pizza", "pad thai") near a location and
         returns matching menu items across nearby stores, each with item name, description,
-        price and the store's own name, id and URL. 20 at a time (`limit` up to 200). The array
-        also carries `coverage` (DoorDash states no total): pass `rows.coverage?.nextCursor`
-        back as `after`, with the same query and point, for the next ones, to the end of
-        DoorDash's feed. `coverage` does not survive `JSON.stringify(rows)`, so read it before
-        returning the rows. Read-only.
+        price, `currency` (from its store row's fee text; null when that prints a bare "$") and
+        the store's own name, id and URL. 20 at a time (`limit` up to 200). The array also
+        carries `coverage` (DoorDash states no total): pass `rows.coverage?.nextCursor` back as
+        `after`, with the same query and point, for the next ones, to the end of DoorDash's
+        feed. `coverage` does not survive `JSON.stringify(rows)`, so read it before returning
+        the rows. Read-only.
         """
 
     async def listOrders(self, args: Prv_doordash_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_doordash_SignedInOrderPage_Out:
@@ -174445,13 +174509,13 @@ class Prv_doordash(Protocol):
     async def getRetailStore(self, args: Prv_doordash_getRetailStore_args_In, /) -> Prv_doordash_DoordashRetailStore_Out:
         """Returns a grocery, convenience or retail store on DoorDash (7-Eleven, CVS, ALDI…) by
         store id or store URL: name, its product categories, and the featured products the store
-        page itself lists — each with item id, name, price in dollars and image. Read-only.
+        page itself lists — each with item id, name, price, `currency` and image. Read-only.
         """
 
     async def searchStoreProducts(self, args: Prv_doordash_searchStoreProducts_args_In, /) -> Prv_doordash_DoordashRetailSearch_Out:
         """Searches inside one grocery, convenience or retail store on DoorDash ("spark plug" at
         store 42542981, "milk" at a 7-Eleven) by store id or store URL and returns matching
-        products, each with item id, name, price in dollars and image, plus the store's own
+        products, each with item id, name, price, `currency` and image, plus the store's own
         match count and a `nextCursor` for the next page (up to 30 per page). Read-only.
         """
 
@@ -202966,8 +203030,8 @@ class Prv_prusa3d(Protocol):
         """
 
     async def getProduct(self, args: Prv_prusa3d_PrusaProductArgs_In, /) -> Prv_prusa3d_PrusaProduct_Out:
-        """Full detail for one Prusa product by slug or URL: price with and without VAT, stock
-        quantity, availability, brand, breadcrumbs, images and every purchasable variant.
+        """Full detail for one Prusa product by slug or URL: price (without VAT too, in Europe),
+        stock quantity, availability, brand, breadcrumbs, images and every purchasable variant.
         """
 
     async def listCategory(self, args: Prv_prusa3d_PrusaCategoryArgs_In, /) -> Prv_prusa3d_PrusaCategory_Out:
@@ -214398,8 +214462,8 @@ class Prv_toast(Protocol):
 
     async def getMenu(self, ref: str, /) -> Prv_toast_ToastMenu_Out:
         """Reads a restaurant's online-ordering menu by toast.app URL, slug or guid: each menu, its
-        groups, and every item with name, description, price in dollars, whether it is out of
-        stock or has sizes and add-ons, an image, and the item guid getMenuItem and addToCart
+        groups, and every item with name, description, price (in `currency`), whether it is out
+        of stock or has sizes and add-ons, an image, and the item guid getMenuItem and addToCart
         take.
         """
 
@@ -214518,17 +214582,18 @@ class Prv_tock(Protocol):
         """
 
     async def getAvailableTimes(self, businessSlug: str, experienceId: str | float, date: str, partySize: float, /) -> list[Prv_tock_getAvailableTimes_return_item_Out]:
-        """Open times ({ time, partySize, priceCents }) for one Tock experience on one date, for a
-        business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date from
-        getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
-        "2026-12-05", 2). Empty means nothing is open that day for that party size.
+        """Open times ({ time, partySize, priceCents, currency }) for one Tock experience on one
+        date, for a business slug, the experience's numeric id from listExperiences, a
+        YYYY-MM-DD date from getAvailableDates and a party size, e.g.
+        ("onsenurbanbathandrestaurant", 607201, "2026-12-05", 2). Empty means nothing is open
+        that day for that party size.
         """
 
     async def searchVenueTimes(self, businessSlug: str, date: str, partySize: float, /) -> list[Prv_tock_searchVenueTimes_return_item_Out]:
         """Open times across every experience at one Tock venue on one date, each as {
-        experienceId, time, partySize, priceCents }, for a business slug, a YYYY-MM-DD date and
-        a party size, e.g. ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing
-        is open that day for that party size.
+        experienceId, time, partySize, priceCents, currency }, for a business slug, a YYYY-MM-DD
+        date and a party size, e.g. ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty
+        means nothing is open that day for that party size.
         """
 
     async def searchEvents(self, businessSlug: str, query: str | None = None, /) -> list[Prv_tock_TockExperience_Out]:

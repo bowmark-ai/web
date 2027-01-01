@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 9bb52ef1d6087741ed7731672be13c14b12cf1196ac5131ab8f2fd56d4dfd184
+// Manifest version: 3721cda29f6397cd5ac40259f64f34e2e8ae931cdaf7501cfd92f2adfad90957
 // 103 capabilities, 1402 providers, 9043 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,358 sites under bowmark.sites, 681,923 functions, sharing 7,251 interface(s).
@@ -23089,10 +23089,10 @@ interface AvantstayRoomPrice {
   hotelRoomTypeId: string;
   title: string;
   availableUnits: number;
-  pricePerNight: number | null;
-  priceBeforeFees: number | null;
-  priceTotal: number | null;
-  fees: { name: string; amount: number }[];
+  pricePerNight: number | null; // USD
+  priceBeforeFees: number | null; // USD
+  priceTotal: number | null; // USD
+  fees: { name: string; amount: number /* USD */ }[];
   nights: number | null;
   unavailableReason: string | null;
 }
@@ -32286,6 +32286,7 @@ interface booksyVariant {
   durationMinutes: number | null;
   price: number | null;
   priceText: string | null;
+  currency: string | null; // ISO; what price, deposit and prepayment are in
   deposit: number | null;
   prepayment: number | null;
   staff: { id: number; name: string | null }[];
@@ -38681,8 +38682,8 @@ interface CargurusListingRow {
   model: string | null;
   trim: string | null;
   price: number | null; // USD, before dealer fees
-  priceWithFees: number | null;
-  marketPrice: number | null; // what CarGurus reckons the car is worth
+  priceWithFees: number | null; // USD
+  marketPrice: number | null; // USD. what CarGurus reckons the car is worth
   dealRating: string | null;
   mileageMiles: number | null;
   vin: string | null;
@@ -38724,8 +38725,8 @@ interface CargurusListing {
   model: string | null;
   trim: string | null;
   price: number | null; // USD, before dealer fees
-  priceWithFees: number | null;
-  marketPrice: number | null; // what CarGurus reckons the car is worth
+  priceWithFees: number | null; // USD
+  marketPrice: number | null; // USD. what CarGurus reckons the car is worth
   dealRating: string | null;
   mileageMiles: number | null;
   vin: string | null;
@@ -38742,7 +38743,7 @@ interface CargurusListing {
   bodyType: string | null;
   condition: string | null;
   certified: boolean;
-  msrp: number | null; // the trim's price when new
+  msrp: number | null; // USD. the trim's price when new
   stockNumber: string | null;
   interiorColor: string | null;
   engine: string | null;
@@ -38796,7 +38797,7 @@ interface CglProductSummary {
   name: string;
   url: string;
   stockStatus: string; // "IN_STOCK" | "OUT_OF_STOCK"
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string; // "$447.00"
 }
 
@@ -38814,7 +38815,7 @@ interface CglOption {
 interface CglVariant {
   sku: string;
   stockStatus: string; // the site's own labels — read the values off a result, never guess one from prose
-  price: number;
+  price: number; // USD
   priceFormatted: string;
   selections: Record<string, number>; // attributeCode -> valueIndex
 }
@@ -38825,7 +38826,7 @@ interface CglProduct {
   name: string;
   url: string;
   stockStatus: string; // the site's own labels — read the values off a result, never guess one from prose
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string;
   options: CglOption[];
   variants: CglVariant[];
@@ -38836,7 +38837,7 @@ interface CglPriceResult {
   sku: string;
   variantSku: string | null; // null until every multi-choice group is picked
   stockStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   applied: { group: string; choice: string }[];
   missingGroups: string[]; // groups with >1 choice and no selection applied
@@ -38851,7 +38852,7 @@ interface CglCartHandoff {
   name: string;
   url: string; // the product page — Carl's Golfland publishes no query-param deep link
   applied: { group: string; choice: string }[];
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   stockStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
   missingGroups: string[];
@@ -41484,8 +41485,8 @@ interface ChaseEarnRate {
 
 interface ChaseAnnualFee {
   text: string;
-  amount: number | null;
-  introAmount: number | null;
+  amount: number | null; // USD
+  introAmount: number | null; // USD
 }
 
 interface ChaseCreditCard {
@@ -44771,7 +44772,7 @@ interface CitiWelcomeOffer {
 }
 
 interface CitiCardPricing {
-  annualFee: number | null;
+  annualFee: number | null; // USD
   purchaseAprMin: number | null;
   purchaseAprMax: number | null;
   introPurchaseApr: number | null;
@@ -44790,7 +44791,7 @@ interface CitiCreditCard {
   description: string | null;
   url: string;
   imageUrl: string | null;
-  annualFee: number | null;
+  annualFee: number | null; // USD
   annualFeeText: string | null;
   categories: string[];
   earnRates: CitiEarnRate[];
@@ -44806,7 +44807,7 @@ interface CitiCreditCardDetail {
   description: string | null;
   url: string;
   imageUrl: string | null;
-  annualFee: number | null;
+  annualFee: number | null; // USD
   annualFeeText: string | null;
   categories: string[];
   earnRates: CitiEarnRate[];
@@ -44831,9 +44832,9 @@ interface CitiAccount {
   lastFour: string | null;
   product: string | null;
   productId: string | null;
-  currentBalance: number | null;
-  statementBalance: number | null;
-  minimumPayment: number | null;
+  currentBalance: number | null; // USD
+  statementBalance: number | null; // USD
+  minimumPayment: number | null; // USD
   paymentDueDate: string | null;
   availableCredit: number | null;
   creditLimit: number | null;
@@ -44856,7 +44857,7 @@ interface CitiTransaction {
   postedDate: string | null;
   description: string | null;
   merchant: string | null;
-  amount: number | null;
+  amount: number | null; // USD
   category: string | null;
   pending: boolean;
 }
@@ -44874,7 +44875,7 @@ interface CitiRewardsAccount {
   productId: string | null;
   program: string;
   accumulationType: string | null;
-  balance: number;
+  balance: number; // in `unit`
   unit: "ThankYou Points" | "USD" | "AAdvantage miles" | "points";
 }
 
@@ -47466,7 +47467,7 @@ interface CloudbedsSearchRoomsArgs {
   property: string; // property code ("t7OI21") or booking-page URL
   checkIn: string; // YYYY-MM-DD
   checkOut: string; // YYYY-MM-DD
-  currency?: string; // ISO code; defaults to the property's own
+  currency?: string; // ISO code to convert to; default the property's own
   promoCode?: string;
 }
 
@@ -47511,6 +47512,7 @@ interface CloudbedsCalendarArgs {
 interface CloudbedsCalendarResult {
   propertyCode: string;
   propertyId: string;
+  currency: string | null; // ISO; what every rate is in
   days: { date: string; open: { roomTypeId: string; rateId: string; packageId: string; rate: number | null /* null when the site gives no rate */; roomsLeft: number; minStay: number | null; maxStay: number | null; closedToArrival: boolean; closedToDeparture: boolean; closed: boolean }[] }[];
 }
 
@@ -47542,6 +47544,7 @@ interface CloudbedsAddonsResult {
   propertyCode: string;
   propertyId: string;
   roomTypeId: string;
+  currency: string | null; // ISO; what every price is in
   addons: CloudbedsAddon[]; // empty means this property sells none for that room and stay
 }
 
@@ -47770,7 +47773,7 @@ interface CloudflareDomainSuggestion {
   name: string;
   availability: string; // the site's own labels — read the values off a result, never guess one from prose
   premium: boolean | null; // null until the site has confirmed the row
-  price: number | null;
+  price: number | null; // USD
   renewal: number | null;
 }
 
@@ -52754,6 +52757,7 @@ interface CraigslistListing {
   title: string;
   price: string | null;
   priceAmount: number | null;
+  currency: string | null; // ISO; what price and priceAmount are in, as Craigslist names it; null when it names none
   location: string | null;
   url: string;
   description: string | null;
@@ -57942,7 +57946,7 @@ interface DdProductSummary {
   name: string;
   url: string;
   stockStatus: string; // "IN_STOCK" | "OUT_OF_STOCK"
-  basePrice: number | null; // null when the site gives no price for it
+  basePrice: number | null; // USD. null when the site gives no price for it
   basePriceFormatted: string | null; // "$9.96"
 }
 
@@ -57960,7 +57964,7 @@ interface DdOption {
 interface DdVariant {
   sku: string;
   stockStatus: string; // the site's own labels — read the values off a result, never guess one from prose
-  price: number;
+  price: number; // USD
   priceFormatted: string;
   selections: Record<string, number>; // attributeCode -> valueIndex
 }
@@ -57971,7 +57975,7 @@ interface DdProduct {
   name: string;
   url: string;
   stockStatus: string; // the site's own labels — read the values off a result, never guess one from prose
-  basePrice: number | null; // null when nothing of it is left to sell
+  basePrice: number | null; // USD. null when nothing of it is left to sell
   basePriceFormatted: string | null;
   options: DdOption[];
   variants: DdVariant[];
@@ -57982,7 +57986,7 @@ interface DdPriceResult {
   sku: string;
   variantSku: string | null; // null until every multi-choice group is picked
   stockStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   applied: { group: string; choice: string }[];
   missingGroups: string[]; // groups with >1 choice and no selection applied
@@ -57996,7 +58000,7 @@ interface DdCartHandoff {
   name: string;
   url: string; // the product page — DecksDirect publishes no query-param deep link
   applied: { group: string; choice: string }[];
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   stockStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
   missingGroups: string[];
@@ -60825,7 +60829,7 @@ interface ListExtrasArgs {
   property: string; // The hotel's channel code, booking link or own website (as findProperty takes).
   checkIn: string; // YYYY-MM-DD.
   checkOut: string; // YYYY-MM-DD, after checkIn.
-  currency?: string; // 3-letter code; without it the site picks a currency from the caller's location.
+  currency?: string; // 3-letter code to convert to; default the hotel's own.
 }
 
 interface DirectBookExtraPrice {
@@ -60850,6 +60854,7 @@ interface DirectBookExtras {
   channelCode: string;
   checkIn: string;
   checkOut: string;
+  currency: string | null; // ISO, what every price is in: the one asked for when the site converts to it, else the hotel's own
   extras: DirectBookExtra[]; // Empty when the hotel sells no extras.
 }
 
@@ -60886,6 +60891,8 @@ interface DirectBookPropertyRef {
   bookingUrl: string;
   defaultNights: number | null; // The stay length and party size the hotel's widget defaults to.
   defaultGuests: number | null;
+  currency: string | null; // ISO, what the hotel sells in
+  convertsTo: string[]; // codes the site can convert its prices to
   foundOn: string | null; // The hotel page the booking link was read off, when `property` was the hotel's own website.
 }
 
@@ -60963,7 +60970,7 @@ interface DirectBookAvailability {
   adults: number;
   children: number;
   infants: number;
-  currency: string | null; // The currency amountStr is formatted in, when currencyTo was passed; null means the hotel's own currency.
+  currency: string | null; // ISO, what every price is in: currencyTo when the site converts to it, else the hotel's own
   roomTypes: DirectBookAvailableRoomType[];
 }
 
@@ -60986,7 +60993,7 @@ interface DirectBookRoomRate {
   policies: { type: string; content: string | null }[]; // e.g. { type: "rateCancellationPolicy", content: "… no charge if cancelled 24 hours before arrival" }.
   available: number; // Rooms left on this rate for the dates; 0 means sold out.
   promotionApplies: boolean;
-  // Total for the stay, in currencyTo when passed.
+  // Total for the stay, in the answer's `currency`.
   price: { amount: number | null /* null when the site gives no price */; amountStr: string; originalAmount: number | null; taxStr: string | null };
   nightly: { date: string; amount: number | null; amountStr: string }[];
 }
@@ -61077,6 +61084,7 @@ interface DirectBookCancelledReservation {
   active: boolean | null;
   cancelled: boolean | null;
   allowGuestCancellation: boolean | null; // Whether the hotel lets the guest cancel this booking themselves.
+  currency: string | null; // ISO, what the booking was made in
   grandTotal: number | null;
   outstandingBalance: number | null;
   errors: { key: string; args: unknown }[]; // The hotel's own refusals of the cancellation (e.g. past a non-refundable cutoff).
@@ -64170,9 +64178,10 @@ interface DoordashSearchArgs {
 interface DoordashSearchResult {
   name: string;
   url: string;
-  deliveryFee: number | null; // the store's standing fee, dollars; null when DoorDash shows none
+  deliveryFee: number | null; // the store's standing fee, in `currency`; null when DoorDash shows none
   promoDeliveryFee: number | null; // fee under an offer: 0 = a new customer's first order, not the usual fee
   deliveryFeeLabel: string | null; // DoorDash's own words: "$0 delivery fee", "Lower fees"
+  currency: string | null; // ISO; what the fees are in, from the card's own sign or the delivery address's country; null when neither says
   rating: number | null;
   etaMinutes: number | null;
   storeId?: string; // only with address or lat/lng:
@@ -64211,7 +64220,8 @@ interface DoordashMenu {
   storeId: string;
   menuId: string | null;
   name: string | null;
-  categories: { name: string; items: { name: string; description: string | null; price: number | null /* dollars; the starting price where DoorDash shows "$4.19+" */; image: string | null }[] }[];
+  currency: string | null; // ISO; what every price is in; null when the store page names none
+  categories: { name: string; items: { name: string; description: string | null; price: number | null /* the starting price where DoorDash shows "$4.19+" */; image: string | null }[] }[];
 }
 
 interface SignedInOrder {
@@ -64295,6 +64305,7 @@ interface DoordashMenuItemDetail {
   name: string;
   description: string | null;
   basePrice: number | null; // null when DoorDash has not settled a price before a required choice is made
+  currency: string | null; // ISO; what basePrice is in; null when neither the price nor the store page says
   warnings: string[]; // e.g. "this item has configurable option groups … not yet parsed"
 }
 
@@ -64327,7 +64338,8 @@ interface DoordashSearchDishesArgs {
 interface DoordashDishResult {
   item: string;
   description: string | null;
-  price: number | null; // dollars; null when the card shows no settled price
+  price: number | null; // null when the card shows no settled price
+  currency: string | null; // ISO; what price is in, from the store row's fee text; null when that prints a bare $
   storeId: string;
   storeName: string | null;
   storeUrl: string | null;
@@ -64339,14 +64351,14 @@ interface DoordashRetailStore {
   name: string;
   url: string;
   categories: { categoryId: string; urlSlug: string; name: string; imageUrl: string | null }[];
-  products: { itemId: string; menuId: string | null; name: string; price: number | null; image: string | null }[];
+  products: { itemId: string; menuId: string | null; name: string; price: number | null; currency: string | null /* ISO; what price is in */; image: string | null }[];
 }
 
 interface DoordashRetailSearch {
   storeId: string;
   query: string;
   totalCount: number | null; // DoorDash's count of matches in the store, all pages
-  products: { itemId: string; menuId: string | null; name: string; price: number | null; image: string | null }[];
+  products: { itemId: string; menuId: string | null; name: string; price: number | null; currency: string | null /* ISO; what price is in */; image: string | null }[];
   nextCursor: string | null; // pass back as `cursor` for the next page; null on the last
 }
 
@@ -64396,8 +64408,8 @@ interface DoordashCheckoutHandoff {
 interface DoordashCart {
   cartId: string | null;
   store: { id: string; name: string; url: string } | null;
-  items: { lineId: string; itemId: string; name: string; quantity: number; options: string[]; instructions: string | null; lineTotal: number | null /* dollars */ }[];
-  subtotal: number | null; // dollars, before fees and tax
+  items: { lineId: string; itemId: string; name: string; quantity: number; options: string[]; instructions: string | null; lineTotal: number | null /* in `currency` */ }[];
+  subtotal: number | null; // in `currency`, before fees and tax
   currency: string | null;
   checkout: DoordashCheckoutHandoff;
 }
@@ -64449,19 +64461,19 @@ interface DoordashCart {
 
     /**
      * Runs DoorDash's own store search for a cuisine, dish or store and returns real,
-     * currently-listed stores with rating, ETA and what the card says about delivery cost.
-     * DoorDash shows a signed-out search no standing fee: a "$0 delivery fee" is its first-order
-     * offer (`promoDeliveryFee`) and `deliveryFee` stays null. Pass `address` ("San Francisco,
-     * CA", a ZIP or a street address) for stores delivering THERE: a query ending in a city/state
-     * ("pad thai austin tx") or ZIP ("tacos 78704") is read the same way. An unscoped pool search
-     * is refused rather than answered for Bowmark's own exit; the caller's Buddy browser may
-     * answer from its own location. The array also carries `coverage` (how many stores came back
-     * and why it stopped; DoorDash states no total): an address-scoped search pages DoorDash's own
-     * feed, so pass `rows.coverage?.nextCursor` back as `after`, with the same query and address,
-     * for the next stores, none repeated; null at the feed's end. A search with no delivery place
-     * reads the results page in the caller's own Chrome: its first answer is the page's first
-     * screen, and the same cursor gives the rest of its list. `coverage` does not survive
-     * `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
+     * currently-listed stores with rating, ETA and what the card says about delivery cost (fees
+     * are in `currency`). DoorDash shows a signed-out search no standing fee: a "$0 delivery fee"
+     * is its first-order offer (`promoDeliveryFee`) and `deliveryFee` stays null. Pass `address`
+     * ("San Francisco, CA", a ZIP or a street address) for stores delivering THERE: a query ending
+     * in a city/state ("pad thai austin tx") or ZIP ("tacos 78704") is read the same way. An
+     * unscoped pool search is refused rather than answered for Bowmark's own exit; the caller's
+     * Buddy browser may answer from its own location. The array also carries `coverage` (how many
+     * stores came back and why it stopped; DoorDash states no total): an address-scoped search
+     * pages DoorDash's own feed, so pass `rows.coverage?.nextCursor` back as `after`, with the
+     * same query and address, for the next stores, none repeated; null at the feed's end. A search
+     * with no delivery place reads the results page in the caller's own Chrome: its first answer
+     * is the page's first screen, and the same cursor gives the rest of its list. `coverage` does
+     * not survive `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
      */
     search(args: DoordashSearchArgs): Promise<DoordashSearchResult[]>;
 
@@ -64481,15 +64493,16 @@ interface DoordashCart {
 
     /**
      * Returns one DoorDash restaurant's full current menu by store id or store URL: categories,
-     * and each item's name, description and price in dollars. Read-only.
+     * and each item's name, description and price, with the `currency` the store page names.
+     * Read-only.
      */
     getMenu(args: {store: string}): Promise<DoordashMenu>;
 
     /**
-     * Opens one menu item's own detail card (name, description, price) by store and item name,
-     * exactly as getMenu returned it. For an item requiring a choice before DoorDash settles a
-     * price, the option groups are not yet parsed — warnings says so rather than guessing.
-     * Read-only.
+     * Opens one menu item's own detail card (name, description, price and its `currency`) by store
+     * and item name, exactly as getMenu returned it. For an item requiring a choice before
+     * DoorDash settles a price, the option groups are not yet parsed — warnings says so rather
+     * than guessing. Read-only.
      */
     getMenuItem(args: DoordashGetMenuItemArgs): Promise<DoordashMenuItemDetail>;
 
@@ -64509,12 +64522,12 @@ interface DoordashCart {
 
     /**
      * Searches for a DISH rather than a restaurant ("pizza", "pad thai") near a location and
-     * returns matching menu items across nearby stores, each with item name, description, price
-     * and the store's own name, id and URL. 20 at a time (`limit` up to 200). The array also
-     * carries `coverage` (DoorDash states no total): pass `rows.coverage?.nextCursor` back as
-     * `after`, with the same query and point, for the next ones, to the end of DoorDash's feed.
-     * `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the rows.
-     * Read-only.
+     * returns matching menu items across nearby stores, each with item name, description, price,
+     * `currency` (from its store row's fee text; null when that prints a bare "$") and the store's
+     * own name, id and URL. 20 at a time (`limit` up to 200). The array also carries `coverage`
+     * (DoorDash states no total): pass `rows.coverage?.nextCursor` back as `after`, with the same
+     * query and point, for the next ones, to the end of DoorDash's feed. `coverage` does not
+     * survive `JSON.stringify(rows)`, so read it before returning the rows. Read-only.
      */
     searchDishes(args: DoordashSearchDishesArgs): Promise<DoordashDishResult[]>;
 
@@ -64557,14 +64570,14 @@ interface DoordashCart {
     /**
      * Returns a grocery, convenience or retail store on DoorDash (7-Eleven, CVS, ALDI…) by store
      * id or store URL: name, its product categories, and the featured products the store page
-     * itself lists — each with item id, name, price in dollars and image. Read-only.
+     * itself lists — each with item id, name, price, `currency` and image. Read-only.
      */
     getRetailStore(args: {store: string}): Promise<DoordashRetailStore>;
 
     /**
      * Searches inside one grocery, convenience or retail store on DoorDash ("spark plug" at store
      * 42542981, "milk" at a 7-Eleven) by store id or store URL and returns matching products, each
-     * with item id, name, price in dollars and image, plus the store's own match count and a
+     * with item id, name, price, `currency` and image, plus the store's own match count and a
      * `nextCursor` for the next page (up to 30 per page). Read-only.
      */
     searchStoreProducts(args: {store: string, query: string, limit?: number, cursor?: string}): Promise<DoordashRetailSearch>;
@@ -68344,6 +68357,7 @@ interface Eq3SofaListing {
   name: string;
   regularPrice: number; // real listing price before the sitewide sale
   salePrice: number; // real listing price after the sitewide sale, 0 when none running
+  currency: string | null; // ISO; what regularPrice and salePrice are in, as the store publishes it; null when it did not say
   isCustomMade: boolean;
   coloursAvailable: boolean;
   optionsAvailable: boolean;
@@ -68367,6 +68381,7 @@ interface Eq3SofaConfiguration {
   name: string;
   regularPrice: number; // the site's own price for the default build
   sellingPrice: number;
+  currency: string | null; // ISO; what regularPrice, sellingPrice and every option's price are in, as the store publishes it; null when it did not say
   discountPercent: number | null; // e.g. 20 — null when the default build carries no markdown
   availability: "available" | "unavailable";
   canonicalUrl: string;
@@ -76056,9 +76071,9 @@ interface FinnListingRow {
   propertyType: string | null;
   ownershipType: string | null; // Selveier = freehold, Andel = co-op share
   askingPrice: number | null; // NOK, Prisantydning; null when not stated
-  askingPriceMax: number | null; // only when a project spans a price range
+  askingPriceMax: number | null; // NOK. only when a project spans a price range
   totalPrice: number | null; // NOK, Totalpris: asking price plus shared debt and fees
-  totalPriceMax: number | null;
+  totalPriceMax: number | null; // NOK
   sharedCostMonthly: number | null; // NOK, Fellesutgifter
   monthlyRent: number | null; // NOK; rentals only
   sizeM2: number | null;
@@ -76102,8 +76117,8 @@ interface FinnUnit {
   url: string;
   name: string | null;
   sold: boolean;
-  askingPrice: number | null;
-  totalPrice: number | null;
+  askingPrice: number | null; // NOK
+  totalPrice: number | null; // NOK
   sizeM2: number | null;
   bedrooms: number | null;
   floor: number | null;
@@ -84675,7 +84690,7 @@ interface GettyCollections {
 }
 
 interface GettyPricing {
-  plans: { name: string; audience: string | null; summary: string | null; monthlyPrice: number | null; priceText: string | null; pricePerImage: number | null; billing: string | null; highlights: string[]; url: string | null }[];
+  plans: { name: string; audience: string | null; summary: string | null; monthlyPrice: number | null; priceText: string | null; pricePerImage: number | null; currency: string | null; billing: string | null; highlights: string[]; url: string | null }[];
 }
 
 interface GettySearchMusicArgs {
@@ -86995,6 +87010,7 @@ interface glofoxMembershipPage {
   page: number;
   hasMore: boolean;
   totalCount: number | null;
+  currency: string | null; // ISO; what every price is in
   memberships: glofoxMembership[];
 }
 
@@ -87019,6 +87035,7 @@ interface glofoxClassTypePage {
   page: number;
   hasMore: boolean;
   totalCount: number | null;
+  currency: string | null; // ISO; what every price is in
   classTypes: glofoxClassType[];
 }
 
@@ -87400,6 +87417,7 @@ interface glofoxCoursePage {
   page: number;
   hasMore: boolean;
   totalCount: number | null;
+  currency: string | null; // ISO; what every price is in
   courses: glofoxCourse[];
 }
 
@@ -108473,14 +108491,14 @@ interface InteriorDefineProductSummary {
   name: string;
   urlKey: string;
   url: string;
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string; // "$1,630.00"
 }
 
 interface InteriorDefineOptionChoice {
   id: number;
   label: string;
-  priceDelta: number;
+  priceDelta: number; // USD
 }
 
 interface InteriorDefineOption {
@@ -108494,7 +108512,7 @@ interface InteriorDefineConfigurator {
   sku: string;
   name: string;
   url: string;
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string;
   options: InteriorDefineOption[];
 }
@@ -108502,7 +108520,7 @@ interface InteriorDefineConfigurator {
 interface InteriorDefinePriceLine {
   option: string;
   choice: string;
-  priceDelta: number;
+  priceDelta: number; // USD
 }
 
 interface InteriorDefinePriceResult {
@@ -114350,9 +114368,9 @@ declare namespace BowmarkProvider_kohls {
 interface KohlsProduct {
   webId: string;
   title: string;
-  price: number | null;
-  regularPrice: number | null;
-  yourPrice: number | null;
+  price: number | null; // USD
+  regularPrice: number | null; // USD
+  yourPrice: number | null; // USD
   priceText: string | null;
   regularPriceText: string | null;
   yourPriceText: string | null;
@@ -114396,7 +114414,7 @@ interface KohlsProductDetail {
   url: string;
   rating: number | null;
   reviewCount: number | null;
-  price: number | null;
+  price: number | null; // USD
   offers: KohlsOffer[]; // every colour and size, sold out ones too
   colors: string[];
   sizes: string[];
@@ -114412,9 +114430,9 @@ interface KohlsCategory {
 interface KohlsDeal {
   webId: string;
   title: string;
-  price: number | null;
-  regularPrice: number | null;
-  yourPrice: number | null;
+  price: number | null; // USD
+  regularPrice: number | null; // USD
+  yourPrice: number | null; // USD
   priceText: string | null;
   regularPriceText: string | null;
   yourPriceText: string | null;
@@ -114462,7 +114480,7 @@ interface KohlsStoreInventory {
 interface KohlsGiftCardBalance {
   kind: "giftCard" | "kohlsCash";
   cardNumber: string | null;
-  balance: number;
+  balance: number; // USD
   validFrom: string | null;
   validTo: string | null;
 }
@@ -114492,12 +114510,12 @@ interface KohlsReviewsResult {
 
 interface KohlsCart {
   cartId: string;
-  lines: { cartItemId: string | null; webId: string | null; skuId: string | null; title: string | null; quantity: number; price: number | null }[];
-  subtotal: number | null;
+  lines: { cartItemId: string | null; webId: string | null; skuId: string | null; title: string | null; quantity: number; price: number | null /* USD */ }[];
+  subtotal: number | null; // USD
 }
 
 interface KohlsRewards {
-  kohlsCash: { itemKey: string | null; originalBalance: number | null; amount: number | null; state: string | null }[];
+  kohlsCash: { itemKey: string | null; originalBalance: number | null /* USD */; amount: number | null /* USD */; state: string | null }[];
   offers: { offerId: string | null; promoCode: string | null }[];
 }
 
@@ -125564,6 +125582,7 @@ interface Quote {
   name: string;
   exchange: string | null;
   price: number;
+  currency: string | null; // ISO, the door's own word for price, change, open, high and low; null for an index level
   change: number;
   changePercent: number;
   open: number;
@@ -125584,7 +125603,7 @@ interface ListQuotesArgs {
 interface MarketIndex {
   name: string;
   symbol: string;
-  price: number;
+  price: number; // the index level, not money (a yield for a bond row)
   change: number;
   changePercent: number;
 }
@@ -125696,7 +125715,7 @@ interface EarningsCalendar {
 interface MarketMover {
   symbol: string;
   name: string;
-  price: number;
+  price: number; // USD. the screener lists US-listed stocks; its rows name no currency of their own
   change: number;
   changePercent: number;
   category: "gainer" | "loser" | "active";
@@ -125757,6 +125776,7 @@ interface WatchlistItem {
   name: string | null;
   type: string | null;
   price: number | null;
+  currency: string | null; // ISO, the quote door's own word for price and change; null when it names none or could not be asked
   change: number | null;
   changePercent: number | null;
   volume: number | null;
@@ -135488,7 +135508,7 @@ interface NbfProductSummary {
   name: string;
   urlKey: string;
   url: string;
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string; // "$1,969.00"
 }
 
@@ -135496,7 +135516,7 @@ interface NbfOptionChoice {
   valueIndex: number;
   label: string;
   variantSku: string;
-  price: number;
+  price: number; // USD
   priceFormatted: string;
 } // with 2+ groups: the cheapest variant carrying this choice
 
@@ -135509,16 +135529,17 @@ interface NbfProduct {
   sku: string;
   name: string;
   url: string;
-  basePrice: number;
+  basePrice: number; // USD
   basePriceFormatted: string;
   options: NbfOption[];
-  variants: { variantSku: string; price: number; priceFormatted: string; choices: Record<string, string> }[]; // e.g. choices { Top: "Black", Base: "White" }
+  // e.g. choices { Top: "Black", Base: "White" }
+  variants: { variantSku: string; price: number /* USD */; priceFormatted: string; choices: Record<string, string> }[];
 }
 
 interface NbfPriceResult {
   sku: string;
   variantSku: string | null; // null until every option group is picked
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   applied: { group: string; choice: string }[];
   missingGroups: string[]; // option groups with no valid selection applied
@@ -135531,7 +135552,7 @@ interface NbfCartHandoff {
   name: string;
   url: string; // the product page — NBF publishes no query-param deep link, so this is the base URL
   applied: { group: string; choice: string }[];
-  price: number | null;
+  price: number | null; // USD
   priceFormatted: string | null;
   missingGroups: string[];
   unmatched: string[];
@@ -151029,6 +151050,7 @@ interface Pike13PlanProduct {
   position: number | null;
   commitment_unit: string | null;
   product: { id: number; name: string; description: string | null; price_cents: number };
+  currency: string | null; // ISO; what price_cents and signup_fee_cents are in
   services: { id: number; name: string }[];
 }
 
@@ -151137,6 +151159,7 @@ interface Pike13PlanDetail {
   commitment_unit: string | null;
   terms_acceptance_type: string | null;
   product: { id: number; name: string; description: string | null; price_cents: number };
+  currency: string | null; // ISO; what price_cents and signup_fee_cents are in
   services: { id: number; name: string }[];
   billing: { interval_unit: string | null; interval_count: number | null; days: unknown[]; days_of_month: number[] | null; months_of_year: number[] };
 }
@@ -156479,15 +156502,15 @@ interface CoverageRegion {
 declare namespace BowmarkProvider_prusa3d {
   // ── Prusa Research 3D printer e-shop — the unit's own declarations, verbatim ──
 interface PrusaPricing {
-  currency?: string;
-  country?: string;
+  currency?: string; // default USD; the country follows it unless given
+  country?: string; // where it ships, e.g. "CA"; prices differ
 }
 
 interface PrusaPrice {
-  priceWithVat: number | null;
-  priceWithoutVat: number | null;
+  priceWithVat: number | null; // what the customer pays; null when the shop does not say it
+  priceWithoutVat: number | null; // null outside Europe, where the shop names one final price
   discountInPercent: number | null;
-  currency: string;
+  currency: string; // what the prices are in: the one asked for, or the one the shop sells in there
 }
 
 interface PrusaProductRow {
@@ -156618,7 +156641,7 @@ interface PrusaEmailCheck {
     searchProducts(args: PrusaSearchArgs): Promise<PrusaSearchResult>;
 
     /**
-     * Full detail for one Prusa product by slug or URL: price with and without VAT, stock
+     * Full detail for one Prusa product by slug or URL: price (without VAT too, in Europe), stock
      * quantity, availability, brand, breadcrumbs, images and every purchasable variant.
      */
     getProduct(args: PrusaProductArgs): Promise<PrusaProduct>;
@@ -163951,6 +163974,7 @@ interface RezdySessionRow {
 interface RezdyAvailability {
   operator: string;
   productId: string;
+  currency: string | null; // ISO; what every price is in
   sessions: RezdySessionRow[];
   firstDate: string | null; // The first date with a session on or after the asked one, also when it is in a later month; null when none was found.
 }
@@ -163999,6 +164023,7 @@ interface RezdyPickupList {
   sessionId: string; // The session the pickups were read for.
   date: string;
   time: string | null;
+  currency: string | null; // ISO; what every price is in
   pickups: RezdyPickupLocation[]; // Empty when the product offers no pickup list.
 }
 
@@ -166710,9 +166735,9 @@ interface ListDealsResult {
 }
 
 interface SafewayRecipePrice {
-  priceCents: number; // US cents, the ingredient basket at the service's store
-  basePriceCents: number | null;
-  pricePerServingCents: number | null;
+  priceCents: number; // USD cents. US cents, the ingredient basket at the service's store
+  basePriceCents: number | null; // USD cents
+  pricePerServingCents: number | null; // USD cents
   discountPercentage: number | null;
 }
 
@@ -166749,7 +166774,7 @@ interface SafewayRecipeIngredient {
   name: string;
   quantity: string | null; // as printed, e.g. "½ cup"
   shoppable: boolean;
-  product: { productId: string; upc: string | null; name: string; priceCents: number | null; imageUrl: string | null } | null;
+  product: { productId: string; upc: string | null; name: string; priceCents: number | null /* USD cents */; imageUrl: string | null } | null;
 }
 
 interface GetRecipeArgs {
@@ -166770,14 +166795,14 @@ interface SafewayCartItem {
   productId: string | null;
   name: string | null;
   quantity: number | null;
-  price: number | null;
+  price: number | null; // USD
 }
 
 interface SafewayCart {
   cartId: string | null;
   storeId: string | null;
   items: SafewayCartItem[];
-  subtotal: number | null;
+  subtotal: number | null; // USD
 }
 
 // The checkout handoff: where the PERSON finishes. Bowmark never pays, books or orders.
@@ -170243,6 +170268,7 @@ interface SetmoreServiceCategory {
 }
 
 interface SetmoreServiceList {
+  currency: string | null; // ISO; what every price is in
   services: SetmoreService[];
   categories: SetmoreServiceCategory[];
 }
@@ -170310,6 +170336,7 @@ interface SetmoreClass {
 
 interface SetmoreClassList {
   companyId: string;
+  currency: string | null; // ISO; what every price is in
   classes: SetmoreClass[];
   sessions: SetmoreClassSessionRef[]; // every upcoming session, in start order
 }
@@ -170327,6 +170354,7 @@ interface SetmoreClassSession {
   endsAt: string | null;
   timeZone: string | null;
   cost: number | null;
+  currency: string | null;
   availableSeats: number | null;
   staffId: string | null;
   isVideoCall: boolean;
@@ -170352,6 +170380,7 @@ interface SetmoreBooking {
   endsAt: string | null;
   timeZone: string | null;
   cost: number | null;
+  currency: string | null;
   transactionId: string | null;
   notes: string | null;
   isDeleted: boolean; // true once cancelled
@@ -178574,6 +178603,7 @@ interface SquareCreditPack {
   creditPackageId: string;
   name: string | null;
   priceCents: number | null;
+  currency: string | null; // ISO; what priceCents is in (null = Square did not say)
 }
 
 interface SquareCreditPackList {
@@ -178790,6 +178820,7 @@ interface SquareOnlineMenuItemSummary {
 
 interface SquareOnlineMenuItemList {
   site: string;
+  currency: string | null; // ISO; what every price here is in (null = the store's page did not say)
   items: SquareOnlineMenuItemSummary[];
   page: number;
   perPage: number;
@@ -178813,6 +178844,7 @@ interface SquareOnlineMenuItemVariation {
 }
 
 interface SquareOnlineMenuItem {
+  currency: string | null; // ISO; what every price here is in (null = the store's page did not say)
   id: string;
   siteProductId: string | null;
   name: string;
@@ -179099,7 +179131,8 @@ interface SquireService {
   id: string;
   name: string;
   description: string | null;
-  priceCents: number | null; // 4000 = $40.00; the barber's own price when one was given
+  priceCents: number | null; // 4000 = 40.00; the barber's own price when one was given
+  currency: string | null; // ISO, the shop's own; add-ons are in it too
   priceRangeCents: { min: number; max: number } | null; // when barbers charge differently
   durationMins: number | null;
   categories: string[];
@@ -179159,6 +179192,7 @@ interface SquireReservation {
   barber: { id: string | null; name: string | null } | null;
   services: { id: string | null; name: string | null; priceCents: number | null; durationMins: number | null }[];
   totalCents: number | null;
+  currency: string | null; // ISO, the shop's own
   raw: Record<string, unknown>; // Squire's own record; a real one is not yet measured
 }
 
@@ -182863,7 +182897,7 @@ interface StyleseatSearchArgs {
 interface StyleseatSearchService {
   id: number;
   name: string;
-  price: number | null;
+  price: number | null; // USD
   duration: number | null;
 }
 
@@ -182903,7 +182937,7 @@ interface StyleseatService {
   id: number;
   name: string;
   durationMinutes: number | null;
-  cost: number | null;
+  cost: number | null; // USD
   costAndUp: boolean;
   blurb: string | null;
 }
@@ -182967,7 +183001,7 @@ interface StyleseatBookingQuoteArgs {
 
 interface StyleseatBookingQuote {
   providerId: number;
-  bookingFee: number | null;
+  bookingFee: number | null; // USD
   depositDue: number | null;
   depositPaid: number | null;
   classPrepayDue: number | null;
@@ -183089,7 +183123,7 @@ interface StyleseatPromotion {
 
 interface StyleseatLoyaltyReward {
   discountPercent: number | null;
-  discountAmount: number | null;
+  discountAmount: number | null; // USD
   appointmentsRequired: number | null;
 }
 
@@ -183099,8 +183133,8 @@ interface StyleseatServicePackageOffer {
   serviceName: string;
   numVisits: number | null;
   discountPercent: number | null;
-  serviceCost: number | null;
-  bookingFee: number | null;
+  serviceCost: number | null; // USD
+  bookingFee: number | null; // USD
 }
 
 interface StyleseatClassTimesArgs {
@@ -183168,7 +183202,7 @@ interface StyleseatAppointmentSummary {
   date: string | null;
   startTime: string | null;
   status: string | null;
-  totalCost: number | null;
+  totalCost: number | null; // USD
 }
 
 interface StyleseatMyAppointments {
@@ -185515,8 +185549,8 @@ interface TargetSearchResult {
   brand: string | null;
   url: string;
   image: string | null;
-  price: number | null;
-  wasPrice: number | null; // the price the site strikes through beside `price` (its "reg", "was" or "MSRP")
+  price: number | null; // USD
+  wasPrice: number | null; // USD. the price the site strikes through beside `price` (its "reg", "was" or "MSRP")
   availabilityStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
   inStock: boolean;
   rating: number | null;
@@ -185568,11 +185602,11 @@ interface TargetProduct {
   title: string;
   brand: string | null;
   description: string | null;
-  price: number | null; // the shelf price a non-member pays — same figure search returns
-  wasPrice: number | null; // the price the site strikes through beside `price` (its "reg", "was" or "MSRP")
-  unitPrice: number | null; // the site's per-unit figure ("$0.32/ounce"), never a substitute for price
+  price: number | null; // USD. the shelf price a non-member pays — same figure search returns
+  wasPrice: number | null; // USD. the price the site strikes through beside `price` (its "reg", "was" or "MSRP")
+  unitPrice: number | null; // USD. the site's per-unit figure ("$0.32/ounce"), never a substitute for price
   unitPriceUnit: string | null; // what unitPrice is per, the site's own word ("ounce")
-  circlePrice: number | null; // Target Circle members-only deal, when shown
+  circlePrice: number | null; // USD. Target Circle members-only deal, when shown
   primaryImage: ProductImage | null;
   images: ProductImage[];
   availabilityStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
@@ -185720,8 +185754,8 @@ interface TargetCartItem {
   tcin: string;
   title: string | null;
   quantity: number;
-  unitPrice: number | null;
-  currentPrice: number | null;
+  unitPrice: number | null; // USD
+  currentPrice: number | null; // USD
   imageUrl: string | null;
   outOfStock: boolean; // true when the cart service flags the line unavailable
 }
@@ -185730,8 +185764,8 @@ interface TargetCart {
   cartId: string | null;
   items: TargetCartItem[];
   itemCount: number;
-  totalProductAmount: number | null; // the cart's product subtotal, before shipping and tax
-  grandTotal: number | null;
+  totalProductAmount: number | null; // USD. the cart's product subtotal, before shipping and tax
+  grandTotal: number | null; // USD
   warnings: string[];
   checkout?: { status: "ready_to_checkout" | "needs_login" | "unavailable"; url: string; urlKind?: "signed_in_cart"; account: { site: string; hint: string; signedInAs?: string }; summary: { items: { title: string; quantity: number; unitPrice: string | null; lineTotal: string | null }[]; total: string | null; currency: string } | null; reason?: "out_of_stock" | "empty_cart"; detail?: string; warnings: string[] }; // Where the person finishes: the cart page of THEIR own Target account, which account to
     // sign in as, and what is in the cart. Bowmark never checks out or pays. Absent when no
@@ -185763,7 +185797,7 @@ interface TargetOrderItem {
   tcin: string;
   title: string | null;
   quantity: number;
-  price: number | null;
+  price: number | null; // USD
   imageUrl: string | null;
 }
 
@@ -185773,7 +185807,7 @@ interface TargetOrder {
   status: string | null; // the site's own labels — "DELIVERED", "CANCELLED", etc.
   itemCount: number;
   items: TargetOrderItem[];
-  orderTotal: number | null;
+  orderTotal: number | null; // USD
   warnings: string[];
 }
 
@@ -185788,7 +185822,7 @@ interface TargetListItem {
   title: string | null;
   quantity: number;
   addedDate: string | null; // ISO timestamp
-  price: number | null;
+  price: number | null; // USD
   imageUrl: string | null;
 }
 
@@ -194484,6 +194518,7 @@ interface ToastDiningOption {
 
 interface ToastMenu {
   restaurantGuid: string;
+  currency: string | null; // ISO; what every price is in
   menus: { guid: string; name: string; description: string | null; groups: ToastMenuGroup[] }[];
 }
 
@@ -194499,7 +194534,7 @@ interface ToastMenuItemSummary {
   groupGuid: string;
   name: string;
   description: string | null;
-  price: number | null; // dollars, the lowest when there are several
+  price: number | null; // the lowest when there are several
   prices: number[];
   outOfStock: boolean;
   hasModifiers: boolean; // true = sizes or add-ons; getMenuItem lists them
@@ -194508,10 +194543,11 @@ interface ToastMenuItemSummary {
 
 interface ToastMenuItemDetail {
   guid: string;
+  currency: string | null; // ISO; what every price is in
   itemGroupGuid: string;
   name: string;
   description: string | null;
-  price: number | null; // dollars, the lowest when there are several
+  price: number | null; // the lowest when there are several
   prices: number[];
   outOfStock: boolean;
   calories: number | null;
@@ -194532,7 +194568,7 @@ interface ToastModifier {
   guid: string; // the item guid addToCart takes for this choice
   itemGroupGuid: string | null;
   name: string;
-  price: number | null; // dollars, added to the item's own price; null when Toast gives none
+  price: number | null; // added to the item's own price; null when Toast gives none
   isDefault: boolean;
   outOfStock: boolean;
   allowsDuplicates: boolean;
@@ -194544,6 +194580,7 @@ interface ToastMenuSearchItem {
   name: string;
   description: string | null;
   price: number | null;
+  currency: string | null; // ISO; what price is in
   outOfStock: boolean;
   imageUrl: string | null;
   group: { guid: string; name: string } | null; // the item's menu group, if it has one
@@ -194552,7 +194589,8 @@ interface ToastMenuSearchItem {
 interface ToastPopularItem {
   guid: string; // what getMenuItem and addToCart take
   name: string;
-  price: number | null; // dollars, the lowest when there are several
+  price: number | null; // the lowest when there are several
+  currency: string | null; // ISO; what price is in
   imageUrl: string | null;
 }
 
@@ -194619,7 +194657,7 @@ interface ToastOffer {
   promoCode: string | null; // the code to enter at checkout, when it has one
   usable: boolean | null; // whether a guest can use it right now
   fulfillment: string[]; // TAKE_OUT, DELIVERY…
-  minimumSpend: number | null; // dollars, when the site states one
+  minimumSpend: number | null; // in the restaurant's own currency, when the site states one
 }
 
 interface ToastRestaurantOffers {
@@ -194756,8 +194794,8 @@ interface ToastReservationPage {
 
     /**
      * Reads a restaurant's online-ordering menu by toast.app URL, slug or guid: each menu, its
-     * groups, and every item with name, description, price in dollars, whether it is out of stock
-     * or has sizes and add-ons, an image, and the item guid getMenuItem and addToCart take.
+     * groups, and every item with name, description, price (in `currency`), whether it is out of
+     * stock or has sizes and add-ons, an image, and the item guid getMenuItem and addToCart take.
      */
     getMenu(ref: ToastRestaurantRef): Promise<ToastMenu>;
 
@@ -195041,20 +195079,20 @@ interface TockCity {
     getAvailableDates(businessSlug: string, experienceId: string | number, partySize: number): Promise<string[]>;
 
     /**
-     * Open times ({ time, partySize, priceCents }) for one Tock experience on one date, for a
-     * business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date from
-     * getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
+     * Open times ({ time, partySize, priceCents, currency }) for one Tock experience on one date,
+     * for a business slug, the experience's numeric id from listExperiences, a YYYY-MM-DD date
+     * from getAvailableDates and a party size, e.g. ("onsenurbanbathandrestaurant", 607201,
      * "2026-12-05", 2). Empty means nothing is open that day for that party size.
      */
-    getAvailableTimes(businessSlug: string, experienceId: string | number, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */ }[]>;
+    getAvailableTimes(businessSlug: string, experienceId: string | number, date: string, partySize: number): Promise<{ time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */; currency: string | null /* ISO; what priceCents is in, the experience's own currency */ }[]>;
 
     /**
      * Open times across every experience at one Tock venue on one date, each as { experienceId,
-     * time, partySize, priceCents }, for a business slug, a YYYY-MM-DD date and a party size, e.g.
-     * ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing is open that day for
-     * that party size.
+     * time, partySize, priceCents, currency }, for a business slug, a YYYY-MM-DD date and a party
+     * size, e.g. ("onsenurbanbathandrestaurant", "2026-12-12", 2). Empty means nothing is open
+     * that day for that party size.
      */
-    searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */ }[]>;
+    searchVenueTimes(businessSlug: string, date: string, partySize: number): Promise<{ experienceId: number /* the id listExperiences returns */; time: string /* venue-local 24-hour HH:MM */; partySize: number; priceCents: number | null /* per guest, null when the slot shows no price */; currency: string | null /* ISO; what priceCents is in, the experience's own currency */ }[]>;
 
     /**
      * Ticketed one-off events a Tock venue lists (movie nights, dinners, benefits) with price and
@@ -202884,6 +202922,7 @@ interface VagaroService {
 
 interface VagaroServiceList {
   business: VagaroBusinessRef;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   categories: string[];
   services: VagaroService[];
   staff: { staffId: string; name: string | null }[];
@@ -202895,6 +202934,7 @@ interface GetServiceArgs extends BusinessArgs {
 
 interface VagaroServiceDetail extends VagaroService {
   business: VagaroBusinessRef;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
 }
 
 interface SearchBusinessesArgs {
@@ -202935,6 +202975,7 @@ interface VagaroAddOn {
 interface VagaroAddOnList {
   businessId: string;
   slug: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   addOns: VagaroAddOn[];
 }
 
@@ -202962,6 +203003,7 @@ interface VagaroAvailableDates {
 
 interface VagaroOpenTimesResult {
   businessId: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   requestedDate: string | null;
   date: string | null; // The day the times are for — Vagaro answers with the nearest open day when the requested one has none.
   slots: { staffId: string; staffName: string | null; serviceId: string | null; serviceName: string | null; durationMinutes: number | null; price: number | null; promotionDiscountPercent: number | null; times: string[] /* "12:00 PM"-style times in the business's local time zone. */ }[];
@@ -203012,6 +203054,7 @@ interface VagaroProduct {
 interface VagaroProductList {
   businessId: string;
   slug: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   total: number | null;
   products: VagaroProduct[];
 }
@@ -203053,6 +203096,7 @@ interface VagaroClass {
 interface VagaroClassList {
   businessId: string;
   slug: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   categories: string[];
   classes: VagaroClass[];
   instructors: { staffId: string; name: string | null }[];
@@ -203065,6 +203109,7 @@ interface GetClassArgs extends BusinessArgs {
 interface VagaroClassDetail extends VagaroClass {
   businessId: string;
   slug: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
 }
 
 interface GetStaffMemberArgs extends BusinessArgs {
@@ -203101,6 +203146,7 @@ interface VagaroReviewList {
 interface VagaroStaffProfile {
   businessId: string;
   slug: string;
+  currency: string | null; // ISO; what every price here is in (null = Vagaro did not say)
   staffId: string;
   name: string | null;
   photo: string | null;
@@ -205366,7 +205412,8 @@ interface VrboRental {
   nightlyPrice: string | null; // "$295"
   previousPrice: string | null; // the struck-through nightly price, when discounted
   totalPrice: string | null; // "$589 for 2 nights"
-  totalAmount: number | null; // 589
+  totalAmount: number | null; // 589, in currency
+  currency: string | null; // ISO; what the prices are in, from their own sign (a bare "$" is USD on vrbo.com)
   nights: number | null;
   feesIncluded: boolean; // "All fees included" under the total
   cancellation: string | null; // "Fully refundable until Jan 26"
@@ -211999,6 +212046,7 @@ interface WodifyMembership {
   name: string;
   kind: "plan" | "pack" | "dropIn" | "freeTrial";
   price: number | null;
+  currency: string | null; // ISO; what price is in, from the gym's own currency setting
   includes: string;
   programs: string[];
   description: string | null;
@@ -212071,6 +212119,7 @@ interface WodifyBooking {
   isDropIn: boolean;
   lateCancellationFee: number | null;
   noShowFee: number | null;
+  currency: string | null; // ISO; what both fees are in. Null with no fee, or when the gym did not say
 }
 
 interface WodifyHeldPlan {
@@ -214581,6 +214630,7 @@ interface XolaAvailability {
   experienceId: string;
   sessions: XolaSession[]; // Roughly the next 30 days — Xola's own window, not a date range we pass.
   pricing: XolaDemographicPrice[];
+  currency: string | null; // ISO; what every pricing price is in. Null when Xola did not say
 }
 
 interface XolaGetPriceQuoteArgs {
@@ -214828,12 +214878,13 @@ interface YahooFinanceTrendingTicker {
   changePercent: number | null;
   trendingScore: number;
   quoteType: string;
+  currency: string | null; // of price, as on getQuote ("GBp" is pence); null for an index, whose price is points, and where Yahoo names none
 }
 
 interface YahooFinanceMarketIndex {
   symbol: string; // Yahoo's own symbol, "^GSPC", "^DJI", "^IXIC", "^RUT"
   name: string; // Yahoo's own display name, "S&P 500", "Dow 30"
-  price: number | null;
+  price: number | null; // the index level, not money
   change: number | null;
   changePercent: number | null;
 }
@@ -214846,6 +214897,7 @@ interface YahooFinanceMover {
   changePercent: number | null;
   marketCap: string | null; // "4.823B" — kept as the site renders
   volume: number | null;
+  currency: string | null; // of price and change, as on getQuote ("GBp" is pence); null where Yahoo names none
 }
 
 interface YahooFinanceMarketSummary {
@@ -214964,6 +215016,7 @@ interface YahooFinanceOptionContract {
   lastTradeDate: string | null; // full ISO datetime — the time of day is real
   impliedVolatility: number | null;
   inTheMoney: boolean;
+  currency: string | null; // of strike, lastPrice, bid, ask and change; Yahoo's own word, null where it names none
 }
 
 interface YahooFinanceOptionsChain {
@@ -215027,6 +215080,7 @@ interface YahooFinanceWatchlistItem {
   price: number | null;
   change: number | null;
   changePercent: number | null;
+  currency: string | null; // of price and change, as on getQuote ("GBp" is pence); null for an index, whose price is points, and where Yahoo names none
 }
 
 interface YahooFinanceWatchlist {
@@ -217298,7 +217352,7 @@ interface YorkWallcoveringsSearchResult {
   sku: string; // the first purchasable full-size variant, never the sample
   name: string;
   url: string;
-  price: number;
+  price: number; // USD
   inStock: boolean;
 }
 
@@ -217306,7 +217360,7 @@ interface YorkWallcoveringsVariant {
   variantId: string; // Shopify's numeric variant id, what a cart link carries
   sku: string | null;
   title: string; // e.g. "Periwinkle / Double Roll (27in x 27.0ft)"
-  price: number;
+  price: number; // USD
   available: boolean;
   isSample: boolean; // the 8in x 10in swatch sold beside every colourway
 }
@@ -217329,7 +217383,7 @@ interface YorkWallcoveringsAddToCartHandoff {
   sku: string;
   name: string;
   url: string;
-  price: number;
+  price: number; // USD
   inStock: boolean;
   note: string;
   checkout: YorkWallcoveringsCheckoutHandoff; // a cart link carrying the default full-size variant, quantity 1; Bowmark never pays
@@ -218935,6 +218989,7 @@ interface ZenotiService {
   tax: number | null; // the sales tax inside price, 0 when untaxed
   hasVariants: boolean; // a menu heading: getService lists its variants
   categoryName: string | null; // the menu section it sits in
+  currency: string | null; // ISO; what price and tax are in (null = Zenoti did not say)
 }
 
 interface ZenotiServiceCategory {
@@ -218953,6 +219008,7 @@ interface ZenotiGiftCard {
   value: number | null;
   validityDays: number | null;
   canBeSold: boolean;
+  currency: string | null; // ISO; what price and value are in (null = Zenoti did not say)
 }
 
 interface ZenotiServiceDetail extends ZenotiService {
@@ -218970,6 +219026,7 @@ interface ZenotiProvider {
   firstName: string | null;
   price: number | null; // this person's own price for the service
   durationMinutes: number | null;
+  currency: string | null; // ISO; what price is in (null = Zenoti did not say)
 }
 
 interface ZenotiSlot {
@@ -219008,6 +219065,7 @@ interface ZenotiClassSessionList {
   centerId: string;
   startDate: string;
   endDate: string;
+  currency: string | null; // ISO; what every session's price is in (null = Zenoti did not say)
   sessions: ZenotiClassSession[]; // verbatim -- empty is a real answer (no classes scheduled in range, or this tenant sells none)
 }
 
@@ -219175,7 +219233,7 @@ declare namespace BowmarkProvider_zepto {
 interface ZeptoSearchRow {
   id: string;
   name: string;
-  price: number | null;
+  price: number | null; // INR
   mrp: number | null;
   packSize: string | null;
   inStock: boolean | null;

@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 186,969 sites, generated 2027-01-01.
+# Every website Bowmark covers: 186,973 sites, generated 2027-01-01.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -52813,7 +52813,7 @@ audiocolor.co	audiocolor	22
 audioconcept.com.my	Audio Concept	6
 audiocontrol.com	AudioControl	22
 audiocostruzioni.com	Audiocostruzioni	4
-audiodamage.com	Audio Damage	22
+audiodamage.com	Audio Damage	9
 audiodeluxe.com	AudioDeluxe	22
 audioemotion.co.uk	Audio Emotion Limited	22
 audiofrog-gear.myshopify.com	Audiofrog	10
@@ -55599,7 +55599,7 @@ bayley-sage.co.uk	Bayley & Sage	6
 baymeatmarket.co.za	Bay Meat Market	6
 baymo.com	baymo.com	1
 bayonet-records.myshopify.com	Bayonet Records	10
-bayoptiks.com	Bayoptiks	9
+bayoptiks.com	Bayoptiks	22
 bayou-city-seasoning.myshopify.com	Bayou City Seasoning	10
 bayoumistore.com	Bayoumistore	4
 baypoint-boutique.myshopify.com	BayPoint Boutique	10
@@ -57912,7 +57912,7 @@ bigberthaoriginal.com	bigberthaoriginal.com	14
 bigbigmart.com	Bigbigmart.com	6
 bigbill.com	Big Bill	22
 bigbiqq.com	Bigbiqq	4
-bigblanket.com	Big Blanket Co	9
+bigblanket.com	Big Blanket Co	22
 bigblue.co.za	bigblue.co.za	14
 bigboldhealth.myshopify.com	Big Bold Health	10
 bigboypharma.com	bigboypharma.com	10
@@ -60356,7 +60356,7 @@ bonkerscorner.com	BonkersCorner	22
 bonlook.ca	BonLook	22
 bonmaxie.com.au	bonmaxie.com.au	14
 bonne-maman.com	bonne-maman.com	14
-bonnegueule.fr	Bonnegueule	9
+bonnegueule.fr	Bonnegueule	24
 bonnema-watersport.myshopify.com	Bonnema Watersport	10
 bonnemaman.us	Bonne Maman USA	22
 bonnemaniere.fr	Bonne Manière	22
@@ -62030,7 +62030,7 @@ bronzelady2000.com	Bronze Lady 2000	6
 bronzeladyhome.com	Bronze Lady Home Furnishings	6
 bronzery-shop.myshopify.com	The Bronzery	10
 bronzesmith.com	Bronzesmith Fine Art Gallery and Foundry	6
-bronzesnake.com	BRONZE SNAKE	24
+bronzesnake.com	BRONZE SNAKE	9
 bronzsocha.cz	bronzsocha.cz	4
 broochiton.myshopify.com	BROOCHITON	10
 brook-banham-art.myshopify.com	Brook Banham Art	10
@@ -77332,7 +77332,7 @@ distsevi.mx	distsevi.mx	10
 disturb.fi	Disturb	22
 disturbia.co.uk	Disturbia	22
 disturbia.de	disturbia.de	14
-disturbia.nl	disturbia.nl	1
+disturbia.nl	disturbia.nl	14
 disturbia.us	disturbia.us	14
 dita.com	DITA Eyewear	22
 ditaauto.com.br	Ditaauto	4
@@ -86559,7 +86559,7 @@ feestwinkel.be	feestwinkel.be	16
 feetbyjoanofarch.myshopify.com	feetbyjoanofarch	10
 feetforlifeshoes.com	Feet for Life Shoes Visalia	6
 feetrecords.com	Feetrecords	6
-feetures.com	Feetures	22
+feetures.com	Feetures	9
 feetzdesigns.com	Feetz & Co.	22
 feey-pflanzen.de	feey Store	24
 feey.ch	feey Store	24
@@ -96410,7 +96410,7 @@ guy-mclean-horsemanship.myshopify.com	Guy McLean Horsemanship	10
 guy-webster-photography.myshopify.com	Guy Webster Photography	10
 guyandcesar.com	Guy & Cesar: Supporting Caring Adults with Tools for Child Safety and Learning A	6
 guyharvey.com	Guy Harvey	22
-guyker.com	Guyker	22
+guyker.com	Guyker	9
 guys-snacks.myshopify.com	Guys Snacks	10
 guyvannueten.myshopify.com	Store - Guy Van Nueten	10
 guywakelingjewellery.co.uk	Guy Wakeling	6
@@ -96654,6 +96654,7 @@ hadizoutfit.com	Hadiz outfit	22
 hadjikyriakos.com.cy	Hadjikyriakos	4
 hadorn.com	hadorn.com	14
 hadorn.nl	Hadorn.com	22
+hadriparfums.ma	hadriparfums.ma	14
 hadrongrp.com	The Hadron Group	6
 hadwebutknown.com	Had We But Known - Scottish Book Store	6
 haeky.myshopify.com	Haeky 🦄	10
@@ -101820,6 +101821,7 @@ hvacnearme.ca	HVAC near me	6
 hvaco.myshopify.com	HVACOnline	10
 hvacpartstore.myshopify.com	HVACpartstore	10
 hvacservice.am	HVAC SERVICE	6
+hvacstore.com	hvacstore.com	14
 hvgbuilding.com.au	Hvgbuilding	4
 hvguns.com	Hvguns	4
 hviw0g-fy.myshopify.com	Nigel Wingrove	10
@@ -103043,6 +103045,7 @@ imarketing.courses	IM-Courses	6
 imartdecor.com	imartdecor.com	22
 imartyres.co.ke	Imartyres	4
 imasoldada.com	Soldada	6
+imballaggi360.com	imballaggi360.com	14
 imbarista.com	imbarista	6
 imbedbio.myshopify.com	Microlyte Vet	10
 imbesharam.com	IMbesharam.com	22
@@ -103595,7 +103598,7 @@ industrialsuppliesni.co.uk	Industrial Supplies NI Ltd	6
 industrialsupply4less.com	Industrial Supply 4 Less	6
 industrialsupplystore.co.uk	Industrial Supply Store	6
 industrialvacuum.com	Industrialvacuum	4
-industrie.com.au	Industrie AU	9
+industrie.com.au	Industrie AU	22
 industrie64.com	Industrie	24
 industrihuset.no	Industrihuset	6
 industril.ro	Industril	4
@@ -105936,7 +105939,7 @@ jaimefeldjewelers.myshopify.com	Jaime Feld Jewelers	10
 jain-and-kriz.myshopify.com	Jain&Kriz	10
 jainsonslightsonline.com	Jainsonslightsonline.com	22
 jaiporejewels.myshopify.com	Aurora Fine Jewels	10
-jaipur.watch	Jaipur Watch Company	9
+jaipur.watch	Jaipur Watch Company	22
 jaipurbazar.in	Jaipur Bazar	22
 jaipurfabric.com	JaipurFabric®	22
 jaipurfireworks.in	Jaipur Fireworks	6
@@ -115821,7 +115824,7 @@ lightly.com.au	Lightly	6
 lightmantechnology.myshopify.com	Lightman Technology	10
 lightmodehelmets.myshopify.com	LightMode	10
 lightmoves.com.au	Lightmoves	6
-lightmybricks.com	Light My Bricks USA	9
+lightmybricks.com	Light My Bricks USA	22
 lightmybricks.eu	lightmybricks.eu	14
 lightningboltchiropractic.com	Lightning Bolt Chiropractic	6
 lightningknight.myshopify.com	LK	10
@@ -120173,6 +120176,7 @@ makserv.ee	Makserv	4
 maksiwastore.com	maksiwastore.com	8
 makskerlietas.lv	Makskerlietas	4
 makspower.no	Makspower Batteries	6
+maktabevahy.org	maktabevahy.org	14
 makup-beauty-co.myshopify.com	Makup Beauty	10
 makwheels.it	Makwheels	4
 makya.de	MAKYA	22
@@ -133606,7 +133610,7 @@ ocean-isle-fishing-center.myshopify.com	Ocean Isle Fishing Center	10
 ocean-mania.com	Ocean-mania	4
 ocean-mist-matunuck-ri.myshopify.com	Ocean Mist | Matunuck, RI	10
 ocean163.myshopify.com	ocean163	10
-ocean67.com	ocean67.com	16
+ocean67.com	ocean67.com	17
 oceanairuk.com	Oceanair	24
 oceanandearth.com.au	Ocean and Earth	24
 oceanbeachbrands.myshopify.com	Ocean Beach Brands	10
@@ -136566,7 +136570,7 @@ oxfordpennant.com	Oxford Pennant	22
 oxfordshirt.co.uk	The Oxford Shirt Company	24
 oxfordshop.com.au	Oxford Shop	22
 oxfordstationers.in	OXFORD stationers	22
-oxfordstore.cl	Oxford Store	9
+oxfordstore.cl	Oxford Store	24
 oxfordyogatuition.com	Oxford Yoga Tuition	6
 oxi-plus-2.myshopify.com	oxi-plus	8
 oxid.com.br	OxidProdutos	22
@@ -160652,7 +160656,7 @@ spitfiresociety.org	Spitfire Society Shop	6
 spitfiretuning.com	SpitFire Tuning	6
 spitz.co.za	Spitz	11
 spivi.myshopify.com	Spivi	10
-spkr.store	SPKR.store	9
+spkr.store	SPKR.store	22
 spkupacademy.com	Spkupacademy	4
 spl.co.za	spl.co.za	10
 splash-clothing-company.myshopify.com	Spirit Animal Clothing	10
@@ -185157,7 +185161,7 @@ yeoldesausageshop.co.uk	Ye Olde Sausage Shop	6
 yeoreo.com	yeoreo.com	14
 yepoda.com	Yepoda.com	22
 yepoda.de	Yepoda.de	24
-yepoda.es	yepoda.es	1
+yepoda.es	yepoda.es	14
 yepoda.fr	yepoda.fr	14
 yepoda.it	yepoda.it	16
 yeppo.cl	Yeppo®	24
