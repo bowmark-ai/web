@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 05382ebf0188a1bc4545a46ed936348d4b3b46778dae99a4c522fa18fc584338
+# Manifest version: 12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a
 # 103 capabilities, 1406 providers, 9030 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -117215,10 +117215,12 @@ class Prv_samsung_ListCategoryProductsArgs_In(TypedDict):
 
 class Prv_samsung_ListCategoryProductsResponse_Out(TypedDict):
     products: list[Prv_samsung_SamsungCategoryProduct_Out]
+    warnings: list[str]
 
 class Prv_samsung_SamsungCategoryProduct_Out(TypedDict):
     name: str
     price: str | None
+    listPrice: str | None
     availability: str | None
     rating: float | None
     reviewCount: float | None
@@ -136958,6 +136960,7 @@ class Prv_topviewtix_topviewtixPackageSummary_Out(TypedDict):
     name: str
     adultsPrice: float | None
     kidsPrice: float | None
+    adultsRegularPrice: float | None
     url: str
 
 class Prv_topviewtix_TopviewtixGetPackageDetailsArgs_In(TypedDict):
@@ -136971,6 +136974,7 @@ class Prv_topviewtix_topviewtixPackageDetails_Out(TypedDict):
     url: str
     adultsPrice: float | None
     kidsPrice: float | None
+    adultsRegularPrice: float | None
     isAdultOnly: bool
     availableDates: list[str]
     blockedDates: list[str]

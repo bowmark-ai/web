@@ -5,7 +5,7 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 05382ebf0188a1bc4545a46ed936348d4b3b46778dae99a4c522fa18fc584338
+// Manifest version: 12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a
 // 103 capabilities, 1406 providers, 9058 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,411 sites under bowmark.sites, 686,845 functions, sharing 7,267 interface(s).
@@ -165960,8 +165960,8 @@ interface RuggableVariant {
   sku: string | null;
   construction: string | null;
   size: string | null;
-  price: number | null;
-  compareAtPrice: number | null;
+  price: number | null; // what it sells at, the store's running sale taken off
+  compareAtPrice: number | null; // the full price, when it sells below it
   currency: string | null;
   available: boolean;
 }
@@ -167671,7 +167671,8 @@ interface ListCategoryProductsArgs {
 
 interface SamsungCategoryProduct {
   name: string;
-  price: string | null;
+  price: string | null; // what it sells at now, in US dollars
+  listPrice: string | null; // its full price, above `price` while it is on sale
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
   rating: number | null; // out of 5
   reviewCount: number | null;
@@ -167680,6 +167681,7 @@ interface SamsungCategoryProduct {
 
 interface ListCategoryProductsResponse {
   products: SamsungCategoryProduct[];
+  warnings: string[]; // names a product whose price could not be read; empty on a clean run
 }
 
 interface GetProductArgs {
@@ -171678,7 +171680,7 @@ interface sheinProductVariant {
   sku: string;
   name: string;
   size: string | null;
-  price: string | null;
+  price: string | null; // null when Shein's page gave prices its own list does not show
   currency: string | null;
   inStock: boolean;
 }
@@ -171691,7 +171693,7 @@ interface sheinProductDetail {
   color: string | null;
   productGroupId: string | null;
   images: string[];
-  price: string | null;
+  price: string | null; // what Shein's own list sells it at
   currency: string | null;
   inStock: boolean;
   variants: sheinProductVariant[];
@@ -195650,8 +195652,9 @@ interface topviewtixPackageDetails {
   name: string;
   description: string;
   url: string;
-  adultsPrice: number | null;
+  adultsPrice: number | null; // what an adult ticket sells at, US dollars
   kidsPrice: number | null;
+  adultsRegularPrice: number | null; // the crossed-out adult price beside it
   isAdultOnly: boolean;
   availableDates: string[];
   blockedDates: string[];
@@ -195663,8 +195666,9 @@ interface topviewtixPackageSummary {
   id: number;
   slug: string;
   name: string;
-  adultsPrice: number | null;
-  kidsPrice: number | null;
+  adultsPrice: number | null; // what an adult ticket sells at, US dollars
+  kidsPrice: number | null; // null: the list shows no kids' price, getPackageDetails does
+  adultsRegularPrice: number | null; // the crossed-out adult price beside it
   url: string;
 }
 

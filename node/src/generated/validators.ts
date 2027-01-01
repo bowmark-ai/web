@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 05382ebf0188a1bc4545a46ed936348d4b3b46778dae99a4c522fa18fc584338
+// Manifest version: 12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a
 // 9030 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "05382ebf0188a1bc4545a46ed936348d4b3b46778dae99a4c522fa18fc584338",
+  "version": "12f8d41fd498cfc1b22b3a9f640b3ddd3d4b3b1ccbbf8fbbc6bce3178a30354a",
   "units": {
     "address_validation": {
       "defs": {
@@ -245183,10 +245183,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchRugs": "f905c97953e6edc9",
-        "getRug": "cd11fc9941e149e0",
-        "listProducts": "324c302d26da2983",
-        "addToCart": "f1aba37086e9fd9b"
+        "searchRugs": "d0ac9c53dc96e205",
+        "getRug": "4ecb27158499809c",
+        "listProducts": "a885bd4f2bc66b0e",
+        "addToCart": "f7ebee6f95eb100b"
       }
     },
     "providers.rules_nebraska_gov": {
@@ -247378,21 +247378,21 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "9a8cf659e7f9a26a",
-        "listCategories": "f67d20fa450e8e0a",
-        "listCategoryProducts": "b90f781a45dd5664",
-        "getProduct": "57cb6bf29a4479a2",
-        "compareProducts": "8662c63b5a18a037",
-        "listDeals": "f9b3d60d42c70d9d",
-        "listCarrierOffers": "6e1438ce59b0978d",
-        "findStore": "b8b3dfbc8ffdf919",
-        "getTradeInQuote": "62889b67d49932db",
-        "listOrders": "534e4c58d5d2bf79",
-        "getOrderStatus": "37695347494d59f7",
-        "listMyProducts": "b35c7539209ef571",
-        "getRewardsBalance": "90f008bb213f798f",
-        "checkWarrantyStatus": "3ec6c010d89d4440",
-        "listSupportArticles": "b2f96ab14e669a5b"
+        "search": "a4a3f3bacfb4ad7f",
+        "listCategories": "e9c666f8ad621901",
+        "listCategoryProducts": "a1f641cb752a51f1",
+        "getProduct": "50d95cfae9363223",
+        "compareProducts": "36834a3803f100cc",
+        "listDeals": "c76242133f63fc99",
+        "listCarrierOffers": "726f226528d0a3e4",
+        "findStore": "da0643384b9b7e64",
+        "getTradeInQuote": "a1e34af2a5e7b2fe",
+        "listOrders": "dc66b7599ecfd78b",
+        "getOrderStatus": "209893a65dc7364c",
+        "listMyProducts": "4a8343134cc112e3",
+        "getRewardsBalance": "564335393044462a",
+        "checkWarrantyStatus": "1da945ab8dad953a",
+        "listSupportArticles": "c0402617904bb103"
       }
     },
     "providers.scaletowin": {
@@ -252898,34 +252898,34 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listCategories": "0f626e64fa1c63c7",
-        "search": "25635c4d60567223",
-        "listProductsByCategory": "b21d92c5fde92dd8",
-        "getProduct": "c810101445555be3",
-        "getSizeGuide": "f34c21313612ff9a",
-        "getStore": "8fc046934cd64a40",
-        "listStoreProducts": "27b1302bc2b2b385",
-        "listTrendingSearches": "8eb786332b740bea",
-        "listNewArrivals": "1be12892a4f3d991",
-        "listFlashSale": "1be12892a4f3d991",
-        "listOrders": "7df1aaf7fd2809f4",
-        "getPoints": "b0ec781b5aa8e655",
-        "listMyCoupons": "681375431a9db8ac",
-        "getProfile": "9026263ee7bf46a2",
-        "addToCart": "6312e3c175ff5586",
-        "updateCartItem": "1ab2b964b54b5193",
-        "removeFromCart": "f4f1343b0ff3c49a",
-        "addToWishlist": "e2f89fdab33863dc",
-        "removeFromWishlist": "c36732fa8687c93e",
-        "followStore": "4df58004e2b2e6fc",
-        "getCheckoutSummary": "7f64c961143db2ef",
-        "getCart": "7f64c961143db2ef",
-        "listWishlist": "7f64c961143db2ef",
-        "listFollowedStores": "7f64c961143db2ef",
-        "updateProfile": "d2e08886d749475e",
-        "addAddress": "da299c441e89dc69",
-        "listAddresses": "7f64c961143db2ef",
-        "getOrder": "2cde12bad6875b2d"
+        "listCategories": "48e94949036e1c55",
+        "search": "b72a4e95b7a5738f",
+        "listProductsByCategory": "39000b4b0d324d09",
+        "getProduct": "76c7ce2cb34ad099",
+        "getSizeGuide": "b653dc8ad9dc9785",
+        "getStore": "2f384444c2b2c966",
+        "listStoreProducts": "1ee17467d20fe65f",
+        "listTrendingSearches": "cbba5107868be497",
+        "listNewArrivals": "b1ad61cb9e854618",
+        "listFlashSale": "b1ad61cb9e854618",
+        "listOrders": "46f691c69683f90a",
+        "getPoints": "b1fe15cb0bd16787",
+        "listMyCoupons": "5d9a68040e184345",
+        "getProfile": "59ce0be0cb5b2797",
+        "addToCart": "5a38f28cd0fc7798",
+        "updateCartItem": "c76d50715cc3fca1",
+        "removeFromCart": "874e466a98ce5037",
+        "addToWishlist": "93817091cfcf9672",
+        "removeFromWishlist": "0a0741d5091d1c0e",
+        "followStore": "524cf115eb509b2c",
+        "getCheckoutSummary": "4c1de16acf3e9d57",
+        "getCart": "4c1de16acf3e9d57",
+        "listWishlist": "4c1de16acf3e9d57",
+        "listFollowedStores": "4c1de16acf3e9d57",
+        "updateProfile": "a62761c7d45a5892",
+        "addAddress": "135f3f461365804b",
+        "listAddresses": "4c1de16acf3e9d57",
+        "getOrder": "362bc86c5666eae6"
       }
     },
     "providers.shop_app": {
@@ -286557,8 +286557,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listPackages": "192ff1be51631e76",
-        "getPackageDetails": "1040453b755122d9"
+        "listPackages": "ddc40014f7fc2a0b",
+        "getPackageDetails": "69ea849a03cee17a"
       }
     },
     "providers.torrid": {

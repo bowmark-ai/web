@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,013 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 187,022 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -695,7 +695,6 @@
 = 1cd548dd findCheapestNearby
 = 1cd9da02 createCart#50771620 getPage#2281b221 getProduct#d9ab4ce8 getSoldTogetherProducts#55131c2b getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#7e1e5d7a resolveUrl#2ae161e6 searchProducts#5fd8b621
 = 1cdefec1 searchCruises#03006ed0
-= 1cefb860 check_discount#09c03f64 get_deal#09c03f64 search_deals#1b29c8a2
 = 1cfaab9e createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2ddcdc2d resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
 = 1d057044 createCart#50771620 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCatalogRules#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#3752e0c3 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 1d0c7014 agora_communities#103efb8b agora_community_create#cc1dfe2f agora_inbox#231a922f agora_post#6c000828 agora_react#e345a5eb agora_read_feed#9c2bfe24 agora_read_post#9103a518 agora_reply#a3ce16dd deep_research#16c6e796 deep_research_result#422ad2b5 docs_create#08ae5bac docs_delete#fe479272 docs_list#a6449078 docs_read#fe479272 docs_update#47564abf fedi_timeline#909a6f22 image_coverage#f83906b8 image_generate#500320d8 image_get_case#442fd010 image_list_assets#4f004cdb image_search_styles#64b19709 kg_agent_context#7521f057 kg_article_context#7521f057 kg_entity#dd56fb76 kg_entity_tone#fd6156bb kg_entity_trend_history#91617539 kg_match#9894749a kg_popularity#7521f057 kg_search#5687c528 kg_share_of_attention#67088bf8 kg_share_of_voice#e68f54f8 kg_trend_categories#3dfa7407 kg_trending#1a0c2151 kg_why_trending#b8348a2f media_search#10d000a5 mov_comment#b8f4a798 mov_react#71b1fa90 mov_watch#33afc939 nexus_feed#e8284323 sheets_create#e95a2075 sheets_delete#654b179e sheets_list#a6449078 sheets_read#654b179e sheets_update#b6d775b4 shop_search#67999717 web_get#4b7a1262
@@ -51625,6 +51624,7 @@ adamheath.com.au	bbc58b40
 adamikshop.sk	05a9bb9e
 adammegastore.com	bb34c1bd
 adamnfineartist.com	bbc58b40
+adamoda.ro	da39a3ee
 adamoonline.com	bbc58b40
 adams-nest.myshopify.com	a9af6443
 adams-tack.com	a8234137
@@ -52973,6 +52973,7 @@ airjam-store.com	fc552df4
 airkeywest.myshopify.com	a9af6443
 airlabproducts.com	bb34c1bd
 airline-videos.myshopify.com	a9af6443
+airlinecomplaints.org	da39a3ee
 airlock-ai.myshopify.com	61e64875
 airlok.ru	f1cba798
 airmate-at.myshopify.com	a9af6443
@@ -82786,6 +82787,7 @@ devolkitchens.co.uk	bbc58b40
 devolkitchens.com	97e5c747
 devon-allman-project.myshopify.com	a9af6443
 devon-cole.myshopify.com	a9af6443
+devon-devon.com	da39a3ee
 devonandlang.com	a8234137
 devondisabilitycollective.org	bb34c1bd
 devonextremesports.co.uk	05a9bb9e
@@ -88730,6 +88732,7 @@ emart.ro	c2f19572
 emaslight.com	05a9bb9e
 emathinstruction.com	05a9bb9e
 ematointernational.com	bb34c1bd
+ematraci.bg	da39a3ee
 emattressoutlet.com	bbc58b40
 emazzanti.net	97e5c747
 emballageedr.com	05a9bb9e
@@ -104520,6 +104523,7 @@ headandshoulders.com	bbc58b40
 headbangersports.com	a8234137
 headbitchmusic.myshopify.com	a9af6443
 headcaddy.com	bbc58b40
+headcovers.com	da39a3ee
 headcoversonline.com	bb34c1bd
 headers-and-volleys-shirts.myshopify.com	a9af6443
 headfox.in	bbc58b40
@@ -110494,6 +110498,7 @@ innovashopping.store	bbc58b40
 innovasia.com	bbc58b40
 innovassynth.com	bb34c1bd
 innovate-gua.com	05a9bb9e
+innovatemotorsports.com	da39a3ee
 innovatesfl.com	bb34c1bd
 innovationsunited.myshopify.com	a9af6443
 innovationworld.org	bb34c1bd
@@ -115260,6 +115265,7 @@ kaimonobd.com	05a9bb9e
 kainaskincare.com	bb34c1bd
 kainelegacy.myshopify.com	a9af6443
 kainoa-kreationz.myshopify.com	a9af6443
+kainoteka.lt	da39a3ee
 kaioland.com	05a9bb9e
 kaionalpaca.myshopify.com	a9af6443
 kaira.in	bbc58b40
@@ -127069,7 +127075,6 @@ mannsupply.com	bbc58b40
 manny-awards.myshopify.com	a9af6443
 mannys.com.au	97e5c747
 mano.co.il	d4328d3f
-manoakcija.lt	1cefb860
 manoequestrianservices.com	bb34c1bd
 manoforjada.com	bbc58b40
 manogyajewels.com	bb34c1bd
@@ -153629,6 +153634,7 @@ reimaginedarts.myshopify.com	a9af6443
 reims-tourisme.com	05a9bb9e
 reinadiaz.online	bbc58b40
 reincanada1.myshopify.com	a9af6443
+reinders.com	da39a3ee
 reinest.myshopify.com	a9af6443
 reinforcementscg.myshopify.com	a9af6443
 reinholdjewelers.com	05a9bb9e
@@ -161357,7 +161363,7 @@ shield-chaplaincy.myshopify.com	a9af6443
 shield-of-athenas-art-sale-more.myshopify.com	a9af6443
 shield.com.pk	97e5c747
 shieldautocare.co.uk	bb34c1bd
-shieldblinds.com	bbc58b40
+shieldblinds.com	61e64875
 shieldcrest.co.uk	bb34c1bd
 shieldenchannel.com	bbc58b40
 shieldglobal.com	bb34c1bd
@@ -167032,6 +167038,7 @@ spielematerial.de	bbc58b40
 spielzeug-fuchs.de	05a9bb9e
 spiffers.in	bbc58b40
 spiffy-laces-7430.myshopify.com	a9af6443
+spiffyspools.com	da39a3ee
 spigen.com	2e2c1a57
 spigen.in	97e5c747
 spikeball.com	bbc58b40
@@ -169036,6 +169043,7 @@ strata.community	d4328d3f
 stratanetworks.com	05a9bb9e
 strategicadventuremarketing.com	bb34c1bd
 strategicplay.myshopify.com	a9af6443
+strategy.com	da39a3ee
 strategycase.com	bb34c1bd
 strategymaps.co	2e2c1a57
 stratford-booster-club-merchandise.myshopify.com	a9af6443
