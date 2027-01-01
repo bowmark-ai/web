@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9
-# 103 capabilities, 1404 providers, 9022 typed functions, 20 refused.
+# Manifest version: 17388a336600248c272c863af2b42c06f239fc0b88c5596b758393ee79f292be
+# 103 capabilities, 1404 providers, 9025 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48095,6 +48095,15 @@ class Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_summary_Out_items_item_Out(T
     lineTotal: str | None
     url: NotRequired[str]
     id: NotRequired[str]
+
+class Prv_etsy_updateCartItem_args_In(TypedDict):
+    listing: float | str
+    quantity: float
+    inventoryId: NotRequired[str]
+
+class Prv_etsy_removeFromCart_args_In(TypedDict):
+    listing: float | str
+    inventoryId: NotRequired[str]
 
 class Prv_etsy_EtsyCart_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartLine_Out]
@@ -114838,6 +114847,14 @@ class Prv_ring_RingSharedUser_Out(TypedDict):
     firstName: str | None
     lastName: str | None
 
+class Prv_ring_getAlarmMode_args_In(TypedDict):
+    locationId: NotRequired[str]
+
+class Prv_ring_RingAlarmMode_Out(TypedDict):
+    locationId: str
+    locationName: str | None
+    mode: str
+
 class Prv_ring_RingAccountPlan_Out(TypedDict):
     subscribed: bool
     subscriptions: list[Mapping[str, Any]]
@@ -155300,9 +155317,11 @@ class Cap_gstin_verification(Protocol):
 
 class Cap_hotels(Protocol):
     """Metasearch for hotel stays across agencies — search stays for a place and a date range
-    and get back normalized properties from multiple agencies, cheapest TOTAL first. This is
-    location-based metasearch (like Kayak), NOT a single-property calendar reader. Returns
-    the whole-booking price AND the per-room per-night rate, which of the many agencies is
+    and get back normalized properties from multiple agencies, cheapest TOTAL first.
+    Hotels.com, Expedia, Booking.com, Priceline and hotel chains are among the sellers: each
+    row's `seller` names the cheapest one, so a site's own price shows only where it is
+    cheapest. Searches by place, NOT a single-property calendar reader. Returns the
+    whole-booking price AND the per-room per-night rate, which of the many agencies is
     quoting each property and how many others also did, star class, guest score with its
     review count, property type, neighbourhood and distance from where you asked. Runs a
     real browser, so budget ~15s a search.
@@ -176337,6 +176356,18 @@ class Prv_etsy(Protocol):
         """Adds an Etsy listing to the signed-in caller's cart with the chosen variations (option
         names, e.g. "Desert Sand") and quantity, and hands back the cart page to finish checkout
         on. Bowmark never checks out or pays.
+        """
+
+    async def updateCartItem(self, args: Prv_etsy_updateCartItem_args_In, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyAddToCartResult_Out:
+        """Sets the quantity of a listing already in the signed-in caller's cart, and returns the
+        cart with its checkout handoff. A listing in the cart twice needs the line's
+        `inventoryId`. Bowmark never checks out or pays.
+        """
+
+    async def removeFromCart(self, args: Prv_etsy_removeFromCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyAddToCartResult_Out:
+        """Removes a listing from the signed-in caller's cart, and returns what is left with its
+        checkout handoff. A listing in the cart twice needs the line's `inventoryId`. Bowmark
+        never checks out or pays.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyCart_Out:
@@ -205621,6 +205652,11 @@ class Prv_ring(Protocol):
     async def listSharedUsers(self, opts: ConnectionOption | None = None, /) -> list[Prv_ring_RingSharedUser_Out]:
         """List the people the signed-in account has shared its Ring locations with. The array also
         carries `coverage`: always all of them.
+        """
+
+    async def getAlarmMode(self, args: Prv_ring_getAlarmMode_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_ring_RingAlarmMode_Out:
+        """Read a signed-in Ring location's alarm mode, such as home, away or disarmed. Pass {
+        locationId } only when the account has more than one location.
         """
 
     async def getPlan(self, opts: ConnectionOption | None = None, /) -> Prv_ring_RingAccountPlan_Out:

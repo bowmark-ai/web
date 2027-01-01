@@ -1,5 +1,5 @@
 {
-  "version": "cefcc388286ccf725d73c00a78173bc9223924b9dbea8cafc91fa406c4e1f0b9",
+  "version": "17388a336600248c272c863af2b42c06f239fc0b88c5596b758393ee79f292be",
   "units": {
     "address_validation": {
       "defs": {
@@ -779,7 +779,7 @@
         ]
       },
       "digests": {
-        "checkAvailability": "17abd0e6af336b12"
+        "checkAvailability": "49a1735b905d9807"
       }
     },
     "business": {
@@ -6184,7 +6184,7 @@
         ]
       },
       "digests": {
-        "checkPersonalization": "96d48696fbf90e66"
+        "checkPersonalization": "12137bd2512f7306"
       }
     },
     "product_map": {
@@ -6371,8 +6371,8 @@
         ]
       },
       "digests": {
-        "search": "9c693d60cfd247d9",
-        "getAvailability": "cca8680d43761bb0"
+        "search": "65597c5a3f930b52",
+        "getAvailability": "001d2568e6ceba4a"
       }
     },
     "promocodes": {
@@ -7378,7 +7378,7 @@
         ]
       },
       "digests": {
-        "priceList": "d1882b7d584c667d"
+        "priceList": "ddbdc13c0f1558db"
       }
     },
     "screenshot": {
@@ -96505,6 +96505,117 @@
             "optional": true
           }
         ],
+        "updateCartItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listing",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "inventoryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "listing",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "number"
+                      },
+                      {
+                        "k": "string"
+                      }
+                    ]
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "inventoryId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getCart": [
           {
             "name": "opts",
@@ -97008,6 +97119,8 @@
         "getShop": "a0b607ab2f759f8f",
         "listShopListings": "07149029e8892568",
         "addToCart": "3c32782765c73f4e",
+        "updateCartItem": "f4805cbeca17b33a",
+        "removeFromCart": "87d1358e607c0a76",
         "getCart": "8aee1077b691abaf",
         "listConversations": "893485dcc4aa9a57",
         "getConversation": "4ce115cdf5c0f2a9",
@@ -242759,6 +242872,43 @@
             "optional": true
           }
         ],
+        "getAlarmMode": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "locationId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getPlan": [
           {
             "name": "opts",
@@ -243055,26 +243205,27 @@
         ]
       },
       "digests": {
-        "listDevices": "891956ae5c042ce4",
-        "getDevice": "a7dafd91e2542726",
-        "listEvents": "026373953498a925",
-        "listSharedUsers": "c7d55d5917b85e0f",
-        "getPlan": "e9e770897d5d23df",
-        "search": "ee598a26c8109532",
-        "getProduct": "e8ef24f153467058",
-        "listCollections": "123956d88c2c5540",
-        "listCollection": "a9708db17cbfa32c",
-        "getPlans": "fde9f9a46412aa3c",
-        "compareProducts": "59ceb481cb19c425",
-        "addToCart": "f3a7bccfc98387ae",
-        "getCart": "4e6c1c603d7629b6",
-        "removeFromCart": "826277195788cb67",
-        "getProductReviews": "7d01a44be416cad5",
-        "findRetailer": "213bfda4ffbc16af",
-        "searchSupport": "b0bd181a2a6dfb93",
-        "getSupportArticle": "3e198499e27ee2ac",
-        "signup": "42618080c4aee8b5",
-        "confirmSignup": "75e443f29420f23f"
+        "listDevices": "43e8ee227034175e",
+        "getDevice": "38bb68d16cb31ea3",
+        "listEvents": "55127ab2794d2a30",
+        "listSharedUsers": "73d4d43355599c54",
+        "getAlarmMode": "593f293cdaeb78da",
+        "getPlan": "16294d1a37096702",
+        "search": "425eb9420b2995b5",
+        "getProduct": "4eebe97da6c7799c",
+        "listCollections": "5bebc115c20b0648",
+        "listCollection": "ec0caa581ad0de52",
+        "getPlans": "d19225022631d8cd",
+        "compareProducts": "918435400f9efa32",
+        "addToCart": "dccff2d02b9bb9cd",
+        "getCart": "ace78ec4195ca9d8",
+        "removeFromCart": "7cd9e4ae6e6080db",
+        "getProductReviews": "61655a74a7199ff7",
+        "findRetailer": "2a5dd62b09e2bf4f",
+        "searchSupport": "7caa542094aaa0c5",
+        "getSupportArticle": "a934b33abee048a7",
+        "signup": "0a8d0e922b1373d2",
+        "confirmSignup": "6aad824270a588f7"
       }
     },
     "providers.rippling": {
