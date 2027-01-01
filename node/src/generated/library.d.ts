@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881
-// 103 capabilities, 1408 providers, 9066 typed functions, 20 refused.
+// Manifest version: 60a51767a64e7af87fc1b705b339b055241e0b7d4b211e98bf4a4dae6e613d63
+// 103 capabilities, 1408 providers, 9067 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,432 sites under bowmark.sites, 687,104 functions, sharing 7,276 interface(s).
 //
@@ -206879,8 +206879,9 @@ interface WalmartOrder {
 }
 
 interface WalmartListItem {
-  itemId: string | null; // null for a line typed in by hand
+  itemId: string | null; // null for a line typed in by hand with no product picked for it
   name: string | null;
+  typedText: string | null; // what the person typed ("paint"), also when a product was picked for it
   quantity: number | null;
   price: number | null; // USD
   availability: string | null;
@@ -206893,6 +206894,15 @@ interface WalmartListDetails {
   items: WalmartListItem[];
   warnings: string[];
   coverage: ListCoverage;
+}
+
+interface WalmartSharedList {
+  listId: string;
+  name: string;
+  items: WalmartListItem[];
+  warnings: string[];
+  coverage: ListCoverage;
+  sharedBy: string | null; // the name the page gives its owner
 }
 
 interface WalmartList {
@@ -207125,6 +207135,14 @@ interface ListCoverage {
      * `coverage.nextCursor` back as `after` for the next. Needs the caller signed in.
      */
     getList(args: {listId: string, after?: string /* `coverage.nextCursor` of the answer before, unchanged */}, opts?: ConnectionOption): Promise<WalmartListDetails>;
+
+    /**
+     * A Walmart list someone shared, by its link (walmart.com/lists/shared/WL/<id>), with no
+     * sign-in: its name, whose it is, and each item with price, quantity and whether it is in
+     * stock, newest first. Up to 120 items a call: pass `coverage.nextCursor` back as `after` for
+     * the next.
+     */
+    getSharedList(args: {url: string /* the link the Share button gives, "https://www.walmart.com/lists/shared/WL/<id>" */, after?: string /* `coverage.nextCursor` of the answer before, unchanged */}): Promise<WalmartSharedList>;
 
     /**
      * Makes a new saved list with a name on the signed-in shopper's account and returns it. A

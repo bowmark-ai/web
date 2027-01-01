@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881
-// 9038 checked, 20 unchecked.
+// Manifest version: 60a51767a64e7af87fc1b705b339b055241e0b7d4b211e98bf4a4dae6e613d63
+// 9039 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881",
+  "version": "60a51767a64e7af87fc1b705b339b055241e0b7d4b211e98bf4a4dae6e613d63",
   "units": {
     "address_validation": {
       "defs": {
@@ -302982,6 +302982,31 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getSharedList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "createList": [
           {
             "name": "args",
@@ -303423,34 +303448,35 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getCart": "c7e6feb999983f35",
-        "addToCart": "a5d3c6d55dabbe9d",
-        "updateCartItem": "259f9cceb9e18d4c",
-        "removeFromCart": "a6da230b1dbc8bc5",
-        "getAccountProfile": "4dedbe6ea748d01d",
-        "listAddresses": "076f0cebb3c6fcab",
-        "listOrders": "bf094cf5bfd5dde9",
-        "getOrder": "5e4b34db771712fe",
-        "listLists": "83d0b192192d4f8b",
-        "getList": "301a5231b7fd6584",
-        "createList": "50e168805f43e21f",
-        "addToList": "b01574128c1afaa5",
-        "removeFromList": "2e4a709c4c99bdd5",
-        "updateProfile": "3aa144776816268d",
-        "search": "e9c407672f80c61f",
-        "getWeeklyAd": "79cc850cae9f4454",
-        "findStores": "d094d7aa5c759dfa",
-        "listDepartments": "5907e988f59e17f8",
-        "browseCategory": "ee47ea511f2156df",
-        "findBrand": "91ee030efef18249",
-        "browseBrand": "9a7e509cb923532f",
-        "listDeals": "18f3a0353d0d43ad",
-        "suggestSearches": "9bd8970f7b3dc070",
-        "listReviews": "1fd2df4372a4ebe2",
-        "listSellerOffers": "876220467e8f9e54",
-        "getProduct": "4708b204d89d8afb",
-        "getSeller": "2af2ffc8f2fe8065",
-        "getStore": "a53ec017055e3118"
+        "getCart": "ef8a1dc6aa59f732",
+        "addToCart": "cbe7cde89add46aa",
+        "updateCartItem": "ef47c51a385e8499",
+        "removeFromCart": "d45e85e2ac2eb0f6",
+        "getAccountProfile": "215d6185d95e995b",
+        "listAddresses": "839c442936a5b338",
+        "listOrders": "4d2476eb69819b21",
+        "getOrder": "0a9b1b90c109fe06",
+        "listLists": "9bfd2c2aa0335712",
+        "getList": "4522931e0e249ff0",
+        "getSharedList": "23b3fcf12a84c9c4",
+        "createList": "acfe689e1c7a170d",
+        "addToList": "0f99f95bb2082943",
+        "removeFromList": "74f46c6fe52e577e",
+        "updateProfile": "0d1652e7e8fe2246",
+        "search": "72f09ef4092be9b6",
+        "getWeeklyAd": "3f8c093b728f8046",
+        "findStores": "9ef402ea784ebd45",
+        "listDepartments": "66bad8e85a7dea73",
+        "browseCategory": "58262beab46797e9",
+        "findBrand": "74141fc7c23717b2",
+        "browseBrand": "afe4abb84f59e2f7",
+        "listDeals": "8f87b0eb0463e17b",
+        "suggestSearches": "cdc75a4b88b678ab",
+        "listReviews": "b9276cdd1654381b",
+        "listSellerOffers": "75745983ef0d1ecb",
+        "getProduct": "cbbde30a804e7147",
+        "getSeller": "611d2075ddb62a47",
+        "getStore": "e7f1d5036a288869"
       }
     },
     "providers.walmart_ca": {

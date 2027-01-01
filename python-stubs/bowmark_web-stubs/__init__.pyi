@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881
-# 103 capabilities, 1408 providers, 9038 typed functions, 20 refused.
+# Manifest version: 60a51767a64e7af87fc1b705b339b055241e0b7d4b211e98bf4a4dae6e613d63
+# 103 capabilities, 1408 providers, 9039 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -145290,10 +145290,23 @@ class Prv_walmart_WalmartListDetails_Out(TypedDict):
 class Prv_walmart_WalmartListItem_Out(TypedDict):
     itemId: str | None
     name: str | None
+    typedText: str | None
     quantity: float | None
     price: float | None
     availability: str | None
     url: str | None
+
+class Prv_walmart_getSharedList_args_In(TypedDict):
+    url: str
+    after: NotRequired[str]
+
+class Prv_walmart_WalmartSharedList_Out(TypedDict):
+    listId: str
+    name: str
+    items: list[Prv_walmart_WalmartListItem_Out]
+    warnings: list[str]
+    coverage: Prv_walmart_ListCoverage_Out
+    sharedBy: str | None
 
 class Prv_walmart_createList_args_In(TypedDict):
     name: str
@@ -218548,6 +218561,13 @@ class Prv_walmart(Protocol):
         """One of the signed-in shopper's saved lists: its items with price, quantity and whether
         they are in stock, newest first, for a `listId` that `listLists` returned. 40 at a time:
         pass `coverage.nextCursor` back as `after` for the next. Needs the caller signed in.
+        """
+
+    async def getSharedList(self, args: Prv_walmart_getSharedList_args_In, /) -> Prv_walmart_WalmartSharedList_Out:
+        """A Walmart list someone shared, by its link (walmart.com/lists/shared/WL/<id>), with no
+        sign-in: its name, whose it is, and each item with price, quantity and whether it is in
+        stock, newest first. Up to 120 items a call: pass `coverage.nextCursor` back as `after`
+        for the next.
         """
 
     async def createList(self, args: Prv_walmart_createList_args_In, opts: ConnectionOption | None = None, /) -> Prv_walmart_WalmartList_Out:
