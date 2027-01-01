@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: dbfa7971e2155f13479a9a95be085ecb195a77c28df1f62fc1f2819321fb8918
-// 9032 checked, 20 unchecked.
+// Manifest version: b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881
+// 9038 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "dbfa7971e2155f13479a9a95be085ecb195a77c28df1f62fc1f2819321fb8918",
+  "version": "b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881",
   "units": {
     "address_validation": {
       "defs": {
@@ -70439,25 +70439,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listShoppingLists": "6e8b44d29dfbc268",
-        "addToList": "f99207c221d48dbb",
-        "getCart": "383fac20026a8a00",
-        "addToCart": "36b7ac6e9f109acf",
-        "listAddresses": "34af120adc2b8ca9",
-        "listWarehouseReceipts": "4372ac58357c3c52",
-        "getOrder": "177bff16785c9cab",
-        "getMembership": "0dd67dc9890dd5c6",
-        "listOrders": "f29b431509fe6830",
-        "search": "0de60bf7514ac083",
-        "findProducts": "eeb78fb49f1652a2",
-        "getProduct": "21f187e933c15c17",
-        "listCategories": "70f674908e4389a9",
-        "listGiftCards": "66072352c55012d8",
-        "findWarehouses": "1bae548d83dc7cab",
-        "getGasPrices": "5ab36a132829d320",
-        "getMembershipPlans": "63f5caba88106bb1",
-        "signup": "64ee76a44666d5fa",
-        "confirmSignup": "cd3faaa42eef6eca"
+        "listShoppingLists": "2b0a62f2e1380a9a",
+        "addToList": "f443848a2c848bf0",
+        "getCart": "48f088b4420a166e",
+        "addToCart": "5adb56b82bd566af",
+        "listAddresses": "54143568effa198d",
+        "listWarehouseReceipts": "4103a69389ec3031",
+        "getOrder": "e768b1353cd9cd04",
+        "getMembership": "2c4b22bfa77291ac",
+        "listOrders": "6934a37a6693c0d7",
+        "search": "fe2a710b4cbcc24f",
+        "findProducts": "bbb1b9e1b0676a31",
+        "getProduct": "9b41ccfe6d2562cd",
+        "listCategories": "4fecbc8c0fa33273",
+        "listGiftCards": "9c0b731388712ce9",
+        "findWarehouses": "a84280374b363b93",
+        "getGasPrices": "484b539a282a3ef6",
+        "getMembershipPlans": "c4a1fed7084f7b84",
+        "signup": "82e78c999f6770b8",
+        "confirmSignup": "2ff7f09f751939b3"
       }
     },
     "providers.costco_ca": {
@@ -70507,9 +70507,9 @@ export const VALIDATORS: ValidatorTable = {
         "listCategories": []
       },
       "digests": {
-        "findProducts": "8f94fb0d598ce446",
-        "getProduct": "b53483202960294c",
-        "listCategories": "ac48c09a916c5d83"
+        "findProducts": "77f8e6218f4a1e7d",
+        "getProduct": "ca1dffcfe92f45d3",
+        "listCategories": "ac6747a6239df8de"
       }
     },
     "providers.countycourt_vic_gov_au": {
@@ -109865,6 +109865,165 @@ export const VALIDATORS: ValidatorTable = {
         "getMyProfile": "9df0786a5c764034"
       }
     },
+    "providers.floridalottery_com": {
+      "defs": {},
+      "functions": {
+        "getLatestResults": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "game",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "searchDraws": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "game",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "startDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "endDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "numbers",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "number"
+                    }
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getDrawPrizes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "game",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "date",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "searchScratchOffs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "price",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getScratchOff": [
+          {
+            "name": "game",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "getLatestResults": "bd40f90f6ff69fd4",
+        "searchDraws": "7b4b76b95f8082c9",
+        "getDrawPrizes": "e91fe6890e4b181a",
+        "searchScratchOffs": "67e7ec236847550b",
+        "getScratchOff": "fe778b4961945168"
+      }
+    },
     "providers.fluencecorp": {
       "defs": {
         "ConcentrationSet": {
@@ -126855,26 +127014,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listMyFundraisers": "f0916750d3fae6f0",
-        "getFundraiserManage": "ebdd55f5a0f8ee31",
-        "getMyImpact": "608a15dae6152c5e",
-        "getMyAccount": "37b8606474d98f5d",
-        "listMyDonations": "66a8008772e918bd",
-        "startDonation": "b31f85227fdd761d",
-        "getProfile": "7fe75e39f9f5a19a",
-        "searchProfiles": "1e97af74c86333d5",
-        "searchCommunities": "bf225f192b93e3b6",
-        "searchFundraisers": "393272ebe8fdefe9",
-        "searchCharities": "cbcc939217797c3f",
-        "getCharity": "f3ef622cd27b0cda",
-        "getFundraiser": "6e44a7617d4d7146",
-        "listFundraiserDonations": "a19e82684d67c50d",
-        "listCategories": "93bbcf8da78c4ec0",
-        "listFundraiserComments": "86e16fe86ed8fdfe",
-        "listTrendingCities": "f3739522d15a2109",
-        "listFundraiserUpdates": "4b01b623cd8955a5",
-        "signup": "7310799585e211ad",
-        "confirmSignup": "e46a3da63255ef38"
+        "listMyFundraisers": "99076698ea2ef282",
+        "getFundraiserManage": "d8ff35e8bb9aa862",
+        "getMyImpact": "ab4534b873f18393",
+        "getMyAccount": "74fc9c7a166ddd22",
+        "listMyDonations": "c593df72e961ae7d",
+        "startDonation": "08ef51e2ba5d273e",
+        "getProfile": "918c3629d48a1a95",
+        "searchProfiles": "240d2c60cf24bb34",
+        "searchCommunities": "9c906d0869498a4d",
+        "searchFundraisers": "dc644c252cb9f2a9",
+        "searchCharities": "0bd296505d31935b",
+        "getCharity": "dce433b9549bc53b",
+        "getFundraiser": "724c734eeca53b4f",
+        "listFundraiserDonations": "f8c8190847fc4710",
+        "listCategories": "a498a92885597c62",
+        "listFundraiserComments": "4b4eda0955cafbc0",
+        "listTrendingCities": "4fc7a9627a36986b",
+        "listFundraiserUpdates": "03d08987e9a97dec",
+        "signup": "ea7ba5bba031ed7f",
+        "confirmSignup": "f352a32f553d0df2"
       }
     },
     "providers.goldin": {
@@ -139930,22 +140089,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSearchSuggestions": "b9762db04f540455",
-        "getFulfillmentOptions": "8ce30a27fd3b7724",
-        "getAisleLocation": "d248c96311e66358",
-        "findStores": "34fd932ba61509b2",
-        "getStore": "ce42d65bb5c56cd3",
-        "listBrands": "f0b3f16d3ab9edd7",
-        "listProductOffers": "a42e5a640d63ccf9",
-        "listCategories": "cb019258f6a77b15",
-        "browseCategory": "18ab0002a35c04d6",
-        "getProductReviews": "cff8a37a10794a8e",
-        "getProductQuestions": "b015a29360fc46f3",
-        "addToCart": "7a0e9adcf3a69f75",
-        "getCart": "5eb1f6d7be19fdf5",
-        "getProduct": "d91da473f099e55e",
-        "getStoreAvailability": "92595b50ea082277",
-        "searchProducts": "d93bf5aa084aa812"
+        "getSearchSuggestions": "ef2ccde7ff54b0f4",
+        "getFulfillmentOptions": "671cbdb654414658",
+        "getAisleLocation": "16bc753ce93f228e",
+        "findStores": "44f5dc26669da633",
+        "getStore": "929dc98fb79dd28f",
+        "listBrands": "e1f8dcf711842d2f",
+        "listProductOffers": "dc2e608c90baf99b",
+        "listCategories": "c79a600abdf25fa4",
+        "browseCategory": "f9be126656ffcb79",
+        "getProductReviews": "7088793e73f409cc",
+        "getProductQuestions": "d773074a5779e30e",
+        "addToCart": "4602011c7a2a2132",
+        "getCart": "a1fb25832c99d6bc",
+        "getProduct": "03cc01448bd34091",
+        "getStoreAvailability": "0e152a76051c8a71",
+        "searchProducts": "fa6cba02f5f6d346"
       }
     },
     "providers.homele": {
@@ -167651,8 +167810,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findCenters": "f5c65eb114db9ad7",
-        "getAvailability": "31ce8e67cd30b1aa"
+        "findCenters": "205f54ce488311e6",
+        "getAvailability": "9c02371c55bfdfda"
       }
     },
     "providers.latimes": {
@@ -211173,9 +211332,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listWines": "51cafa9153015f3f",
-        "getWine": "ab1a89bf7c1457a6",
-        "checkShippingAvailability": "4c2f463f2684f686"
+        "listWines": "5b03943174bd33f5",
+        "getWine": "469a47c3fd702731",
+        "checkShippingAvailability": "a5bdd5850572fbb0"
       }
     },
     "providers.olo": {
@@ -252001,9 +252160,51 @@ export const VALIDATORS: ValidatorTable = {
               "optional": false
             }
           ]
+        },
+        "UpdateNewsletterPreferencesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "preferencesUrl",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "subscribe",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "unsubscribe",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "updateNewsletterPreferences": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UpdateNewsletterPreferencesArgs"
+            },
+            "optional": false
+          }
+        ],
         "getAccount": [
           {
             "name": "opts",
@@ -252118,19 +252319,20 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getAccount": "196ae6b21c778449",
-        "getArticle": "7302b2421e954c91",
-        "getAuthor": "685e24032a7e5408",
-        "getHoroscope": "fe9715fc0b67aba6",
-        "getLatestNews": "3f4a744ee4a16e79",
-        "searchArticles": "b7d74e5ed3669c22",
-        "listSections": "ce49fb91b2996913",
-        "listSectionArticles": "14529e8cd32bd620",
-        "listNewsletters": "32d516549a72dd77",
-        "subscribeNewsletter": "f9dc1dbb31b57cdb",
-        "listPuzzles": "cb2a37f711678ab8",
-        "signup": "e403d9382a82a5a7",
-        "confirmSignup": "f5226b857af86d9c"
+        "updateNewsletterPreferences": "3b821ba3b347459c",
+        "getAccount": "fc2ad44f5aed1978",
+        "getArticle": "943965aa5e555a92",
+        "getAuthor": "f7c25066ea4b888c",
+        "getHoroscope": "8c68f0f8659d3f3b",
+        "getLatestNews": "b5351b33b7348645",
+        "searchArticles": "fa6a299623300b92",
+        "listSections": "3c90aa29c314b393",
+        "listSectionArticles": "65bcb2bb4191da39",
+        "listNewsletters": "2b5ed25dde95e842",
+        "subscribeNewsletter": "16e212b1f39d8f25",
+        "listPuzzles": "b7f4bd8a9c760be2",
+        "signup": "01e435675bba5326",
+        "confirmSignup": "2da544d4e4ac8c3b"
       }
     },
     "providers.shein": {

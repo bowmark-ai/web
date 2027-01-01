@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dbfa7971e2155f13479a9a95be085ecb195a77c28df1f62fc1f2819321fb8918
-# 103 capabilities, 1407 providers, 9032 typed functions, 20 refused.
+# Manifest version: b98872435f3dc93ad9deafc67309be6f48e87b72b8e66b0beab6ad8436752881
+# 103 capabilities, 1408 providers, 9038 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -35849,6 +35849,8 @@ class Prv_costco_CostcoProduct_Out(TypedDict):
     soldOnline: bool | None
     inWarehouse: bool | None
     options: list[Prv_costco_CostcoOption_Out]
+    features: list[str]
+    specifications: Mapping[str, str] | None
     note: str | None
 
 class Prv_costco_CostcoOption_Out(TypedDict):
@@ -36025,6 +36027,8 @@ class Prv_costco_ca_CostcoCaProduct_Out(TypedDict):
     soldOnline: bool | None
     inWarehouse: bool | None
     options: list[Prv_costco_ca_CostcoCaOption_Out]
+    features: list[str]
+    specifications: Mapping[str, str] | None
     note: str | None
 
 class Prv_costco_ca_CostcoCaOption_Out(TypedDict):
@@ -54373,6 +54377,107 @@ class Prv_floathelm_FloathelmMyProfile_Out(TypedDict):
     zipCode: str | None
     birthday: str | None
 
+class Prv_floridalottery_com_getLatestResults_args_In(TypedDict):
+    game: NotRequired[str]
+
+class Prv_floridalottery_com_getLatestResults_return_Out(TypedDict):
+    results: list[Prv_floridalottery_com_FloridaDraw_Out]
+
+class Prv_floridalottery_com_FloridaDraw_Out(TypedDict):
+    gameId: float
+    game: str
+    drawDate: str
+    drawTime: str | None
+    numbers: list[float]
+    bonus: list[Prv_floridalottery_com_FloridaDraw_Out_bonus_item_Out]
+    multiplier: str | None
+    nextJackpot: str | None
+    nextDrawDate: str | None
+
+class Prv_floridalottery_com_FloridaDraw_Out_bonus_item_Out(TypedDict):
+    type: str
+    number: float
+
+class Prv_floridalottery_com_searchDraws_args_In(TypedDict):
+    game: str
+    startDate: NotRequired[str]
+    endDate: NotRequired[str]
+    numbers: NotRequired[Sequence[float]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_floridalottery_com_searchDraws_return_Out(TypedDict):
+    results: list[Prv_floridalottery_com_FloridaDraw_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_floridalottery_com_getDrawPrizes_args_In(TypedDict):
+    game: str
+    date: str
+
+class Prv_floridalottery_com_getDrawPrizes_return_Out(TypedDict):
+    results: list[Prv_floridalottery_com_FloridaDrawPrizes_Out]
+
+class Prv_floridalottery_com_FloridaDrawPrizes_Out(TypedDict):
+    game: str
+    drawDate: str
+    drawTime: str | None
+    totalWinners: float | None
+    totalPayouts: float | None
+    tiers: list[Prv_floridalottery_com_FloridaDrawPrizes_Out_tiers_item_Out]
+
+class Prv_floridalottery_com_FloridaDrawPrizes_Out_tiers_item_Out(TypedDict):
+    tier: str
+    winners: float | None
+    prize: str
+
+class Prv_floridalottery_com_searchScratchOffs_args_In(TypedDict):
+    query: NotRequired[str]
+    price: NotRequired[float]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_floridalottery_com_searchScratchOffs_return_Out(TypedDict):
+    results: list[Prv_floridalottery_com_FloridaScratchOff_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_floridalottery_com_FloridaScratchOff_Out(TypedDict):
+    id: str
+    name: str
+    ticketPrice: float | None
+    overallOdds: float | None
+    launchDate: str | None
+    endDate: str | None
+    topPrize: str | None
+    topPrizesRemaining: float | None
+    url: str
+
+class Prv_floridalottery_com_FloridaScratchOffDetail_Out(TypedDict):
+    id: str
+    name: str
+    ticketPrice: float | None
+    overallOdds: float | None
+    launchDate: str | None
+    endDate: str | None
+    topPrize: str | None
+    topPrizesRemaining: float | None
+    url: str
+    redemptionDate: str | None
+    prizes: list[Prv_floridalottery_com_FloridaScratchOffDetail_Out_prizes_item_Out]
+
+class Prv_floridalottery_com_FloridaScratchOffDetail_Out_prizes_item_Out(TypedDict):
+    amount: str
+    odds: str | None
+    total: float | None
+    remaining: float | None
+
 class Prv_fluencecorp_EnergyConsumptionInput_In(TypedDict):
     influentFlow: float
     sludgeFlow: NotRequired[float]
@@ -68675,6 +68780,7 @@ class Prv_homedepot_HomeDepotProduct_Out(TypedDict):
     availability: str | None
     rating: float | None
     reviewCount: float | None
+    specifications: Mapping[str, str] | None
 
 class Prv_homedepot_HomeDepotStoreAvailabilityArgs_In(TypedDict):
     itemId: str
@@ -100524,7 +100630,7 @@ class Prv_oliverwinery_OliverwineryWine_Out(TypedDict):
     priceFormatted: str
     wineType: str | None
     webStatus: str
-    url: str
+    url: str | None
 
 class Prv_oliverwinery_OliverwineryWineDetail_Out(TypedDict):
     id: str
@@ -100533,7 +100639,7 @@ class Prv_oliverwinery_OliverwineryWineDetail_Out(TypedDict):
     priceFormatted: str
     wineType: str | None
     webStatus: str
-    url: str
+    url: str | None
     volumeInML: float | None
     alcoholPercentage: float | None
     operatingStateCodes: list[str]
@@ -119810,6 +119916,16 @@ class Prv_sf_courts_ca_gov_SfCourtPage_Out(TypedDict):
 class Prv_sf_courts_ca_gov_SfCourtPage_Out_links_item_Out(TypedDict):
     text: str
     url: str
+
+class Prv_sfgate_UpdateNewsletterPreferencesArgs_In(TypedDict):
+    preferencesUrl: str
+    subscribe: NotRequired[Sequence[str]]
+    unsubscribe: NotRequired[Sequence[str]]
+
+class Prv_sfgate_sfgatePreferences_Out(TypedDict):
+    subscribed: list[str]
+    offered: list[str]
+    changed: bool
 
 class Prv_sfgate_sfgateAccount_Out(TypedDict):
     email: str
@@ -171106,10 +171222,10 @@ class Prv_costco(Protocol):
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_CostcoProduct_Out:
         """One Costco product, by item number (a receipt's or shelf tag's, or the page id
         findProducts returns) or product URL: name, brand, price now and before any discount,
-        the offer's words and dates, whether it is in stock, description, image and rating, and
-        every size or colour with its own price and stock. An item number costco.com has no page
-        for (warehouse-only or retired) answers with soldOnline false, stock null and a note
-        saying so.
+        the offer's words and dates, whether it is in stock, description, features,
+        specifications, image and rating, and every size or colour with its own price and stock.
+        An item number costco.com has no page for (warehouse-only or retired) answers with
+        soldOnline false, stock null and a note saying so.
         """
 
     async def listCategories(self, /) -> list[Prv_costco_CostcoCategory_Out]:
@@ -171172,8 +171288,9 @@ class Prv_costco_ca(Protocol):
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_ca_CostcoCaProduct_Out:
         """One Costco Canada product, by item number (a receipt's or shelf tag's, or the page id
         findProducts returns) or costco.ca product URL: name, brand, price in CAD now and before
-        any discount, the offer's words and dates, whether it is in stock, description, image
-        and rating, and every size or colour with its own price and stock.
+        any discount, the offer's words and dates, whether it is in stock, description,
+        features, specifications, image and rating, and every size or colour with its own price
+        and stock.
         """
 
     async def listCategories(self, /) -> list[Prv_costco_ca_CostcoCaCategory_Out]:
@@ -178992,6 +179109,38 @@ class Prv_floathelm(Protocol):
         address, zip, birthday). Needs the caller's FloatHelm sign-in.
         """
 
+class Prv_floridalottery_com(Protocol):
+    """Florida Lottery (floridalottery.com): search and read the public results - latest
+    winning numbers and jackpots, past draws by date or picked numbers, prize payouts, and
+    scratch-off games with odds and prizes remaining.
+    """
+
+    async def getLatestResults(self, args: Prv_floridalottery_com_getLatestResults_args_In | None = None, /) -> Prv_floridalottery_com_getLatestResults_return_Out:
+        """Reads the latest Florida Lottery winning numbers and next jackpot for every draw game
+        (Powerball, Mega Millions, Florida Lotto, Fantasy 5, Cash Pop, Pick 2 to 5), or one
+        game.
+        """
+
+    async def searchDraws(self, args: Prv_floridalottery_com_searchDraws_args_In, /) -> Prv_floridalottery_com_searchDraws_return_Out:
+        """Searches past winning numbers of one Florida Lottery draw game by date range or by the
+        numbers picked.
+        """
+
+    async def getDrawPrizes(self, args: Prv_floridalottery_com_getDrawPrizes_args_In, /) -> Prv_floridalottery_com_getDrawPrizes_return_Out:
+        """Reads one game's drawing on a date: prize tiers and winner counts, or total winners and
+        payouts for Pick 2-5 and Cash Pop.
+        """
+
+    async def searchScratchOffs(self, args: Prv_floridalottery_com_searchScratchOffs_args_In | None = None, /) -> Prv_floridalottery_com_searchScratchOffs_return_Out:
+        """Searches Florida Lottery scratch-off games by name keyword and ticket price, with odds
+        and top prizes remaining.
+        """
+
+    async def getScratchOff(self, game: str, /) -> Prv_floridalottery_com_FloridaScratchOffDetail_Out:
+        """Reads one scratch-off game's odds, every prize tier and how many prizes are still
+        unclaimed.
+        """
+
 class Prv_fluencecorp(Protocol):
     """Computes Normalized Energy Consumption (NEC, kWh/kg) for a wastewater-treatment plant
     design per ISO 21939 — the exact calculation Fluence's own Energy Consumption Calculator
@@ -185707,8 +185856,9 @@ class Prv_homedepot(Protocol):
 
     async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
         """Reads one Home Depot product by item id or product URL: name, brand, model, current and
-        regular price, availability, images and rating. Price and availability are those of
-        store #121 where stores differ; getStoreAvailability reads another store.
+        regular price, availability, images, rating and `specifications` (the page's table, by
+        name). Price and availability are those of store #121 where stores differ;
+        getStoreAvailability reads another store.
         """
 
     async def getStoreAvailability(self, args: Prv_homedepot_HomeDepotStoreAvailabilityArgs_In, /) -> Prv_homedepot_HomeDepotStoreAvailability_Out:
@@ -207970,6 +208120,11 @@ class Prv_sfgate(Protocol):
     fronts, latest news.
     """
 
+    async def updateNewsletterPreferences(self, args: Prv_sfgate_UpdateNewsletterPreferencesArgs_In, /) -> Prv_sfgate_sfgatePreferences_Out:
+        """Turns SFGATE newsletters on or off for the reader who owns a "Manage Preferences" email
+        link, and confirms the result. No sign-in.
+        """
+
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_sfgate_sfgateAccount_Out:
         """Reads the signed-in caller's SFGATE (Hearst) account: email and name."""
 
@@ -223814,6 +223969,7 @@ class BowmarkProviders(Protocol):
     flipkart: Prv_flipkart
     flipp: Prv_flipp
     floathelm: Prv_floathelm
+    floridalottery_com: Prv_floridalottery_com
     fluencecorp: Prv_fluencecorp
     fmb_org_uk: Prv_fmb_org_uk
     folsom_1015: Prv_folsom_1015
