@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: d10e65a8ae895d508612337373fb5e3c1effd72d78c21f63b97e2c6c862bf660
-// 8996 checked, 20 unchecked.
+// Manifest version: 3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1
+// 9000 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "d10e65a8ae895d508612337373fb5e3c1effd72d78c21f63b97e2c6c862bf660",
+  "version": "3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1",
   "units": {
     "address_validation": {
       "defs": {
@@ -115713,9 +115713,106 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GamespotListGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "platform",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "franchise",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "title"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GamespotListGenresArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "GamespotListGuidesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "game",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
             {
               "name": "limit",
               "schema": {
@@ -115957,6 +116054,32 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "GamespotVideoRef": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "GetReviewArgs": {
           "k": "object",
           "props": [
@@ -116146,6 +116269,46 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListGamesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listGuides": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotListGuidesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getVideo": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotVideoRef"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayback": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GamespotVideoRef"
+            },
+            "optional": false
+          }
+        ],
         "signup": [
           {
             "name": "args",
@@ -116166,21 +116329,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchGames": "1d253806068d3856",
-        "listReviews": "538e16f0c2309352",
-        "getReview": "a62c0fa8bc77c796",
-        "getGame": "57b1f95932eabf5b",
-        "listNews": "7e99d2c379cfb943",
-        "getArticle": "c432b5ab1b8f6d2f",
-        "searchContent": "c4dc3b5a30e4725b",
-        "listGameContent": "4005a1871d9ace65",
-        "listPopular": "4069fb0e9df44045",
-        "listPlatforms": "b139b9d9c605116d",
-        "listGenres": "8e06a897fa08efa4",
-        "listVideos": "f0cb22425eb4530a",
-        "listFranchises": "227ef4d9dbd09242",
-        "signup": "9237c3f4ee2a0e11",
-        "confirmSignup": "4167cda8cb8b42dc"
+        "searchGames": "5660a1f7e39c30f4",
+        "listReviews": "32457d3cd9023771",
+        "getReview": "36a6a73251118fb0",
+        "getGame": "a50701b48aace61e",
+        "listNews": "67ff30caf5959eef",
+        "getArticle": "4ed3449861a01b22",
+        "searchContent": "826c19fc2058c964",
+        "listGameContent": "15d33caeb8b4b535",
+        "listPopular": "d945253dedb597cc",
+        "listPlatforms": "40c10c42372f658e",
+        "listGenres": "a680596335f30190",
+        "listVideos": "fe4d22a2dfcb9529",
+        "listFranchises": "df94e7a8fcf9ce57",
+        "listGames": "de38513e7a59b9b5",
+        "listGuides": "9020b4f9207096b1",
+        "getVideo": "d00851c29c913c07",
+        "getPlayback": "9d0e8faa5ba8cbc7",
+        "signup": "e5c706673473f68c",
+        "confirmSignup": "8fa53b830e36a38c"
       }
     },
     "providers.gap": {

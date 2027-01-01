@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: d10e65a8ae895d508612337373fb5e3c1effd72d78c21f63b97e2c6c862bf660
-# 103 capabilities, 1401 providers, 8996 typed functions, 20 refused.
+# Manifest version: 3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1
+# 103 capabilities, 1401 providers, 9000 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -57111,6 +57111,105 @@ class Prv_gamespot_GamespotListFranchisesResult_Out_franchises_item_Out(TypedDic
     slug: str
     name: str
     postCount: float
+
+class Prv_gamespot_GamespotListGamesArgs_In(TypedDict):
+    platform: NotRequired[str]
+    genre: NotRequired[str]
+    franchise: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["title"]]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListGamesResult_Out(TypedDict):
+    page: float
+    games: list[Prv_gamespot_GamespotListGamesResult_Out_games_item_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotListGamesResult_Out_games_item_Out(TypedDict):
+    id: str
+    slug: str
+    title: str
+    url: str
+    releaseDate: str | None
+    releaseDateText: str | None
+    platformIds: list[str]
+    genreIds: list[str]
+
+class Prv_gamespot_GamespotListGuidesArgs_In(TypedDict):
+    game: NotRequired[str]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_gamespot_GamespotListGuidesResult_Out(TypedDict):
+    page: float
+    guides: list[Prv_gamespot_GamespotListGuidesResult_Out_guides_item_Out]
+    coverage: Prv_gamespot_ListCoverage_Out
+
+class Prv_gamespot_GamespotListGuidesResult_Out_guides_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    excerpt: str
+
+class Prv_gamespot_GamespotVideoRef_In(TypedDict):
+    id: NotRequired[str]
+    slug: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_gamespot_GamespotVideo_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    date: str
+    description: str
+    jwId: str | None
+    durationSeconds: float | None
+    ageGate: bool
+    youtubeId: str | None
+    authors: list[str]
+    categories: list[str]
+    games: list[Prv_gamespot_GamespotVideo_Out_games_item_Out]
+
+class Prv_gamespot_GamespotVideo_Out_games_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+
+class Prv_gamespot_GamespotPlayback_Out(TypedDict):
+    videoId: str
+    title: str | None
+    durationMs: float | None
+    live: bool
+    embed: Prv_gamespot_GamespotPlayback_Out_embed_u0_Out | None
+    files: Prv_gamespot_GamespotPlayback_Out_files_Out
+    expiresAt: str | None
+    referrer: str
+    warnings: list[str]
+
+class Prv_gamespot_GamespotPlayback_Out_embed_u0_Out(TypedDict):
+    url: str
+    hasAds: bool | Literal["unknown"]
+    note: str
+
+class Prv_gamespot_GamespotPlayback_Out_files_Out(TypedDict):
+    muxed: list[Prv_gamespot_GamespotPlaybackFile_Out]
+    videoOnly: list[Prv_gamespot_GamespotPlaybackFile_Out]
+    audioOnly: list[Prv_gamespot_GamespotPlaybackFile_Out]
+
+class Prv_gamespot_GamespotPlaybackFile_Out(TypedDict):
+    itag: float
+    url: str
+    mimeType: str
+    codecs: str | None
+    width: float | None
+    height: float | None
+    fps: float | None
+    bitrate: float | None
+    bytes: float | None
+    qualityLabel: str | None
 
 class Prv_gamespot_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -179634,6 +179733,27 @@ class Prv_gamespot(Protocol):
     async def listFranchises(self, args: Prv_gamespot_GamespotListFranchisesArgs_In, /) -> Prv_gamespot_GamespotListFranchisesResult_Out:
         """Lists or searches GameSpot's game franchises with their ids and slugs, most used first:
         the finder for a franchise filter.
+        """
+
+    async def listGames(self, args: Prv_gamespot_GamespotListGamesArgs_In, /) -> Prv_gamespot_GamespotListGamesResult_Out:
+        """Lists games in GameSpot's database, filterable by `platform`, `genre` and `franchise`,
+        newest added first or by title, paged.
+        """
+
+    async def listGuides(self, args: Prv_gamespot_GamespotListGuidesArgs_In, /) -> Prv_gamespot_GamespotListGuidesResult_Out:
+        """Lists GameSpot's game guides and guide hubs newest first, optionally for one `game`
+        slug, paged.
+        """
+
+    async def getVideo(self, args: Prv_gamespot_GamespotVideoRef_In, /) -> Prv_gamespot_GamespotVideo_Out:
+        """Reads one GameSpot video (`id`, `slug` or page `url`): title, description, length, date,
+        the games it covers and its JW Player id.
+        """
+
+    async def getPlayback(self, args: Prv_gamespot_GamespotVideoRef_In, /) -> Prv_gamespot_GamespotPlayback_Out:
+        """Returns a GameSpot video's playable files to play in your own player (MP4s with sound
+        from 180p to 1080p and an audio-only track, no expiry), with JW Player's preview page as
+        the embed fallback.
         """
 
     async def signup(self, args: Any, /) -> Prv_gamespot_signup_return_u0_Out | Prv_gamespot_signup_return_u1_Out | Prv_gamespot_signup_return_u2_Out | Prv_gamespot_signup_return_u3_Out:
