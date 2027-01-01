@@ -7,6 +7,488 @@ Entries are generated from the list of covered websites and their functions, so 
 file describes the callable surface and nothing else. Each release names every website
 it added, changed or removed.
 
+## 1.190.0 (2027-01-01)
+
+**Websites**
+
+- +18 websites, +3,260 functions, -12 websites, -3,073 functions. 186,815 websites and 2,121,340 functions in all.
+
+Added:
+
+- 14 websites, functions not listed yet:
+  - afettodesign.com
+  - carrierenterprise.com
+  - dermashop.pe
+  - eiluminat.bg
+  - fastrak.co.za
+  - gagnonfreres.com
+  - itechfaqs.com
+  - legit.co.za
+  - mapline.com
+  - playpass.com
+  - psperformance.eu
+  - sir126.it
+  - texasgop.org
+  - ugreencolombia.com
+- laptop.bg: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- goradar.ru: `assess_ais_report`, `public_ais_position`
+- chakra-ui.com: `customize_theme`, `get_component_example`, `get_component_props`, `get_theme`, `list_components`, `v2_to_v3_code_review`
+- sonsofsamhorn.net: `get_post`, `get_thread`, `list_forums`, `search_threads`, `whoami`
+
+Changed:
+
+- 151 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`:
+  - acaia.co
+  - allianceapps.io
+  - alpropharmacy.com.my
+  - amarancreators.com
+  - americanhomefurniture.com
+  - anacrowneplaza-nagoya.jp
+  - beeline.co
+  - bigfrenchies.com
+  - birdtricksstore.com
+  - boodles.com
+  - boody.com
+  - bplatz.de
+  - bubblebubs.com.au
+  - celine-opticien-lunetier.com
+  - cezembre-store.fr
+  - cholimarket.com
+  - citroenair.com
+  - coronadoleather.com
+  - cravecookies.com
+  - crown-outdoor.com
+  - cyberguys.com
+  - dermalogica.ca
+  - designitaly.com
+  - desmondanddempsey.com
+  - eco-torque.co.uk
+  - edibleblooms.com.au
+  - fantasiabydeserio.com
+  - fantasiacards.de
+  - fawwaha.com
+  - figodecor.ro
+  - figuredart.it
+  - frek.in
+  - fugazee.com
+  - gaiacoutures.com
+  - gearguard.in
+  - goodvita.de
+  - gopinpro.com
+  - gulmahal.pk
+  - gumotorsport.com
+  - hifiwalker.com
+  - hubenairguns.shop
+  - huippukiva.fi
+  - istyle.rs
+  - izelapparel.com
+  - jackjones.com.uy
+  - jatszma.ro
+  - jayo3d.com
+  - justcandy.com
+  - kbeautyforyou.hu
+  - killcrew.co
+  - kinksandquirks.com
+  - kxkshop.com.au
+  - laconcha.com.mx
+  - lakkadhaara.com
+  - lakshmivasthralaya.com
+  - lalschocolates.com
+  - lethalauto.ca
+  - liffner.co
+  - linksoul.com
+  - lookourway.com
+  - louloulollipop.com
+  - luckydiscgolf.com
+  - luisacerano.com
+  - lunyeecnc.com
+  - marthas.co.nz
+  - maseratistore.com
+  - massagechairwarehouse.com
+  - missodd.com
+  - modernbathroom.com
+  - modernmulher.com.br
+  - monzaperformance.it
+  - motusboutique.fr
+  - mtmcase-gard.com
+  - narva.com.au
+  - nayajaisa.com
+  - neptune.com
+  - nextbatteries.com
+  - niazeb.com
+  - nmndesigns.com
+  - oakhall.com
+  - officialyuri.com
+  - onevantool.com
+  - only.com.uy
+  - orchideight.com
+  - orienticaperfumes.com
+  - ortoprime.pt
+  - ostruce.com
+  - panamajack.es
+  - pandaliebe.at
+  - papmd.com
+  - perfumescolombia.com.co
+  - pinkpinksquishy.com
+  - plumgoodness.com
+  - pm-antiques.co.uk
+  - preducts.jp
+  - probadminton.in
+  - projectee.online
+  - psseasoning.com
+  - pvolve.com
+  - radioflyer.com
+  - rainbowloom.com
+  - savdclothing.com
+  - senteur.ca
+  - seothemesexpert.com
+  - shopbrtv.com
+  - shopdop.in
+  - sizeofficial.es
+  - smhome.ph
+  - sofini.pl
+  - sparkyjeans.in
+  - spetools.com
+  - sportsun.in
+  - sportswing.in
+  - sportzone.co
+  - srivarahafoods.com
+  - submarinepens.com
+  - suertecouture.it
+  - sumiivastra.in
+  - supplementhub.com
+  - swave.shop
+  - sweetnight.com
+  - takoon.com
+  - tbwinds.com
+  - thesilkyway.hu
+  - thethriftymumma.com.au
+  - thevishlist.com
+  - thevrepublic.com
+  - thewholesaler.in
+  - troost.in
+  - trynood.com
+  - tuhumo.com
+  - turtle-doves.co.uk
+  - vacayswimwear.com.au
+  - vasterbottenssapa.se
+  - veerclothings.com
+  - verymiss.in
+  - vianney.mx
+  - victorsport.in
+  - viron.it
+  - wargosports.com
+  - wefood.com.tr
+  - wheat.eu
+  - wisetekmarket.com
+  - workprotools.store
+  - ynot-dreambig.nl
+  - yumecards.ca
+  - zelesta.fr
+  - zeromakeup.com
+  - zeynep.shop
+  - zoomagazin.eu
+  - zoushbeauty.com
+- 148 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - 260samplesale.com
+  - amazitshop.com
+  - andreferran.com
+  - azureofficial.pk
+  - backyardoas.com
+  - barefootdreams.com
+  - basantikekapde.com
+  - bitterliebe.com
+  - blululi.com
+  - blumenes.com
+  - bornpretty.com
+  - calminity.com
+  - cheechandchong.com
+  - circledna.com
+  - costosoitaliano.com
+  - countrysips.com
+  - dimehouse.nl
+  - doublewoodsupplements.com
+  - ducky.global
+  - elan.pk
+  - enro.jp
+  - epicarmoury.com
+  - euro-markt.hr
+  - fancybands.net
+  - fdrstudios.com
+  - fincalamesa.com
+  - flagmanshop.md
+  - floralis.co.il
+  - flytanium.com
+  - foriawellness.com
+  - freshcutpaper.com
+  - gardpro.nl
+  - gargi.shop
+  - garsupply.com
+  - getriggr.com
+  - getsistera.com
+  - gharsense.in
+  - ghbass-eu.com
+  - ghostlifestyle.com
+  - godzilla.com
+  - hellbunny.com
+  - hellostore.id
+  - holabirdsports.com
+  - hushpuppies.com.uy
+  - iedm.com
+  - invidtech.com
+  - istore.co.bw
+  - jokerandwitch.com
+  - jrsindustrial.co.uk
+  - juvetti.com
+  - kalawatches.com
+  - kidsmood.de
+  - kleenest.in
+  - klerenhuis.nl
+  - koupenchan-store.jp
+  - kpm-berlin.com
+  - kpop.exchange
+  - lexception.com
+  - limelightdiamonds.com
+  - limitededt.com
+  - luckyfours.com
+  - makerbazar.in
+  - mineheart.com
+  - monhveck.com
+  - moontouch.co
+  - movingupgaragedoors.com
+  - mrcooldiydirect.com
+  - myeazy.store
+  - mymuseclo.gr
+  - mysparemarket.com
+  - naqoosh.pk
+  - neroli.hu
+  - nexttgo.com
+  - nora-mae.nl
+  - nothingbutcanna.net
+  - novvu.ro
+  - one2twelve.com
+  - parkerandgrant.com
+  - pepinieraromaniei.ro
+  - perfumesteal.in
+  - phuthaitech.com.vn
+  - pixelpulsefashion.shop
+  - polaroideyewear.com
+  - pom-amsterdam.nl
+  - pomad.paris
+  - pranarom.es
+  - precchio.com
+  - prismplus.my
+  - pulsev.com
+  - recolution.de
+  - ride509.com
+  - rumpl.com
+  - seatcoversunlimited.com
+  - sesacare.com
+  - shlazio.com
+  - shopmasakali.co
+  - sileor.com
+  - smarsjewelry.com
+  - snagtights.eu
+  - spiffers.in
+  - spiru-life.co.il
+  - spoiledduckie.co.in
+  - stf.tech
+  - studiowasabi-shop.com
+  - superfan.in
+  - supplysix.com
+  - tapeteexclusive.com.br
+  - tapetoo.ro
+  - tarangg.in
+  - tarteeb.pk
+  - tek4life.pt
+  - thegroovd.com
+  - thehairpantry.com
+  - theperfumeclub.pk
+  - thewalletstore.in
+  - timelessha.com
+  - titanbatteries.eu
+  - trinnylondon.com
+  - tvpartstoday.com
+  - twills.in
+  - ueirorganic.com
+  - umakov.sk
+  - umzay.com
+  - valmenti.com
+  - vardhmanweaves.com
+  - varnashoe.com
+  - vedsanjeevani.com
+  - vendzon.com
+  - vgrofficial-eg.com
+  - vianney.cr
+  - vijodhya.com
+  - visionottica.it
+  - vitapur.hu
+  - vitrohogar.com.mx
+  - vogelhuisjes.nl
+  - volgersboost.com
+  - volnyhome.com
+  - washington-vapes.co.uk
+  - wearhouse-eg.com
+  - wearjora.com
+  - wearnala.com
+  - weavinghomes.in
+  - woodstockshop.com
+  - yourhomedecor.in
+  - zaidattarwale.com
+  - zairahmr.com
+  - zanvari.com
+  - zelnori.com
+- 40 websites, each added `search_shop_policies_and_faqs`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`:
+  - 7thcitycollectables.com
+  - artistparmarilyn.com
+  - bellaboheme.com.au
+  - cncrouterstore.ca
+  - dearborndenim.us
+  - devereuxgolf.com
+  - favoritepeoplestore.com
+  - frankgreen.com
+  - frokendianassalonger.no
+  - futaba-soccerspike.net
+  - gewuerze-boomers.de
+  - glazerscamera.com
+  - justfoodfordogs.com
+  - kenetrek.com
+  - kollercut.com
+  - leonandsonwine.com
+  - marymaxim.ca
+  - milkcan.com.au
+  - modeautoconcepts.com
+  - moderncitizen.com
+  - planetrhinestone.com
+  - plein5living.nl
+  - poseidonstandup.com
+  - r1industriesoffroad.com
+  - ratiocoffee.com
+  - renaissancejewel.com
+  - retykle.com
+  - rogerz.dk
+  - simkhai.com
+  - skipsboots.com
+  - suhyn.com
+  - tristatemotorsports.com
+  - vanessageminishop.com
+  - versebd.com
+  - vintagevelvetonline.com
+  - vittoriocitro.it
+  - voltaat.com
+  - wasted.fr
+  - woolyorganic.com
+  - xiaomistore.com.sv
+- 39 websites, each added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `search_shop_policies_and_faqs`:
+  - baseballism.com
+  - biscuiteers.com
+  - camerawest.com
+  - cardboardmemories.ca
+  - countrylifefoods.com
+  - detfurniture.com
+  - dykeanddean.com
+  - equineessentialsohio.com
+  - goinggear.com
+  - goodgames.com.au
+  - hazbinhotel.com
+  - hillmalaya.com.hk
+  - houseofhobbies.com
+  - kiesmotorsports.com
+  - larelojeria.cl
+  - leisuregames.com
+  - malbon.com
+  - megabuys.com.au
+  - musashihamono.com
+  - primosbarbersupply.com
+  - princesscosmeticsqa.com
+  - proudpoppyclothing.com.au
+  - sansarushop.com
+  - savannahs.com
+  - skinners.cz
+  - socalbrewingsupply.com
+  - sonajerokids.com
+  - sqes.tn
+  - stoneycloverlane.com
+  - studiothari.in
+  - thenaturalbabyco.com
+  - thrillseekers.com
+  - tomwoodproject.com
+  - trotters.co.uk
+  - venommotorsportsusa.com
+  - vogana.es
+  - vrggrl.com
+  - wellna.ch
+  - xiaomiofficial.hu
+- 11 websites, each changed `SearchInSite`:
+  - becks.de
+  - controlla.xyz
+  - edebe.com.br
+  - fourpeaks.com
+  - iscar.com.au
+  - leffe.com
+  - meet5.com
+  - thisisdistorted.com
+  - umes.edu.gt
+  - unaes.edu.pa
+  - unicep.edu.br
+- 5 websites, each changed `addToCart`, `removeFromCart`:
+  - betili-shop.com
+  - febest.com.au
+  - glassblocksdirect.co.uk
+  - ichorsystems.com
+  - johnpreston.co.uk
+- vitax.ro: added `add_to_cart_10273804583250`, `add_to_cart_10330258145618`, `add_to_cart_10339584573778`, `add_to_cart_10341512642898`, `add_to_cart_10616921162066`, `add_to_cart_10628292378962`, `add_to_cart_10630442844498`, `add_to_cart_10632159297874`, `add_to_cart_10632290730322`, `add_to_cart_11004542091602`, `add_to_cart_11004607267154`, `add_to_cart_11005051732306`, `add_to_cart_11151177777490`, `add_to_cart_11154662162770`, `add_to_cart_11170657599826`, `add_to_cart_11218237129042`, `add_to_cart_11218267767122`, `add_to_cart_11218323308882`, `add_to_cart_11218329502034`, `add_to_cart_11234282373458`, `add_to_cart_6594552070335`, `add_to_cart_6594552135871`, `add_to_cart_6594553512127`, `add_to_cart_7542703227098`, `add_to_cart_7549957341402`, `add_to_cart_7550004658394`, `add_to_cart_7813616730330`, `add_to_cart_7892381073626`, `add_to_cart_7893553807578`, `add_to_cart_7893553905882`, `add_to_cart_7893554626778`, `add_to_cart_7893555314906`, `add_to_cart_7893564588250`, `add_to_cart_7893565309146`, `add_to_cart_7893565407450`, `add_to_cart_7893566914778`, `add_to_cart_7893575139546`, `add_to_cart_7893581529306`, `add_to_cart_7893585854682`, `add_to_cart_7893587362010`, `add_to_cart_7893609873626`, `add_to_cart_7893611118810`, `add_to_cart_7893620064474`, `add_to_cart_7893624258778`, `add_to_cart_7893625372890`, `add_to_cart_7893625405658`, `add_to_cart_7893628092634`, `add_to_cart_7893647589594`, `add_to_cart_7893672460506`, `add_to_cart_7893676851418`, `add_to_cart_7893732753626`, `add_to_cart_7893737930970`, `add_to_cart_7893759262938`, `add_to_cart_7893792751834`, `add_to_cart_7893792817370`, `add_to_cart_7893793734874`, `add_to_cart_7893794783450`, `add_to_cart_8428052119890`, `add_to_cart_8428055855442`, `add_to_cart_8428057395538`, `add_to_cart_8428078006610`, `add_to_cart_8542940528978`, `add_to_cart_8542943674706`, `add_to_cart_8543632982354`, `add_to_cart_8543779029330`, `add_to_cart_8564792787282`, `add_to_cart_8616255881554`, `add_to_cart_8616271577426`, `add_to_cart_8798911398226`, `add_to_cart_8818225512786`, `add_to_cart_8818225676626`, `add_to_cart_promo`, `go_to_checkout`, `search_products`; removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+- stylesurat.in: added `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`; removed `search_products`, `subscribe_newsletter`
+- tembrica.com: added `audio_convert`, `background_remove`, `image_convert`, `ocr`, `pdf_compress`, `pdf_merge`, `pdf_to_docx`, `photo_upscale`, `speech_enhance`, `ssl_checker`, `text_to_speech`, `transcribe`, `translate_document`, `vocal_separate`; removed `remove_text_from_video`, `subtitles_translate`, `video_add_music`, `video_blur`, `video_crop`, `video_edit`, `video_extract_audio`, `video_frames`, `video_inspect`, `video_join`, `video_reframe`, `video_remove_background`, `video_stabilize`, `video_to_gif`, `video_trim`, `video_upscale`, `video_watermark`
+- laverne.com: added `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`; removed `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`
+- aloyayri.sa: added `catalog-brand-list`, `catalog-brand-retrieve`, `catalog-category-list`, `catalog-category-retrieve`, `catalog-product-list`, `catalog-product-retrieve`, `catalog-product-search`, `checkout-assign`, `checkout-coupon-apply`, `checkout-coupon-remove`, `checkout-generate`, `checkout-item-add`, `checkout-item-remove`, `checkout-item-update`, `checkout-proceed`, `checkout-retrieve`; removed `cancel_cart`, `cancel_checkout`, `cancel_order`, `catalog_lookup`, `catalog_search`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- vinted.com: added `findMember`, `getSimilarItems`, `listCategories`, `listMemberItems`
+- verizon.com: added `findStores`, `getStore`, `listHomeInternetPlans`
+- sleeper.com: added `getPlayers`
+- getpiercedco.com: added `lookup_locations`, `search_locations`
+- gumlet.com: changed `add_asset_playlist`, `assets_delete_many`, `create_asset`, `create_playlist`, `remove_asset_playlist`, `update_workspace`, `upload_subtitles`
+- databuddy.cc: changed `add_to_board`, `capabilities`, `create_annotation`, `create_funnel`, `create_goal`, `get_conversion_attribution`, `get_data`, `get_funnel_analytics`, `get_search_console`, `list_websites`, `query_logs`, `search_replays`, `set_github_repo`, `update_annotation`, `update_funnel`, `update_goal`
+- bigfishgames.com: changed `addToCart`, `listNewsletters`, `removeFromCart`
+- aviakassa.com: changed `aviakassa_avia_low_prices`
+- parkbee.com: changed `book_parking`
+- myproduct.guru: changed `car_recalls`
+- frisbeegolfradat.fi: changed `create_placement`, `list_courses`, `submit_course_changes`, `update_partner`
+- oilpriceapi.com: changed `energy_futures_curve`, `energy_search_catalog`
+- specstream.ai: changed `find_ready_list`, `sample_buyable_list`
+- ensoconnect.com: changed `get_bookings`, `get_workflows`
+- balticfirms.eu: changed `get_changes`, `get_company`, `get_company_section`, `get_courts_and_risks`, `get_events`, `get_feed`, `get_financials`, `get_jobs`, `get_licences`, `get_officers_and_owners`, `get_public_money`, `get_statistics`, `list_datasets`, `search_companies`
+- bazaarspot.net: changed `get_product_details`, `get_shop_details`, `list_categories`, `plan_occasion_outfit`, `search_products`, `search_shops`
+- baotinmanhhai.vn: changed `getDirectories`, `listChungLoaiCarouselPresentation`
+- centrakor.com: changed `getFaqhome`, `getFooter`, `getHomepage`
+- theme.co: changed `getLatestRelease`, `getShowcaseSites`, `getSocialTestimonials`
+- alugha.com: changed `getMagazinesCount`, `listMagazines`
+- ptsplus.tv: changed `getProgram`
+- freeplaymusic.com: changed `listCachedCategoriesTree`
+- anjuss.com.br: changed `listCategories`, `listPartners`, `read`
+- songservice.it: changed `listMliveActiveOffers`
+- popolini.com: changed `read`
+- gameshopenter.com: changed `search_products`
+- galleriahomefurniture.com: removed `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `search_catalog`, `update_cart`, `update_checkout`
+
+Removed:
+
+- 4 websites, each with `testcheckoutmcp20250101`:
+  - caepertss.com
+  - dailybebe.com
+  - gesthet.com
+  - silviax.com
+- 2 websites, each with `get_post`, `get_profile`:
+  - teapaw.org
+  - teapawt.org
+- promotop.eu: `addToCart`, `createCart`, `getCachedCurrency`, `getInstallmentPlans`, `getPage`, `getProduct`, `getRequiresAction`, `getStoreInfo`, `listCategories`, `listCategoryProducts`, `listPickupLocations`, `read`, `removeFromCart`, `resolveUrl`, `searchProducts`, `searchViewMoreFilter`
+- europeanfoodandgifts.com: `ask_business`, `cancel_cart`, `cancel_checkout`, `complete_checkout`, `create_cart`, `create_checkout`, `get_cart`, `get_checkout`, `get_order`, `get_product`, `lookup_catalog`, `lookup_locations`, `search_catalog`, `search_locations`, `update_cart`, `update_checkout`
+- cijenegoriva.ba: `city_fuel_prices`, `list_cities`, `national_fuel_prices`, `nearest_stations`
+- royaltyclerk.com: `county_stats`, `late_interest_calc`, `lease_production`, `mineral_buyer_check`, `operator_profile`, `wells_near`
+- relaxdev.ru: `create_website_with_ai`
+- pufrelax.com: `search_products`
+
+Every website and its functions: [covered-functions.txt](covered-functions.txt) · [covered-websites.txt](covered-websites.txt)
+
 ## 1.189.0 (2027-01-01)
 
 **Websites**

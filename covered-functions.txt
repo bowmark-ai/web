@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,814 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,815 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -500,6 +500,7 @@
 = 14fc0905 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#20b6d8f8 read#1835e925 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 15054ca9 getProduct getProductReviews listCategories listCategoryProducts searchProducts
 = 150c11b2 getFeeOptions#ec8419b2 getListFeeItems#36bfe66c getMpGTMCode#9ba0b4ff getMpGTMCodeHome#36bfe66c getMpGTMHead#599bdbd9 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#cc1762e9 resolveUrl#2ae161e6 searchProducts#5ac04471
+= 1516a494 getLeague getMatchups getNFLState getPlayers getUser listLeagueRosters listTrendingPlayers listUserLeagues
 = 1518031e yvision.get-post-markdown#ab316a40 yvision.post-url#ab316a40 yvision.search#a8bd5f0c
 = 1519d81e addToCart#ef46458d createCart#50771620 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#fcfca6d4 removeFromCart#fdbe75e5 resolveUrl#2ae161e6 searchProducts#5d26e577
 = 152378ea get_product#379c9109 search_products#5de59715
@@ -554,7 +555,6 @@
 = 16989631 getDecision search searchLegislation
 = 169fb457 getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#9de28d8c resolveUrl#2ae161e6 searchProducts#28889d32
 = 16b352a5 compare_products#a9ef430d find_alternatives#4959f154 get_product#1c240323 search_ingredient#6fad3a62
-= 16b848cc addToCart#9eefe992 createCart#50771620 getCachedCurrency#36bfe66c getInstallmentPlans#36bfe66c getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#5f98241c removeFromCart#23a90f73 resolveUrl#2ae161e6 searchProducts#28889d32 searchViewMoreFilter#b5c6d43a
 = 16bae3d8 createCart#89f67694 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getProduct#f845b33a getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#9422bbcc resolveUrl#2ae161e6 searchProducts#5ac04471
 = 16bd2a52 call_canton_mcp#4ecdb1e5 check_deprecation#1f2c90d4 community_consensus#2db8e5fc compare_governance_outcomes#19715de8 compare_to_evm#17817f93 detect_builder_overlap#1ebff33e detect_cip_dependency_chain#6cd35914 detect_drift#356367f0 diagnose_error#f8eed9c7 ecosystem_dependency_graph#7fe7cfde find_apps_by_pattern#fdebb30c find_cip_for_feature#00b1986b find_code_examples#4e5e7e13 find_collaboration_opportunities#7419c035 find_duplicate_proposals#8c87be73 find_expert#07f0a76b find_known_issues#2585ed53 find_maintainer_guidance#4e0c884d find_rfp_for_idea#1ebff33e find_security_patches#dfa777b6 find_similar_projects#3cca1782 full_context#ce347538 get_api_reference#eff22dae get_app_metrics#501e7aa7 get_asset_supply#70e7e04d get_blog_post#92b7986a get_breaking_changes#24bd299c get_cip#f3882d74 get_cip_attachments#1724f35d get_cip_citations#02875374 get_cip_history#f3882d74 get_cip_implementation_status#d7907850 get_cip_mentions#f3882d74 get_cip_vote_outcome#42a8d79e get_cip_votes#14315c78 get_current_versions#fc4ff621 get_defi_pools#9d0bfce3 get_dev_fund_activity#245b821c get_dev_fund_lifecycle#809e15a2 get_dev_fund_person#ddca0740 get_discussion#59c817f8 get_doc#b081baf3 get_ecosystem_gaps#70b41d4e get_faq#dc22ac7f get_foundation_info#4233ea31 get_funding_landscape#32c2f360 get_github_discussion#097d0640 get_governance_vote#401f0575 get_issue_status#f10dbbbc get_kb_drift#550af0b9 get_latest_release#49e1ccc5 get_mailing_thread#009f5fd9 get_network_state#fc4ff621 get_network_stats#fc4ff621 get_npm_packages#056ff557 get_proposal#3a1b0f99 get_proposal_discussion#64732916 get_proposal_file#524a1cc2 get_proposal_milestones#8ba96be0 get_proposals#96e010b4 get_radar#acc40e8f get_recent_changes#db1a51d6 get_recent_deployments#861eaee2 get_recurring_issue_fingerprint#605080ff get_sdk_changelog#c8373371 get_started_guide#eac6e6a5 get_sv_schedule#3238af8b get_token_market#fc4ff621 get_trending#fc4ff621 get_upcoming_deadlines#b1f1df5d get_upcoming_operations#1cd6628e get_upgrade_status#41962c1e get_validator#1945c717 get_validator_fleet#76509735 get_video#6abe45e3 get_whitepaper#5d06a87c learning_path#8c0fd8f5 list_blog_posts#a3938e16 list_canton_mcps#fc4ff621 list_cips#582bab60 list_deprecations#bc55b176 list_ecosystem_projects#1bd81b66 list_featured_apps#650fa3a0 list_github_discussions#798b122b list_governance_votes#b86f7b5a list_mailing_threads#00a34fae list_proposals_needing_champion#84240961 list_repos#fc4ff621 list_rfps#de0bc503 list_stuck_proposals#fea88eb9 list_videos#6e290333 list_votes_by_sv#d2d43b80 list_whitepapers#fc4ff621 migrate_lookup#1d95a861 outdated_guidance_detector#2b0a94a0 proposal_success_predictor#2ba7d287 search#93925319 search_community#e84299fa search_dev_fund#8776a2ee search_github_issues#a316aa3e search_mailing_list#52d7fc3d search_release_notes#ddae8994 search_talks#97221e1c semantic_search#d22a4cc8
 = 16bf5a23 get_vehicle_summary#1e5794cc scan_listing#f1a045bf
@@ -1964,7 +1964,6 @@
 = 4ba573b2 create_checkout#bc1e288e get_checkout#635df1c4 list_products#daea6ffc read_page#e842e3f3 search_pages#a453b59c site_info#daea6ffc
 = 4baead79 get_listing#42770d8a get_shop#bf836e67 list_categories#b08309d6 search_listings#808a7f27 search_videos#d5b0c532 trending#5b36569c
 = 4bb053b9 search_remote_jobs#3053db64
-= 4bb0ad0e city_fuel_prices#dca0b26b list_cities#923a9f2e national_fuel_prices#daea6ffc nearest_stations#b70c6199
 = 4bbcab1a getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#90e54cd1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 4bc682c3 get_component#ecccccdb get_install_command#8f6b1cf0 list_categories#57ab4fd5 search_components#7ba4294f
 = 4bd03361 jcvi_modify#35afd624 jcvi_read#35afd624
@@ -4180,7 +4179,6 @@
 = a4def67f calculate_loan_vs_upside#3671cce1 compare_major_earnings#aad8a568 find_majors#08b5fc10 list_highest_paying_majors#07424a11
 = a4e051e8 apply_patch#fac006eb browser_click_selector#9ef5db61 browser_close#a6449078 browser_evaluate#4d0f6109 browser_exists#d127a50d browser_navigate#f1111846 browser_scrape#d4f01f6d browser_screenshot#7349ea8d browser_select_selector#ee5206e9 browser_snapshot#84ab4b69 browser_type_selector#e1a15419 browsing_apis#cdd584ab browsing_execute#ab4b92b2 browsing_search#6a723881 browsing_triggers#e3c95d6c fast_browse#090d1df6 fetch_webpage#1865661f file_delete#e302d037 file_list#218456e3 file_read#9e1dcf19 file_search_glob#61e4f408 file_write#2ee809ee github_text_search#68ddd0c3 grep_search#b64bb02b image_generation#94dea486 live_feed#2e6060b6 mark_it_down#5540f09c notebook_create#b9fb5971 notebook_list#d8330df0 polli_publish_app#071a08a7 python_execute#e67b061b replace_string_in_file#e7f7cea1 text_to_audio#8a2a5324 web_search#d2d5fdfb
 = a4e38c35 add_cart_item#92a3dee8 add_cart_items#130cd43d clear_cart#c93516eb get_cart#c93516eb get_product#f3eaf501 get_product_reviews#9b6785f5 get_products#da6900c4 remove_cart_item#d694d323 restore_cart#7cc3b658 search_product_analogs#1fa113d4 search_products#f4b1a6a9 set_cart_item_quantity#c75770cc submit_request_summary#b7a7c75e
-= a4e49e58 getLeague getMatchups getNFLState getUser listLeagueRosters listTrendingPlayers listUserLeagues
 = a4f6cdc6 getArticle getAuthor getList getTopicArticles getVariety500Profile listAwardsPredictions listHeadlines listLatestArticles listLists listNewsletters listReviews listSections listVideos searchArticles searchVariety500
 = a4f6f14b checkAvailability search
 = a4ff7956 book_table#889f04ea cancel_reservation#58025fda check_availability#7ace4f13 confirm_booking#e77e2e79 get_booking_status#d6400665 get_dining_history#e3d26282 get_my_profile#41ff9a68 get_place_list#6a5d1f49 get_recommendations#f9f88055 get_reservation#c8601fcb get_restaurant#b637e3bc get_wallet_summary#ba5b3b50 join_waitlist#22aadcaa list_locations#68e5426f list_my_place_lists#d2d2acd0 list_my_reservations#46571667 preview_cancellation#c8601fcb preview_reschedule#125cc1fc reschedule_reservation#0a1d03cf respond_to_reservation#06270b43 save_place#fd7fa643 search_restaurants#26eda7cb
@@ -52254,6 +52252,7 @@ afellis.com.mt	bb34c1bd
 afends.com	a8234137
 aferelle.com	bbc58b40
 aferiy.com	bbc58b40
+afettodesign.com	da39a3ee
 afew-store.com	2e2c1a57
 afewvibe.com	97e5c747
 affancollection.shop	bbc58b40
@@ -72665,7 +72664,7 @@ celikmotosiklet.com	05a9bb9e
 celimax.ar	97e5c747
 celimax.jp	97e5c747
 celimax.us	bbc58b40
-celine-opticien-lunetier.com	bbc58b40
+celine-opticien-lunetier.com	fc552df4
 celine-opticien-lunetier.fr	97e5c747
 celine-xo.myshopify.com	a9af6443
 celineclaire.com	05a9bb9e
@@ -74584,7 +74583,6 @@ cigna.com	134546e1
 cigslt.one	05a9bb9e
 cih-academy.myshopify.com	a9af6443
 cihuah.myshopify.com	a9af6443
-cijenegoriva.ba	4bb0ad0e
 cil.ci	05a9bb9e
 cilek.com	bbc58b40
 cili.lt	bbc58b40
@@ -80225,7 +80223,6 @@ daily8count-shop.myshopify.com	a9af6443
 dailyathome.nl	bbc58b40
 dailyaudiobible.com	bbc58b40
 dailybeautymall.com	bb34c1bd
-dailybebe.com	e029e283
 dailybliss-co.myshopify.com	a9af6443
 dailyblooms.com.au	a8234137
 dailybrett.myshopify.com	a9af6443
@@ -90507,7 +90504,6 @@ europeanbeautyhouse.myshopify.com	a9af6443
 europeanbodyworks.com	bb34c1bd
 europeancabinets.com	bb34c1bd
 europeandoors.com	bb34c1bd
-europeanfoodandgifts.com	e6c30c75
 europeanfoodexpress.com	bb34c1bd
 europeangrocerystore.com.au	bb34c1bd
 europeanperfumes.com	af66d00b
@@ -92606,6 +92602,7 @@ fastplants.org	05a9bb9e
 fastprint.co.id	bbc58b40
 fastprinters.com	a9af6443
 fastracer.com	a8234137
+fastrak.co.za	da39a3ee
 fastraxrunning.com	bb34c1bd
 fastrr-checkout.myshopify.com	a9af6443
 fastsimon.com	1983f0a6
@@ -97400,6 +97397,7 @@ gagebeasleyshop.com	bbc58b40
 gagebroz.com	bb34c1bd
 gagliottacalzature.com	a8234137
 gagneensante.com	a8234137
+gagnonfreres.com	da39a3ee
 gahanejewellry.com	bb34c1bd
 gahighwaysafety.org	05a9bb9e
 gahof2023.myshopify.com	a9af6443
@@ -97544,7 +97542,7 @@ galleria-fashions.myshopify.com	a9af6443
 galleria-umbrellas-and-gifts.myshopify.com	a9af6443
 galleriafurniturenc.com	97e5c747
 galleriagraffiti.com	bbc58b40
-galleriahomefurniture.com	bbc58b40
+galleriahomefurniture.com	61e64875
 gallerilaszka.myshopify.com	a9af6443
 galleriramfjord.no	bb34c1bd
 gallerisoho.se	bb34c1bd
@@ -127076,6 +127074,7 @@ maplewood-merchandise.myshopify.com	a9af6443
 maplewood-sweets.myshopify.com	a9af6443
 maplight.org	d4328d3f
 maplin.co.uk	bbc58b40
+mapline.com	da39a3ee
 maponline.co.uk	bb34c1bd
 mappcaster.com	bbc58b40
 mappin.myshopify.com	a9af6443
@@ -147357,6 +147356,7 @@ playosmo.com	bbc58b40
 playouthere.myshopify.com	a9af6443
 playpack.store	bbc58b40
 playpal.myshopify.com	a9af6443
+playpass.com	da39a3ee
 playpeeps.app	5a72f8f9
 playr-fit.com	97e5c747
 playrematch.com	d4328d3f
@@ -149834,7 +149834,6 @@ promotionalchina.com	bb34c1bd
 promotionalgears.com.au	bb34c1bd
 promotionpopup2.myshopify.com	a9af6443
 promotionsunlimitedllc.myshopify.com	a9af6443
-promotop.eu	16b848cc
 promototools.myshopify.com	a9af6443
 promotrenz.co.nz	bb34c1bd
 promoultd.net	bb34c1bd
@@ -164380,7 +164379,7 @@ sleepcity.com	bb34c1bd
 sleepcrown.com	bbc58b40
 sleepdoctor.com	bbc58b40
 sleepdreamdeep.myshopify.com	a9af6443
-sleeper.com	a4e49e58
+sleeper.com	1516a494
 sleeperband-merchandise.myshopify.com	a9af6443
 sleeperco-merch.myshopify.com	a9af6443
 sleepgram1.myshopify.com	a9af6443

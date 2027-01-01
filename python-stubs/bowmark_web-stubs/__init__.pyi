@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: dbbfe51c0892986627928712b4411b7ebe5ff41ccf2afef1edd293ccbbdb9e90
-# 103 capabilities, 1400 providers, 8978 typed functions, 20 refused.
+# Manifest version: 825e65cace9dd250620132cec5d97e7b2d8d451328022e6b1852a3ac076ab8e6
+# 103 capabilities, 1400 providers, 8979 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -8783,6 +8783,7 @@ class Prv_aldi_AldiProductRow_Out(TypedDict):
     fullPrice: str | None
     priceCondition: str | None
     pricePerUnit: str | None
+    packCount: float | None
     available: bool | None
     stockLevel: str | None
     imageUrl: str | None
@@ -8802,6 +8803,7 @@ class Prv_aldi_AldiProduct_Out(TypedDict):
     fullPrice: str | None
     priceCondition: str | None
     pricePerUnit: str | None
+    packCount: float | None
     available: bool | None
     stockLevel: str | None
     imageUrl: str | None
@@ -30985,6 +30987,7 @@ class Prv_claude_ClaudeArtifactSummary_Out(TypedDict):
     id: str
     title: str
     updatedAt: str
+    conversationId: str | None
     publishedArtifactId: str | None
 
 class Prv_claude_ListSharedLinksArgs_In(TypedDict):
@@ -30992,7 +30995,8 @@ class Prv_claude_ListSharedLinksArgs_In(TypedDict):
 
 class Prv_claude_ClaudeSharedLink_Out(TypedDict):
     id: str
-    conversationId: str
+    title: str
+    url: str
     createdAt: str
 
 class Prv_claude_GetMemoryArgs_In(TypedDict):
@@ -31022,6 +31026,7 @@ class Prv_claude_ClaudeConnector_Out(TypedDict):
     id: str
     name: str
     connected: bool
+    state: str | None
 
 class Prv_claude_ListSkillsArgs_In(TypedDict):
     organizationId: NotRequired[str]
@@ -35693,7 +35698,7 @@ class Prv_costco_findProducts_options_In(TypedDict):
     after: NotRequired[str]
 
 class Prv_costco_findProducts_return_Out(TypedDict):
-    results: list[Prv_costco_findProducts_return_Out_results_item_Out]
+    results: list[Prv_costco_CostcoFoundProduct_Out]
     total: float | None
     page: float
     pageCount: float | None
@@ -35701,11 +35706,25 @@ class Prv_costco_findProducts_return_Out(TypedDict):
     warnings: list[str]
     coverage: Prv_costco_ListCoverage_Out
 
-class Prv_costco_findProducts_return_Out_results_item_Out(TypedDict):
+class Prv_costco_CostcoFoundProduct_Out(TypedDict):
     itemNumber: str
     url: str
     slug: str
     name: str
+    brand: str | None
+    price: float | None
+    choice: str | None
+    priceTo: float | None
+    regularPrice: float | None
+    offer: str | None
+    membersOnly: bool | None
+    currency: str | None
+    availability: str | None
+    inStock: bool | None
+    image: str | None
+    ratingValue: float | None
+    ratingCount: float | None
+    soldOnline: bool | None
 
 class Prv_costco_ListCoverage_Out(TypedDict):
     returned: float
@@ -35721,6 +35740,11 @@ class Prv_costco_CostcoProduct_Out(TypedDict):
     name: str
     brand: str | None
     price: float | None
+    choice: str | None
+    priceTo: float | None
+    regularPrice: float | None
+    offer: str | None
+    membersOnly: bool | None
     currency: str | None
     availability: str | None
     inStock: bool | None
@@ -35731,7 +35755,17 @@ class Prv_costco_CostcoProduct_Out(TypedDict):
     url: str
     soldOnline: bool | None
     inWarehouse: bool | None
+    options: list[Prv_costco_CostcoOption_Out]
     note: str | None
+
+class Prv_costco_CostcoOption_Out(TypedDict):
+    itemNumber: str
+    choice: str | None
+    price: float | None
+    regularPrice: float | None
+    offer: str | None
+    availability: str | None
+    inStock: bool | None
 
 class Prv_costco_CostcoCategory_Out(TypedDict):
     name: str
@@ -35751,6 +35785,7 @@ class Prv_costco_CostcoGiftCard_Out(TypedDict):
     currency: str | None
     faceValue: float | None
     savings: float | None
+    inStock: bool | None
     description: str | None
     image: str | None
     url: str
@@ -35839,7 +35874,7 @@ class Prv_costco_ca_findProducts_options_In(TypedDict):
     after: NotRequired[str]
 
 class Prv_costco_ca_findProducts_return_Out(TypedDict):
-    results: list[Prv_costco_ca_CostcoCaProductLink_Out]
+    results: list[Prv_costco_ca_CostcoCaFoundProduct_Out]
     total: float | None
     page: float
     pageCount: float | None
@@ -35847,10 +35882,25 @@ class Prv_costco_ca_findProducts_return_Out(TypedDict):
     warnings: list[str]
     coverage: Prv_costco_ca_ListCoverage_Out
 
-class Prv_costco_ca_CostcoCaProductLink_Out(TypedDict):
+class Prv_costco_ca_CostcoCaFoundProduct_Out(TypedDict):
     itemNumber: str
     url: str
     slug: str
+    name: str
+    brand: str | None
+    price: float | None
+    choice: str | None
+    priceTo: float | None
+    regularPrice: float | None
+    offer: str | None
+    membersOnly: bool | None
+    currency: str | None
+    availability: str | None
+    inStock: bool | None
+    image: str | None
+    ratingValue: float | None
+    ratingCount: float | None
+    soldOnline: bool | None
 
 class Prv_costco_ca_ListCoverage_Out(TypedDict):
     returned: float
@@ -35866,6 +35916,11 @@ class Prv_costco_ca_CostcoCaProduct_Out(TypedDict):
     name: str
     brand: str | None
     price: float | None
+    choice: str | None
+    priceTo: float | None
+    regularPrice: float | None
+    offer: str | None
+    membersOnly: bool | None
     currency: str | None
     availability: str | None
     inStock: bool | None
@@ -35874,6 +35929,19 @@ class Prv_costco_ca_CostcoCaProduct_Out(TypedDict):
     ratingValue: float | None
     ratingCount: float | None
     url: str
+    soldOnline: bool | None
+    inWarehouse: bool | None
+    options: list[Prv_costco_ca_CostcoCaOption_Out]
+    note: str | None
+
+class Prv_costco_ca_CostcoCaOption_Out(TypedDict):
+    itemNumber: str
+    choice: str | None
+    price: float | None
+    regularPrice: float | None
+    offer: str | None
+    availability: str | None
+    inStock: bool | None
 
 class Prv_costco_ca_CostcoCaCategory_Out(TypedDict):
     name: str
@@ -64633,7 +64701,11 @@ class Prv_hackernews_HackerNewsItem_Out(TypedDict):
     hnUrl: str
 
 class Prv_hackernews_HackerNewsSearchArgs_In(TypedDict):
-    query: str
+    query: NotRequired[str]
+    author: NotRequired[str]
+    since: NotRequired[str | float]
+    until: NotRequired[str | float]
+    sort: NotRequired[Literal["relevance"] | Literal["date"]]
     after: NotRequired[str]
 
 class Prv_hackernews_HackerNewsSearchHit_Out(TypedDict):
@@ -73431,6 +73503,7 @@ class Prv_instacart_InstacartItem_Out(TypedDict):
     productId: str
     name: str
     size: str | None
+    packCount: float | None
     brand: str | None
     price: str | None
     fullPrice: str | None
@@ -73479,6 +73552,7 @@ class Prv_instacart_InstacartProduct_Out_store_u0_Out(TypedDict):
     productId: str
     name: str
     size: str | None
+    packCount: float | None
     brand: str | None
     price: str | None
     fullPrice: str | None
@@ -73507,6 +73581,7 @@ class Prv_instacart_InstacartDeal_Out(TypedDict):
     productId: str
     name: str
     size: str | None
+    packCount: float | None
     brand: str | None
     price: str | None
     fullPrice: str | None
@@ -93714,6 +93789,7 @@ class Prv_namepros_Thread_Out(TypedDict):
     url: str
     prefix: str | None
     forum: str | None
+    closed: bool
     page: float
     pageCount: float
     posts: list[Prv_namepros_Post_Out]
@@ -116177,6 +116253,7 @@ class Prv_sameday_costco_SamedayCostcoProductRow_Out(TypedDict):
     fullPrice: str | None
     priceCondition: str | None
     pricePerUnit: str | None
+    packCount: float | None
     available: bool | None
     stockLevel: str | None
     imageUrl: str | None
@@ -116195,6 +116272,7 @@ class Prv_sameday_costco_SamedayCostcoProduct_Out(TypedDict):
     fullPrice: str | None
     priceCondition: str | None
     pricePerUnit: str | None
+    packCount: float | None
     available: bool | None
     stockLevel: str | None
     imageUrl: str | None
@@ -120268,6 +120346,17 @@ class Prv_sleeper_TrendingPlayer_Out(TypedDict):
     playerId: str
     count: float
 
+class Prv_sleeper_getPlayers_args_In(TypedDict):
+    ids: Sequence[str]
+    sport: NotRequired[str]
+
+class Prv_sleeper_SleeperPlayer_Out(TypedDict):
+    playerId: str
+    name: str
+    position: str | None
+    team: str | None
+    injuryStatus: str | None
+
 class Prv_sleeper_SleeperUser_Out(TypedDict):
     userId: str
     username: str
@@ -120294,13 +120383,17 @@ class Prv_sleeper_SleeperRoster_Out(TypedDict):
     pointsFor: float
     players: list[str]
     starters: list[str]
+    reserve: list[str]
+    taxi: list[str]
 
 class Prv_sleeper_SleeperMatchup_Out(TypedDict):
     rosterId: float
     matchupId: float | None
     points: float
     starters: list[str]
+    startersPoints: list[float] | None
     players: list[str]
+    playersPoints: Mapping[str, float] | None
 
 class Prv_sleepy_end_listMarketListings_args_In(TypedDict):
     query: NotRequired[str]
@@ -132833,6 +132926,7 @@ class Prv_threads_ThreadsActivityItem_Out(TypedDict):
     id: str
     kind: str | None
     text: str | None
+    body: str | None
     at: str
     username: str | None
     postCode: str | None
@@ -155053,14 +155147,14 @@ class Cap_read(Protocol):
         ones outlast the client, while `pages` holds the whole batch to the same 55s. **Hitting
         a site's own JSON endpoint? Read `result.json`, never `content`** — `const { json } =
         await bowmark.read.page(apiUrl)` hands back the parsed body directly, unfenced, whenever
-        the response is JSON (a `json` content-type, or a body that parses whole). Do not
-        hand-strip a ``` fence from `content` to `JSON.parse` it yourself; `json` is absent on
-        every non-JSON page and costs nothing otherwise. **A price you need bound to a specific
-        item is the one thing the default `"markdown"` format cannot promise** — it flattens the
-        DOM, so a price can end up textually next to a link for a DIFFERENT size/color/variant;
-        the run's `notes` names it when the page carries the structured data to prove it (a
-        note, so the run stays `ok`), but the safe read is `{ format: "cleanHtml" }`, which
-        keeps the price inside its own item's markup. For one product page's price and stock,
+        the response is JSON (a `json` content-type, or a body that parses whole). `content`
+        holds that same body as the site sent it, and may be cut; `json` is never cut, and is
+        absent on every non-JSON page. **A price you need bound to a specific item is the one
+        thing the default `"markdown"` format cannot promise** — it flattens the DOM, so a price
+        can end up textually next to a link for a DIFFERENT size/color/variant; the run's
+        `notes` names it when the page carries the structured data to prove it (a note, so the
+        run stays `ok`), but the safe read is `{ format: "cleanHtml" }`, which keeps the price
+        inside its own item's markup. For one product page's price and stock,
         `bowmark.products.getAvailability(url)` reads the page's own schema.org
         `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
         `result.structured.entities` (its JSON-LD as typed values, outside `maxChars`, with the
@@ -161783,16 +161877,18 @@ class Prv_bestbuy(Protocol):
         own match count, and `coverage.nextCursor` passed back as `after` with the same query
         reads on (the keyless page shows 18 a page); null at the end. The keyless page fills
         only its first few cards itself; the rest are read from Best Buy's own product gateway,
-        whose rows carry `onlineAvailability: null` (it does not say stock to this caller). A
-        page whose cards could not all be read says `stopReason: "source-failed"`.
+        whose rows carry `onlineAvailability: null` (it does not say stock to this caller: that
+        is not out of stock, and `getProduct` looks again). A page whose cards could not all be
+        read says `stopReason: "source-failed"`.
         """
 
     async def getProduct(self, sku: str | float, /) -> Prv_bestbuy_bestbuyProduct_Out:
         """Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
         returns its full detail — the same fields as `search`. With a Best Buy developer key
         (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it
-        reads the SKU's own page data, where the UPC is null and `inStoreAvailability` is null
-        (not stated).
+        reads the SKU's own page data and its search card, where the UPC is null and
+        `inStoreAvailability` is null (not stated). `onlineAvailability` null means Best Buy did
+        not state stock, never out of stock.
         """
 
     async def signup(self, args: Any, /) -> Prv_bestbuy_signup_return_u0_Out | Prv_bestbuy_signup_return_u1_Out | Prv_bestbuy_signup_return_u2_Out | Prv_bestbuy_signup_return_u3_Out:
@@ -169732,20 +169828,22 @@ class Prv_costco(Protocol):
         """
 
     async def findProducts(self, query: str, options: Prv_costco_findProducts_options_In | None = None, /) -> Prv_costco_findProducts_return_Out:
-        """Finds Costco products by the words in their page address, returning each match's item
-        number and page URL so getProduct can read its price. An address can leave out words of
-        the product's name, so no match does not show that Costco has none; no price, stock or
-        brand rides with a match. Optional `limit` defaults to 20 (up to 100). `coverage` says
-        how much of the whole match list this page is; pass coverage.nextCursor back as `after`
-        with the same query for the next page.
+        """Finds Costco products by the words in their page address and returns each with its price
+        now, any discount, whether it is in stock, brand, rating, image, item number and page.
+        An address can leave out or misspell words of the product's name, so no match does not
+        show that Costco has none; fewer words find more, and when none match, a note names the
+        nearest products and their prices. Optional `limit` defaults to 20 (up to 100).
+        `coverage` says how much of the whole match list this page is; pass coverage.nextCursor
+        back as `after` with the same query for the next page.
         """
 
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_CostcoProduct_Out:
         """One Costco product, by item number (a receipt's or shelf tag's, or the page id
-        findProducts returns) or product URL: name, brand, price, currency, stock status and
-        image, read from the product page's schema.org markup. An item number costco.com has no
-        page for (warehouse-only or retired) answers from Costco's product catalogue with
-        soldOnline false, stock null and a note saying so.
+        findProducts returns) or product URL: name, brand, price now and before any discount,
+        the offer's words and dates, whether it is in stock, description, image and rating, and
+        every size or colour with its own price and stock. An item number costco.com has no page
+        for (warehouse-only or retired) answers with soldOnline false, stock null and a note
+        saying so.
         """
 
     async def listCategories(self, /) -> list[Prv_costco_CostcoCategory_Out]:
@@ -169798,16 +169896,18 @@ class Prv_costco_ca(Protocol):
     """
 
     async def findProducts(self, query: str, options: Prv_costco_ca_findProducts_options_In | None = None, /) -> Prv_costco_ca_findProducts_return_Out:
-        """Finds Costco Canada (costco.ca) products whose name matches the words given, returning
-        each match's item number and page URL so getProduct can read its CAD price. Matches on
-        the product URL slug only. Optional `limit` defaults to 20 (up to 100); pass
+        """Finds Costco Canada (costco.ca) products by the words of their name and returns each
+        with its price now in CAD, any discount, whether it is in stock, brand, rating, image,
+        item number and page. Every word has to be in the product's name as its address spells
+        it, so fewer words find more. Optional `limit` defaults to 20 (up to 100); pass
         coverage.nextCursor back as `after` with the same query for the next page.
         """
 
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_ca_CostcoCaProduct_Out:
-        """One Costco Canada product page, by item number or costco.ca product URL: name, brand,
-        price in CAD, stock status and image, read from the page's own schema.org Product
-        markup.
+        """One Costco Canada product, by item number (a receipt's or shelf tag's, or the page id
+        findProducts returns) or costco.ca product URL: name, brand, price in CAD now and before
+        any discount, the offer's words and dates, whether it is in stock, description, image
+        and rating, and every size or colour with its own price and stock.
         """
 
     async def listCategories(self, /) -> list[Prv_costco_ca_CostcoCaCategory_Out]:
@@ -182851,8 +182951,8 @@ class Prv_ha(Protocol):
 class Prv_hackernews(Protocol):
     """Hacker News (news.ycombinator.com) — the current top / new / best / Ask HN / Show HN /
     job stories with title, link, points and comment count, one item (story or comment) by
-    id, and keyword search over every HN story or every HN comment (with a date window), and
-    full nested comment threads, through HN's own public API.
+    id, and keyword search over every HN story (also by author) or every HN comment, with a
+    date window, and full nested comment threads, through HN's own public API.
     """
 
     async def topStories(self, args: Prv_hackernews_HackerNewsTopStoriesArgs_In | None = None, /) -> list[Prv_hackernews_HackerNewsItem_Out]:
@@ -182878,12 +182978,16 @@ class Prv_hackernews(Protocol):
         """
 
     async def search(self, query: str | Prv_hackernews_HackerNewsSearchArgs_In, /) -> list[Prv_hackernews_HackerNewsSearchHit_Out]:
-        """Keyword search over every Hacker News story, through HN's own search (hn.algolia.com) —
-        20 hits at a time, ranked by relevance, with title, link, points, comment count and
-        date. The array carries `coverage`; search({ query, after: coverage.nextCursor }) reads
-        the next 20. HN's count is mostly a guess, so the end of a search is mostly `unknown`,
-        not `complete`. HN serves the first 1,000 stories of a search. Returns [] on no match.
-        Example: search("rust").
+        """Search every Hacker News story, through HN's own search (hn.algolia.com) — 20 hits at a
+        time with title, link, points, comment count and date. Takes a query string, or { query,
+        author?, since?, until?, sort?, after? }: `author` is the HN user who posted it (exact,
+        capitals count; works without a query), `since` / `until` filter by date (ISO date or
+        unix seconds; a bare `until` date includes that whole day, UTC), `sort` is "relevance"
+        (default) or "date" (newest first). The array carries `coverage`; pass
+        `coverage.nextCursor` back as `after` with the same other arguments to read the next 20.
+        HN's count is mostly a guess, so the end of a search is mostly `unknown`, not
+        `complete`. HN serves the first 1,000 stories of a search: narrow since and until to
+        read more. Returns [] on no match. Example: search({ query: "dropbox", until: "2008" }).
         """
 
     async def searchComments(self, args: str | Prv_hackernews_HackerNewsSearchCommentsArgs_In, /) -> list[Prv_hackernews_HackerNewsCommentHit_Out]:
@@ -189786,9 +189890,10 @@ class Prv_letterboxd(Protocol):
         date they watched it, whether it was a rewatch, whether they liked it, and the full text
         of any review they wrote. The review prose is the part no listing page carries. List and
         like activity is skipped. The feed holds only the member's latest activity (about 20
-        items). For older logs, pass `coverage.nextCursor` back as `after` until it is null:
-        those come from the diary pages, which carry no review text, so a row with `hasReview`
-        true and `reviewText` null has its review in `getReview`.
+        items). With no log in it, the diary pages are read at once. For older logs, pass
+        `coverage.nextCursor` back as `after` until it is null: those come from the diary pages,
+        which carry no review text, so a row with `hasReview` true and `reviewText` null has its
+        review in `getReview`.
         """
 
     async def listFriendsActivity(self, args: Prv_letterboxd_listFriendsActivity_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_listFriendsActivity_return_Out:
@@ -195450,8 +195555,8 @@ class Prv_namepros(Protocol):
         """
 
     async def getThread(self, args: Prv_namepros_getThread_args_In, /) -> Prv_namepros_Thread_Out:
-        """One page of a thread's posts; thread is its url or id (a url ending in /page-23 reads
-        page 23).
+        """One page of a thread's posts, oldest first, and whether the thread is `closed` to
+        replies; thread is its url or id (a url ending in /page-23 reads page 23).
         """
 
     async def getRecentThreads(self, /) -> Prv_namepros_getRecentThreads_return_Out:
@@ -206332,7 +206437,8 @@ class Prv_sf_courts_ca_gov(Protocol):
     async def getPage(self, path: str, /) -> Prv_sf_courts_ca_gov_SfCourtPage_Out:
         """Reads any sf.courts.ca.gov page — a self-help topic (evictions, restraining orders,
         custody…), a division, a form list, court holidays — as title, headings, plain text and
-        links. Takes a path (from searchSite) or full URL.
+        links (a link text the page repeats, like 'Access Now', is followed by the heading it
+        stands under). Takes a path (from searchSite) or full URL.
         """
 
 class Prv_sfgate(Protocol):
@@ -206979,13 +207085,22 @@ class Prv_slack(Protocol):
         """
 
 class Prv_sleeper(Protocol):
-    """Sleeper fantasy football's live NFL season state and most-added players."""
+    """Sleeper fantasy football: a user's leagues, rosters, weekly matchups with points per
+    player, player names and injuries, the most-added players and the live NFL week.
+    """
 
     async def getNFLState(self, /) -> Prv_sleeper_SleeperNFLState_Out:
         """Sleeper's live NFL season, week and scoring state. Call with no arguments."""
 
     async def listTrendingPlayers(self, /) -> list[Prv_sleeper_TrendingPlayer_Out]:
         """Sleeper's 25 most-added fantasy football players over the last 24 hours."""
+
+    async def getPlayers(self, args: Prv_sleeper_getPlayers_args_In, /) -> list[Prv_sleeper_SleeperPlayer_Out]:
+        """Who players are, by the ids rosters, matchups and listTrendingPlayers give: name,
+        position, team and injury status, for up to 1,000 ids a call. `sport` is the league's
+        sport (getLeague has it), default nfl. An id Sleeper does not know is left out and named
+        in the run's notes.
+        """
 
     async def getUser(self, usernameOrId: str, /) -> Prv_sleeper_SleeperUser_Out:
         """Look up a Sleeper user by username or user id (api.sleeper.app)."""
@@ -206997,13 +207112,16 @@ class Prv_sleeper(Protocol):
         """One Sleeper league's name, season, status and size."""
 
     async def listLeagueRosters(self, leagueId: str, options: Prv_sleeper_listLeagueRosters_options_In | None = None, /) -> list[Prv_sleeper_SleeperRoster_Out]:
-        """Every roster in a Sleeper league: owner, record, points, players, starters. The array
+        """Every roster in a Sleeper league: owner, record, points, players, starters, injured
+        reserve and taxi squad. getPlayers({ ids }) turns the player ids into names. The array
         carries `coverage`; only your own `limit` cuts it, and `coverage.nextCursor` passed back
         as `after` gives the rest.
         """
 
     async def getMatchups(self, leagueId: str, week: float, /) -> list[Prv_sleeper_SleeperMatchup_Out]:
-        """A Sleeper league's matchups and points for one week."""
+        """A Sleeper league's matchups for one week: each roster's points, and the points of every
+        player on it. getPlayers({ ids }) turns the player ids into names.
+        """
 
 class Prv_sleepy_end(Protocol):
     """MapleStory Classic fan tool: its player-shop market listings (price, room, channel,
@@ -218228,14 +218346,14 @@ class Prv_wikipedia(Protocol):
     """
 
     async def search(self, query: str, options: Prv_wikipedia_search_options_In | None = None, /) -> Prv_wikipedia_search_return_Out:
-        """Search the encyclopedia and get back articles with id, title, url, excerpt with matches
-        marked, description, and thumbnail where one exists. `totalResults` is the full match
-        count; pass `coverage.nextCursor` back as `after` (same query, lang and sort) for the
-        next `limit` articles. Wikipedia reshuffles relevance order on every ask, so a relevance
-        walk reads its first page by relevance and every later page oldest article first
-        (skipping what page one gave): each match once. `sort: "created"` lists oldest first
-        throughout. Wikipedia serves only the first 10,000 matches of one search, so past that
-        narrow it (`intitle:`, `incategory:`, more words).
+        """Search the encyclopedia and get back articles with id, title, url, a plain-text excerpt
+        around the match, description, and thumbnail where one exists. `totalResults` is the
+        full match count; pass `coverage.nextCursor` back as `after` (same query, lang and sort)
+        for the next `limit` articles. Wikipedia reshuffles relevance order on every ask, so a
+        relevance walk reads its first page by relevance and every later page oldest article
+        first (skipping what page one gave): each match once. `sort: "created"` lists oldest
+        first throughout. Wikipedia serves only the first 10,000 matches of one search, so past
+        that narrow it (`intitle:`, `incategory:`, more words).
         """
 
     async def suggestTitles(self, query: str, options: Prv_wikipedia_suggestTitles_options_In | None = None, /) -> Prv_wikipedia_suggestTitles_return_Out:
@@ -219724,7 +219842,9 @@ class Prv_yahoo_finance(Protocol):
         restates them: a bar before a split shows a price about a tenth (for a 10-for-1 split)
         of what traded that day. The `splits` list gives each split's date and ratio, so the
         as-traded price is the bar's close multiplied by numerator/denominator for every bar
-        dated before the split. An unknown or empty ticker throws before any request is sent.
+        dated before the split. A listing Yahoo keeps no history for (some Stuttgart funds)
+        answers `prices: []`, and the run's notes say so. An unknown or empty ticker throws
+        before any request is sent.
         """
 
     async def getAnalystEstimates(self, symbol: str, /) -> Prv_yahoo_finance_YahooFinanceAnalystEstimates_Out:
@@ -220846,7 +220966,9 @@ class Prv_youtube(Protocol):
         (`"UU" + channelId.slice(2)`). `coverage` says whether these rows are the whole list:
         pass `coverage.nextCursor` back alone as `after` (no `playlist` needed) for the next
         page; it is null when there is none (`continuation` is the same token). On the first
-        page `coverage.available` is the playlist's own video count.
+        page `coverage.available` is the playlist's own video count. YouTube gives `views` and
+        `published` on the first page only: from the second page on they are null (getVideo({
+        video: videoId }) has them).
         """
 
     async def listHomeFeed(self, input: Prv_youtube_listHomeFeed_input_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_youtube_YoutubeSearchVideo_Out]:

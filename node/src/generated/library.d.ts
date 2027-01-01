@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: dbbfe51c0892986627928712b4411b7ebe5ff41ccf2afef1edd293ccbbdb9e90
-// 103 capabilities, 1400 providers, 9006 typed functions, 20 refused.
+// Manifest version: 825e65cace9dd250620132cec5d97e7b2d8d451328022e6b1852a3ac076ab8e6
+// 103 capabilities, 1400 providers, 9007 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,318 sites under bowmark.sites, 678,821 functions, sharing 7,245 interface(s).
 //
@@ -5429,7 +5429,7 @@ interface ReadResult {
   json?: unknown; // only when the body IS JSON (json content-type, or a
     // body that parses whole): the parsed value, unfenced.
     // const { json } = await bowmark.read.page(apiUrl)
-    // content still carries the rendering for that format
+    // content is that body as sent (in a <pre> for cleanHtml)
   // the page's own typed data, as written, outside maxChars:
   structured?: { entities: { type: string; value: Record<string, unknown> }[] /* JSON-LD Product, Offer, Event, … */; tables?: { title: string | null; headers: string[]; rows: Record<string, unknown>[] }[]; nextData?: unknown /* Next.js props.pageProps */; omitted?: string[] /* what did not fit its 50,000-char cap */ }; // structured?.entities.find((e) => e.type === "Product")?.value
   removed?: { share: number; pruned: number; outsideRoot: number; hidden: number; page: number }; // only when the reader left 25%+ of the page's text
@@ -5556,15 +5556,15 @@ interface ContactsResult {
      * `pages` holds the whole batch to the same 55s. **Hitting a site's own JSON endpoint? Read
      * `result.json`, never `content`** — `const { json } = await bowmark.read.page(apiUrl)` hands
      * back the parsed body directly, unfenced, whenever the response is JSON (a `json`
-     * content-type, or a body that parses whole). Do not hand-strip a ``` fence from `content` to
-     * `JSON.parse` it yourself; `json` is absent on every non-JSON page and costs nothing
-     * otherwise. **A price you need bound to a specific item is the one thing the default
-     * `"markdown"` format cannot promise** — it flattens the DOM, so a price can end up textually
-     * next to a link for a DIFFERENT size/color/variant; the run's `notes` names it when the page
-     * carries the structured data to prove it (a note, so the run stays `ok`), but the safe read
-     * is `{ format: "cleanHtml" }`, which keeps the price inside its own item's markup. For one
-     * product page's price and stock, `bowmark.products.getAvailability(url)` reads the page's own
-     * schema.org `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
+     * content-type, or a body that parses whole). `content` holds that same body as the site sent
+     * it, and may be cut; `json` is never cut, and is absent on every non-JSON page. **A price you
+     * need bound to a specific item is the one thing the default `"markdown"` format cannot
+     * promise** — it flattens the DOM, so a price can end up textually next to a link for a
+     * DIFFERENT size/color/variant; the run's `notes` names it when the page carries the
+     * structured data to prove it (a note, so the run stays `ok`), but the safe read is `{ format:
+     * "cleanHtml" }`, which keeps the price inside its own item's markup. For one product page's
+     * price and stock, `bowmark.products.getAvailability(url)` reads the page's own schema.org
+     * `Product`/`Offer` JSON-LD for you; to read that markup yourself, read
      * `result.structured.entities` (its JSON-LD as typed values, outside `maxChars`, with the
      * exact variant, price and stock, within a 50,000-character budget: a larger entity, such as a
      * big product group, is left out and named in `result.structured.omitted`, and then
@@ -13497,6 +13497,7 @@ interface AldiProductRow {
   fullPrice: string | null; // price before a discount, when on sale
   priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
+  packCount: number | null; // units in the pack `price` buys, e.g. 4 for "4 x 2.19 oz"; null when none is named
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
   imageUrl: string | null;
@@ -13523,6 +13524,7 @@ interface AldiProduct {
   fullPrice: string | null; // price before a discount, when on sale
   priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
+  packCount: number | null; // units in the pack `price` buys, e.g. 4 for "4 x 2.19 oz"; null when none is named
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
   imageUrl: string | null;
@@ -18913,7 +18915,7 @@ interface ListReviewsResult {
   app: string; // the numeric id, resolved from a bundle id when that is what was passed
   page: number; // the page the walk started from
   pagesRead: number;
-  source: "rss" | "web"; // "web" is read when the feed is empty: replies, but no version or vote counts
+  source: "rss" | "web"; // "web": Apple's feed was empty or stopped early, and all or the later reviews come from the App Store page: replies, but no version or vote counts
   limit: number;
   sortBy: AppStoreReviewSort;
   country: string;
@@ -26628,7 +26630,7 @@ interface bestbuyProduct {
   regularPrice: number | null; // price before any discount; null when Best Buy did not state one
   url: string | null;
   imageUrl: string | null;
-  onlineAvailability: boolean | null;
+  onlineAvailability: boolean | null; // null: Best Buy did not state stock, which is not out of stock
   inStoreAvailability: boolean | null;
   manufacturer: string | null;
   modelNumber: string | null;
@@ -26888,7 +26890,8 @@ interface bestbuyTradeInQuote {
      * as `after` with the same query reads on (the keyless page shows 18 a page); null at the end.
      * The keyless page fills only its first few cards itself; the rest are read from Best Buy's
      * own product gateway, whose rows carry `onlineAvailability: null` (it does not say stock to
-     * this caller). A page whose cards could not all be read says `stopReason: "source-failed"`.
+     * this caller: that is not out of stock, and `getProduct` looks again). A page whose cards
+     * could not all be read says `stopReason: "source-failed"`.
      */
     search(args: string | {query: string, pageSize?: number, after?: string /* `coverage.nextCursor` of the previous answer, passed back unchanged with the same query */}): Promise<bestbuyProduct[]>;
 
@@ -26896,8 +26899,9 @@ interface bestbuyTradeInQuote {
      * Looks up one product by Best Buy's own numeric SKU (the id `search`'s rows carry) and
      * returns its full detail — the same fields as `search`. With a Best Buy developer key
      * (`x-bowmark-vendor-key-bestbuy`) it reads the documented Products API; with no key it reads
-     * the SKU's own page data, where the UPC is null and `inStoreAvailability` is null (not
-     * stated).
+     * the SKU's own page data and its search card, where the UPC is null and `inStoreAvailability`
+     * is null (not stated). `onlineAvailability` null means Best Buy did not state stock, never
+     * out of stock.
      */
     getProduct(sku: string | number): Promise<bestbuyProduct>;
 
@@ -45687,12 +45691,14 @@ interface ClaudeArtifactSummary {
   id: string;
   title: string;
   updatedAt: string;
+  conversationId: string | null; // the chat it was made in
   publishedArtifactId: string | null;
 }
 
 interface ClaudeSharedLink {
   id: string;
-  conversationId: string;
+  title: string;
+  url: string;
   createdAt: string;
 }
 
@@ -45743,6 +45749,7 @@ interface ClaudeConnector {
   id: string;
   name: string;
   connected: boolean;
+  state: string | null; // "connected", "initiated", "error" or "user_disconnected"; null when never connected
 }
 
 interface ListConnectorsArgs {
@@ -52010,26 +52017,57 @@ interface CostcoGiftCard {
   currency: string | null;
   faceValue: number | null;
   savings: number | null;
+  inStock: boolean | null;
   description: string | null;
   image: string | null;
   url: string;
 }
 
-interface CostcoProductLink {
+interface CostcoFoundProduct {
   itemNumber: string;
   url: string;
   slug: string;
+  name: string;
+  brand: string | null;
+  price: number | null; // What the site charges now, any discount taken off. With several sizes or colours, the cheapest one in stock
+  choice: string | null; // The size or colour that price is for, e.g. "Bed Size: Queen"
+  priceTo: number | null; // The dearest size or colour, when they differ in price
+  regularPrice: number | null; // The price before the discount, where Costco states one
+  offer: string | null; // Costco's own words for the discount, with its dates
+  membersOnly: boolean | null; // true when Costco sells it to members only
+  currency: string | null;
+  availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
+  inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Seattle): groceries may differ elsewhere. null when the site did not say
+  image: string | null;
+  ratingValue: number | null;
+  ratingCount: number | null;
+  soldOnline: boolean | null; // false when the site still lists the page but sells it no longer
+}
+
+interface CostcoOption {
+  itemNumber: string;
+  choice: string | null; // e.g. "Bed Size: King"
+  price: number | null;
+  regularPrice: number | null;
+  offer: string | null;
+  availability: string | null;
+  inStock: boolean | null;
 }
 
 interface CostcoProduct {
   itemNumber: string;
-  sku: string | null;
+  sku: string | null; // The item number on a receipt or shelf tag, of the size or colour the price is for
   name: string;
   brand: string | null;
-  price: number | null;
+  price: number | null; // What the site charges now, any discount taken off. With several sizes or colours, the cheapest one in stock
+  choice: string | null; // The size or colour that price is for, e.g. "Bed Size: Queen"
+  priceTo: number | null; // The dearest size or colour, when they differ in price
+  regularPrice: number | null; // The price before the discount, where Costco states one
+  offer: string | null; // Costco's own words for the discount, with its dates
+  membersOnly: boolean | null; // true when Costco sells it to members only
   currency: string | null;
-  availability: string | null;
-  inStock: boolean | null;
+  availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
+  inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Seattle): groceries may differ elsewhere. null when the site did not say
   description: string | null;
   image: string | null;
   ratingValue: number | null;
@@ -52037,7 +52075,8 @@ interface CostcoProduct {
   url: string;
   soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.com sells it with no page (warehouse-only, retired or unreleased)
   inWarehouse: boolean | null; // true when Costco's catalogue says warehouses carry it; null when unknown
-  note: string | null; // Why the reading came from Costco's catalogue instead of the product page (no page for the item, or the page refused); null when read from the page
+  options: CostcoOption[]; // Every size or colour with its own price and stock; empty when there is one kind
+  note: string | null; // What is missing from this reading and why (no page for the item, no stock reading, no discount); null when nothing is
 }
 
 interface CostcoCategory {
@@ -52246,21 +52285,22 @@ interface ListCoverage {
     search(query: string): Promise<CostcoSearchSuggestion[]>;
 
     /**
-     * Finds Costco products by the words in their page address, returning each match's item number
-     * and page URL so getProduct can read its price. An address can leave out words of the
-     * product's name, so no match does not show that Costco has none; no price, stock or brand
-     * rides with a match. Optional `limit` defaults to 20 (up to 100). `coverage` says how much of
-     * the whole match list this page is; pass coverage.nextCursor back as `after` with the same
-     * query for the next page.
+     * Finds Costco products by the words in their page address and returns each with its price
+     * now, any discount, whether it is in stock, brand, rating, image, item number and page. An
+     * address can leave out or misspell words of the product's name, so no match does not show
+     * that Costco has none; fewer words find more, and when none match, a note names the nearest
+     * products and their prices. Optional `limit` defaults to 20 (up to 100). `coverage` says how
+     * much of the whole match list this page is; pass coverage.nextCursor back as `after` with the
+     * same query for the next page.
      */
-    findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query: reads the next page */}): Promise<{ results: { itemNumber: string; url: string; slug: string; name: string /* as the product's address spells it, in small letters */ }[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is (available is the number of matches); pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
+    findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query: reads the next page */}): Promise<{ results: CostcoFoundProduct[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is (available is the number of matches); pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
 
     /**
      * One Costco product, by item number (a receipt's or shelf tag's, or the page id findProducts
-     * returns) or product URL: name, brand, price, currency, stock status and image, read from the
-     * product page's schema.org markup. An item number costco.com has no page for (warehouse-only
-     * or retired) answers from Costco's product catalogue with soldOnline false, stock null and a
-     * note saying so.
+     * returns) or product URL: name, brand, price now and before any discount, the offer's words
+     * and dates, whether it is in stock, description, image and rating, and every size or colour
+     * with its own price and stock. An item number costco.com has no page for (warehouse-only or
+     * retired) answers with soldOnline false, stock null and a note saying so.
      */
     getProduct(itemNumberOrUrl: string): Promise<CostcoProduct>;
 
@@ -52317,10 +52357,35 @@ interface ListCoverage {
 
 declare namespace BowmarkProvider_costco_ca {
   // ── Costco Canada — the unit's own declarations, verbatim ──
-interface CostcoCaProductLink {
+interface CostcoCaFoundProduct {
   itemNumber: string;
   url: string;
   slug: string;
+  name: string;
+  brand: string | null;
+  price: number | null; // What the site charges now, any discount taken off. With several sizes or colours, the cheapest one in stock
+  choice: string | null; // The size or colour that price is for, e.g. "Bed Size: Queen"
+  priceTo: number | null; // The dearest size or colour, when they differ in price
+  regularPrice: number | null; // The price before the discount, where Costco states one
+  offer: string | null; // Costco's own words for the discount, with its dates
+  membersOnly: boolean | null; // true when Costco sells it to members only
+  currency: string | null;
+  availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
+  inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Ontario): groceries may differ elsewhere. null when the site did not say
+  image: string | null;
+  ratingValue: number | null;
+  ratingCount: number | null;
+  soldOnline: boolean | null; // false when the site still lists the page but sells it no longer
+}
+
+interface CostcoCaOption {
+  itemNumber: string;
+  choice: string | null; // e.g. "Bed Size: King"
+  price: number | null;
+  regularPrice: number | null;
+  offer: string | null;
+  availability: string | null;
+  inStock: boolean | null;
 }
 
 interface CostcoCaProduct {
@@ -52328,15 +52393,24 @@ interface CostcoCaProduct {
   sku: string | null;
   name: string;
   brand: string | null;
-  price: number | null;
+  price: number | null; // What the site charges now, any discount taken off. With several sizes or colours, the cheapest one in stock
+  choice: string | null; // The size or colour that price is for, e.g. "Bed Size: Queen"
+  priceTo: number | null; // The dearest size or colour, when they differ in price
+  regularPrice: number | null; // The price before the discount, where Costco states one
+  offer: string | null; // Costco's own words for the discount, with its dates
+  membersOnly: boolean | null; // true when Costco sells it to members only
   currency: string | null;
-  availability: string | null;
-  inStock: boolean | null;
+  availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
+  inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Ontario): groceries may differ elsewhere. null when the site did not say
   description: string | null;
   image: string | null;
   ratingValue: number | null;
   ratingCount: number | null;
   url: string;
+  soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.ca has no page for it
+  inWarehouse: boolean | null; // true when Costco's catalogue says warehouses carry it; null when unknown
+  options: CostcoCaOption[]; // Every size or colour with its own price and stock; empty when there is one kind
+  note: string | null; // What is missing from this reading and why; null when nothing is
 }
 
 interface CostcoCaCategory {
@@ -52360,16 +52434,19 @@ interface ListCoverage {
    */
   interface Unit {
     /**
-     * Finds Costco Canada (costco.ca) products whose name matches the words given, returning each
-     * match's item number and page URL so getProduct can read its CAD price. Matches on the
-     * product URL slug only. Optional `limit` defaults to 20 (up to 100); pass coverage.nextCursor
+     * Finds Costco Canada (costco.ca) products by the words of their name and returns each with
+     * its price now in CAD, any discount, whether it is in stock, brand, rating, image, item
+     * number and page. Every word has to be in the product's name as its address spells it, so
+     * fewer words find more. Optional `limit` defaults to 20 (up to 100); pass coverage.nextCursor
      * back as `after` with the same query for the next page.
      */
-    findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query */}): Promise<{ results: CostcoCaProductLink[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is; pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
+    findProducts(query: string, options?: {limit?: number /* 1-100, default 20. */, after?: string /* coverage.nextCursor from an earlier answer to the same query */}): Promise<{ results: CostcoCaFoundProduct[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the whole match list this answer is; pass coverage.nextCursor back as after, with the same query, for the next page; null at the end */ }>;
 
     /**
-     * One Costco Canada product page, by item number or costco.ca product URL: name, brand, price
-     * in CAD, stock status and image, read from the page's own schema.org Product markup.
+     * One Costco Canada product, by item number (a receipt's or shelf tag's, or the page id
+     * findProducts returns) or costco.ca product URL: name, brand, price in CAD now and before any
+     * discount, the offer's words and dates, whether it is in stock, description, image and
+     * rating, and every size or colour with its own price and stock.
      */
     getProduct(itemNumberOrUrl: string): Promise<CostcoCaProduct>;
 
@@ -93474,8 +93551,12 @@ interface HackerNewsThread {
 }
 
 interface HackerNewsSearchArgs {
-  query: string;
-  after?: string; // coverage.nextCursor of an earlier answer for the same query
+  query?: string; // may be left out when author is given
+  author?: string; // the HN user who posted it, capitals as on HN
+  since?: string | number;
+  until?: string | number;
+  sort?: "relevance" | "date";
+  after?: string; // coverage.nextCursor of an earlier answer for the same other arguments
 }
 
 interface HackerNewsSearchCommentsArgs {
@@ -93501,8 +93582,8 @@ interface HackerNewsGetThreadArgs {
   /**
    * Hacker News (news.ycombinator.com) — the current top / new / best / Ask HN / Show HN / job
    * stories with title, link, points and comment count, one item (story or comment) by id, and
-   * keyword search over every HN story or every HN comment (with a date window), and full nested
-   * comment threads, through HN's own public API.
+   * keyword search over every HN story (also by author) or every HN comment, with a date window,
+   * and full nested comment threads, through HN's own public API.
    */
   interface Unit {
     /**
@@ -93529,11 +93610,16 @@ interface HackerNewsGetThreadArgs {
     getItem(id: number): Promise<HackerNewsItem>;
 
     /**
-     * Keyword search over every Hacker News story, through HN's own search (hn.algolia.com) — 20
-     * hits at a time, ranked by relevance, with title, link, points, comment count and date. The
-     * array carries `coverage`; search({ query, after: coverage.nextCursor }) reads the next 20.
-     * HN's count is mostly a guess, so the end of a search is mostly `unknown`, not `complete`. HN
-     * serves the first 1,000 stories of a search. Returns [] on no match. Example: search("rust").
+     * Search every Hacker News story, through HN's own search (hn.algolia.com) — 20 hits at a time
+     * with title, link, points, comment count and date. Takes a query string, or { query, author?,
+     * since?, until?, sort?, after? }: `author` is the HN user who posted it (exact, capitals
+     * count; works without a query), `since` / `until` filter by date (ISO date or unix seconds; a
+     * bare `until` date includes that whole day, UTC), `sort` is "relevance" (default) or "date"
+     * (newest first). The array carries `coverage`; pass `coverage.nextCursor` back as `after`
+     * with the same other arguments to read the next 20. HN's count is mostly a guess, so the end
+     * of a search is mostly `unknown`, not `complete`. HN serves the first 1,000 stories of a
+     * search: narrow since and until to read more. Returns [] on no match. Example: search({
+     * query: "dropbox", until: "2008" }).
      */
     search(query: string | HackerNewsSearchArgs): Promise<HackerNewsSearchHit[]>;
 
@@ -95821,11 +95907,11 @@ interface HiltonRatePlan {
   name: string;
   description: string | null;
   refundable: boolean | null; // False for a non-refundable rate and once its free-cancellation deadline has passed; null when Hilton did not say.
-  cancellationPolicy: string | null;
+  cancellationPolicy: string | null; // Hilton's own sentence and its code, e.g. "Change or cancel by February 7th, 2027 (Hilton cancellation policy code CX3)". The code alone when the rate names no date; null when Hilton gave neither.
   membersOnly: boolean;
   nightly: HiltonMoney | null; // Average nightly room rate before tax.
   total: HiltonMoney | null; // Whole stay, after taxes and fees.
-  mandatoryCharges: { label: string; amount: HiltonMoney }[];
+  mandatoryCharges: { label: string; amount: HiltonMoney }[]; // A resort or other charge Hilton says is ALREADY in nightly and total (do not add it), per night. Empty when the rate names none.
   points: number | null;
   pointsAndMoney: { points: number; cash: HiltonMoney } | null;
 }
@@ -95835,7 +95921,7 @@ interface HiltonRoomRateOffer {
   name: string;
   bedType: string | null;
   maxOccupancy: number | null;
-  features: string[];
+  features: string[]; // Hilton's own short list, e.g. "Balcony", "Mobility accessible". It may or may not open with "Sleeps 4": read maxOccupancy for that.
   rates: HiltonRatePlan[];
 }
 
@@ -105470,7 +105556,8 @@ interface InstacartItem {
   itemId: string;
   productId: string;
   name: string;
-  size: string | null;
+  size: string | null; // of one unit; `packCount` says how many come
+  packCount: number | null; // units in the pack `price` buys, e.g. 4 for "4 x 2.19 oz"; null when Instacart names no pack
   brand: string | null;
   price: string | null;
   fullPrice: string | null; // The price before a discount, or what a shopper without the loyalty card pays.
@@ -117473,10 +117560,10 @@ interface LetterboxdMemberProfile {
      * Reads a member's activity feed: every film they logged, with their own star rating, the date
      * they watched it, whether it was a rewatch, whether they liked it, and the full text of any
      * review they wrote. The review prose is the part no listing page carries. List and like
-     * activity is skipped. The feed holds only the member's latest activity (about 20 items). For
-     * older logs, pass `coverage.nextCursor` back as `after` until it is null: those come from the
-     * diary pages, which carry no review text, so a row with `hasReview` true and `reviewText`
-     * null has its review in `getReview`.
+     * activity is skipped. The feed holds only the member's latest activity (about 20 items). With
+     * no log in it, the diary pages are read at once. For older logs, pass `coverage.nextCursor`
+     * back as `after` until it is null: those come from the diary pages, which carry no review
+     * text, so a row with `hasReview` true and `reviewText` null has its review in `getReview`.
      */
     memberDiary(args: {member: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same member */}): Promise<LetterboxdDiaryEntry[]>;
 
@@ -118691,7 +118778,8 @@ interface LinkedinProfile {
   currentEmployerUrl: string | null;
   positions: LinkedinProfilePosition[]; // every position, newest first
   education: LinkedinProfileSchool[]; // schools only
-  pastOrganizations: LinkedinProfileSchool[]; // past employers and board seats, not schools; always empty when readAs is "signed-in" (they are in positions, with an endDate)
+  pastOrganizations: LinkedinProfileSchool[]; // past employers and board seats, not schools; always empty when readAs is "signed-in" (they are in positions, with an endDate). With masked:true and no
+    // currentEmployer, LinkedIn hid the current job, and one of these may be it
   languages: string[]; // always empty when readAs is "signed-in": that record does not carry them
   masked: boolean; // True when LinkedIn hid a title, employer or the headline from this logged-out
     // read. Those come back null or are left out, never as asterisks or blank rows —
@@ -121300,9 +121388,9 @@ interface LowesProduct {
   itemNumber: string; // Lowe's item #
   modelNumber: string | null;
   brand: string | null;
-  title: string; // brand + Lowe's own description
+  title: string; // brand + Lowe's own description; a size it leaves out is added in brackets from the product's url
   price: number | null; // current selling price, USD; null when Lowe's shows none
-  priceMax: number | null; // the top of the range when the row stands for several sizes; `price` is the bottom
+  priceMax: number | null; // the top of the range when the row stands for several sizes or kinds; `price` is the bottom, and a size in `title` is that of the linked one
   wasPrice: number | null; // the regular price, only when it is above the selling price
   rating: number | null; // out of 5
   reviewCount: number | null;
@@ -134551,6 +134639,7 @@ interface Thread {
   url: string;
   prefix: string | null;
   forum: string | null;
+  closed: boolean; // "Not open for further replies"
   page: number;
   pageCount: number;
   posts: Post[];
@@ -134583,8 +134672,8 @@ interface RecentThread {
     listThreads(args: {forum: string, page?: number /* from 1; default the page the url names */}): Promise<ThreadPage>;
 
     /**
-     * One page of a thread's posts; thread is its url or id (a url ending in /page-23 reads page
-     * 23).
+     * One page of a thread's posts, oldest first, and whether the thread is `closed` to replies;
+     * thread is its url or id (a url ending in /page-23 reads page 23).
      */
     getThread(args: {thread: string, page?: number /* from 1; default the page the url names */}): Promise<Thread>;
 
@@ -166465,6 +166554,7 @@ interface SamedayCostcoProductRow {
   fullPrice: string | null; // price before a discount, when on sale
   priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
+  packCount: number | null; // units in the pack `price` buys, e.g. 4 for "4 x 2.19 oz"; null when none is named
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
   imageUrl: string | null;
@@ -166490,6 +166580,7 @@ interface SamedayCostcoProduct {
   fullPrice: string | null; // price before a discount, when on sale
   priceCondition: string | null; // what `price` requires, e.g. a loyalty card; `fullPrice` is then the price without it
   pricePerUnit: string | null;
+  packCount: number | null; // units in the pack `price` buys, e.g. 4 for "4 x 2.19 oz"; null when none is named
   available: boolean | null;
   stockLevel: string | null; // e.g. "highlyInStock"
   imageUrl: string | null;
@@ -170459,7 +170550,8 @@ interface SfCourtPage {
     /**
      * Reads any sf.courts.ca.gov page — a self-help topic (evictions, restraining orders,
      * custody…), a division, a form list, court holidays — as title, headings, plain text and
-     * links. Takes a path (from searchSite) or full URL.
+     * links (a link text the page repeats, like 'Access Now', is followed by the heading it stands
+     * under). Takes a path (from searchSite) or full URL.
      */
     getPage(path: string): Promise<SfCourtPage>;
   }
@@ -172617,25 +172709,47 @@ interface SleeperRoster {
   losses: number;
   ties: number;
   pointsFor: number;
-  players: string[];
-  starters: string[];
+  players: string[]; // player ids, reserve and taxi included
+  starters: string[]; // lineup order; "0" is an empty slot
+  reserve: string[]; // injured-reserve slots
+  taxi: string[]; // a dynasty league's taxi squad
 }
 
 interface SleeperMatchup {
   rosterId: number;
   matchupId: number | null;
   points: number;
-  starters: string[];
+  starters: string[]; // lineup order; "0" is an empty slot
+  startersPoints: number[] | null; // one per starter, same order; null when Sleeper gives none
   players: string[];
+  playersPoints: Record<string, number> | null; // player id to points, bench included; null when Sleeper gives none
 }
 
-  /** Sleeper fantasy football's live NFL season state and most-added players. */
+interface SleeperPlayer {
+  playerId: string;
+  name: string;
+  position: string | null;
+  team: string | null; // e.g. "KC"; null for a free agent
+  injuryStatus: string | null; // Sleeper's own word, e.g. "Questionable", "Out", "IR"; null when it lists none
+}
+
+  /**
+   * Sleeper fantasy football: a user's leagues, rosters, weekly matchups with points per player,
+   * player names and injuries, the most-added players and the live NFL week.
+   */
   interface Unit {
     /** Sleeper's live NFL season, week and scoring state. Call with no arguments. */
     getNFLState(): Promise<SleeperNFLState>;
 
     /** Sleeper's 25 most-added fantasy football players over the last 24 hours. */
     listTrendingPlayers(): Promise<TrendingPlayer[]>;
+
+    /**
+     * Who players are, by the ids rosters, matchups and listTrendingPlayers give: name, position,
+     * team and injury status, for up to 1,000 ids a call. `sport` is the league's sport (getLeague
+     * has it), default nfl. An id Sleeper does not know is left out and named in the run's notes.
+     */
+    getPlayers(args: {ids: string[] /* 1 to 1,000 player ids */, sport?: string /* default "nfl" */}): Promise<SleeperPlayer[]>;
 
     /** Look up a Sleeper user by username or user id (api.sleeper.app). */
     getUser(usernameOrId: string): Promise<SleeperUser>;
@@ -172647,13 +172761,17 @@ interface SleeperMatchup {
     getLeague(leagueId: string): Promise<SleeperLeague>;
 
     /**
-     * Every roster in a Sleeper league: owner, record, points, players, starters. The array
-     * carries `coverage`; only your own `limit` cuts it, and `coverage.nextCursor` passed back as
-     * `after` gives the rest.
+     * Every roster in a Sleeper league: owner, record, points, players, starters, injured reserve
+     * and taxi squad. getPlayers({ ids }) turns the player ids into names. The array carries
+     * `coverage`; only your own `limit` cuts it, and `coverage.nextCursor` passed back as `after`
+     * gives the rest.
      */
     listLeagueRosters(leagueId: string, options?: {limit?: number /* Default: every roster. */, after?: string /* `coverage.nextCursor` of the previous answer */}): Promise<SleeperRoster[]>;
 
-    /** A Sleeper league's matchups and points for one week. */
+    /**
+     * A Sleeper league's matchups for one week: each roster's points, and the points of every
+     * player on it. getPlayers({ ids }) turns the player ids into names.
+     */
     getMatchups(leagueId: string, week: number): Promise<SleeperMatchup[]>;
   }
 }
@@ -190394,6 +190512,7 @@ interface ThreadsActivityItem {
   id: string;
   kind: string | null; // Meta's own name for the activity kind, as the site spells it
   text: string | null; // the line Threads shows, e.g. "liked your thread"
+  body: string | null; // what is under it, e.g. a reply's own words
   at: string; // ISO time
   username: string | null; // the other account, when named
   postCode: string | null; // the post it is about: the code getPost takes
@@ -210160,14 +210279,14 @@ interface ListCoverage {
    */
   interface Unit {
     /**
-     * Search the encyclopedia and get back articles with id, title, url, excerpt with matches
-     * marked, description, and thumbnail where one exists. `totalResults` is the full match count;
-     * pass `coverage.nextCursor` back as `after` (same query, lang and sort) for the next `limit`
-     * articles. Wikipedia reshuffles relevance order on every ask, so a relevance walk reads its
-     * first page by relevance and every later page oldest article first (skipping what page one
-     * gave): each match once. `sort: "created"` lists oldest first throughout. Wikipedia serves
-     * only the first 10,000 matches of one search, so past that narrow it (`intitle:`,
-     * `incategory:`, more words).
+     * Search the encyclopedia and get back articles with id, title, url, a plain-text excerpt
+     * around the match, description, and thumbnail where one exists. `totalResults` is the full
+     * match count; pass `coverage.nextCursor` back as `after` (same query, lang and sort) for the
+     * next `limit` articles. Wikipedia reshuffles relevance order on every ask, so a relevance
+     * walk reads its first page by relevance and every later page oldest article first (skipping
+     * what page one gave): each match once. `sort: "created"` lists oldest first throughout.
+     * Wikipedia serves only the first 10,000 matches of one search, so past that narrow it
+     * (`intitle:`, `incategory:`, more words).
      */
     search(query: string, options?: {lang?: string /* edition code, default "en" */, limit?: number /* 1-500, default 10 */, sort?: "relevance" | "created" /* default "relevance"; "created" = oldest article first */, after?: string /* coverage.nextCursor from the previous answer to the SAME search (query, lang and sort): reads the next `limit` articles */}): Promise<{ results: WikipediaSearchResult[]; totalResults: number /* the full match count, not just results.length */; coverage: ListCoverage /* How much of the match list this answer is; pass coverage.nextCursor back as after for the next articles, null on the last. Wikipedia serves only the first 10,000 matches of a search, so a longer walk ends source-cap there: narrow the search to read the rest */; warnings: string[] }>;
 
@@ -214194,8 +214313,9 @@ interface YahooFinanceSplit {
      * now. Open, high, low and close are SPLIT-ADJUSTED, as Yahoo's chart restates them: a bar
      * before a split shows a price about a tenth (for a 10-for-1 split) of what traded that day.
      * The `splits` list gives each split's date and ratio, so the as-traded price is the bar's
-     * close multiplied by numerator/denominator for every bar dated before the split. An unknown
-     * or empty ticker throws before any request is sent.
+     * close multiplied by numerator/denominator for every bar dated before the split. A listing
+     * Yahoo keeps no history for (some Stuttgart funds) answers `prices: []`, and the run's notes
+     * say so. An unknown or empty ticker throws before any request is sent.
      */
     getHistoricalPrices(symbol: string, options?: {range?: string /* how far back: "5d" (default), "1mo", "6mo", "1y", "5y", "ytd", "max" */, interval?: "1d" | "1wk" | "1mo" | "3mo" /* one row per day (default "1d"), week, month or quarter; Yahoo keeps month and quarter bars from 1985 on, day and week bars from the first trade */}): Promise<YahooFinanceHistoricalPrices>;
 
@@ -216903,8 +217023,8 @@ interface YoutubePlaylistVideo {
   channelId: string | null; // the PUBLISHING channel, which can differ from the playlist owner
   channelTitle: string | null;
   channelHandle: string | null; // the publishing channel's @handle; null when linked by /channel/UC...
-  views: string | null; // YouTube's own abbreviated text, e.g. "4.9M views"
-  published: string | null; // YouTube's own phrase, e.g. "5 years ago"
+  views: string | null; // YouTube's own abbreviated text, e.g. "4.9M views"; null from page 2 of a playlist on
+  published: string | null; // YouTube's own phrase, e.g. "5 years ago"; null from page 2 of a playlist on
   publishedAgeSeconds: number | null;
   length: string | null; // e.g. "1:00:02"; null for a live stream
   thumbnail: string | null;
@@ -217404,7 +217524,9 @@ interface ListCoverage {
      * channelId.slice(2)`). `coverage` says whether these rows are the whole list: pass
      * `coverage.nextCursor` back alone as `after` (no `playlist` needed) for the next page; it is
      * null when there is none (`continuation` is the same token). On the first page
-     * `coverage.available` is the playlist's own video count.
+     * `coverage.available` is the playlist's own video count. YouTube gives `views` and
+     * `published` on the first page only: from the second page on they are null (getVideo({ video:
+     * videoId }) has them).
      */
     listPlaylistVideos(input: {playlist: string, after?: string /* an earlier `coverage.nextCursor`, unchanged */} | {continuation: string} | {after: string}): Promise<YoutubePlaylistVideoPage>;
 
