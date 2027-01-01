@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e
-# 103 capabilities, 1400 providers, 8974 typed functions, 20 refused.
+# Manifest version: dbbfe51c0892986627928712b4411b7ebe5ff41ccf2afef1edd293ccbbdb9e90
+# 103 capabilities, 1400 providers, 8978 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7652,6 +7652,7 @@ class Prv_agoda_searchHotels_return_Out(TypedDict):
     totalHotels: float | None
     hotels: list[Prv_agoda_AgodaHotel_Out]
     coverage: Prv_agoda_ListCoverage_Out
+    warnings: list[str]
 
 class Prv_agoda_AgodaHotel_Out(TypedDict):
     id: float
@@ -7665,7 +7666,7 @@ class Prv_agoda_AgodaHotel_Out(TypedDict):
     country: str | None
     latitude: float | None
     longitude: float | None
-    available: bool
+    available: bool | None
     currency: str | None
     pricePerNight: float | None
     pricePerNightInclusive: float | None
@@ -10090,6 +10091,8 @@ class Prv_aliexpress_aliexpressProductDetail_Out_shipping_item_Out(TypedDict):
     ship_to: str
     ship_from: NotRequired[str]
     fee: NotRequired[float]
+    free_over: NotRequired[float]
+    fee_below: NotRequired[float]
     currency: NotRequired[str]
     carrier: NotRequired[str]
     delivery_days_min: NotRequired[float]
@@ -73450,6 +73453,7 @@ class Prv_instacart_InstacartProduct_Out(TypedDict):
     name: str
     brand: str | None
     size: str | None
+    catalog: Prv_instacart_InstacartProduct_Out_catalog_u0_Out | None
     category: str | None
     description: str | None
     sections: list[Prv_instacart_InstacartProduct_Out_sections_item_Out]
@@ -73459,6 +73463,11 @@ class Prv_instacart_InstacartProduct_Out(TypedDict):
     store: Prv_instacart_InstacartProduct_Out_store_u0_Out | None
     dietaryLabels: list[str]
     nutrition: list[Prv_instacart_InstacartProduct_Out_nutrition_item_Out]
+
+class Prv_instacart_InstacartProduct_Out_catalog_u0_Out(TypedDict):
+    name: str
+    brand: str | None
+    size: str | None
 
 class Prv_instacart_InstacartProduct_Out_sections_item_Out(TypedDict):
     kind: str
@@ -82845,6 +82854,7 @@ class Prv_linkedin_LinkedinJobPosting_Out(TypedDict):
     salaryRange: str | None
     salaryPeriod: str | None
     salaryNote: str | None
+    salaryInDescription: str | None
     closed: bool
 
 class Prv_linkedin_LinkedinProfile_Out(TypedDict):
@@ -125340,6 +125350,7 @@ class Prv_state_gov_state_govAdvisory_Out(TypedDict):
     updated: str
     url: str
     text: str
+    warnings: list[str]
 
 class Prv_state_gov_state_govCountry_Out(TypedDict):
     name: str
@@ -142823,6 +142834,95 @@ class Prv_vinted_VintedItemDetail_Out_seller_Out(TypedDict):
     feedbackCount: float | None
     photoUrl: str | None
 
+class Prv_vinted_VintedClosetArgs_In(TypedDict):
+    memberId: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["price_low_to_high"] | Literal["price_high_to_low"]]
+
+class Prv_vinted_VintedClosetPage_Out(TypedDict):
+    results: list[Prv_vinted_VintedClosetItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_vinted_VintedClosetItem_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float
+    currency: str
+    buyerProtectionFee: float | None
+    totalPrice: float | None
+    brand: str | None
+    size: str | None
+    condition: str | None
+    photoUrl: str | None
+    favouriteCount: float | None
+    reserved: bool
+    sold: bool
+
+class Prv_vinted_VintedFindMemberArgs_In(TypedDict):
+    username: str
+    page: NotRequired[float]
+
+class Prv_vinted_VintedMemberSearch_Out(TypedDict):
+    results: list[Prv_vinted_VintedMemberHit_Out]
+    page: float
+    returned: float
+    hasMore: bool
+    warnings: list[str]
+
+class Prv_vinted_VintedMemberHit_Out(TypedDict):
+    id: str
+    username: str
+    url: str
+    rating: float | None
+    reviewCount: float
+    itemCount: float
+    country: str | None
+    city: str | None
+    business: bool
+
+class Prv_vinted_VintedCategoryList_Out(TypedDict):
+    results: list[Prv_vinted_VintedCategory_Out]
+    count: float
+    coverage: Prv_vinted_ListCoverage_Out
+
+class Prv_vinted_VintedCategory_Out(TypedDict):
+    id: float
+    name: str
+    parentId: float | None
+    path: str
+    url: str
+
+class Prv_vinted_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_vinted_VintedSimilarItems_Out(TypedDict):
+    results: list[Prv_vinted_VintedSimilarItem_Out]
+    count: float
+
+class Prv_vinted_VintedSimilarItem_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    price: float
+    currency: str
+    buyerProtectionFee: float | None
+    totalPrice: float | None
+    brand: str | None
+    details: str | None
+    photoUrl: str | None
+    favouriteCount: float | None
+    sellerId: str | None
+
 class Prv_visible_listDeals_options_In(TypedDict):
     includePrograms: NotRequired[bool]
 
@@ -144035,6 +144135,26 @@ class Prv_walmart_walmartProduct_Out(TypedDict):
     images: list[str]
     description: str | None
     specText: str | None
+    highlights: NotRequired[list[str]]
+    specs: NotRequired[list[Prv_walmart_walmartProduct_Out_specs_item_Out]]
+    ingredients: NotRequired[str]
+    allergens: NotRequired[list[str]]
+    nutrition: NotRequired[Prv_walmart_walmartProduct_Out_nutrition_Out]
+    productWarnings: NotRequired[list[str]]
+
+class Prv_walmart_walmartProduct_Out_specs_item_Out(TypedDict):
+    name: str
+    value: str
+
+class Prv_walmart_walmartProduct_Out_nutrition_Out(TypedDict):
+    servingSize: str | None
+    servingsPerContainer: str | None
+    facts: list[Prv_walmart_walmartProduct_Out_nutrition_Out_facts_item_Out]
+
+class Prv_walmart_walmartProduct_Out_nutrition_Out_facts_item_Out(TypedDict):
+    name: str
+    amount: str
+    dailyValue: str | None
 
 class Prv_walmart_getSeller_args_In(TypedDict):
     sellerId: str
@@ -147950,6 +148070,7 @@ class Prv_wsj_GetQuoteArgs_In(TypedDict):
 
 class Prv_wsj_WsjQuote_Out(TypedDict):
     symbol: str
+    kind: Literal["index"] | Literal["stock"] | Literal["fund"]
     name: str
     exchange: str | None
     price: float
@@ -151258,6 +151379,7 @@ class Prv_youtube_YoutubeSearchVideo_Out(TypedDict):
     videoId: str
     url: str
     title: str
+    isShort: bool
     channel: str | None
     channelId: str | None
     channelHandle: str | None
@@ -157838,11 +157960,11 @@ class Prv_alibaba(Protocol):
         """
 
     async def getThread(self, args: Prv_alibaba_alibabaGetThreadArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThread_Out:
-        """The messages of one supplier conversation, oldest first: sender (me/them), time, text
-        and attachments. Returns the newest `limit` (default 1000); `coverage` says whether that
-        reaches the first message, and `coverage.nextCursor` passed back as `after` (same
-        conversationId) reads the ones before them. For several conversations use getThreads.
-        Pauses for sign-in when needed.
+        """The messages of one supplier conversation, oldest first: who wrote it (`from`: me or
+        them), when (`sentAt`), text and attachments. Returns the newest `limit` (default 1000);
+        `coverage` says whether that reaches the first message, and `coverage.nextCursor` passed
+        back as `after` (same conversationId) reads the ones before them. For several
+        conversations use getThreads. Pauses for sign-in when needed.
         """
 
     async def getThreads(self, args: Prv_alibaba_alibabaGetThreadsArgs_In, opts: ConnectionOption | None = None, /) -> Prv_alibaba_alibabaThreads_Out:
@@ -169610,11 +169732,12 @@ class Prv_costco(Protocol):
         """
 
     async def findProducts(self, query: str, options: Prv_costco_findProducts_options_In | None = None, /) -> Prv_costco_findProducts_return_Out:
-        """Finds Costco products whose name matches the words given, returning each match's item
-        number and page URL so getProduct can read its price. Matches on the product URL slug
-        only; no price, stock or brand rides with a match. Optional `limit` defaults to 20 (up
-        to 100). `coverage` says how much of the whole match list this page is; pass
-        coverage.nextCursor back as `after` with the same query for the next page.
+        """Finds Costco products by the words in their page address, returning each match's item
+        number and page URL so getProduct can read its price. An address can leave out words of
+        the product's name, so no match does not show that Costco has none; no price, stock or
+        brand rides with a match. Optional `limit` defaults to 20 (up to 100). `coverage` says
+        how much of the whole match list this page is; pass coverage.nextCursor back as `after`
+        with the same query for the next page.
         """
 
     async def getProduct(self, itemNumberOrUrl: str, /) -> Prv_costco_CostcoProduct_Out:
@@ -190120,19 +190243,20 @@ class Prv_linkedin(Protocol):
         `workplaceType`, `jobType`, `experienceLevel` or `sortBy` is refused with a plain
         message rather than ignored (put "remote" in the keywords and check each posting with
         `getJob`). Salary is not returned: the search card carries none, and `getJob` is where
-        an employer-published range lives. Throws rather than returning an empty list when the
-        surface fails, retries a page that came back undelivered once (a route refusal is not
-        retried, because a retry reuses the same exit), and if a page still fails after rows
-        were read returns those rows with a warning naming the failed page and the reason (the
-        run comes back partial), and never takes an empty page for an answer, because this
-        endpoint returns empty bodies for searches that do have results: LinkedIn's own results
-        page is asked, and an empty array with no warning, on a call without `after`, means that
-        page said it found no match. The array also carries `coverage` (how many came back and
-        why it stopped; LinkedIn states no total): pass `rows.coverage?.nextCursor` back as
-        `after`, with the same search, for the next postings, skipping any already returned;
-        null once LinkedIn serves an empty page or at its 1000-row wall. After a failed page it
-        points at that page, so the same call tries it again. `coverage` does not survive
-        `JSON.stringify(rows)`, so read it before returning the rows.
+        an employer-published range lives, or the words of the posting that state the pay.
+        Throws rather than returning an empty list when the surface fails, retries a page that
+        came back undelivered once (a route refusal is not retried, because a retry reuses the
+        same exit), and if a page still fails after rows were read returns those rows with a
+        warning naming the failed page and the reason (the run comes back partial), and never
+        takes an empty page for an answer, because this endpoint returns empty bodies for
+        searches that do have results: LinkedIn's own results page is asked, and an empty array
+        with no warning, on a call without `after`, means that page said it found no match. The
+        array also carries `coverage` (how many came back and why it stopped; LinkedIn states no
+        total): pass `rows.coverage?.nextCursor` back as `after`, with the same search, for the
+        next postings, skipping any already returned; null once LinkedIn serves an empty page or
+        at its 1000-row wall. After a failed page it points at that page, so the same call tries
+        it again. `coverage` does not survive `JSON.stringify(rows)`, so read it before
+        returning the rows.
         """
 
     async def listCompanyJobs(self, companyUrlOrHandle: str | Prv_linkedin_listCompanyJobs_companyUrlOrHandle_u1_In, query: Prv_linkedin_LinkedinJobSearchQuery_In | None = None, /) -> list[Prv_linkedin_LinkedinJobSearchResult_Out]:
@@ -190222,13 +190346,15 @@ class Prv_linkedin(Protocol):
         rather than a tidied number, on purpose: `postedRelative` is "2 days ago" because the
         surface publishes no machine-readable date anywhere, `applicants` is "Over 200
         applicants" because LinkedIn buckets it, and `salaryRange` is filled ONLY from the
-        employer's published compensation block — null means this posting published no range,
-        never that it pays nothing, and it is never mined out of the description prose. `closed:
-        true` is a live posting that stopped accepting applications; it still returns its full
-        content. Throws rather than returning a mostly-null posting when the page does not
-        render, because "this job has no title" and "we could not read it" are opposite answers.
-        Workplace type (remote/hybrid/on-site) is NOT returned: the guest surface publishes no
-        such field, and inferring it from a title is the employer's marketing, not a fact.
+        employer's published compensation block — null means LinkedIn shows no pay block on this
+        posting, never that it pays nothing or that no pay is stated, and it is never mined out
+        of the description prose. Pay that the text itself states is quoted word for word in
+        `salaryInDescription`. `closed: true` is a live posting that stopped accepting
+        applications; it still returns its full content. Throws rather than returning a
+        mostly-null posting when the page does not render, because "this job has no title" and
+        "we could not read it" are opposite answers. Workplace type (remote/hybrid/on-site) is
+        NOT returned: the guest surface publishes no such field, and inferring it from a title
+        is the employer's marketing, not a fact.
         """
 
     async def getProfile(self, urlOrSlug: str, /) -> Prv_linkedin_LinkedinProfile_Out:
@@ -198265,13 +198391,14 @@ class Prv_opentable(Protocol):
         """
 
     async def checkAvailability(self, args: Prv_opentable_OpenTableAvailabilityArgs_In, /) -> Prv_opentable_OpenTableAvailability_Out:
-        """Reads one restaurant's open reservation times (`restaurantId` from a `search` row)
-        around `time` on `date` for `partySize`, with OpenTable's own booking link per time,
-        plus the restaurant's details. Each slot carries `checkout`, a handoff URL the person
-        opens to reserve that time themselves (Bowmark never books). `slots: []` is a real
-        "nothing open", and `noTimes` says why (full, not on sale yet, party too big, or a
-        restaurant OpenTable lists but takes no bookings for). A real browser load, so expect
-        15-40 s.
+        """Reads one restaurant's open reservation times (`restaurantId` from a `search` row) on
+        `date` for `partySize`, the whole day in one call (`time` is the hour wanted, and a note
+        says when nothing is open near it), with OpenTable's own booking link per time, plus the
+        restaurant's details. Each slot carries `checkout`, a handoff URL the person opens to
+        reserve that time themselves (Bowmark never books). `slots: []` is a real "nothing
+        open", and `noTimes` says why (full, not on sale yet, party too big, or a restaurant
+        OpenTable lists but takes no bookings for). Mostly 2 to 5 s; up to 40 s where OpenTable
+        answers only a real browser.
         """
 
     async def startBooking(self, args: Prv_opentable_OpenTableStartBookingArgs_In, /) -> Prv_opentable_OpenTableBookingStarted_Out:
@@ -208893,8 +209020,9 @@ class Prv_state_gov(Protocol):
         """
 
     async def getTravelAdvisory(self, country: str, /) -> Prv_state_gov_state_govAdvisory_Out:
-        """Returns one country's full U.S. travel advisory text with its level, by country name or
-        ISO code.
+        """Returns one country's U.S. travel advisory by country name or ISO code: its level, date,
+        page link and summary text. The whole advisory (risks by area, advice for travelers) is
+        only on the page; `bowmark.read.page(url)` reads it.
         """
 
     async def listCountries(self, /) -> list[Prv_state_gov_state_govCountry_Out]:
@@ -216133,6 +216261,30 @@ class Prv_vinted(Protocol):
         are null here; searchItems carries them.
         """
 
+    async def listMemberItems(self, args: Prv_vinted_VintedClosetArgs_In, /) -> Prv_vinted_VintedClosetPage_Out:
+        """Lists a Vinted seller's closet by member id or profile URL, up to 96 a page (`page`), in
+        Vinted's order or by price (`sort`: "price_low_to_high", "price_high_to_low"): id,
+        title, url, price, buyer-protection fee and total, brand, size, condition, photo,
+        favourite count, reserved and sold flags, with the total count.
+        """
+
+    async def findMember(self, args: Prv_vinted_VintedFindMemberArgs_In, /) -> Prv_vinted_VintedMemberSearch_Out:
+        """Finds Vinted members by username (or part of one), 20 a page (`page`): id (what
+        getMember, getMemberReviews and listMemberItems take), username, URL, rating out of 5,
+        review count, items listed, country, city and business flag.
+        """
+
+    async def listCategories(self, /) -> Prv_vinted_VintedCategoryList_Out:
+        """Lists Vinted's whole catalog category tree as a flat list: id (what searchItems'
+        `categoryIds` takes), name, parent id, full path and URL.
+        """
+
+    async def getSimilarItems(self, args: Prv_vinted_VintedItemArgs_In, /) -> Prv_vinted_VintedSimilarItems_Out:
+        """Lists the listings Vinted shows as similar to an item (by id or URL), about 24: id,
+        title, url, price, buyer-protection fee and total, brand, size and condition line,
+        photo, favourite count and seller id.
+        """
+
 class Prv_visible(Protocol):
     """Visible (Verizon's prepaid brand): the promotions running right now — the offer grid
     with its promo codes and fine print, plus the standing referral, trade-in, payback,
@@ -216676,8 +216828,9 @@ class Prv_walmart(Protocol):
 
     async def getProduct(self, args: Prv_walmart_getProduct_args_In, /) -> Prv_walmart_walmartProduct_Out:
         """Reads one product's full page — price, who sells it, availability summary, images,
-        brand, full spec/description text and aggregate rating — for an item id or URL a search
-        already returned. The identity and detail a search row cannot carry.
+        brand, description, specifications, aggregate rating and, where the page has them,
+        ingredients, allergen statements, nutrition facts and warnings — for an item id or URL a
+        search already returned. The identity and detail a search row cannot carry.
         """
 
     async def getSeller(self, args: Prv_walmart_getSeller_args_In, /) -> Prv_walmart_walmartSeller_Out:
@@ -220394,13 +220547,14 @@ class Prv_youtube(Protocol):
         which is NOT newest first, so sort on `publishedAgeSeconds` (smaller is newer) to find
         the most recent. `limit` (1-200) keeps reading the result pages YouTube loads as you
         scroll until that many distinct videos are in hand, so `{ query, limit: 100 }` is one
-        call for 100 videos; without it you get the first page, about 20-30. The array also
-        carries `coverage` (how many came back and why it stopped; YouTube states no total):
-        pass `rows.coverage?.nextCursor` back as `after` (with the same `query`) for the next
-        videos, null at the end of the results. `coverage` does not survive
-        `JSON.stringify(rows)`, so read it off the array before returning it; a paged-on call
-        skips videos the previous page already gave. Pass a video's `url` or `videoId` straight
-        to `getTranscript`.
+        call for 100 videos; without it you get the first page, about 20-30. Without a `type`,
+        half the rows can be Shorts (`isShort: true`), which YouTube mostly lists with no
+        channel and no length; `type: "video"` leaves those out. The array also carries
+        `coverage` (how many came back and why it stopped; YouTube states no total): pass
+        `rows.coverage?.nextCursor` back as `after` (with the same `query`) for the next videos,
+        null at the end of the results. `coverage` does not survive `JSON.stringify(rows)`, so
+        read it off the array before returning it; a paged-on call skips videos the previous
+        page already gave. Pass a video's `url` or `videoId` straight to `getTranscript`.
         """
 
     async def suggestSearches(self, input: Prv_youtube_suggestSearches_input_In, /) -> list[str]:

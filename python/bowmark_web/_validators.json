@@ -1,5 +1,5 @@
 {
-  "version": "2aea414973c725681d2c61385e1aeb456daa29800df468eb87f5c597cb3e4f1e",
+  "version": "dbbfe51c0892986627928712b4411b7ebe5ff41ccf2afef1edd293ccbbdb9e90",
   "units": {
     "address_validation": {
       "defs": {
@@ -15133,8 +15133,8 @@
         ]
       },
       "digests": {
-        "findDestinations": "debd9bf1f4939ebf",
-        "searchHotels": "b1cd9aecfb3e27d5"
+        "findDestinations": "c25cb3e0e48166be",
+        "searchHotels": "8e00ba27c2bbd621"
       }
     },
     "providers.ahrefs": {
@@ -19669,16 +19669,16 @@
         ]
       },
       "digests": {
-        "search": "063380d3c34aab81",
-        "getProduct": "5b17abdc0107d3f3",
-        "listReviews": "62942d125011620c",
-        "getStore": "cc21057985419efb",
-        "listStoreProducts": "d8b5866094eff966",
-        "listCart": "7ce36b9739ccf19d",
-        "addToCart": "6d5fee5dff71093e",
-        "listOrders": "3cfb474d606f55e2",
-        "listCategories": "7fe24d0c131427c2",
-        "listWishlist": "1e5251c63d759efa"
+        "search": "4c181bdf943677db",
+        "getProduct": "0c0992bf343fcfab",
+        "listReviews": "b1f2c9dac8d9f683",
+        "getStore": "5ad59d1a092b9ba7",
+        "listStoreProducts": "a723cd3dccafafcf",
+        "listCart": "a3d2daa32e28556a",
+        "addToCart": "e0b2e856897880ef",
+        "listOrders": "725e819f98289814",
+        "listCategories": "c14b21de37fe790a",
+        "listWishlist": "1b96a31e1b7fd962"
       }
     },
     "providers.allegiantair_com": {
@@ -127976,10 +127976,10 @@
         ]
       },
       "digests": {
-        "parseSearchUrl": "cdb709001ae57748",
-        "search": "02ac5e26ba090494",
-        "getBookingOptions": "2971296ffab96870",
-        "getPriceGraph": "86c1e98dfa78b3dd"
+        "parseSearchUrl": "bb5933ca744c12cb",
+        "search": "ab7ab76bfeb632f4",
+        "getBookingOptions": "6800ea1bf41b0f3e",
+        "getPriceGraph": "362b3c67f8afd768"
       }
     },
     "providers.google_maps": {
@@ -152318,50 +152318,50 @@
         ]
       },
       "digests": {
-        "findLocation": "edf84086a78e7965",
-        "listStores": "5122841c4fabf9f3",
-        "getStore": "28a60da581fe0b5c",
-        "compareStores": "29244005d2f01653",
-        "getProduct": "89a036fac879dcda",
-        "listDeals": "fbbb84464fb97188",
-        "listDepartments": "6cb5bb285eee56da",
-        "listDepartmentProducts": "616b8d82fac191d6",
-        "getDeliveryEstimate": "1d301b10524361f2",
-        "searchProducts": "a1729adcc46548d1",
-        "suggestSearches": "354300da072d139b",
-        "getWeeklyAd": "8035631060d0e41e",
-        "getStoreHours": "5653f33d9cf25010",
-        "getProductReviews": "b4287d4ebe765a6e",
-        "getRecipe": "2fec7cf0e3f9e7fb",
-        "findRecipesForProduct": "f86af5901b80d91e",
-        "listDeliveryWindows": "12b9208b3c440b24",
-        "listOrders": "03308316843eb066",
-        "listMyAddresses": "88f306beb2d47221",
-        "listCarts": "f5c580f21ee02ff9",
-        "getCart": "42019108d4592a60",
-        "getMyAccount": "6dcdf23e1b4e4f2b",
-        "listMyLists": "31fd980fede2c5e2",
-        "listFavorites": "b96738c3327bc695",
-        "listBuyItAgain": "5221ace5883c2b32",
-        "getOrder": "fcb0e8a964f12144",
-        "getList": "2d32437fba45243e",
-        "clipCoupon": "eec5a6085e6b1053",
-        "messageShopper": "908d73953112dcc6",
-        "addToCart": "c90226bf8d137106",
-        "removeFromCart": "c90226bf8d137106",
-        "reorder": "49688f71efd3f88c",
-        "deleteAddress": "14410213b3d2d566",
-        "addAddress": "d0900956089c4eb2",
-        "updateAddress": "0fb336f3610990c4",
-        "createList": "03f8be8174b993ea",
-        "addToList": "2b33b64b566ae769",
-        "linkLoyaltyCard": "8a0e5c7bc2edc6d1",
-        "updateMyAccount": "b61936bf26a816f3",
-        "favoriteProduct": "e8a2d2acdb029f11",
-        "listCoupons": "3d260f27db7da586",
-        "getClosestStoreLocation": "8e128ccf2bc99c5a",
-        "getStoreLocation": "71d63b45ff31da78",
-        "searchHelpArticles": "48360e0717b80b11"
+        "findLocation": "3348ae781ef6f41b",
+        "listStores": "33522364907fe1dd",
+        "getStore": "da193c240e03a192",
+        "compareStores": "c6b0fa33543aafa1",
+        "getProduct": "762551c04926f2a7",
+        "listDeals": "9368c12f45d4338d",
+        "listDepartments": "8b3543f9e001caff",
+        "listDepartmentProducts": "dfd3d1aa12a57dbe",
+        "getDeliveryEstimate": "00acf0bf7e4942d6",
+        "searchProducts": "74fc6059061e4ff9",
+        "suggestSearches": "6540607b60472b78",
+        "getWeeklyAd": "8a0fd95f4efe08be",
+        "getStoreHours": "5302b3f48d2ea52c",
+        "getProductReviews": "5b89d64d8a966b71",
+        "getRecipe": "d0e1bdc74dbf6fe2",
+        "findRecipesForProduct": "c1d3c64e7867b230",
+        "listDeliveryWindows": "c27ed63eb38bd24d",
+        "listOrders": "cf0ec1b170bff0ff",
+        "listMyAddresses": "72ae932c8db092ca",
+        "listCarts": "d90a1377357b5378",
+        "getCart": "497e182567d9f188",
+        "getMyAccount": "7edb14edc2dcaaad",
+        "listMyLists": "d463a7a33b1fd181",
+        "listFavorites": "39a954865e4411bd",
+        "listBuyItAgain": "1e8b7135f489a768",
+        "getOrder": "0d5027ac0b84c43a",
+        "getList": "a12cc3ee86dd1952",
+        "clipCoupon": "9c45ce9ff3c5742c",
+        "messageShopper": "afbeb535230f2a5e",
+        "addToCart": "eda7de13ebb8846d",
+        "removeFromCart": "eda7de13ebb8846d",
+        "reorder": "054c62c67b782f1a",
+        "deleteAddress": "5ecc257efaab3076",
+        "addAddress": "ab4592d687b5988c",
+        "updateAddress": "f075358bbd2b8b3d",
+        "createList": "707b07bbc35dbe22",
+        "addToList": "a2354dd4190afc3c",
+        "linkLoyaltyCard": "0ca33e2f332a1989",
+        "updateMyAccount": "1a8f51635813f66f",
+        "favoriteProduct": "6d53541d70b95c4e",
+        "listCoupons": "072f32b14941e483",
+        "getClosestStoreLocation": "d6f9b0e33b15c19b",
+        "getStoreLocation": "1dc0eed18f79f33d",
+        "searchHelpArticles": "5083f9e06c735007"
       }
     },
     "providers.instagram": {
@@ -174974,68 +174974,68 @@
         ]
       },
       "digests": {
-        "searchJobs": "b95da5d4729415eb",
-        "listCompanyJobs": "f0ee089eb5ae8e1b",
-        "getCompany": "858fbdd158ddbdef",
-        "listCompanyPosts": "03d8c8ee8f83a7fc",
-        "listMemberPosts": "17d445e9ef6fd81e",
-        "getJob": "07232d67964be061",
-        "getProfile": "a77a049db5605caf",
-        "searchPeople": "fb5ddf6673923796",
-        "getPost": "6dc373f467d0c2c2",
-        "listPostComments": "ef7396e322ff38b6",
-        "getArticle": "44fb50bb79d4df61",
-        "getSchool": "a78ceea3a1d05002",
-        "searchServiceProviders": "d71d3eeb55259d26",
-        "searchLearningCourses": "1cea06f731612b21",
-        "getLearningCourse": "bc3548c5410e3de8",
-        "getMyProfile": "ab6413300d181187",
-        "listConnections": "c744c1d56c024afe",
-        "getProfileDetails": "e3bf2cd10aa6f711",
-        "searchMembers": "7c2164c987d4685a",
-        "searchCompanies": "a1e1845cdcbc9ec8",
-        "listCompanyEmployees": "51fdade56ee1b44d",
-        "searchPosts": "1bb95f023c559883",
-        "getHomeFeed": "39283b8385161fda",
-        "listConversations": "8ed027aa0bf0f886",
-        "getConversation": "c5383597fec229aa",
-        "listInvitations": "36eb63ebe14aab0d",
-        "listSentInvitations": "36eb63ebe14aab0d",
-        "getProfileViews": "989f2493dd9d2856",
-        "listNotifications": "d65e01de4d6d1774",
-        "listSuggestedConnections": "1e8939c09cc3d292",
-        "listFollowing": "11d117fb04d1210a",
-        "listSavedJobs": "fc7dcb4dab88cfd0",
-        "listAppliedJobs": "fc7dcb4dab88cfd0",
-        "listSavedPosts": "0e8e3215f10814e7",
-        "searchGroups": "27c36dd5881833c9",
-        "getGroup": "f5ae3a751150cbda",
-        "listMyGroups": "431d61222cfd7aef",
-        "searchSchools": "568315f5a3ada35f",
-        "searchEvents": "9a32b8766670981c",
-        "getEvent": "e1d1b7b091144582",
-        "createPost": "65485bddfb22aa4f",
-        "commentOnPost": "497baffe4526cbd8",
-        "deleteComment": "3fe50fe69aa90ea6",
-        "reactToPost": "1106fd7aa8fa761e",
-        "repostPost": "3be029deeaa418ea",
-        "savePost": "b290b9070d6deb77",
-        "saveJob": "85e6572981f8d93d",
-        "followCompany": "f4b795477d3c3b9f",
-        "followMember": "76a7e64d5056bbf0",
-        "sendConnectionRequest": "cf8bbfa9dadd1bd5",
-        "withdrawInvitation": "71bd7ffa6f2db11b",
-        "acceptInvitation": "4be32f4805448e91",
-        "ignoreInvitation": "75f3afb8848e5186",
-        "sendMessage": "9cdeee2b6a9c02cc",
-        "updateProfile": "1bee2c46154aaea5",
-        "setProfilePhoto": "13f56b96d30f5e65",
-        "applyToJob": "604fe2d3caa4608d",
-        "attendEvent": "75297906cc910e44",
-        "createGroupPost": "e8efc614eef5deb6",
-        "addProfileSkill": "329b2562c24d65ad",
-        "replyToComment": "7eb0a3e854c48ccc",
-        "login": "d2baa138af5fbd31"
+        "searchJobs": "bd041adb22025b36",
+        "listCompanyJobs": "0ab1e8c321223ca1",
+        "getCompany": "cf5064456366b032",
+        "listCompanyPosts": "d68bee540e981ed3",
+        "listMemberPosts": "6602d297db9e6517",
+        "getJob": "b678a11622239346",
+        "getProfile": "1c6aa1a1ecb32be6",
+        "searchPeople": "065391cd10a77cac",
+        "getPost": "82996b928a53cf78",
+        "listPostComments": "f965e56cdb8f087c",
+        "getArticle": "072db5d4dcd6785f",
+        "getSchool": "a8f438342737aa92",
+        "searchServiceProviders": "ddc4b6193841aa5c",
+        "searchLearningCourses": "20fd72ef516dd88e",
+        "getLearningCourse": "bf17f4f5f779c3db",
+        "getMyProfile": "cb32b5fd3e352f9e",
+        "listConnections": "aeefdc18518b7a69",
+        "getProfileDetails": "635af9715d164700",
+        "searchMembers": "65909f3b2c814266",
+        "searchCompanies": "1454b16b7430bd47",
+        "listCompanyEmployees": "e7cc22b3bec550fb",
+        "searchPosts": "b1ed103b5ee814b3",
+        "getHomeFeed": "4e30cc7c11f25a13",
+        "listConversations": "7eeb6d188aba287f",
+        "getConversation": "8a3078e0b54d4ef7",
+        "listInvitations": "b2a317a36b96f090",
+        "listSentInvitations": "b2a317a36b96f090",
+        "getProfileViews": "9135eb368e77b7c6",
+        "listNotifications": "24f211a49b7d78a8",
+        "listSuggestedConnections": "bf4843aa3af0f476",
+        "listFollowing": "ee1dca8cb5420983",
+        "listSavedJobs": "77b0e94bfc80e921",
+        "listAppliedJobs": "77b0e94bfc80e921",
+        "listSavedPosts": "4bfd58073a41f632",
+        "searchGroups": "9e7ec4aaacacbeec",
+        "getGroup": "b5c330160b5628ba",
+        "listMyGroups": "1269e11e0d26093f",
+        "searchSchools": "d0f88d2cec3a6ab1",
+        "searchEvents": "bea386013afeefc5",
+        "getEvent": "0e3132d42872be04",
+        "createPost": "f0ffa8afb9991a2e",
+        "commentOnPost": "6115fadd46adfeea",
+        "deleteComment": "4300692051995e28",
+        "reactToPost": "7e2c7c72bab75871",
+        "repostPost": "e471d2d5a6837559",
+        "savePost": "6a5748bba8578532",
+        "saveJob": "6d126a8391150ec1",
+        "followCompany": "fce6af8318d669e8",
+        "followMember": "a64d9da757b54ff2",
+        "sendConnectionRequest": "509b11ef31d2552d",
+        "withdrawInvitation": "30088f47044242f4",
+        "acceptInvitation": "b8f678b5c45b5764",
+        "ignoreInvitation": "8a282a000d64affe",
+        "sendMessage": "e4c3282ed697215e",
+        "updateProfile": "657b37c2374e073c",
+        "setProfilePhoto": "684b650a398bfd17",
+        "applyToJob": "3664317db4511857",
+        "attendEvent": "d5a7b81ce9c62ae1",
+        "createGroupPost": "998a8178ad292d34",
+        "addProfileSkill": "0a9de987d195c1a7",
+        "replyToComment": "03b14a38f31a4446",
+        "login": "b1e5348616b2f23c"
       }
     },
     "providers.liquiddeath": {
@@ -212558,13 +212558,13 @@
         ]
       },
       "digests": {
-        "search": "ffd0339bd084728c",
-        "checkAvailability": "a95b17002cc6d445",
-        "startBooking": "4ef10849353f2441",
-        "confirmBooking": "35d7420bf17a0ce6",
-        "cancelBooking": "925cd48efe098986",
-        "getBooking": "b03a7359ea5f7b8b",
-        "listMyReservations": "1f17e09134f201d4"
+        "search": "2cd04bfc26a2dc55",
+        "checkAvailability": "e36a5c1236d349a6",
+        "startBooking": "a440f796a58e633a",
+        "confirmBooking": "68af90a6aa3265d7",
+        "cancelBooking": "fb23e9a247711cf7",
+        "getBooking": "dab59fe9ec45e9b5",
+        "listMyReservations": "79d6dbc9fd8f83dc"
       }
     },
     "providers.opera": {
@@ -263083,22 +263083,22 @@
         ]
       },
       "digests": {
-        "listTravelAdvisories": "9435ca1c205890b3",
-        "getTravelAdvisory": "7cdcf284fed8bc07",
-        "listCountries": "8a7efbd4c3f77e95",
-        "getCountry": "2b867cb6f544c40e",
-        "listPressReleases": "feb83493c6eeb487",
-        "searchPressReleases": "a46e068dc1b4d562",
-        "getPressRelease": "aabeecdf725f6bf5",
-        "listBriefings": "995a481815a6ee1f",
-        "getBriefing": "807a883bb1ad3155",
-        "listOfficials": "cb4df026b1528b0d",
-        "getOfficial": "63e28d73e7dff1bd",
-        "getVisaInformation": "8c20c10a8dd7d54c",
-        "listBureaus": "4210d375c431fad2",
-        "getBureau": "c42a0783dcfb3c88",
-        "listReports": "cadc4f7d8bb23057",
-        "getReport": "33912f49a5ead4d6"
+        "listTravelAdvisories": "3e64dfa996cb0398",
+        "getTravelAdvisory": "9896ff73932fdf37",
+        "listCountries": "dad92862fcf605be",
+        "getCountry": "725b28b67230427e",
+        "listPressReleases": "0d20720a9bdb2473",
+        "searchPressReleases": "b19e7c48f1888612",
+        "getPressRelease": "9cf24ea3dbe4eda7",
+        "listBriefings": "9d5aede263699bca",
+        "getBriefing": "b9a57433c81ae269",
+        "listOfficials": "ca94942af2f3ca50",
+        "getOfficial": "6d29d1ae1e6239ec",
+        "getVisaInformation": "495d05fc2798584a",
+        "listBureaus": "0b1f38214c4dad18",
+        "getBureau": "8a60500e427f4d1d",
+        "listReports": "9d1dd6bbb9551c07",
+        "getReport": "ff8f625dfd1d43ca"
       }
     },
     "providers.statefarm": {
@@ -298443,6 +298443,65 @@
             }
           ]
         },
+        "VintedClosetArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "memberId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_low_to_high"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price_high_to_low"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "VintedFindMemberArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
         "VintedItemArgs": {
           "k": "object",
           "props": [
@@ -298633,14 +298692,49 @@
             },
             "optional": false
           }
+        ],
+        "listMemberItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedClosetArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findMember": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedFindMemberArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listCategories": [],
+        "getSimilarItems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VintedItemArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchItems": "1f9f45b55038596a",
-        "getMember": "1f6448d1a0b7b6f3",
-        "getMemberReviews": "373e94b4768d6b25",
-        "searchBrands": "da510653ce77fd36",
-        "getItem": "208aad7f0ae0d850"
+        "searchItems": "eda2662d85f28fdf",
+        "getMember": "375e16d63fe78ea8",
+        "getMemberReviews": "3088302bdb99b42c",
+        "searchBrands": "c9ddb9aa241274e9",
+        "getItem": "941cbb26c82eedfc",
+        "listMemberItems": "02bbbcccc5525460",
+        "findMember": "990e9f2ce0343de8",
+        "listCategories": "589da70d44d32b78",
+        "getSimilarItems": "0724813b7ab69f6c"
       }
     },
     "providers.visible": {
@@ -301071,34 +301165,34 @@
         ]
       },
       "digests": {
-        "getCart": "78702f65f92e1b33",
-        "addToCart": "15c6c7547e9fc551",
-        "updateCartItem": "9893db83c0e37331",
-        "removeFromCart": "4964e628a182e0de",
-        "getAccountProfile": "1ffcd996f7795e05",
-        "listAddresses": "e2d9f63fa7923227",
-        "listOrders": "61efd7d8a8db2241",
-        "getOrder": "d2f12e406238a920",
-        "listLists": "75950e3056ebb117",
-        "getList": "4e4c3358f1fb7732",
-        "createList": "7f262bb72906a039",
-        "addToList": "7b6f99f0f2e96475",
-        "removeFromList": "a0805966f25cdb79",
-        "updateProfile": "fe5ed436ae484da3",
-        "search": "40ca23d5af3d9a8d",
-        "getWeeklyAd": "e23b349557670361",
-        "findStores": "489e0bbe5e10c7c3",
-        "listDepartments": "a28c54ef399c37b8",
-        "browseCategory": "00f6800bf72fa8ee",
-        "findBrand": "ddea3185b7de1589",
-        "browseBrand": "d3a122f6f13aae8a",
-        "listDeals": "fb5be40e5e0d6a18",
-        "suggestSearches": "e64bc48cb9874627",
-        "listReviews": "af0cc629c50b4164",
-        "listSellerOffers": "b574646b6391e2f2",
-        "getProduct": "3db469d778b735f1",
-        "getSeller": "d6b15423d91e7244",
-        "getStore": "ed74ddb36c1eff0b"
+        "getCart": "7f24e5dbabf34dfc",
+        "addToCart": "aea754f4b6172f41",
+        "updateCartItem": "acbc4535af174f7a",
+        "removeFromCart": "d8f5898604c6bf3a",
+        "getAccountProfile": "6849ec559c45cdbc",
+        "listAddresses": "0a322240be0c1655",
+        "listOrders": "173c28cf972fe7b7",
+        "getOrder": "5cdcd52b54994913",
+        "listLists": "4e737e9b2575ef83",
+        "getList": "66411aaf85225edc",
+        "createList": "acd20c2f635d94c2",
+        "addToList": "19b32b94931e16db",
+        "removeFromList": "d716845105965781",
+        "updateProfile": "e345924f95a149ce",
+        "search": "563d5937a71399ea",
+        "getWeeklyAd": "d34b5217c84fa97f",
+        "findStores": "20ea451ff1b3303d",
+        "listDepartments": "0c486ff74b04c980",
+        "browseCategory": "a6ec59b590c41021",
+        "findBrand": "b948fbe839887efb",
+        "browseBrand": "2de8dc1aa1877bc1",
+        "listDeals": "74e2f85bca4643f3",
+        "suggestSearches": "197e09859521e0a1",
+        "listReviews": "102f226e4eba1e8e",
+        "listSellerOffers": "f68fc20f2f170fad",
+        "getProduct": "8077c8ad9e112177",
+        "getSeller": "71a1b5d6415a7ca1",
+        "getStore": "53cc4a2ab43718a3"
       }
     },
     "providers.walmart_ca": {
@@ -310934,31 +311028,31 @@
         "listTrending": []
       },
       "digests": {
-        "listSections": "46cfa930ac8aefe6",
-        "listArticles": "dffb4c1f0a90dbd5",
-        "getArticle": "3453b1c8363e0515",
-        "getArticleFullText": "ef6e607ee1b3cde5",
-        "listSavedArticles": "af7d146c377f7849",
-        "getWatchlist": "13fb517d83aa2a5f",
-        "addToWatchlist": "cd4dcabe89263ff5",
-        "removeFromWatchlist": "cd4dcabe89263ff5",
-        "saveArticle": "147859cfdbda9349",
-        "unsaveArticle": "147859cfdbda9349",
-        "searchArticles": "8d3b4f3ab8ed8ed9",
-        "listMarketIndices": "67b6bea6a805ac69",
-        "listCommodities": "36ae6da782224bed",
-        "listTreasuryYields": "970d7487d85d96a7",
-        "listCurrencies": "36ae6da782224bed",
-        "getQuote": "9d5350f5e3d2579f",
-        "listQuotes": "77af1f962f63c0f3",
-        "listPodcasts": "40f500db85f215da",
-        "getPodcast": "48d0dbb03f3bedd9",
-        "listEpisodes": "2c953bfc1e0dd5bb",
-        "getAuthor": "f0bcfaef680a15fd",
-        "listArticlesByAuthor": "ac2f46a92b870dbb",
-        "listNewsletters": "a594ad9f56785fd8",
-        "getNewsletter": "594708023f8e8687",
-        "listTrending": "0a139e66760c5a03"
+        "listSections": "0baca3e9e0a368f0",
+        "listArticles": "0f762afb95fe9b17",
+        "getArticle": "edd661dd32aa5f5e",
+        "getArticleFullText": "188051a2ca78e080",
+        "listSavedArticles": "0aac5e52014f6c8a",
+        "getWatchlist": "f06256b376e44824",
+        "addToWatchlist": "1d60f8ea65018b7d",
+        "removeFromWatchlist": "1d60f8ea65018b7d",
+        "saveArticle": "7c69758b23ce3ec3",
+        "unsaveArticle": "7c69758b23ce3ec3",
+        "searchArticles": "d76c6162c82e0157",
+        "listMarketIndices": "ac729b9867a2eb3d",
+        "listCommodities": "1f830a8065a1cbd2",
+        "listTreasuryYields": "7aee0b9044e0010d",
+        "listCurrencies": "1f830a8065a1cbd2",
+        "getQuote": "7a5a7a46d070abc9",
+        "listQuotes": "760cfa936dab5134",
+        "listPodcasts": "42fda006410bb80d",
+        "getPodcast": "fe0aa919e14a08fd",
+        "listEpisodes": "4e91060b4270297c",
+        "getAuthor": "ccce5dd552fcc86c",
+        "listArticlesByAuthor": "10bee6722117b109",
+        "listNewsletters": "8f7dd529cdfabbdf",
+        "getNewsletter": "75584eecbe8d2d0b",
+        "listTrending": "83ae404dfc42d0d4"
       }
     },
     "providers.wunderflats": {
@@ -319935,57 +320029,57 @@
         ]
       },
       "digests": {
-        "search": "3b23db4f17cdbd1e",
-        "suggestSearches": "9a7d2470b0f6724b",
-        "getDislikes": "49ca9cdc79928491",
-        "embeddable": "1e82697aa9f8bdb8",
-        "getTranscript": "9706d7bba839cfac",
-        "findChannel": "64523f5b1726cda2",
-        "getVideo": "f4b226b713347f9b",
-        "listComments": "e14720b5fffd61ed",
-        "listCommentReplies": "227ec389abf80265",
-        "commentsPage": "472c39664680a217",
-        "listRelatedVideos": "31fb09d15b2d7d24",
-        "listChapters": "5f9206d0257498e1",
-        "getLiveChat": "3042f7ef9f6cc235",
-        "listCaptionTracks": "6a535d92c34b4952",
-        "listStreamFormats": "b83e548614a56110",
-        "getPlayableStream": "43cd49febc712edb",
-        "getPlayback": "5074df215cc1ba7a",
-        "listHashtagVideos": "b1daa9b1b7ac8a30",
-        "getChannel": "dcbdfd97d850f1ba",
-        "listChannelVideos": "5427c300a423c862",
-        "listChannelShorts": "74ab33eb137d1db4",
-        "listChannelLiveStreams": "7dc5f29d4897cded",
-        "listChannelPlaylists": "01ef62b09ddd18b3",
-        "listChannelPosts": "d7eadf7ac78c22a7",
-        "searchWithinChannel": "c619a6c6ab24c722",
-        "getPlaylist": "4976d9d6ce5a63c1",
-        "listPlaylistVideos": "dbb5bfbed8b29ed5",
-        "listHomeFeed": "ad926d65c0a148ec",
-        "homeFeedPage": "73972ea1b0588c13",
-        "listWatchLater": "bded54791af60823",
-        "listLikedVideos": "bded54791af60823",
-        "listWatchHistory": "bded54791af60823",
-        "createPlaylist": "68d39d17e07367af",
-        "createChannel": "911ad8f035d96895",
-        "addToPlaylist": "f69d46bc11a682b5",
-        "removeFromPlaylist": "f69d46bc11a682b5",
-        "updatePlaylist": "fe19f33f8dd999ce",
-        "deletePlaylist": "487c8f7fb9d0af3f",
-        "listSubscriptions": "277128109ab1d2ab",
-        "subscribeToChannel": "96482fea03fdef07",
-        "likeVideo": "693aa139d0b3bbe8",
-        "markWatched": "524c32eb81768278",
-        "postComment": "6f87da4107bfd5c7",
-        "replyToComment": "28158feee7987406",
-        "deleteComment": "67c3ba4bebd9c107",
-        "listMyVideos": "2d9d95b24e6871d5",
-        "uploadVideo": "2ebd8c3a49368b8f",
-        "updateVideo": "63a1779d50aca76b",
-        "setThumbnail": "9baffedd5842f86f",
-        "deleteVideo": "b83f2a94c212fc56",
-        "login": "7e018b1a6d16bf12"
+        "search": "8e7e7fcc0d31c5a3",
+        "suggestSearches": "dc3be35d4cea3488",
+        "getDislikes": "8380ee2215ac9632",
+        "embeddable": "44814650bbee8c3d",
+        "getTranscript": "541a4ac5b70fb89e",
+        "findChannel": "2aaa200968fbeef6",
+        "getVideo": "de3aeb258156b73a",
+        "listComments": "2a38a7792b4b8b3c",
+        "listCommentReplies": "15387ea818607f79",
+        "commentsPage": "20daf9fd0c87fb0e",
+        "listRelatedVideos": "360c6da3b1ae694f",
+        "listChapters": "1f962e803930ef92",
+        "getLiveChat": "6ce575f903db44d3",
+        "listCaptionTracks": "7987d746db0948d4",
+        "listStreamFormats": "0882753465b442fc",
+        "getPlayableStream": "6c9927620cd5e844",
+        "getPlayback": "6f0c3a3fd0aa9124",
+        "listHashtagVideos": "2592a77578560654",
+        "getChannel": "2b7673e5257723bd",
+        "listChannelVideos": "85cfc0ea3375c362",
+        "listChannelShorts": "26381c5e93037a60",
+        "listChannelLiveStreams": "8fd5180933e33335",
+        "listChannelPlaylists": "e15c271387130a8c",
+        "listChannelPosts": "218d5606512f1286",
+        "searchWithinChannel": "29e2cd9079cf7f06",
+        "getPlaylist": "f7201593f57f7bb7",
+        "listPlaylistVideos": "7d69207810b1f88a",
+        "listHomeFeed": "f9daf941a944dd4f",
+        "homeFeedPage": "0325da3b48d25176",
+        "listWatchLater": "956ecf94705e01d7",
+        "listLikedVideos": "956ecf94705e01d7",
+        "listWatchHistory": "956ecf94705e01d7",
+        "createPlaylist": "59055fdd8c8eaf2f",
+        "createChannel": "5e1d20560e87002e",
+        "addToPlaylist": "8c3a9a57d5cf1b31",
+        "removeFromPlaylist": "8c3a9a57d5cf1b31",
+        "updatePlaylist": "bd49e844ac7c67ca",
+        "deletePlaylist": "b67bf3b8cfd4b171",
+        "listSubscriptions": "ac91756200a1d612",
+        "subscribeToChannel": "4f967a2d7bc1cba8",
+        "likeVideo": "6bc66bda203d721d",
+        "markWatched": "9b080c7af24d77a5",
+        "postComment": "4a71181988bdaf48",
+        "replyToComment": "ad5613dfea66da4a",
+        "deleteComment": "b50e11ed559072da",
+        "listMyVideos": "7b10ee8f348baeac",
+        "uploadVideo": "eaccfe8616345880",
+        "updateVideo": "a7479225e62720d6",
+        "setThumbnail": "94d3a29c79b4c97b",
+        "deleteVideo": "40fac39ac52abcbb",
+        "login": "8d769e1c237c3c9e"
       }
     },
     "providers.zapopan_gob_mx": {
