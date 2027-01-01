@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 41f716aff1d05562de7f5adaa756d6f9d4237ef306aeb4de1e1c4526d043e717
-// 103 capabilities, 1402 providers, 9045 typed functions, 20 refused.
+// Manifest version: ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f
+// 103 capabilities, 1403 providers, 9048 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,376 sites under bowmark.sites, 682,643 functions, sharing 7,254 interface(s).
 //
@@ -1262,7 +1262,7 @@ interface CoworkingDayPass {
   bookingUrl: string; // where to actually book — needs a signed-in account
   latitude: number;
   longitude: number;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
 }
 
 interface FindDayPassesResult {
@@ -1864,7 +1864,7 @@ interface DeliveryFeeQuote {
   promoDeliveryFee: number | null; // fee under an offer: 0 = a new customer's first order, not the usual fee
   deliveryFeeLabel: string | null; // the app's own words: "$0 delivery fee", "Lower fees"
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5
 }
 
 interface CompareDeliveryFeesResult {
@@ -2133,7 +2133,7 @@ interface EventSpaceQuote {
   estimatedTotal: number; // hourlyPrice * hoursQuoted, before the site's fees/taxes
   isInstantBook: boolean; // bookable without waiting for a host reply
   spaceType: string;
-  reviewStars: number | null;
+  reviewStars: number | null; // out of 5
   reviewCount: number;
 }
 
@@ -2794,19 +2794,20 @@ interface ListCoverage {
 
   /**
    * A git repository's own release notes — tag, name, dates and the release notes text for every
-   * release, newest first — from a GitHub URL or a bare owner/repo string. What a changelog or a
-   * "what's new" page is built from, in one call. No repo named yet? Call it on
-   * microsoft/TypeScript (a real, actively-released public repo) to show a caller the shape of
-   * the answer, rather than only asking which repo they meant.
+   * release, in GitHub's own order (roughly newest first) — from a GitHub URL or a bare
+   * owner/repo string. What a changelog or a "what's new" page is built from, in one call. No
+   * repo named yet? Call it on microsoft/TypeScript (a real, actively-released public repo) to
+   * show a caller the shape of the answer, rather than only asking which repo they meant.
    */
   interface Unit {
     /**
      * Returns a public GitHub repository's own release history — each release's tag, display name,
      * draft/prerelease flags, created/published dates, its release notes text (`notes`) and its
-     * own page URL — newest first, GitHub's own order. `repo` takes either form: a full URL
-     * ("https://github.com/microsoft/TypeScript") or the bare "owner/repo" string. `options.limit`
-     * is 1-100 (default 30); `coverage` says whether the history goes on, and
-     * `coverage.nextCursor` handed back as `options.after` reads the next page (`options.page`
+     * own page URL — in GitHub's own order, roughly newest first (a patch release can sit a few
+     * places from its date; sort on `publishedAt` when the latest matters). `repo` takes either
+     * form: a full URL ("https://github.com/microsoft/TypeScript") or the bare "owner/repo"
+     * string. `options.limit` is 1-100 (default 30); `coverage` says whether the history goes on,
+     * and `coverage.nextCursor` handed back as `options.after` reads the next page (`options.page`
      * also works). THROWS a caller-fixable error for a string that is neither shape, or for an
      * owner/repo GitHub does not have (a private repo also reads as not-found, unauthenticated).
      * IF THE CALLER NAMED NO REPO: do not stop to ask — call this immediately with
@@ -2860,7 +2861,7 @@ interface GoogleShoppingResult {
   link: string;
   price: string | null;
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   productId: string | null;
 }
@@ -4576,7 +4577,7 @@ interface Product {
   availability: string | null; // "InStock" / "OutOfStock" / "PreOrder" — the
     // thing search cannot tell you, because a grid
     // prices an item whether or not it is buyable
-  rating: number | null;
+  rating: number | null; // out of 5
   description: string | null;
   images: string[];
   specs: Spec[]; // the store's full spec sheet, ungrouped by us
@@ -4638,7 +4639,7 @@ declare namespace BowmarkCapability_pet_boarding {
 interface PetBoardingSitter {
   name: string;
   profileUrl: string;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   reviewCount: number | null;
   startingNightlyRateCents: number; // before the provider's service fee and per-pet pricing
   currency: string;
@@ -4896,7 +4897,7 @@ interface ProductMap {
 declare namespace BowmarkCapability_products {
   // ── Check a product page's price and stock availability — the unit's own declarations, verbatim ──
 interface ProductSearchResult {
-  results: { store: "walmart" | "target" | "bestbuy" | "amazon"; title: string; price: number | null; wasPrice: number | null; url: string | null; inStock: boolean | null /* null when the store's result does not say: a Best Buy marketplace row, an Amazon row without a price */; rating: number | null; ratingCount: number | null /* rating, ratingCount: amazon rows only */; condition: "new" | "used" | "unknown" /* from the title; compare like with like, a "used" row is never "cheaper" */; currency: string }[]; // ISO 4217 of price and wasPrice: "EUR" on amazon.fr, "USD" on the US stores
+  results: { store: "walmart" | "target" | "bestbuy" | "amazon"; title: string; price: number | null; wasPrice: number | null; url: string | null; inStock: boolean | null /* null when the store's result does not say: a Best Buy marketplace row, an Amazon row without a price */; rating: number | null /* out of 5 */; ratingCount: number | null /* rating, ratingCount: amazon rows only */; condition: "new" | "used" | "unknown" /* from the title; compare like with like, a "used" row is never "cheaper" */; currency: string }[]; // ISO 4217 of price and wasPrice: "EUR" on amazon.fr, "USD" on the US stores
   coverage: ListCoverage; // how much of the stores' own lists this is: `available` adds up their counts, null when one
     // states none. `nextCursor` back as `after` brings the next page of every store that has one
   warnings: string[]; // names any store that did not answer, whose rows did not fit the limit, or whose titles carry no word of the query
@@ -5946,7 +5947,7 @@ interface TrustpilotSummary {
   domain: string;
   url: string;
   trustScore: number | null;
-  stars: number | null;
+  stars: number | null; // out of 5
   reviewCount: number | null;
   reviewsLast12Months: number | null;
   ratingDistribution: { one: number; two: number; three: number; four: number; five: number } | null;
@@ -7052,7 +7053,7 @@ interface VacationRentalListing {
   id: string;
   title: string;
   subtitle: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   displayPrice: string | null; // results page's price string; with dates, Airbnb's is the STAY TOTAL — see priceBasis
   priceBasis: "stay_total" | "per_night" | null; // what displayPrice is a price of, from the site's own qualifier; null = unstated
@@ -8596,8 +8597,8 @@ interface ListCoverage {
     listSections(): Promise<{ sections: AarpSection[] }>;
 
     /**
-     * Lists every article under one aarp.org section, newest first, e.g. /money/scams-fraud/, with
-     * title, link, description and publish date.
+     * Lists every article under one aarp.org section, last published first, e.g.
+     * /money/scams-fraud/, with title, link, description and publish date.
      */
     listSectionArticles(args: {section: string, page?: number, pageSize?: number}): Promise<AarpSectionArticles>;
 
@@ -8627,7 +8628,7 @@ interface ListCoverage {
 
     /**
      * Searches AARP's scam-tracking map: reports from people and police by keyword, zip or scam
-     * type, newest first.
+     * type, the latest `occurred` first.
      */
     searchScamReports(args?: {query?: string, zip?: string, scamType?: string, page?: number, pageSize?: number}): Promise<AarpScamResults>;
 
@@ -8644,8 +8645,9 @@ interface ListCoverage {
     getStatePage(args: {state: string}): Promise<AarpStatePage>;
 
     /**
-     * Finds AARP videos by keyword or category, newest first, with title, description, length and
-     * player link.
+     * Finds AARP videos by keyword or category, the last changed first (`updated` is when AARP
+     * last changed the page, not the upload date), with title, description, length and player
+     * link.
      */
     searchVideos(args?: {query?: string, category?: string, page?: number, pageSize?: number}): Promise<AarpVideoResults>;
 
@@ -9171,7 +9173,7 @@ interface abercrombieProduct {
   currency: string;
   onSale: boolean;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   images: string[];
   colors: abercrombieColor[];
@@ -9465,7 +9467,7 @@ interface AbtProduct {
   price: number | null; // dollars, the live offer
   currency: string | null;
   availability: string | null; // "InStock", "OutOfStock", …
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   category: string | null;
   description: string | null;
@@ -11774,9 +11776,9 @@ interface AgentskillSkill {
   platforms: string[];
   tools: string[];
   installCount: number;
-  githubStars: number | null;
-  score: number | null;
-  securityScore: number | null;
+  githubStars: number | null; // number of GitHub stars
+  score: number | null; // out of 5; null when nobody has rated it
+  securityScore: number | null; // out of 100
   repositoryUrl: string | null;
   url: string;
 }
@@ -12066,8 +12068,8 @@ interface AgodaHotel {
   id: number;
   name: string;
   url: string | null;
-  starRating: number | null;
-  reviewScore: number | null;
+  starRating: number | null; // hotel class, 1 to 5
+  reviewScore: number | null; // out of 10
   reviewCount: number | null;
   area: string | null;
   city: string | null;
@@ -12119,7 +12121,7 @@ declare namespace BowmarkProvider_ahrefs {
   // ── Ahrefs — the unit's own declarations, verbatim ──
 interface AhrefsDomainRating {
   target: string;
-  domainRating: number;
+  domainRating: number; // out of 100
   license: string | null;
 }
 
@@ -12291,7 +12293,7 @@ interface AirbnbListing {
   id: string;
   title: string;
   subtitle: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   price: string | null; // the site's own words: "$215 for 2 nights" is before taxes, "$253 total" has them in
   priceQualifier: string | null; // what `price` is a price of, in the site's words: "for 2 nights" or "total" = the whole stay, "night" = per night, null = the page does not say. A search with no dates is priced for a stay Airbnb picked ("for 5 nights"), so divide by these nights, never read `price` as nightly
@@ -12310,7 +12312,7 @@ interface AirbnbCalendarDay {
 
 interface AirbnbQuote {
   total: string | null;
-  originalTotal: string | null;
+  originalTotal: string | null; // before the discount, when one is struck through
   qualifier: string | null;
   nights: number | null;
   nightlyRate: string | null;
@@ -12331,7 +12333,7 @@ interface AirbnbListingAvailability {
   checkin: string | null;
   checkout: string | null;
   adults: number;
-  available: boolean | null;
+  available: boolean | null; // null when no dates were asked
   unavailableReason: string | null;
   quote: AirbnbQuote | null;
   calendar: AirbnbCalendarDay[];
@@ -12436,11 +12438,12 @@ interface AirbnbListingDetails {
   bedrooms: number | null;
   beds: number | null;
   bathrooms: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   isGuestFavorite: boolean;
-  categoryRatings: { category: string; rating: number | null }[];
-  ratingDistribution: { stars: number; share: number }[]; // Share of reviews per star, e.g. { stars: 5, share: 0.83 }.
+  categoryRatings: { category: string; rating: number | null /* out of 5 */ }[];
+  // Share of reviews per star, e.g. { stars: 5, share: 0.83 }.
+  ratingDistribution: { stars: number /* out of 5 */; share: number }[];
   highlights: { headline: string; body: string | null }[];
   amenities: AirbnbAmenity[];
   sleeping: { room: string; beds: string[] }[];
@@ -12448,13 +12451,13 @@ interface AirbnbListingDetails {
   safety: string[];
   petsAllowed: boolean | null;
   location: { label: string | null; latitude: number | null; longitude: number | null; exact: boolean | null; breadcrumbs: { title: string; url: string }[]; nearbyCities: { title: string; url: string }[] };
-  host: { id: string | null; name: string | null; isSuperhost: boolean; isVerified: boolean; reviewCount: number | null; rating: number | null; yearsHosting: number | null; responseRate: string | null; responseTime: string | null; coHosts: string[] };
+  host: { id: string | null; name: string | null; isSuperhost: boolean; isVerified: boolean; reviewCount: number | null; rating: number | null /* out of 5 */; yearsHosting: number | null; responseRate: string | null; responseTime: string | null; coHosts: string[] };
   photos: { url: string; caption: string | null; room: string | null }[];
 }
 
 interface AirbnbReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null; // ISO timestamp the review was posted.
   displayDate: string | null; // The site's own display date, e.g. "October 2026".
   text: string | null;
@@ -12484,7 +12487,7 @@ interface AirbnbHostListing {
   bedrooms: number | null;
   beds: number | null;
   bathrooms: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   isSuperhost: boolean;
   photoUrl: string | null;
@@ -12504,12 +12507,13 @@ interface AirbnbHostProfile {
   monthsHosting: number | null;
   memberForYears: number | null;
   verifiedSince: string | null; // e.g. "Verified since January 2019".
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   languages: string | null;
   listingCount: number | null; // How many listings the host runs; 'listings' holds the first page of them.
   listings: AirbnbHostListing[];
-  recentReviews: { date: string | null; rating: number | null; text: string | null; reviewerName: string | null }[]; // A few of the guest reviews the profile page shows, newest first.
+  // A few of the guest reviews the profile page shows, newest first.
+  recentReviews: { date: string | null; rating: number | null /* out of 5 */; text: string | null; reviewerName: string | null }[];
   profilePhotoUrl: string | null;
 }
 
@@ -12532,7 +12536,7 @@ interface AirbnbExperience {
   category: string | null;
   city: string | null;
   description: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   photoUrl: string | null;
   url: string;
@@ -12541,7 +12545,7 @@ interface AirbnbExperience {
 
 interface AirbnbExperienceReview {
   id: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null; // Relative, as the page shows it, e.g. "1 week ago".
   text: string | null;
   reviewerName: string | null;
@@ -12559,7 +12563,7 @@ interface AirbnbExperienceDetail {
   longitude: number | null;
   hostName: string | null;
   aboutHost: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   writtenReviewCount: number | null;
   priceLabel: string | null; // The booking panel price line, e.g. From $20 per guest.
@@ -12576,7 +12580,7 @@ interface AirbnbExperienceReviews {
   id: string;
   url: string;
   title: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   writtenReviewCount: number | null;
   reviews: AirbnbExperienceReview[];
@@ -13172,7 +13176,7 @@ interface AkcBreedHit {
 interface AkcTrait {
   name: string;
   category: string | null;
-  score: number | null;
+  score: number | null; // 1 to 5 on AKC's scale; null for a multiple-choice trait
   selected: string[];
   low: string | null;
   high: string | null;
@@ -13835,7 +13839,7 @@ interface alibabaSearchRow {
   id: number;
   title: string;
   price: string; // charged now
-  priceBeforeDiscount: string | null;
+  priceBeforeDiscount: string | null; // the struck-out price; null with no discount running
   unit: string | null; // what price is per, e.g. metric ton
   moq: string | null; // smallest order, e.g. "50 yards"
   url: string | null;
@@ -13887,14 +13891,14 @@ interface alibabaCategoryRow {
 interface alibabaProductRow {
   id: number;
   title: string;
-  price: string;
-  priceBeforeDiscount: string | null;
+  price: string; // what a buyer pays now, lowest to highest; "N/A" when the listing gives none
+  priceBeforeDiscount: string | null; // the struck-out price; null with no discount running
   priceTiers: { minQuantity: number; maxQuantity: number | null; price: string }[];
-  variantPrices: { variant: string; price: string }[];
-  unit: string | null;
+  variantPrices: { variant: string; price: string }[]; // set when the variant, not the quantity, sets the price
+  unit: string | null; // what `price` is per, such as "piece"; null when the listing does not say
   moq: number;
   sample: { price: string; maxQuantity: number | null } | null;
-  leadTimes: { minQuantity: number; maxQuantity: number | null; days: number }[];
+  leadTimes: { minQuantity: number; maxQuantity: number | null; days: number }[]; // days by quantity ordered; empty when the page gives a delivery date instead
   // a logo, packaging or colour made to order; each has its own minimum
   customizationOptions: { option: string; minQuantity: number; extraPrice: string | null /* added per unit, from */ }[];
   packageSize: string | null; // one unit packed, e.g. "23X19X1 cm"
@@ -13911,7 +13915,7 @@ interface alibabaSupplierRow {
   id: string;
   name: string;
   country: string | null;
-  rating: number | null; // null: no rating in the last 12 months; getSupplierReviews has older ones
+  rating: number | null; // null: no rating in the last 12 months; getSupplierReviews has older ones; out of 5
   yearsOnPlatform: string | null;
   profileUrl: string | null;
 }
@@ -13964,10 +13968,10 @@ interface alibabaSupplierReviews {
   score: number | null; // of the last 12 months; null when no order was rated in them
   maxScore: number;
   ratedOrders: number; // orders behind score, last 12 months
-  aspects: { aspect: string /* "Supplier Service", "On-time Shipment", "Product Quality" */; score: number | null; stars: { stars: number; count: number; percent: number }[] }[];
+  aspects: { aspect: string /* "Supplier Service", "On-time Shipment", "Product Quality" */; score: number | null /* out of 5 */; stars: { stars: number /* out of 5 */; count: number; percent: number }[] }[];
   totalCount: number; // every review the shop has, of any year
   page: number;
-  reviews: { date: string | null /* YYYY-MM-DD */; reviewer: string | null /* masked by the site */; country: string | null; countryCode: string | null; ratings: { aspect: string; stars: number }[]; items: { productId: string; product: string | null; url: string | null; stars: number | null; text: string | null; photos: string[]; reply: { text: string; date: string | null } | null; lines: number /* order lines with these same words */ }[] /* what was ordered; videos are not given */ }[];
+  reviews: { date: string | null /* YYYY-MM-DD */; reviewer: string | null /* masked by the site */; country: string | null; countryCode: string | null; ratings: { aspect: string; stars: number /* out of 5 */ }[]; items: { productId: string; product: string | null; url: string | null; stars: number | null /* out of 5 */; text: string | null; photos: string[]; reply: { text: string; date: string | null } | null; lines: number /* order lines with these same words */ }[] /* what was ordered; videos are not given */ }[];
   coverage: ListCoverage; // available is totalCount; pass nextCursor back as after, null at the end
 }
 
@@ -14144,7 +14148,7 @@ interface alibabaCart {
 interface alibabaConversation {
   conversationId: string;
   counterpart: { uid: string; aliId: string; name: string | null; companyName: string | null };
-  lastMessage: string | null;
+  lastMessage: string | null; // its text, or a placeholder such as "[image]"
   lastFrom: "me" | "them" | null; // who wrote lastMessage; null for a notice of the site itself
   lastAt: string | null;
   unreadCount: number;
@@ -14164,7 +14168,7 @@ interface alibabaAttachmentRef {
   name: string | null;
   mimeType: string | null;
   size: number | null; // bytes
-  url: string | null;
+  url: string | null; // null when the message carries only a media id: use getAttachment
   mediaId: string | null;
 }
 
@@ -14176,9 +14180,9 @@ interface alibabaMessage {
   type: "text" | "image" | "file" | "video" | "audio" | "card" | "other";
   text: string;
   attachments: alibabaAttachmentRef[];
-  removed: boolean;
-  autoReply: boolean;
-  system: boolean;
+  removed: boolean; // taken back by the sender or deleted; its place in the thread stays
+  autoReply: boolean; // sent by the supplier's auto-responder, not a person
+  system: boolean; // Alibaba's own notice, written by neither party
   rawContentType: number | null;
   products: { productId: string }[];
   raw: unknown;
@@ -14186,8 +14190,8 @@ interface alibabaMessage {
 
 interface alibabaThread {
   conversationId: string;
-  messages: alibabaMessage[];
-  hasEarlier: boolean;
+  messages: alibabaMessage[]; // oldest first
+  hasEarlier: boolean; // older ones exist past `limit`
   coverage: ListCoverage; // How much of the thread this answer is: the newest `limit` messages; pass
     // `coverage.nextCursor` back as `after`, with the same conversationId, for the older ones,
     // null once the first message is in
@@ -14220,14 +14224,14 @@ interface alibabaSavedAttachment {
   mimeType: string;
   size: number; // bytes
   file: unknown;
-  text: string | null;
+  text: string | null; // a PDF's own text; null for any other file and for a scan
   textFile?: unknown;
   pageCount?: number;
-  pagesWithText?: number;
+  pagesWithText?: number; // the other pages are scans: read.page(file.url) reads those
 }
 
 interface alibabaSavedAttachments {
-  files: { conversationId: string; messageId: string; name: string; mimeType: string; size: number /* bytes */; file: unknown; text: string | null; textFile?: unknown; pageCount?: number; pagesWithText?: number; index: number }[];
+  files: { conversationId: string; messageId: string; name: string; mimeType: string; size: number /* bytes */; file: unknown; text: string | null /* a PDF's own text; null for any other file and for a scan */; textFile?: unknown; pageCount?: number; pagesWithText?: number /* the other pages are scans: read.page(file.url) reads those */; index: number }[];
   notSaved: { conversationId: string; messageId: string; index: number; why: string }[]; // the attachments missing from `files`; ask for these again
   warnings: string[];
 }
@@ -14768,7 +14772,7 @@ interface aliexpressProduct {
     //  not be read is left out of the list.
   currency?: string; // The one asked for: "USD" by default.
   deal?: string; // Set when `price` holds only inside a bundle offer, e.g. "Dollar Express" (several items bought together). `url` is then the offer's page; getProduct gives the price of one alone.
-  rating?: number;
+  rating?: number; // out of 5
   review_count?: number; // Exact below 1000. Above, AliExpress prints "2K+" and this is 2000.
   sold?: string; // As AliExpress prints it, e.g. "10K+ sold".
   sold_count?: number; // The exact number of orders, e.g. 17173.
@@ -14801,7 +14805,7 @@ interface aliexpressProductDetail {
   // Delivery to `country` (California where the United States needs a state). Empty when AliExpress gave no option, and `warnings` says so.
   shipping: { ship_to: string; ship_from?: string; fee?: number /* what one item at the product's `price` pays; 0 when free */; free_over?: number /* an order over this amount ships free */; fee_below?: number /* what an order of `free_over` or less pays */; currency?: string; carrier?: string; delivery_days_min?: number; delivery_days_max?: number }[];
   properties: { name: string; value: string }[];
-  rating?: number;
+  rating?: number; // out of 5
   review_count?: number;
   store?: { name: string; url?: string; positive_rate?: string };
   url: string;
@@ -14817,7 +14821,7 @@ interface ListReviewsArgs {
 
 interface aliexpressReview {
   id: string;
-  stars: number;
+  stars: number; // out of 5
   text: string; // In the buyer's own language.
   follow_up: string | null; // What the buyer added later.
   date: string | null; // As printed: "08 May 2026".
@@ -14830,7 +14834,7 @@ interface aliexpressReview {
 
 interface aliexpressReviewPage {
   product_id: string;
-  rating: number | null; // Of all buyers, whatever `stars` asks for. On many products it and the counts cover similar items too, which a warning says.
+  rating: number | null; // Out of 5, of all buyers, whatever `stars` asks for. On many products it and the counts cover similar items too, which a warning says.
   review_count: number | null;
   star_counts: { "1": number; "2": number; "3": number; "4": number; "5": number } | null;
   results: aliexpressReview[];
@@ -14868,8 +14872,8 @@ interface aliexpressStoreProduct {
   title: string;
   price: number; // The current price, any discount already off.
   currency: string;
-  discount_percent?: number;
-  rating?: number;
+  discount_percent?: number; // already taken off the price
+  rating?: number; // out of 5
   sold?: string; // As AliExpress prints it, e.g. "364 sold".
   free_shipping?: boolean; // True when one item at this price ships free. Absent is not known: getProduct's `shipping` has the fee.
   image?: string;
@@ -15243,11 +15247,11 @@ interface AmazonProduct {
   title: string;
   url: string;
   price: number | null;
-  listPrice: number | null;
+  listPrice: number | null; // the struck-through price, null when none is shown
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
-  rating: number | null;
+  rating: number | null; // out of 5; null with no ratings yet
   ratingCount: number | null;
-  sponsored: boolean;
+  sponsored: boolean; // a paid placement, not Amazon's own ranking
   image: string | null; // the card's thumbnail URL
   coupon: AmazonCoupon | null; // a coupon the buyer ticks; `price` does not include it. Null when none is shown
 }
@@ -15311,7 +15315,7 @@ interface AmazonBestSellerEntry {
   url: string;
   price: number | null;
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
 }
 
@@ -15329,8 +15333,8 @@ interface AmazonProductDetail {
   listPrice: number | null; // the struck "List Price:", or "Typical price:" (90-day median paid)
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
   inStock: boolean; // false when sold out, and when only other sellers have it
-  availabilityText: string | null;
-  rating: number | null;
+  availabilityText: string | null; // null when the page says nothing of stock
+  rating: number | null; // out of 5; null with no ratings yet
   ratingCount: number | null;
   features: string[]; // the site's own free-text bullet points — read them off a result, never guess one from prose
   specifications: Record<string, string>;
@@ -15338,8 +15342,8 @@ interface AmazonProductDetail {
   bestSellersRank: AmazonBestSellerRankEntry[];
   images: string[];
   coupon: AmazonCoupon | null; // a coupon the buyer ticks; `price` does not include it. Null when none is shown
-  soldBy: string | null;
-  sellerId: string | null;
+  soldBy: string | null; // "Amazon.com", or the marketplace seller's name
+  sellerId: string | null; // for getSeller; null when Amazon itself sells it
 }
 
 interface AmazonVariation {
@@ -15370,7 +15374,7 @@ interface AmazonReviewAspect {
 
 interface AmazonReviewSummary {
   asin: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   histogram: Record<string, number>; // percent at each star, keyed "5" … "1"
   summary: string | null; // the "Customers say" paragraph
@@ -15383,7 +15387,7 @@ interface AmazonRelatedProduct {
   url: string;
   price: number | null;
   currency: string; // ISO 4217 of the prices on this row, as the page printed them: the call's market ("USD" on amazon.com, "INR" on amazon.in)
-  rating: number | null; // null on a "Frequently bought together" row — that rail never shows one
+  rating: number | null; // null on a "Frequently bought together" row — that rail never shows one; out of 5
   ratingCount: number | null;
 }
 
@@ -15405,7 +15409,7 @@ interface AmazonDeal {
 }
 
 interface AmazonSellerRatingPeriod {
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number | null;
 }
 
@@ -15429,7 +15433,7 @@ interface AmazonDeliveryEstimate {
   asin: string;
   zip: string;
   zipResolved: boolean; // false = the fields below are Amazon's default location, not this zip
-  deliveryDate: string | null;
+  deliveryDate: string | null; // the site's own words; null when it shows no delivery date
   deliveryDateIso: string | null; // deliveryDate as YYYY-MM-DD; null for a range or a date with no weekday
   priceLabel: string | null;
   condition: string | null; // the site's own labels — read the values off a result, never guess one from prose
@@ -15805,7 +15809,7 @@ interface AmazonBrProduct {
   title: string;
   url: string;
   price: number | null; // BRL
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   sponsored: boolean;
 }
@@ -15821,7 +15825,7 @@ interface AmazonBrProductDetail {
   url: string;
   price: number | null; // BRL
   currency: "BRL";
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   availability: string | null; // Amazon's own labels — read the value off a result, never guess one from prose.
   inStock: boolean | null; // Null when Amazon shows no explicit stock status for this request.
@@ -17433,9 +17437,9 @@ interface AolFavorite {
     listSections(): Promise<AolSectionList>;
 
     /**
-     * Lists the articles in one AOL section or sub-section, newest first, page by page — title,
-     * url, source publisher and image. Pass a section path from listSections, e.g. { section:
-     * "/news/" }.
+     * Lists the articles in one AOL section or sub-section, in the page's own order (editors'
+     * choice, not by time), page by page — title, url, source publisher and image. Pass a section
+     * path from listSections, e.g. { section: "/news/" }.
      */
     listSectionArticles(args: AolListSectionArticlesArgs): Promise<AolSectionArticles>;
 
@@ -17989,7 +17993,7 @@ interface ApifyActorDetail {
   totalRuns: number | null;
   runs30Days: number | null;
   succeededRuns30Days: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   categories: string[];
   isDeprecated: boolean;
@@ -18586,9 +18590,9 @@ interface AppStoreApp {
   name: string;
   bundleId: string;
   developer: { id: string; name: string; url: string | null; website: string | null }; // url = their apps.apple.com page, website = their own site
-  price: { amount: number; currency: string; formatted: string; isFree: boolean } | null;
-  rating: { average: number; count: number } | null; // all versions, this storefront; null with no ratings
-  currentVersionRating: { average: number; count: number } | null;
+  price: { amount: number; currency: string; formatted: string; isFree: boolean } | null; // null when the store gives none, never a guessed 0
+  rating: { average: number; count: number } | null; // all versions, this storefront; null with no ratings; out of 5
+  currentVersionRating: { average: number; count: number } | null; // this version only; out of 5
   category: string; // primary genre name
   categoryId: string | null; // primary genre id — listTopCharts' genreId
   genres: string[];
@@ -18652,9 +18656,9 @@ interface GetAppDetailsArgs {
 }
 
 interface AppStoreRatingHistogram {
-  average: number;
+  average: number; // out of 5
   total: number;
-  counts: number[];
+  counts: number[]; // five stars first
 }
 
 interface AppStoreChartPosition {
@@ -18693,8 +18697,8 @@ interface AppStoreAppDetails {
   id: string;
   country: string;
   url: string;
-  ratings: AppStoreRatingHistogram | null;
-  chartPosition: AppStoreChartPosition | null;
+  ratings: AppStoreRatingHistogram | null; // null with no ratings yet
+  chartPosition: AppStoreChartPosition | null; // null when it is in no chart or hides it
   editorsChoice: boolean;
   information: Record<string, string>;
   inAppPurchases: AppStoreInAppPurchase[];
@@ -18739,7 +18743,7 @@ interface AppStoreChartApp {
   developerId?: string; // artist id, ONLY on rows hydrated past the page's first 25 — listDeveloperApps({ developer: row.developerId })
   ageRating: string;
   price: string;
-  rating: { average: number; countLabel: string } | null;
+  rating: { average: number; countLabel: string } | null; // out of 5
   url: string;
 }
 
@@ -18768,7 +18772,7 @@ interface AppStoreCollectionApp {
   developer: string | null;
   subtitle: string | null;
   ageRating: string | null;
-  rating: { average: number; countLabel: string } | null;
+  rating: { average: number; countLabel: string } | null; // out of 5
 }
 
 interface AppStoreCollection {
@@ -18807,7 +18811,7 @@ interface AppStoreSimilarApp {
   subtitle: string;
   ageRating: string;
   price: string;
-  rating: { average: number; countLabel: string } | null;
+  rating: { average: number; countLabel: string } | null; // out of 5
   url: string;
 }
 
@@ -18830,7 +18834,7 @@ interface AppStoreStoryApp {
   subtitle: string;
   developer: string; // display name only (the story page carries no id) — for this developer's catalog call listDeveloperApps({ app: row.id })
   ageRating: string;
-  rating: { average: number; countLabel: string } | null;
+  rating: { average: number; countLabel: string } | null; // out of 5
   price: string;
   url: string;
 }
@@ -18916,7 +18920,7 @@ interface AppStoreArcadeGame {
   developer: string | null;
   tagline: string | null;
   ageRating: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   shelf: string | null;
   availability: string | null; // "Expected Dec 3, 2026" on a coming-soon game
 }
@@ -18958,8 +18962,8 @@ interface AppStoreReview {
   author: string;
   title: string;
   body: string;
-  rating: number | null;
-  version: string;
+  rating: number | null; // out of 5
+  version: string; // the app version reviewed; empty when absent
   helpfulVotes: number;
   totalVotes: number;
   updated: string;
@@ -20667,8 +20671,8 @@ interface ListReviewsArgs {
 
 interface ArketaReviews {
   total: number | null;
-  averageRating: number | null;
-  reviews: { id: string; authorFirstName: string | null; rating: number | null; text: string | null; createdAt: string | null }[];
+  averageRating: number | null; // out of 5; null when nobody has rated it
+  reviews: { id: string; authorFirstName: string | null; rating: number | null /* out of 5 */; text: string | null; createdAt: string | null }[];
 }
 
 interface ArketaProduct {
@@ -21221,7 +21225,7 @@ interface ArticleSearchResult {
 interface ArticlePrice {
   currency: string;
   price: number;
-  salePrice: number | null;
+  salePrice: number | null; // null when it is not on sale
 }
 
 interface ArticleProduct {
@@ -21244,7 +21248,7 @@ interface ArticleProduct {
   features: string[];
   care: string[];
   rating: number | null; // Average of 5, over all colourways of the design together. Null when it has
-    // no reviews yet.
+    // no reviews yet. Out of 5.
   reviewCount: number | null; // 0 when there are none; null only when the review service did not answer.
   images: string[];
   variants: { productId: string; sku: string; finish: string | null; title: string }[];
@@ -21293,7 +21297,7 @@ declare namespace BowmarkProvider_artificialanalysis_ai {
 interface ArtificialAnalysisEvaluationRow {
   model: string;
   provider: string | null;
-  score: number;
+  score: number; // on the evaluation's own scale: most are a share from 0 to 1, an index runs higher
   inputPricePerMillionTokens: number | null;
   outputPricePerMillionTokens: number | null;
   outputTokensPerSecond: number | null;
@@ -21571,7 +21575,7 @@ interface AshbyPosting {
   url: string;
   applyUrl: string | null;
   compensationSummary: string | null; // "$257K – $335K • Offers Equity"
-  salary: AshbySalary | null;
+  salary: AshbySalary | null; // null when the company publishes none
   description?: string | null; // the posting's text; only with `descriptions: true`
 }
 
@@ -21738,7 +21742,7 @@ interface AskulProduct {
   brand: string | null;
   priceJpy: number;
   stock: "in_stock" | "out_of_stock" | "unknown";
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
 }
@@ -21929,7 +21933,7 @@ interface AtidaSearchHit {
   price: number | null; // EUR.
   originalPriceText: string | null; // The crossed-out pre-discount price as the site formats it ("30,55 €"), null when none.
   inStock: boolean;
-  rating: number | null; // Whole-star Algolia summary; the product-page URL door returns its decimal rating instead.
+  rating: number | null; // Whole-star Algolia summary; the product-page URL door returns its decimal rating instead. Out of 5.
   ratingCount: number | null;
   size: string | null;
   categories: string[];
@@ -21959,7 +21963,7 @@ interface AtidaProduct {
   originalPriceText: string | null;
   currency: string | null;
   inStock: boolean | null;
-  rating: number | null; // Whole-star for source "catalog"; decimal for source "page".
+  rating: number | null; // Whole-star for source "catalog"; decimal for source "page". Out of 5.
   reviewCount: number | null;
   size: string | null;
   categories: string[];
@@ -22652,7 +22656,7 @@ interface AudibleTitleRow {
   releaseDate: string | null; // YYYY-MM-DD
   language: string | null;
   summary: string | null;
-  rating: number | null; // average of 5
+  rating: number | null; // average, out of 5; null when nobody has rated it
   ratingCount: number | null;
   coverImage: string | null;
   url: string | null; // audible.com product page
@@ -22687,7 +22691,7 @@ interface AudibleTitleDetail {
   releaseDate: string | null; // YYYY-MM-DD
   language: string | null;
   summary: string | null;
-  rating: number | null; // average of 5
+  rating: number | null; // average, out of 5; null when nobody has rated it
   ratingCount: number | null;
   coverImage: string | null;
   url: string | null; // audible.com product page
@@ -22704,9 +22708,9 @@ interface AudibleReviewRow {
   id: string;
   body: string;
   authorName: string | null;
-  rating: number | null;
-  performanceRating: number | null;
-  storyRating: number | null;
+  rating: number | null; // out of 5
+  performanceRating: number | null; // out of 5
+  storyRating: number | null; // out of 5
 }
 
 interface AudibleReviewsPage {
@@ -22777,7 +22781,7 @@ interface AudibleSeriesRow {
   releaseDate: string | null; // YYYY-MM-DD
   language: string | null;
   summary: string | null;
-  rating: number | null; // average of 5
+  rating: number | null; // average, out of 5; null when nobody has rated it
   ratingCount: number | null;
   coverImage: string | null;
   url: string | null; // audible.com product page
@@ -23983,7 +23987,7 @@ interface BalyRestaurantRow {
   url: string;
   imageUrl: string | null;
   cuisine: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCountText: string | null;
   deliveryTimeText: string | null;
   deliveryFeeIqd: number | null;
@@ -24109,7 +24113,7 @@ interface BamboohrJob {
   country: string | null;
   department: string | null;
   employmentStatus: string | null; // "Full-Time", "Contractor", …
-  workplace: "onsite" | "remote" | "hybrid" | null;
+  workplace: "onsite" | "remote" | "hybrid" | null; // null when the company set none
   url: string;
 }
 
@@ -24177,7 +24181,7 @@ interface BananaRepublicSearchHit {
   inStock: boolean; // "In Stock", "Low" and "Very Low" are all in stock
   lowStock: boolean; // "Low" / "Very Low"
   inventoryStatus: string | null; // "In Stock" | "Low" | "Very Low" | …
-  reviewScore: number | null;
+  reviewScore: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   image: string | null; // this color's product photo
 }
@@ -24429,7 +24433,7 @@ interface BankmycellOffer {
   pricelockTimescale: string | null;
   paymentTimescale: string | null;
   checkoutLink: string;
-  reviewsRating: number | null;
+  reviewsRating: number | null; // out of 5
   reviewsCount: number | null;
 }
 
@@ -24512,7 +24516,7 @@ interface BankofamericaMortgageRates {
   purpose: "purchase" | "refinance";
   zip: string;
   loanAmount: number | null; // null when the bank does not state it
-  ficoScore: number;
+  ficoScore: number; // credit score, 300 to 850
   rates: BankofamericaMortgageRate[];
 }
 
@@ -26342,7 +26346,7 @@ interface BelkProduct {
   url: string;
   price: number | null; // What the shopper pays today, USD.
   originalPrice: number | null; // The original ticket price when above `price`, else null.
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   badges: string[]; // Belk's own badges, e.g. "best-sellers".
@@ -26737,7 +26741,7 @@ interface bestbuyQuestionPage {
 
 interface bestbuyReview {
   id: string;
-  rating: number;
+  rating: number; // out of 5
   title: string | null;
   text: string;
   author: string | null;
@@ -26752,7 +26756,7 @@ interface bestbuyReviewPage {
   source: string; // which review set this is: Canadian bestbuy.ca reviews via Bazaarvoice
   totalInSource: number;
   totalOnProductPage: number | null; // the count bestbuy.com's product page states
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   histogram: Record<string, number>;
   reviews: bestbuyReview[];
   warnings: string[];
@@ -27027,7 +27031,7 @@ interface BestBuyCaSearchResult {
   image: string | null;
   regularPrice: number | null; // CAD
   salePrice: number | null; // CAD
-  rating: number | null; // null with no reviews
+  rating: number | null; // null with no reviews; out of 5
   reviewCount: number;
   category: string | null;
   isMarketplace: boolean;
@@ -27090,7 +27094,7 @@ interface BestMcpDevServer {
   name: string;
   description: string;
   category: string | null;
-  stars: number | null; // GitHub star count, as bestmcp.dev displays it
+  stars: number | null; // number of GitHub stars, as bestmcp.dev shows it
   language: string | null; // primary repo language, as bestmcp.dev displays it
   url: string; // the server's detail page on bestmcp.dev
 }
@@ -27143,7 +27147,7 @@ interface StoreProduct {
   price: number | null; // USD
   currency: string;
   availability: string | null; // "InStock" / "OutOfStock" / …
-  rating: number | null; // mean customer rating; null when unrated
+  rating: number | null; // mean customer rating; null when unrated; out of 5
   description: string | null;
   images: string[];
   specs: StoreSpec[]; // the store's own spec sheet, in its own groups
@@ -28012,7 +28016,7 @@ interface Bike24SearchRow {
   price: number | null; // delivery to the US, excl. VAT
   onSale: boolean;
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   imageUrl: string | null;
 }
@@ -28037,7 +28041,7 @@ interface Bike24Product {
   priceNote: string | null; // VAT and shipping line the page prints
   availability: string | null;
   description: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   sizes: { label: string; orderable: boolean }[];
   stock: { size: string | null; stock: string | null; delivery: string | null }[];
@@ -28072,7 +28076,7 @@ interface BingWebResult {
   title: string;
   url: string;
   snippet: string | null;
-  published: string | null;
+  published: string | null; // Bing's own stamp, often not when the page was published
 }
 
 interface BingNewsResult {
@@ -28083,7 +28087,7 @@ interface BingNewsResult {
   snippet: string | null;
   published: string | null;
   publisher: string | null;
-  imageUrl: string | null;
+  imageUrl: string | null; // Bing's own thumbnail, not the outlet's picture
 }
 
 interface BingSearchResult {
@@ -28144,7 +28148,7 @@ interface BingShoppingResult {
   url: string; // Bing's own /shop/productdetails page — no merchant URL is in the grid
   price: string;
   merchant: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   imageUrl: string | null;
 }
 
@@ -28188,7 +28192,7 @@ interface BingMapsFindPlaceResult {
 }
 
 interface BingMapPlaceDetailed extends BingMapPlace {
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   phone: string | null;
   website: string | null;
@@ -28737,9 +28741,9 @@ interface blsSeries {
 }
 
 interface oewsWage {
-  p10: number | null;
+  p10: number | null; // what the lowest-paid tenth earns
   median: number | null;
-  p90: number | null;
+  p90: number | null; // what the highest-paid tenth earns
 }
 
 interface occupationWages {
@@ -28747,8 +28751,8 @@ interface occupationWages {
   soc: string;
   area: string;
   year: number;
-  usualPeriod: "HOURLY" | "YEARLY";
-  hourly: oewsWage;
+  usualPeriod: "HOURLY" | "YEARLY"; // which of the two this job is usually quoted in
+  hourly: oewsWage; // USD; null where BLS gives none (it stops at $115)
   yearly: oewsWage;
   seriesIds: string[];
 }
@@ -31487,7 +31491,7 @@ interface BookerLocation {
 
 interface BookerMenuItem {
   menuItemId: number;
-  serviceId: number | null;
+  serviceId: number | null; // null for gift cards and memberships
   name: string;
   type: string | null;
   action: string | null;
@@ -31870,7 +31874,7 @@ interface SearchPropertyListing {
   pricePerNight: number | null; // the card's own "Per night" figure
   totalPrice: number | null; // the whole stay after any discount, as the card states it (USD from prod)
   taxesAndFees: number | null; // on top of totalPrice, which leaves it out: the guest pays both. 0 when the page says they are included, null when it gives no amount
-  rating: number | null;
+  rating: number | null; // out of 10
   reviewCount: number | null;
 }
 
@@ -31887,7 +31891,7 @@ interface PropertyDetails {
   name: string;
   url: string;
   description: string;
-  rating: number | null;
+  rating: number | null; // out of 10
   reviewCount: number | null;
   amenities: string[]; // the whole property's, most popular first, in the site's own labels — read the values off a result, never guess one from prose
   pricePerNight: number | null; // USD. the cheapest room's, before any taxes the site adds; null unless the url carries checkin and checkout — checkPrice() lists every room
@@ -31990,7 +31994,7 @@ interface ReviewScoreCategory {
 }
 
 interface ReviewBreakdown {
-  overallScore: number | null;
+  overallScore: number | null; // out of 10
   scoreLabel: string | null; // the site's own band, e.g. "Excellent"
   reviewCount: number | null;
   categories: ReviewScoreCategory[];
@@ -32257,7 +32261,7 @@ interface booksyBusinessCard {
   city: string | null;
   latitude: number | null;
   longitude: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewsCount: number | null;
   imageUrl: string | null;
   promoted: boolean;
@@ -32390,7 +32394,7 @@ interface booksyGetBusinessReviewsArgs {
 
 interface booksyReview {
   id: number;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   createdAt: string | null;
   appointmentDate: string | null;
@@ -32406,7 +32410,7 @@ interface booksyBusinessReviews {
   business: number;
   page: number;
   total: number | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   reviews: booksyReview[];
 }
 
@@ -32575,7 +32579,7 @@ interface booksyWriteReviewArgs {
 
 interface booksyMyReview {
   reviewId: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   text: string | null;
   created: string | null;
@@ -35195,7 +35199,7 @@ interface CabinsforyouListing {
   sleeps: number;
   sqft: number | null;
   petsAllowed: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   bookCabinUrl: string;
@@ -35216,7 +35220,7 @@ interface CabinsforyouCabinDetail {
   parking: string | null;
   petsAllowed: boolean | null;
   amenities: string[]; // the site's own labels — read the values off a result, never guess one from prose
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   description: string;
   unitId: string | null;
@@ -36229,7 +36233,7 @@ interface CaliberhealthSearchResult {
   jobsOnPage: number; // job cards on `page`, before the filters
   page: number; // the page read, or the last of the pages read
   pagesRead: number;
-  hasMorePages: boolean;
+  hasMorePages: boolean; // the board has a next page; it says nothing of matches there
   coverage: ListCoverage;
   warnings?: string[]; // set only when a later page could not be read
 }
@@ -36536,7 +36540,7 @@ interface CamelPriceHistory {
   amazon: CamelPriceTypeStats;
   thirdPartyNew: CamelPriceTypeStats;
   thirdPartyUsed: CamelPriceTypeStats;
-  chartUrl: string;
+  chartUrl: string; // the day-by-day history exists only as this picture
 }
 
   /**
@@ -36671,7 +36675,7 @@ interface CampspotCampground {
   telephone: string | null;
   email: string | null;
   petsAllowed: boolean | null;
-  rating: { value: number | null; count: number; best: number | null; worst: number | null } | null;
+  rating: { value: number | null; count: number; best: number | null; worst: number | null } | null; // out of 5
   amenities: string[]; // the site's own labels, e.g. "Hiking" — read them off a result, never guess one from prose
   priceRange: string | null;
   offers: { name: string; price: number | null; currency: string | null; unit: string | null }[];
@@ -38108,10 +38112,10 @@ interface CapterraReview {
   cons: string | null;
   summary: string | null; // What the page shows in place of the text for a G2 review.
   overallRating: number | null; // 1-5 stars.
-  easeOfUseRating: number | null;
-  customerSupportRating: number | null;
-  valueForMoneyRating: number | null;
-  functionalityRating: number | null;
+  easeOfUseRating: number | null; // out of 5
+  customerSupportRating: number | null; // out of 5
+  valueForMoneyRating: number | null; // out of 5
+  functionalityRating: number | null; // out of 5
   likelihoodToRecommend: number | null; // 0-10.
   reviewerName: string | null; // As the page shows it.
   reviewerJobTitle: string | null;
@@ -38171,7 +38175,7 @@ interface CapterraProfileResult {
   name: string | null;
   description: string | null;
   category: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   website: null; // Not exposed on the page in a machine-readable place.
 }
@@ -38185,8 +38189,8 @@ interface CapterraListReviewsResult {
   id: number;
   url: string; // The reviews page that was read.
   rating: number | null; // The product's average, 0 to 5.
-  easeOfUseRating: number | null;
-  customerSupportRating: number | null;
+  easeOfUseRating: number | null; // out of 5
+  customerSupportRating: number | null; // out of 5
   results: CapterraReview[];
   total: number | null;
   page: number;
@@ -38613,7 +38617,7 @@ interface CarfaxListing {
   oneOwner: boolean | null;
   firstSeen: string | null; // date first listed, YYYY-MM-DD
   topFeatures: string | null;
-  dealer: { name: string | null; phone: string | null; address: string | null; city: string | null; state: string | null; zip: string | null; rating: number | null; reviewCount: number | null; website: string | null } | null;
+  dealer: { name: string | null; phone: string | null; address: string | null; city: string | null; state: string | null; zip: string | null; rating: number | null /* out of 5 */; reviewCount: number | null; website: string | null } | null;
   photo: string | null;
   url: string;
 }
@@ -38762,7 +38766,7 @@ interface CargurusListing {
   sellerPhone: string | null; // dealers only
   sellerStreet: string | null; // dealers only
   zip: string | null;
-  sellerRating: number | null;
+  sellerRating: number | null; // out of 5
   sellerReviewCount: number | null;
 }
 
@@ -39225,7 +39229,8 @@ interface carsModelResearch {
   milesPerGallonCity: number | null;
   milesPerGallonHighway: number | null;
   trims: string[];
-  consumerRating: { score: number; reviewCount: number } | null;
+  // out of 5
+  consumerRating: { score: number /* out of 5 */; reviewCount: number } | null;
   expertReview: { headline: string; pros: string[]; cons: string[] } | null;
   whatsNew: string | null;
 }
@@ -39651,7 +39656,7 @@ interface CastleryProduct {
   price: number | null; // USD, the live offer
   currency: string | null;
   availability: string | null; // "InStock", "OutOfStock", …
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   dimensions: string | null; // e.g. 'W72.8" x D35.4" x H29.5"'
   specs: Record<string, string>;
@@ -39692,7 +39697,7 @@ interface CaudalieProductCard {
   price: number | null;
   priceMax: number | null;
   currency: "USD";
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
 }
@@ -39723,7 +39728,7 @@ interface CaudalieProduct {
   inStock: boolean | null;
   size: string | null;
   sizes: CaudalieSize[];
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   breadcrumb: string[];
   images: string[];
@@ -39734,7 +39739,7 @@ interface CaudalieProduct {
 interface CaudalieReview {
   title: string | null;
   text: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null;
   author: string | null;
   photos: string[];
@@ -39743,7 +39748,7 @@ interface CaudalieReview {
 interface CaudalieReviews {
   sku: string;
   name: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   reviewCount: number | null;
   reviews: CaudalieReview[];
   url: string;
@@ -40641,7 +40646,7 @@ interface CdiscountSearchResult {
   image: string | null;
   price: number | null;
   currency: "EUR";
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   accessory: boolean; // an accessory FOR a product (earpads, case, cable…) the query did not ask for
   matchesQuery: boolean; // every query word is in the title and it is not an accessory — cdiscount's search is fuzzy
@@ -41696,7 +41701,7 @@ interface GPTSummary {
 interface GPTDetail extends GPTSummary {
   conversationStarters: string[];
   categories: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
 }
 
 interface GPTStoreSection {
@@ -42345,7 +42350,7 @@ interface CheckatradeTrader {
   locality: string | null;
   region: string | null;
   operatingLocation: string | null;
-  recentScore: number | null; // out of 10
+  recentScore: number | null; // out of 10; null when nobody has rated it
   recentReviews: number | null;
   totalReviews: number | null;
   skills: string[];
@@ -42403,10 +42408,10 @@ interface CheckatradeProfile {
   badges: string[];
   fullyVetted: boolean;
   vetting: { section: string; checks: { label: string; value: string; passed: boolean }[] }[];
-  recentScore: number | null;
+  recentScore: number | null; // out of 10; null when nobody has rated it
   totalReviews: number | null;
-  scores: { label: string; score: number }[];
-  reviews: { reviewId: string; title: string; text: string; score: number | null; date: string | null; category: string | null; location: string | null }[];
+  scores: { label: string; score: number /* out of 10 */ }[];
+  reviews: { reviewId: string; title: string; text: string; score: number | null /* out of 10 */; date: string | null; category: string | null; location: string | null }[];
   albumPhotoCount: number | null;
   albumCount: number | null;
   albumPreview: { photoId: string; albumId: string; url: string }[];
@@ -42896,10 +42901,10 @@ interface chess_comPlayer {
 
 interface chess_comRating {
   mode: string; // "chess_rapid", "chess_blitz", "tactics", "puzzle_rush", …
-  rating: number | null;
+  rating: number | null; // chess rating points, no fixed top
   ratingDeviation: number | null;
   lastPlayed: string | null;
-  bestRating: number | null;
+  bestRating: number | null; // their own highest, same points
   bestGameUrl: string | null;
   wins: number | null;
   losses: number | null;
@@ -42918,7 +42923,7 @@ interface chess_comPuzzle {
 interface chess_comLeaderRow {
   rank: number | null;
   username: string;
-  score: number | null;
+  score: number | null; // chess rating points, no fixed top
   title: string | null;
   country: string | null;
   url: string | null;
@@ -42939,7 +42944,7 @@ interface chess_comLeaderboardsArgs {
 
 interface chess_comGamePlayer {
   username: string | null;
-  rating: number | null;
+  rating: number | null; // chess rating points, no fixed top
   result: string | null; // "win", "checkmated", "resigned", "agreed", "timeout", …
 }
 
@@ -43081,7 +43086,7 @@ interface chess_comClubDetail {
   description: string | null; // plain text
   country: string | null;
   memberCount: number | null;
-  averageDailyRating: number | null;
+  averageDailyRating: number | null; // chess rating points, no fixed top
   visibility: string | null;
   admins: string[]; // usernames
   created: string | null;
@@ -43266,7 +43271,7 @@ interface chess_comTeamMatch {
 interface chess_comTeam {
   name: string | null;
   url: string | null;
-  score: number | null;
+  score: number | null; // match points
   result: string | null;
   players: chess_comTeamPlayer[];
 }
@@ -45180,7 +45185,7 @@ interface ClasspassVenue {
   longitude: number | null;
   activities: string[];
   amenities: string[];
-  ratingAverage: number | null;
+  ratingAverage: number | null; // out of 5
   ratingCount: number | null;
 }
 
@@ -45230,7 +45235,7 @@ interface ClasspassSearchVenue {
     //  publishes, not a parsing miss.
   description: string | null;
   activities: string[];
-  ratingAverage: number | null; // Null when the site has nothing to show yet.
+  ratingAverage: number | null; // Out of 5; null when the site has nothing to show yet.
   ratingCountDisplay: string | null; // The site's OWN display string ("30000+", "3", "0") — never coerced to a
     //  number, since past a threshold the site itself only publishes a floor.
   latitude: number;
@@ -45291,7 +45296,7 @@ interface ClasspassClass {
     //  figure is usually baked into `name` itself ("(50 min)").
   activities: string[]; // Measured EMPTY on every class sampled; getSchedule's sessions carry a
     //  populated, human-readable version of this same idea.
-  ratingAverage: number | null;
+  ratingAverage: number | null; // out of 5
   ratingCountDisplay: string | null; // The site's own display string ("1,000+") — never coerced to a number.
   latitude: number | null;
   longitude: number | null;
@@ -47035,9 +47040,10 @@ interface WaitTimeRow {
 interface DoctorRatings {
   id: string;
   name: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
-  organization: { ratingCount: number; averageRating: number }; // Clinic-wide patient rating summary from the site's physician-ratings door
+  // Clinic-wide patient rating summary from the site's physician-ratings door
+  organization: { ratingCount: number; averageRating: number /* out of 5 */ };
 }
 
 interface SubscribeNewsletterArgs {
@@ -48614,7 +48620,7 @@ interface clutchCompany {
   id: string;
   name: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   location: string | null;
   services: string[];
@@ -48630,7 +48636,7 @@ interface clutchSearchArgs {
 
 interface clutchCompanyProfile extends clutchCompany {
   description: string | null;
-  reviews: { rating: number | null; title: string | null; text: string }[];
+  reviews: { rating: number | null /* out of 5 */; title: string | null; text: string }[];
 }
 
   /**
@@ -49253,8 +49259,9 @@ interface cnnNewsletterSubscription {
     searchArticles(args: SearchArticlesArgs): Promise<cnnSearchResult[]>;
 
     /**
-     * The top headlines from CNN's home page — the lead stories across all sections, newest first,
-     * with headline, snippet, publication time and URL. Pass `section` ("us", "politics",
+     * The top headlines from CNN's home page — the lead stories across all sections, in the order
+     * the page lays them out (editors' choice, not by time), with headline, snippet and URL
+     * (`timestamp` is null: getArticle gives the time). Pass `section` ("us", "politics",
      * "business", etc.) to read that section's own front page instead.
      */
     listHeadlines(section?: string): Promise<cnnHeadline[]>;
@@ -49267,7 +49274,8 @@ interface cnnNewsletterSubscription {
 
     /**
      * The latest headlines in one CNN section by section name (Politics, World, Business, etc.) —
-     * newest first, with headline, snippet, publication time and URL.
+     * in the order the section page lays them out, not by time, with headline, snippet and URL
+     * (`timestamp` is null: getArticle gives the time).
      */
     listSectionHeadlines(args: ListSectionHeadlinesArgs): Promise<cnnHeadline[]>;
 
@@ -49446,7 +49454,7 @@ interface codex_ioSearchHit {
   title: string;
   url: string;
   path: string;
-  score: number;
+  score: number; // relevance, no fixed top
   snippet: string;
 }
 
@@ -49612,7 +49620,7 @@ interface collegeboardApCreditCollege {
   name: string;
   city: string | null;
   state: string | null;
-  minScore: number | null; // lowest AP score that earns credit or placement
+  minScore: number | null; // lowest AP score that earns credit or placement; AP score, 1 to 5
 }
 
 interface collegeboardApCreditResult {
@@ -49632,7 +49640,7 @@ interface collegeboardApCreditPolicy {
   offersPlacement: boolean | null;
   description: string | null;
   policyUrl: string | null;
-  exams: { code: string; name: string; rules: { minScore: number | null; credits: string | null; courseEquivalent: string | null; major: string | null; usedFor: string | null }[] }[];
+  exams: { code: string; name: string; rules: { minScore: number | null /* AP score, 1 to 5 */; credits: string | null; courseEquivalent: string | null; major: string | null; usedFor: string | null }[] }[];
 }
 
 interface collegeboardCareerRef {
@@ -51021,7 +51029,7 @@ interface ComputeMarketMachine {
   ramGib: number | null;
   cpuCores: number | null;
   uplinkMbps: number | null;
-  reliabilityScore: number | null;
+  reliabilityScore: number | null; // out of 100
   offers: { listingId: string; market: string | null; gpuModel: string | null; usdPerGpuHour: number | null; available: boolean; minimumHours: number | null }[];
 }
 
@@ -52134,7 +52142,7 @@ interface CostcoFoundProduct {
   availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
   inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Seattle): groceries may differ elsewhere. null when the site did not say
   image: string | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number | null;
   soldOnline: boolean | null; // false when the site still lists the page but sells it no longer
 }
@@ -52165,7 +52173,7 @@ interface CostcoProduct {
   inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Seattle): groceries may differ elsewhere. null when the site did not say
   description: string | null;
   image: string | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number | null; // null when the page or catalogue row read states no ratings
   url: string;
   soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.com sells it with no page (warehouse-only, retired or unreleased)
@@ -52468,7 +52476,7 @@ interface CostcoCaFoundProduct {
   availability: string | null; // "InStock", "LimitedAvailability" or "OutOfStock"
   inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Ontario): groceries may differ elsewhere. null when the site did not say
   image: string | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number | null;
   soldOnline: boolean | null; // false when the site still lists the page but sells it no longer
 }
@@ -52499,7 +52507,7 @@ interface CostcoCaProduct {
   inStock: boolean | null; // Delivered from the site, as a visitor who gave no address sees it (Ontario): groceries may differ elsewhere. null when the site did not say
   description: string | null;
   image: string | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number | null;
   url: string;
   soldOnline: boolean | null; // false when Costco's catalogue lists the item but costco.ca has no page for it
@@ -53630,7 +53638,7 @@ interface ShipReviews {
   ship: string;
   rating: number | null;
   ratingCount: number | null;
-  ratingBreakdown: { stars: number; count: number }[];
+  ratingBreakdown: { stars: number /* 1 to 5 */; count: number }[];
   summary: string | null; // the site's own AI summary of the reviews
   total: number | null;
   reviews: Review[];
@@ -53945,9 +53953,9 @@ interface CrunchyrollEpisodeDetail {
   nextEpisodeId: string | null;
   nextEpisodeTitle: string | null;
   availabilityStarts: string | null;
-  availabilityEnds: string | null;
+  availabilityEnds: string | null; // null when it has no end
   premiumAvailableDate: string | null;
-  freeAvailableDate: string | null;
+  freeAvailableDate: string | null; // null when it is never free
   isPremiumOnly: boolean | null;
   isMature: boolean | null;
   versions: { audioLocale: string; episodeId: string; isOriginal: boolean; isPremiumOnly: boolean; roles: string[] }[];
@@ -54006,7 +54014,7 @@ interface CrunchyrollSeriesRating {
   seriesId: string;
   average: number | null;
   total: number;
-  stars: { stars: number; displayedCount: string; percentage: number }[];
+  stars: { stars: number /* out of 5 */; displayedCount: string; percentage: number }[];
 }
 
 interface CrunchyrollMovieIdArgs {
@@ -54143,7 +54151,7 @@ interface CrunchyrollRateSeriesArgs {
 interface CrunchyrollSeriesRated {
   rated: boolean;
   seriesId: string;
-  stars: number;
+  stars: number; // out of 5
 }
 
 interface CrunchyrollUpdateProfileArgs {
@@ -54894,7 +54902,7 @@ interface DailymailComment {
   authorLocation: string | null;
   authorRoles: string[];
   voteCount: number;
-  voteRating: number;
+  voteRating: number; // up votes less down votes
   replyCount: number;
 }
 
@@ -56133,7 +56141,7 @@ interface DarazShopRow {
   voucher_price: number | null; // with the vouchers the shopper has to collect
   list_price: number | null; // before the discount, when one is running
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody rated it
   review_count: number | null;
   sold: string | null; // as printed, e.g. "8.6K sold"
   seller: string | null;
@@ -58255,7 +58263,7 @@ interface delivery_yallago_netCityInfo {
 interface delivery_yallago_netRestaurant {
   restaurantId: number | null;
   name: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   categories: string[];
   categoriesAr: string[];
   tags: string[];
@@ -58522,7 +58530,7 @@ interface DellProduct {
   currency: string | null;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
   image: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   url: string | null;
 }
@@ -60580,7 +60588,7 @@ interface dillardsRow {
   listPrice: number | null;
   onSale: boolean;
   colorCount: number;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   totalCount: number;
 }
@@ -60664,7 +60672,7 @@ interface dillardsProduct {
   priceHigh: number | null;
   listPrice: number | null;
   onSale: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   colorCount: number;
   variants: dillardsProductVariant[];
@@ -60908,7 +60916,7 @@ interface DirectBookProperty {
   name: string;
   description: string; // Plain text; the hotel writes it as HTML.
   website: string | null;
-  starRating: number | null;
+  starRating: number | null; // hotel class, 1 to 5
   address: { line1: string | null; line2: string | null; city: string | null; state: string | null; postcode: string | null; country: string | null; countryCode: string | null /* ISO 3166-1 alpha-2, e.g. "GB". */; latitude: number | null; longitude: number | null; mapUrl: string | null; directions: string /* The hotel's own getting-here text. */ };
   phone: string[];
   email: string | null;
@@ -61299,7 +61307,7 @@ interface DiscogsRelease {
   masterId: number | null;
   have: number | null;
   want: number | null;
-  rating: { average: number | null; count: number | null };
+  rating: { average: number | null; count: number | null }; // out of 5
   numForSale: number | null;
   lowestPrice: number | null; // USD
   url: string | null;
@@ -61357,7 +61365,7 @@ interface DiscogsCollectionItem {
   masterId: number | null;
   folderId: number | null; // the folder asked for; null when All was read, which does not say
   dateAdded: string | null; // always null: not shown signed out; sort "added" still orders by it
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   year: number | null;
   artists: string[];
@@ -61482,10 +61490,10 @@ interface DiscogsUser {
   numLists: number | null;
   releasesContributed: number | null;
   releasesRated: number | null;
-  ratingAvg: number | null;
-  sellerRating: number | null;
+  ratingAvg: number | null; // out of 5: the average this member gives
+  sellerRating: number | null; // percent positive
   sellerNumRatings: number | null;
-  buyerRating: number | null;
+  buyerRating: number | null; // percent positive
   buyerNumRatings: number | null;
   currency: string | null; // always null: not shown signed out
   avatarUrl: string | null;
@@ -62037,7 +62045,7 @@ interface discordGame {
   imageUrl: string | null;
   publishers: string[];
   serverSlug: string | null;
-  rating: { value: number; count: number } | null;
+  rating: { value: number; count: number } | null; // out of 100
 }
 
 interface discordBlogPost {
@@ -62796,7 +62804,7 @@ interface DiscounttireTireResult {
   productType: string | null;
   url: string | null;
   price: { value: number | null; formatted: string | null } | null;
-  averageRating: number | null; // `0.0`-`5.0`; null when the line has no reviews.
+  averageRating: number | null; // out of 5; null when the line has no reviews
 }
 
 /** What `searchTiresBySize` returns. */
@@ -64182,7 +64190,7 @@ interface DoordashSearchResult {
   promoDeliveryFee: number | null; // fee under an offer: 0 = a new customer's first order, not the usual fee
   deliveryFeeLabel: string | null; // DoorDash's own words: "$0 delivery fee", "Lower fees"
   currency: string | null; // ISO; what the fees are in, from the card's own sign or the delivery address's country; null when neither says
-  rating: number | null;
+  rating: number | null; // out of 5
   etaMinutes: number | null;
   storeId?: string; // only with address or lat/lng:
   cuisine?: string | null; // "$$ • Japanese, Sushi"
@@ -64200,19 +64208,21 @@ interface DoordashStore {
   longitude: number | null;
   priceRange: string | null;
   cuisines: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
-  reviews: { author: string | null; rating: number | null; text: string }[];
+  reviews: { author: string | null; rating: number | null /* out of 5 */; text: string }[];
   image: string | null;
 }
 
 interface DoordashStoreReviews {
   storeId: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   reviewCount: number | null; // total public written reviews DoorDash says the store has
-  starCounts: { stars: number; count: number }[]; // 1 through 5
-  reviews: { id: string | null; author: string | null; rating: number | null; reviewedAt: string | null; text: string; verified: boolean; source: string | null }[]; // newest first
+  // 1 through 5
+  starCounts: { stars: number /* out of 5 */; count: number }[];
+  // newest first
+  reviews: { id: string | null; author: string | null; rating: number | null /* out of 5 */; reviewedAt: string | null; text: string; verified: boolean; source: string | null }[];
   warnings: string[]; // says so when the store has more reviews than DoorDash's store page shows
 }
 
@@ -64316,7 +64326,7 @@ interface DoordashCityStore {
   address: { street: string | null; city: string | null; region: string | null };
   cuisine: string | null;
   priceRange: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   image: string | null;
 }
@@ -65804,7 +65814,7 @@ interface DuckDuckGoPlace {
   address: string;
   phone?: string;
   coordinates?: { latitude: number; longitude: number };
-  rating?: number;
+  rating?: number; // out of 5
   hours?: string;
 }
 
@@ -66249,7 +66259,7 @@ interface DuneDashboard {
   updatedAt: string | null; // ISO time of the last change.
   createdAt: string | null;
   tags: string[];
-  stars: number | null;
+  stars: number | null; // number of people who starred it
 }
 
 interface DuneDashboards {
@@ -66311,7 +66321,7 @@ interface ebayItemDetail {
   buyingOptions: string[];
   url: string;
   imageUrl: string | null;
-  seller: { username: string | null; feedbackScore: number | null; feedbackPercentage: string | null };
+  seller: { username: string | null; feedbackScore: number | null /* a count, no fixed top: positive feedback less negative */; feedbackPercentage: string | null };
   itemLocation: { city: string | null; stateOrProvince: string | null; country: string | null } | null;
   shipping: { costType: string | null; cost: { value: string; currency: string } | null } | null;
   currentBidPrice: { value: string; currency: string } | null; // auctions only
@@ -66340,7 +66350,7 @@ interface ebayWatchlistItem extends ebayItem {
 
 interface ebaySellerProfile {
   username: string;
-  feedbackScore: number | null; // eBay's lifetime feedback score
+  feedbackScore: number | null; // eBay's lifetime feedback score; a count, no fixed top: positive feedback less negative
   feedbackPercentage: string | null; // positive feedback, last 12 months, e.g. "99.1"; null when eBay prints none
   sellerType: "business" | "individual"; // "business" only when eBay prints "Registered as a business seller"
   memberSince: string | null; // ISO date the account was registered, e.g. "2011-02-02"
@@ -66354,7 +66364,7 @@ interface ebayFeedbackComment {
   rating: "positive" | "neutral" | "negative";
   comment: string | null; // the buyer's own words
   buyer: string | null; // masked by eBay, e.g. "e***e"
-  buyerFeedbackScore: number | null;
+  buyerFeedbackScore: number | null; // a count, no fixed top: positive feedback less negative
   when: string | null; // eBay prints a bucket, not a date: "Past month"
   itemTitle: string | null;
   itemId: string | null;
@@ -68018,7 +68028,7 @@ interface PlayerPollResult {
 
 interface GetGameRatingsResult {
   namespace: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   polls: PlayerPollResult[];
 }
 
@@ -68692,8 +68702,8 @@ interface GameDetail {
   eventId: string;
   league: string;
   status: string; // the site's own labels — read the values off a result, never guess one from prose
-  homeTeam: { name: string; abbreviation: string; id: string; score: number | null };
-  awayTeam: { name: string; abbreviation: string; id: string; score: number | null };
+  homeTeam: { name: string; abbreviation: string; id: string; score: number | null /* points, runs or goals so far */ };
+  awayTeam: { name: string; abbreviation: string; id: string; score: number | null /* points, runs or goals so far */ };
   dateTime: string;
   venue: string | null;
   broadcasts: string[];
@@ -69723,7 +69733,7 @@ interface EtsyListingDetail {
   currencyCode: string | null;
   quantityAvailable: number | null;
   freeShipping: boolean | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   images: string[];
   shopName: string | null;
@@ -69745,7 +69755,7 @@ interface EtsyShop {
   description: string | null;
   location: string | null;
   logo: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   sales: number | null;
   admirers: number | null;
@@ -69775,8 +69785,22 @@ interface EtsyCartItem {
   url: string;
 }
 
+interface EtsyCartLine {
+  listingId: number;
+  title: string | null;
+  url: string;
+  quantity: number;
+  unitPrice: string | null;
+  inventoryId: string | null;
+}
+
+interface EtsyAddToCartResult {
+  items: EtsyCartLine[];
+  checkout: { status: "ready_to_checkout" | "needs_login" | "unavailable"; url: string; urlKind: "carries_items" | "signed_in_cart" | "product_page"; account: { site: string; hint: string; signedInAs?: string }; summary: { items: { title: string; variant: string | null; quantity: number; unitPrice: string | null; lineTotal: string | null; url?: string; id?: string }[]; total: string | null; currency: string }; warnings: string[] };
+}
+
 interface EtsyCart {
-  items: EtsyCartItem[];
+  items: EtsyCartLine[];
   empty: boolean;
   checkout: { url: string; note: string };
 }
@@ -69840,7 +69864,7 @@ interface EtsyUserProfile {
   username: string;
   displayName: string;
   collections: { name: string; itemCount: number | null; url: string }[];
-  followedShops: { name: string; avatar: string | null; rating: number | null; reviewCount: number | null; url: string }[];
+  followedShops: { name: string; avatar: string | null; rating: number | null /* out of 5 */; reviewCount: number | null; url: string }[];
   url: string;
 }
 
@@ -69869,7 +69893,7 @@ interface EtsyEditorsPicks {
   title: string;
   subtitle: string | null;
   collections: { slug: string; title: string; blurb: string | null; image: string | null; url: string }[];
-  listings: { listingId: number; title: string; price: number | null; originalPrice: number | null; rating: number | null; reviewCount: number | null; image: string | null; url: string }[];
+  listings: { listingId: number; title: string; price: number | null; originalPrice: number | null; rating: number | null /* out of 5 */; reviewCount: number | null; image: string | null; url: string }[];
   url: string;
 }
 
@@ -69885,7 +69909,7 @@ interface EtsyShopReview {
   reviewer: string | null;
   reviewerUrl: string | null;
   date: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   sellerResponse: string | null;
   listingId: number | null;
@@ -69952,11 +69976,12 @@ interface EtsyShippingEstimate {
      * count (default 10, Etsy's own ceiling 100 when a key is held). Takes a key optionally: with
      * one (yours, on `x-bowmark-vendor-key-etsy`) it calls Etsy's documented Open API v3; with
      * none it reads www.etsy.com's own search pages instead, which carry a quantity of `null` and
-     * no tags (a keyless answer reads at most 4 pages of 8 rows). The array also carries
-     * `coverage` (how many came back, Etsy's own count of matching listings as `available`, and
-     * why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with the same `query`,
-     * for the next rows, never one already returned; null at the end. `coverage` does not survive
-     * `JSON.stringify(rows)`, so read it before returning the rows.
+     * no tags (keyless, up to 100 rows, or about 40 for a query with symbols such as `C++`, which
+     * Etsy serves 6 to 8 a page). The array also carries `coverage` (how many came back, Etsy's
+     * own count of matching listings as `available`, and why it stopped): pass
+     * `rows.coverage?.nextCursor` back as `after`, with the same `query`, for the next rows, never
+     * one already returned; null at the end. `coverage` does not survive `JSON.stringify(rows)`,
+     * so read it before returning the rows.
      */
     search(args: string | {query: string, limit?: number, after?: string /* `coverage.nextCursor` of an earlier answer for the same query, unchanged */}): Promise<etsyListing[]>;
 
@@ -69985,6 +70010,13 @@ interface EtsyShippingEstimate {
      * keyless search door). Takes the same name or URL as `getShop`.
      */
     listShopListings(nameOrUrl: string | {shop: string, page?: number}): Promise<etsyListing[]>;
+
+    /**
+     * Adds an Etsy listing to the signed-in caller's cart with the chosen variations (option
+     * names, e.g. "Desert Sand") and quantity, and hands back the cart page to finish checkout on.
+     * Bowmark never checks out or pays.
+     */
+    addToCart(args: {listing: number | string, variations?: string[], quantity?: number}, opts?: ConnectionOption): Promise<EtsyAddToCartResult>;
 
     /**
      * The signed-in caller's own Etsy cart — the listings in it and the cart page URL to finish
@@ -71157,7 +71189,7 @@ interface ExpediaPackage {
   propertyId: string;
   name: string;
   location: string | null;
-  rating: number | null;
+  rating: number | null; // guest rating out of 10
   ratingLabel: string | null;
   reviewCount: number | null;
   pricePerTraveler: string | null; // "$1,535", flight + stay per traveller
@@ -71390,8 +71422,8 @@ interface ExpediaRoom {
 interface ExpediaHotelDetails {
   propertyId: string;
   name: string;
-  starRating: number | null;
-  rating: number | null;
+  starRating: number | null; // hotel class, 1 to 5
+  rating: number | null; // guest rating out of 10
   ratingLabel: string | null;
   reviewCount: number | null;
   address: string | null;
@@ -71676,7 +71708,7 @@ interface DomainListing {
   mozDomainAuthority: number;
   backlinks: number;
   referringDomains: number;
-  ahrefsDomainRating: number;
+  ahrefsDomainRating: number; // out of 100
   cpcUsd: number;
 }
 
@@ -71779,7 +71811,7 @@ interface ExtraspaceFacility {
   startingAt: ExtraspaceStartingPrices;
   units: ExtraspaceUnit[];
   features: ExtraspaceFeatures;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   isComingSoon: boolean;
   mapUrl: string | null;
 }
@@ -71849,7 +71881,7 @@ interface ExtraspaceFacilityDetail {
   access: ExtraspaceAccess;
   unitFeatures: ExtraspaceUnitFeature[]; // Match on `code`; `display` is presentation copy the site can reword.
   startingAt: ExtraspaceStartingPrices;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   reviewCount: number;
   unitClassCount: number;
   directions: ExtraspaceDirections;
@@ -72517,7 +72549,7 @@ interface FacebookAd {
   platforms: string[]; // "FACEBOOK" | "INSTAGRAM" | "MESSENGER" | "AUDIENCE_NETWORK" | "WHATSAPP" | "THREADS"
   countries: string[]; // empty when Facebook lists none (most commercial ads outside the EU)
   collationId: string | null; // versions of one creative share it
-  collationCount: number | null;
+  collationCount: number | null; // versions in the group, on its first ad only
 }
 
 interface FacebookAdLibrarySearch {
@@ -73930,7 +73962,7 @@ interface FareharborItem {
 interface FareharborItemSearch {
   operator: FareharborOperator;
   items: FareharborItem[];
-  total: number;
+  total: number; // all its listed items, before `query` and `limit`
   coverage: ListCoverage;
 }
 
@@ -73991,7 +74023,7 @@ interface FareharborCustomerTypeRate {
   note: string | null;
   minPartySize: number | null;
   maxPartySize: number | null;
-  capacityRemaining: number | null;
+  capacityRemaining: number | null; // null when this ticket has no cap of its own
 }
 
 interface FareharborAvailabilitySlotDetail extends FareharborSlot {
@@ -77071,7 +77103,7 @@ interface FiverrGigSummary {
   seller: { username: string; displayName: string | null; url: string; level: string | null; country: string | null };
   priceFromUsd: number | null;
   deliveryDays: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingsCount: number | null;
   image: string | null;
   isPro: boolean;
@@ -77094,7 +77126,7 @@ interface FiverrReview {
   id: string;
   username: string | null;
   country: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   comment: string | null;
   createdAt: string | null; // no zone given by the site
   priceRange: string | null;
@@ -77120,9 +77152,9 @@ interface FiverrGig {
   category: string | null;
   subCategory: string | null;
   description: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingsCount: number | null;
-  seller: { username: string; displayName: string | null; url: string; country: string | null; rating: number | null; ratingsCount: number | null; responseTimeHours: number | null };
+  seller: { username: string; displayName: string | null; url: string; country: string | null; rating: number | null /* out of 5 */; ratingsCount: number | null; responseTimeHours: number | null };
   packages: FiverrPackage[];
   faq: { question: string; answer: string }[];
   tags: string[];
@@ -77140,7 +77172,7 @@ interface FiverrReviewsResult {
   gigId: number;
   url: string;
   total: number | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   reviews: FiverrReview[];
   hasMore: boolean;
   coverage: ListCoverage;
@@ -77194,7 +77226,7 @@ interface FiverrSeller {
   languages: { code: string; level: string | null }[];
   memberSince: string | null;
   level: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingsCount: number | null;
   responseTimeHours: number | null;
   completedOrders: number | null;
@@ -77277,8 +77309,8 @@ interface FiverrSellerReviews {
   username: string;
   url: string;
   total: number | null;
-  averageRating: number | null;
-  starCounts: { stars: number; count: number }[];
+  averageRating: number | null; // out of 5
+  starCounts: { stars: number /* out of 5 */; count: number }[];
   communication: number | null;
   qualityOfDelivery: number | null;
   valueForMoney: number | null;
@@ -77402,6 +77434,21 @@ interface ListCoverage {
      * moves gigs between pages, so a later one can repeat a few. The door into this provider.
      */
     searchGigs(args: SearchGigsArgs): Promise<FiverrSearchResult>;
+
+    /**
+     * Signs in with the given credentials and saves a NEW connection — every call creates one,
+     * never replacing an existing login, unless `connection` names an existing id to sign back in
+     * to (its cookies replaced, its id and settings kept, a logged-out one revived). The returned
+     * `connection` is usable on the very next call in the same script or session. `warnings` names
+     * the account's other connections to this site. `username`, `password`, `totpCode` and
+     * `totpSeed` are plain values here; a caller on the run/session script surface instead passes
+     * each as a `bowmark.secret()` reference. Pass the returned `connection` id as `{ connection
+     * }` on a later signed-in call to act as this account. Optionally set `keepAlive: { everyHours
+     * }` (or `false` to turn it off) and/or `expiresAt` (an ISO date/datetime, a hard ceiling);
+     * both default to a 12-hour keep-alive and can be changed later with
+     * `bm.connections.update(id, …)`.
+     */
+    login(creds: LoginInput): Promise<{ connection: string; account: string; expiresAt: string; warnings?: string[] }>;
 
     /**
      * Makes a NEW Fiverr account with the person's own email and password, in a session. Pauses
@@ -77890,7 +77937,7 @@ interface FlipkartProduct {
   currency: string;
   inStock: boolean | null;
   condition: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   reviewCount: number | null;
   description: string | null;
@@ -78232,7 +78279,7 @@ interface FmbBuilderHit {
   name: string;
   profileUrl: string;
   phone: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   testimonials: number | null;
   greatAvailability: boolean;
   trustmark: boolean;
@@ -80330,7 +80377,7 @@ interface FoxnewsComment {
   body: string;
   created: string;
   edited: boolean;
-  score: number; // the comment's like score
+  score: number; // the comment's like score; a count
   pinned: boolean;
   parentCommentId: string | null;
   author: FoxnewsCommentAuthor | null;
@@ -80991,7 +81038,7 @@ interface FreelancerProfile {
 
 interface FreelancerReview {
   project: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   comment: string | null;
   currency: string | null;
   paidAmount: number | null;
@@ -81179,7 +81226,7 @@ interface FreshaVenueSummary {
   slug: string;
   name: string;
   distanceMiles: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   businessType: string | null;
   address: string | null;
@@ -81201,7 +81248,7 @@ interface FreshaProfessionalSummary {
   headline: string | null;
   locality: string | null;
   distance: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   serviceCount: number | null;
   avatarUrl: string | null;
   venueSlugs: string[];
@@ -81271,7 +81318,7 @@ interface FreshaTeamMember {
   employeeId: string;
   displayName: string;
   jobTitle: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   avatarUrl: string | null;
 }
 
@@ -81285,7 +81332,7 @@ interface FreshaVenue {
   address: { formatted: string | null; street: string | null; city: string | null; region: string | null; postalCode: string | null; countryCode: string | null; latitude: number | null; longitude: number | null };
   openNow: { state: string | null; label: string | null };
   hours: { day: string; isClosed: boolean; isToday: boolean; ranges: string[] }[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   ratingSummary: string | null;
   priceRange: { currency: string; min: number | null; max: number | null } | null;
@@ -81422,7 +81469,7 @@ interface GetVenueReviewsArgs {
 
 interface FreshaReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   authorName: string | null;
   date: string | null; // ISO when Fresha gives one, else its own label ("Today at 7:07 PM").
@@ -81481,7 +81528,7 @@ interface FreshaProfessional {
   about: string | null;
   languages: string[];
   avatarUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   appointmentsCompleted: string | null;
   clientsServed: string | null;
@@ -81708,7 +81755,7 @@ interface furnitureProduct {
   listPrice: number;
   salePrice: number;
   inStock: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   totalRatings: number | null;
   primaryImage: string | null;
   url: string;
@@ -81801,7 +81848,7 @@ interface G2Review {
   id: string;
   url: string;
   title: string;
-  rating: number | null; // 0-5 in half-star steps
+  rating: number | null; // 0-5 in half-star steps; 0 is a real rating, the lowest
   publishedAt: string | null; // ISO 8601
   reviewer: { name: string | null /* "Verified User" when anonymous */; role: string | null; companySize: string | null; industry: string | null };
   likes: string | null;
@@ -81876,7 +81923,7 @@ interface G2Features {
 
 interface G2Category {
   category: { name: string; slug: string; url: string; reviewCount: number | null };
-  products: { name: string; url: string; rating: number | null; reviewCount: number | null; vendor: string | null; domain: string | null }[];
+  products: { name: string; url: string; rating: number | null /* out of 5 */; reviewCount: number | null; vendor: string | null; domain: string | null }[];
   coverage: ListCoverage;
   warnings: string[];
 }
@@ -82418,7 +82465,7 @@ interface GamespotListGameContentResult {
   gameId: string;
   page: number;
   total: number;
-  items: { id: string; type: string /* articles, reviews, videos or gallery. */; title: string; url: string; date: string; excerpt: string; authors: string[]; score: number | null /* Reviews only. */; verdict: string | null }[];
+  items: { id: string; type: string /* articles, reviews, videos or gallery. */; title: string; url: string; date: string; excerpt: string; authors: string[]; score: number | null /* Reviews only. Out of 10. */; verdict: string | null }[];
   coverage: ListCoverage;
 }
 
@@ -82730,7 +82777,7 @@ interface GapSearchHit {
   inStock: boolean; // "In Stock", "Low" and "Very Low" are all in stock
   lowStock: boolean; // "Low" / "Very Low"
   inventoryStatus: string | null; // "In Stock" | "Low" | "Very Low" | …
-  reviewScore: number | null;
+  reviewScore: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   image: string | null; // this color's product photo
 }
@@ -82861,7 +82908,7 @@ interface GapFactorySearchHit {
   inStock: boolean; // "In Stock", "Low" and "Very Low" are all in stock
   lowStock: boolean; // "Low" / "Very Low"
   inventoryStatus: string | null; // "In Stock" | "Low" | "Very Low" | …
-  reviewScore: number | null;
+  reviewScore: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   image: string | null; // this color's product photo
 }
@@ -83002,7 +83049,7 @@ interface GartnerReview {
   id: string;
   headline: string;
   summary: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null;
   jobTitle: string | null;
   industry: string | null;
@@ -83012,7 +83059,7 @@ interface GartnerReview {
 interface GartnerAlternative {
   product: string;
   name: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
   compareUrl: string | null;
@@ -83044,10 +83091,10 @@ interface GartnerComparedProduct {
   product: string;
   name: string;
   vendor: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   ratingDistribution: Record<string, number>;
-  scores: { capabilities: number | null; serviceAndSupport: number | null; integrationAndDeployment: number | null; evaluationAndContracting: number | null };
+  scores: { capabilities: number | null /* out of 5 */; serviceAndSupport: number | null /* out of 5 */; integrationAndDeployment: number | null /* out of 5 */; evaluationAndContracting: number | null /* out of 5 */ };
   likes: string[];
   dislikes: string[];
   mostFavorableReview: GartnerReview | null;
@@ -84988,7 +85035,7 @@ interface GithubRepository {
   name: string;
   description: string | null;
   defaultBranch: string;
-  stars: number;
+  stars: number; // number of people who starred it
   forks: number;
   openIssues: number | null; // Open issues only, without pull requests; null when the split could not be read.
   openPullRequests: number | null;
@@ -85018,7 +85065,7 @@ interface GithubRepositorySearchResult {
   fullName: string;
   owner: string;
   description: string | null;
-  stars: number;
+  stars: number; // number of people who starred it
   forks: number;
   language: string | null;
   url: string;
@@ -85047,7 +85094,7 @@ interface GithubUserRepository {
   fork: boolean;
   archived: boolean;
   defaultBranch: string;
-  stars: number;
+  stars: number; // number of people who starred it
   forks: number;
   language: string | null;
   url: string;
@@ -85405,7 +85452,7 @@ interface GithubTrendingRepository {
   handle: string;
   description: string;
   language: string | null;
-  stars: number;
+  stars: number; // number of people who starred it
   forks: number;
   trendingStarsToday: number;
   url: string;
@@ -85498,7 +85545,7 @@ interface GithubStarredRepository {
   name: string;
   fullName: string;
   description: string | null;
-  stars: number;
+  stars: number; // number of people who starred it
   url: string;
 }
 
@@ -85641,15 +85688,17 @@ interface ListCoverage {
      * release notes text (`notes`) and its own github.com URL. This is a project's own release
      * notes documentation — `listReleases("microsoft", "TypeScript")` returns the TypeScript
      * compiler's. `options.per_page` (GitHub's own 1-100 ceiling, default 30) and `options.page`
-     * page through history, newest first (GitHub's own ordering). Unauthenticated calls are capped
-     * at 60 requests/hour per IP, the same shared ceiling `listCommits` spends against. THROWS on
-     * an unknown owner/repo (404) or a rate limit (403/429); a repo with no releases yet returns
-     * `releases: []` with a warning about tags or other version channels. For a package's LATEST
-     * changelog entry read this, not `getFileContents` on CHANGELOG.md: a committed changelog can
-     * lag the Releases feed by a release. `coverage` says how much of the list this page is
-     * (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
-     * `options.after` with the same other options to read the next page (a search stops at the
-     * 1,000-result cap GitHub sets and says so).
+     * page through history in GitHub's own order, roughly newest first: a patch or backport
+     * release can sit a few places from its date, so sort on `publishedAt` when the latest
+     * matters. Unauthenticated calls are capped at 60 requests/hour per IP, the same shared
+     * ceiling `listCommits` spends against. THROWS on an unknown owner/repo (404) or a rate limit
+     * (403/429); a repo with no releases yet returns `releases: []` with a warning about tags or
+     * other version channels. For a package's LATEST changelog entry read this, not
+     * `getFileContents` on CHANGELOG.md: a committed changelog can lag the Releases feed by a
+     * release. `coverage` says how much of the list this page is (`stopReason`, and `nextCursor`
+     * while more remains); pass `coverage.nextCursor` back as `options.after` with the same other
+     * options to read the next page (a search stops at the 1,000-result cap GitHub sets and says
+     * so).
      */
     listReleases(owner: string, repo: string, options?: GithubListReleasesOptions): Promise<GithubListReleasesResult>;
 
@@ -86145,7 +86194,7 @@ interface GitlabProject {
   name: string;
   description: string | null;
   webUrl: string;
-  stars: number;
+  stars: number; // number of people who starred it
   forks: number;
   defaultBranch: string | null;
   lastActivityAt: string | null;
@@ -86268,7 +86317,7 @@ interface GlassdoorEmployerReviews {
   employerId: string; // Glassdoor's own numeric id
   name: string | null; // the employer the answer is for
   website: string | null; // null when Glassdoor has none, or when its employer page was refused
-  rating: number; // e.g. 3.8
+  rating: number; // out of 5, e.g. 3.8
   ratingCount: number | null; // the reviews its employer page shows by default: English, full- and part-time staff; null when that page was refused
   reviewCount: number; // every review Glassdoor holds for the employer
   bestRating: number; // the top of Glassdoor's own scale, e.g. 5
@@ -86315,12 +86364,12 @@ interface GlassdoorCompanyBenefits {
 
 interface GlassdoorRatingBreakdown {
   overall: number | null; // out of 5
-  cultureAndValues: number | null;
-  diversityAndInclusion: number | null;
-  workLifeBalance: number | null;
-  seniorManagement: number | null;
-  compensationAndBenefits: number | null;
-  careerOpportunities: number | null;
+  cultureAndValues: number | null; // out of 5
+  diversityAndInclusion: number | null; // out of 5
+  workLifeBalance: number | null; // out of 5
+  seniorManagement: number | null; // out of 5
+  compensationAndBenefits: number | null; // out of 5
+  careerOpportunities: number | null; // out of 5
   recommendToFriend: number | null; // share from 0 to 1
   ceoApproval: number | null; // share from 0 to 1
   businessOutlook: number | null; // share positive, 0 to 1
@@ -86383,7 +86432,7 @@ interface GlassdoorJobCard {
   title: string;
   employerName: string | null;
   employerId: string | null;
-  employerRating: number | null;
+  employerRating: number | null; // out of 5
   location: string | null;
   payPeriod: string | null; // what an amount in pay is per: "ANNUAL", "HOURLY", "MONTHLY"
   currency: string | null;
@@ -86429,7 +86478,7 @@ interface GlassdoorJob {
   title: string;
   employerName: string | null;
   employerId: string | null;
-  employerRating: number | null;
+  employerRating: number | null; // out of 5
   location: string | null;
   jobType: string[];
   payPeriod: string | null;
@@ -86488,7 +86537,7 @@ interface GlassdoorTitleSalary {
   totalPay: GlassdoorPercentiles;
   basePay: GlassdoorPercentiles;
   additionalPay: GlassdoorPercentiles;
-  topCompanies: { employerId: string; employerName: string; rating: number | null; openJobs: number | null; payPeriod: string | null; totalPay: GlassdoorPercentiles }[] | null;
+  topCompanies: { employerId: string; employerName: string; rating: number | null /* out of 5 */; openJobs: number | null; payPeriod: string | null; totalPay: GlassdoorPercentiles }[] | null;
   topCompaniesTotal: number | null;
   industries: { sectorId: number; name: string; totalPayMedian: number | null }[] | null;
   url: string;
@@ -86508,7 +86557,7 @@ interface GlassdoorCompanyOverview {
   description: string | null;
   mission: string | null;
   ceo: { name: string; title: string | null; approval: number | null } | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   salaryCount: number | null;
   recommendToFriend: number | null; // share from 0 to 1
@@ -86593,7 +86642,7 @@ interface GlassdoorTopCompaniesOptions {
 }
 
 interface GlassdoorTopCompanies {
-  results: { rank: number; employerId: string; name: string; rating: number | null; cultureAndValues: number | null; workLifeBalance: number | null; compensationAndBenefits: number | null; careerOpportunities: number | null; seniorManagement: number | null; diversityAndInclusion: number | null; reviewCount: number | null; salaryCount: number | null; openJobs: number | null; headquarters: string | null; industry: string | null; description: string | null; overviewUrl: string | null; reviewsUrl: string | null }[];
+  results: { rank: number; employerId: string; name: string; rating: number | null /* out of 5 */; cultureAndValues: number | null; workLifeBalance: number | null; compensationAndBenefits: number | null; careerOpportunities: number | null; seniorManagement: number | null; diversityAndInclusion: number | null; reviewCount: number | null; salaryCount: number | null; openJobs: number | null; headquarters: string | null; industry: string | null; description: string | null; overviewUrl: string | null; reviewsUrl: string | null }[];
   total: number | null;
   page: number;
   pageCount: number | null;
@@ -86832,7 +86881,7 @@ interface GlassesusaProduct {
   price: number | null; // real, current selling price, USD
   wasPrice: number | null; // the crossed-out "was" price, when shown
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   vtoAvailable: boolean; // GlassesUSA's own Virtual Try-On is offered
   prescriptionEligible: boolean; // orderable with prescription lenses
@@ -87825,7 +87874,7 @@ interface GlossGeniusListReviewsArgs {
 
 interface GlossGeniusReview {
   id: number;
-  rating: number;
+  rating: number; // out of 5
   message: string; // the reviewer's own text; "" when they left none
   reviewerName: string; // first name only, as the site shows it
   createdAt: string;
@@ -89122,7 +89171,7 @@ interface goldskySearchHit {
   title: string;
   url: string;
   path: string;
-  score: number | null;
+  score: number | null; // relevance, 0 to 1
   excerpt: string;
 }
 
@@ -89533,7 +89582,7 @@ interface GoodreadsSimilarBook {
   url: string;
   imageUrl?: string;
   authorName?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
 }
 
@@ -89552,7 +89601,7 @@ interface GoodreadsSeriesBook {
   title: string;
   url: string;
   author?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
   numPages?: number;
 }
@@ -89575,7 +89624,7 @@ interface GoodreadsBookEdition {
   isbn?: string;
   isbn10?: string;
   language?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
 }
 
@@ -89597,7 +89646,7 @@ interface GoodreadsBookRow {
   url: string;
   authorName?: string;
   authorUrl?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
   textReviewsCount?: number;
 }
@@ -89616,7 +89665,7 @@ interface GoodreadsBook {
   publisher?: string;
   genres: string[];
   description?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
   textReviewsCount?: number;
   series: { title: string; url: string; position?: string }[]; // The series this book belongs to, with its position; pass its url to getSeries. Empty for a standalone book.
@@ -89629,7 +89678,7 @@ interface GoodreadsListBook {
   url: string;
   authorName?: string;
   authorUrl?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
 }
 
 interface GoodreadsReviewRow {
@@ -89689,7 +89738,7 @@ interface GoodreadsAuthorBook {
   legacyId: string;
   title: string;
   url: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
   publishedYear?: number;
 }
@@ -89705,7 +89754,7 @@ interface GoodreadsAuthor {
   influences: string[];
   bio?: string;
   memberSince?: string;
-  averageRating?: number;
+  averageRating?: number; // out of 5; absent when nobody has rated it
   ratingsCount?: number;
   reviewsCount?: number;
   worksCount?: number;
@@ -89871,7 +89920,7 @@ interface GoodreadsShelfBook {
      * Sets the signed-in caller's own star rating (1-5) on a book. Takes a book id, book URL, ISBN
      * or ASIN. Needs the caller signed in to Goodreads (an authFunction, a write).
      */
-    rateBook(idOrUrl: string, rating: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating: number }>;
+    rateBook(idOrUrl: string, rating: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating: number /* out of 5 */ }>;
 
     /**
      * Puts a book on one of the signed-in caller's shelves — 'to-read' (the default),
@@ -89902,7 +89951,7 @@ interface GoodreadsShelfBook {
      * star rating. Takes a book id, book URL, ISBN or ASIN. Public on Goodreads once posted. Needs
      * the caller signed in to Goodreads (an authFunction, a write).
      */
-    writeReview(idOrUrl: string, text: string, rating?: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating?: number; posted: true }>;
+    writeReview(idOrUrl: string, text: string, rating?: 1 | 2 | 3 | 4 | 5, opts?: ConnectionOption): Promise<{ legacyId: string; rating?: number /* out of 5; absent when nobody has rated it */; posted: true }>;
 
     /**
      * Follows another Goodreads member as the signed-in caller, by numeric id or the full user
@@ -90237,7 +90286,7 @@ interface SearchPlacesResult {
   address: string;
   coordinates: { lat: number; lng: number } | null;
   categories: string[];
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number; // absent = Google left it out: unknown, not zero
   hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
   openStatus?: string;
@@ -90337,7 +90386,7 @@ interface GetPlaceResult {
   neighborhood?: string;
   phone?: string;
   website?: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
   openStatus?: string;
@@ -90367,7 +90416,7 @@ interface ListReviewsArgs {
 interface Review {
   author: string;
   authorId?: string;
-  rating: number | null; // stars; null when not shown
+  rating: number | null; // stars; null when not shown; out of 5
   text: string;
   relativeDate?: string; // "3 months ago"
   id?: string;
@@ -90388,7 +90437,7 @@ interface ListReviewsResult {
   reviews: Review[];
   reviewCount?: number; // the site's own TOTAL — reviews is a slice of it
   featureId?: string;
-  ratingHistogram?: { 1: number; 2: number; 3: number; 4: number; 5: number };
+  ratingHistogram?: { 1: number; 2: number; 3: number; 4: number; 5: number }; // one star first
   coverage: ListCoverage; // how much of the place's reviews came back (`available` = reviewCount) and why it stopped: "complete", "limit", "source-cap" (the ~5-review preview, or a feed Google ended before the reviews it counts), "source-failed" (a feed page Google did not deliver, or reviews that could not be read, named in warnings). Pass `nextCursor` back as `after` for the rest; null when there is no more
   warnings: string[];
 }
@@ -90403,7 +90452,7 @@ interface RelatedPlace {
   name: string;
   coordinates: { lat: number; lng: number } | null;
   categories: string[];
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
 }
 
@@ -90539,7 +90588,7 @@ interface RecentlyOpenedPlace {
   address: string;
   coordinates: { lat: number; lng: number } | null;
   categories: string[];
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number; // absent = Google left it out: unknown, not zero
   hours?: { day: string; hours: string[]; date?: string /* YYYY-MM-DD; only with holidayNote */; holidayNote?: string /* Google's own line on a holiday: "New Year's Eve hours" (hours are for that date only) or "… might affect these hours" (unconfirmed). */ }[];
   openStatus?: string;
@@ -91331,7 +91380,7 @@ interface GooglePlayDeveloper {
 interface GooglePlayPrice {
   amount: number; // Integer minor units (cents).
   currency: string;
-  formatted: string | null;
+  formatted: string | null; // null on a free app
   isFree: boolean;
 }
 
@@ -91343,7 +91392,7 @@ interface GooglePlayDataDeclaration {
 }
 
 interface GooglePlayDataSafety {
-  shared: GooglePlayDataDeclaration[];
+  shared: GooglePlayDataDeclaration[]; // what the developer says; empty when it declares none
   collected: GooglePlayDataDeclaration[];
   securityPractices: { heading: string | null; description: string | null }[];
   summary: { heading: string; detail: string | null }[];
@@ -91363,11 +91412,11 @@ interface GooglePlayApp {
   offeredBy: string | null;
   category: { name: string | null; id: string | null };
   tags: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   reviewCount: number | null;
   ratingHistogram: { "1": number | null; "2": number | null; "3": number | null; "4": number | null; "5": number | null };
-  downloads: string | null;
+  downloads: string | null; // the store's bucket; `downloadsExact` is the count
   downloadsMin: number | null;
   downloadsExact: number | null;
   price: GooglePlayPrice | null;
@@ -91375,7 +91424,7 @@ interface GooglePlayApp {
   containsAds: boolean;
   contentRating: { label: string; descriptors: string | null; interactiveElements: string | null } | null;
   topChart: { label: string; rank: number | null } | null;
-  version: string | null;
+  version: string | null; // null when it varies with the device
   minAndroid: { version: string; apiLevel: number | null } | null;
   releasedAt: string | null;
   updatedAt: string | null;
@@ -91404,7 +91453,7 @@ interface GooglePlayReview {
   id: string | null;
   author: string | null;
   authorAvatarUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   createdAt: string | null;
   thumbsUp: number | null;
@@ -91651,7 +91700,7 @@ interface LookupWordArgs {
 interface GoogleTranslateWordCandidate {
   word: string;
   reverseTranslations: string[];
-  score: number;
+  score: number; // how common this translation is, 0 to 1
 }
 
 interface GoogleTranslateWordSense {
@@ -92626,7 +92675,8 @@ interface TextArgs {
 
 interface AIDetection {
   score: number; // 0-100: the share of the text judged AI-written.
-  ranges: { begin: number; end: number; score: number }[]; // The passages behind the score, as character offsets (end exclusive).
+  // The passages behind the score, as character offsets (end exclusive).
+  ranges: { begin: number; end: number; score: number /* 0 to 100 */ }[];
 }
 
 interface IssueCount {
@@ -92994,7 +93044,7 @@ interface GrandwelcomeRentalRow {
   bedrooms: number | null;
   bathrooms: number | null;
   guests: number | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number | null;
 }
 
@@ -93213,7 +93263,7 @@ interface GreenhouseJob {
   id: string; // Greenhouse's job id (gh_jid)
   title: string;
   location: string | null; // the board's own text, e.g. "Remote - US"
-  department: string | null;
+  department: string | null; // null when the board files it under none
   url: string; // the posting's public page
   firstPublished: string | null; // ISO
   updatedAt: string | null; // ISO
@@ -93484,7 +93534,7 @@ interface GrubhubRestaurantRow {
   url: string;
   address: GrubhubAddress;
   cuisines: string[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   ratingCount: number | null;
   priceRating: number | null; // 1-4 dollar signs.
   distanceMiles: number | null;
@@ -93530,9 +93580,9 @@ interface GrubhubRestaurant {
   url: string;
   address: GrubhubAddress;
   cuisines: string[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   ratingCount: number | null;
-  priceRating: number | null;
+  priceRating: number | null; // number of dollar signs, 1 the cheapest
   pickup: boolean;
   menu: GrubhubMenuCategory[];
 }
@@ -93595,7 +93645,7 @@ interface GrubhubReviewsArgs {
 interface GrubhubReview {
   id: string;
   reviewer: string | null; // The diner's first name, as Grubhub shows it.
-  stars: number | null;
+  stars: number | null; // out of 5
   text: string | null;
   date: string | null; // ISO date the review was written.
   sentiment: string | null;
@@ -93977,7 +94027,7 @@ interface HackerNewsItem {
   url: string | null;
   text: string | null;
   by: string | null;
-  score: number | null;
+  score: number | null; // points: up votes
   time: string | null;
   commentCount: number | null;
   kids: number[];
@@ -94013,7 +94063,7 @@ interface HackerNewsComment {
   by: string | null;
   text: string;
   time: string | null;
-  score: number | null;
+  score: number | null; // points: up votes
   replies: HackerNewsComment[];
 }
 
@@ -94023,7 +94073,7 @@ interface HackerNewsThread {
   title: string | null;
   text: string | null;
   time: string | null;
-  score: number | null;
+  score: number | null; // points: up votes
   replies: HackerNewsComment[];
 }
 
@@ -94145,7 +94195,7 @@ interface halaraSearchRow {
   currency: string;
   category: string | null;
   colors: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number;
 }
 
@@ -94180,7 +94230,7 @@ interface halaraProduct {
   priceMin: number | null;
   priceMax: number | null;
   currency: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   variants: halaraVariant[];
 }
@@ -95475,7 +95525,7 @@ interface HellofreshRecipeDetail {
   nutritionPerServing: HellofreshNutrient[];
   yields: HellofreshRecipeYield[]; // ingredients pre-scaled per box size
   steps: HellofreshRecipeStep[];
-  averageRating: number | null;
+  averageRating: number | null; // out of 5; null when nobody has rated it
   ratingsCount: number | null;
 }
 
@@ -95494,7 +95544,7 @@ interface HellofreshRecipeSearchResult {
   tags: HellofreshTag[];
   allergens: HellofreshAllergen[];
   calories: number | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5; null when nobody has rated it
   ratingsCount: number | null;
 }
 
@@ -96218,7 +96268,8 @@ interface HiltonHotelCard {
   latitude: number | null;
   longitude: number | null;
   distance: { value: number; unit: "mi" | "km" } | null;
-  rating: { score: number; reviewCount: number } | null; // Hilton's own guest rating out of 5; TripAdvisor's when Hilton has none.
+  // Hilton's own guest rating out of 5; TripAdvisor's when Hilton has none.
+  rating: { score: number /* out of 5 */; reviewCount: number } | null;
   newToHilton: boolean;
   amenities: string[];
   fromPrice: HiltonMoney | null; // Lowest nightly price for the dates, taxes and fees included (stayTotal / nights). Null without dates.
@@ -96254,7 +96305,8 @@ interface HiltonHotel {
   email: string | null;
   checkInTime: string | null; // "3:00 PM".
   checkOutTime: string | null; // "11:00 AM".
-  rating: { score: number; reviewCount: number } | null; // TripAdvisor score out of 5 and its review count.
+  // TripAdvisor score out of 5 and its review count.
+  rating: { score: number /* out of 5 */; reviewCount: number } | null;
   banners: string[]; // The property's own alerts (closures, renovations); usually empty.
   amenities: { group: string; items: string[] }[]; // Groups "Amenities", "Accessible features", "Accessible features not available".
   policies: { pets: string | null; parking: { label: string; price: HiltonMoney | null }[]; other: { label: string; text: string }[] /* Check-in/Check-out, WiFi, Smoking, Resort Fees, Cancellation, Payment, and any the hotel adds. */ };
@@ -96306,7 +96358,7 @@ interface HiltonHotelSummary {
   distanceMiles: number | null; // Distance from the matched place's centre.
   open: boolean;
   bookable: boolean;
-  guestRating: number | null;
+  guestRating: number | null; // out of 5
   guestReviewCount: number | null;
   leadRate: { amount: number; currency: string | null; ratePlan: string | null } | null; // The lowest advertised nightly rate on the page; not a priced stay.
   amenityIds: string[];
@@ -96776,7 +96828,7 @@ interface HipcampListing {
   name: string;
   latitude: number | null;
   longitude: number | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   ratingCount: number;
   image: string | null;
   priceRange: string | null;
@@ -97065,7 +97117,7 @@ interface HltvStatsTeamRow {
   country: string | null;
   url: string | null;
   maps: number | null;
-  rating: number | null;
+  rating: number | null; // HLTV rating: 1.0 is an average player, no fixed top
   figures: HltvStatsFigure[];
 }
 
@@ -97100,11 +97152,11 @@ interface HltvPlayerStatsResult {
   maps: number | null;
   rating: number | null;
   ratingLabel: string | null;
-  ctRating: number | null;
-  tRating: number | null;
+  ctRating: number | null; // HLTV rating: 1.0 is an average player, no fixed top
+  tRating: number | null; // HLTV rating: 1.0 is an average player, no fixed top
   summary: { name: string; value: string; verdict: string | null }[];
   sections: { name: string; score: number | null; stats: HltvStatsFigure[] }[];
-  featuredRatings: { description: string; rating: number | null; maps: number | null }[];
+  featuredRatings: { description: string; rating: number | null /* HLTV rating: 1.0 is an average player, no fixed top */; maps: number | null }[];
 }
 
 type HltvMapStatsArgs = string | number | { mapStatsId: string | number };
@@ -97126,7 +97178,7 @@ interface HltvMapStatsPlayer {
   multiKillRounds: number | null;
   clutchesWon: number | null;
   roundSwing: string | null;
-  rating: number | null;
+  rating: number | null; // HLTV rating: 1.0 is an average player, no fixed top
 }
 
 interface HltvMapStatsResult {
@@ -97943,7 +97995,7 @@ interface HmProductDetail {
   careInstructions: string[];
   sizes: { size: string; sku: string; inStock: boolean; fewLeft: boolean }[];
   colors: { id: string; name: string; url: string }[];
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   images: string[];
   url: string;
@@ -97957,10 +98009,10 @@ interface HmReviewsArgs {
 
 interface HmReviews {
   id: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number;
   coverage: ListCoverage;
-  reviews: { rating: number | null; text: string | null; date: string | null; fit: { label: string; value: string }[] }[];
+  reviews: { rating: number | null /* out of 5 */; text: string | null; date: string | null; fit: { label: string; value: string }[] }[];
   warnings?: string[];
 }
 
@@ -98055,7 +98107,7 @@ interface HobbyLobbySearchResult {
   price: number | null; // USD, the live price
   wasPrice: number | null; // pre-sale price when on sale
   inStock: boolean | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   variantCount: number | null;
   image: string | null;
@@ -98075,7 +98127,7 @@ interface HobbyLobbyProduct {
   description: string | null;
   price: number | null;
   currency: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   images: string[];
   categories: string[];
@@ -98478,7 +98530,7 @@ interface HomeDepotProduct {
   unitPriceUnit: string | null;
   currency: string | null;
   availability: string | null; // Schema.org value, e.g. "InStock".
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
 }
 
@@ -98499,7 +98551,7 @@ interface HomeDepotSearchItem {
   priceNote: string | null; // Set where price is not final: "see final price in cart" (may be lower there), "Starting at".
   unitPrice: number | null; // Price of one unitPriceUnit, where the site also prices that way.
   unitPriceUnit: string | null; // e.g. "sq. ft."
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
 }
 
@@ -98590,7 +98642,7 @@ interface HomeDepotReviewPage {
   page: number;
   hasMore: boolean;
   totalReviews: number;
-  reviews: { id: string; rating: number | null; title: string | null; text: string; author: string | null; date: string | null; recommended: boolean | null; helpfulVotes: number; unhelpfulVotes: number }[];
+  reviews: { id: string; rating: number | null /* out of 5 */; title: string | null; text: string; author: string | null; date: string | null; recommended: boolean | null; helpfulVotes: number; unhelpfulVotes: number }[];
 }
 
 interface HomeDepotQuestionsArgs {
@@ -99440,7 +99492,7 @@ interface hub_docker_comRepo {
   name: string;
   description: string | null;
   pulls: number | null;
-  stars: number | null;
+  stars: number | null; // number of people who starred it
   official: boolean; // Docker Official Image
   automated: boolean;
   url: string;
@@ -99729,7 +99781,7 @@ interface HuggingFaceModel {
   library: string | null;
   likes: number | null;
   downloads: number | null;
-  trendingScore: number | null;
+  trendingScore: number | null; // Hugging Face's own trending points, no fixed top
   license: string | null;
   tags: string[];
   createdAt: string | null;
@@ -99759,7 +99811,7 @@ interface HuggingFaceDataset {
   name: string;
   likes: number | null;
   downloads: number | null;
-  trendingScore: number | null;
+  trendingScore: number | null; // Hugging Face's own trending points, no fixed top
   license: string | null;
   tags: string[];
   taskCategories: string[];
@@ -99776,7 +99828,7 @@ interface HuggingFaceDatasetDetail {
   name: string;
   likes: number | null;
   downloads: number | null;
-  trendingScore: number | null;
+  trendingScore: number | null; // Hugging Face's own trending points, no fixed top
   license: string | null;
   tags: string[];
   taskCategories: string[];
@@ -99838,7 +99890,7 @@ interface HuggingFaceSpace {
   name: string;
   sdk: string | null;
   likes: number | null;
-  trendingScore: number | null;
+  trendingScore: number | null; // Hugging Face's own trending points, no fixed top
   tags: string[];
   createdAt: string | null;
   lastModified: string | null;
@@ -99851,7 +99903,7 @@ interface HuggingFaceSpaceDetail {
   name: string;
   sdk: string | null;
   likes: number | null;
-  trendingScore: number | null;
+  trendingScore: number | null; // Hugging Face's own trending points, no fixed top
   tags: string[];
   createdAt: string | null;
   lastModified: string | null;
@@ -100159,7 +100211,7 @@ interface HuggingFacePaperRow {
   upvotes: number | null;
   numComments: number | null;
   githubRepo: string | null;
-  githubStars: number | null;
+  githubStars: number | null; // number of GitHub stars
   projectPage: string | null;
   submittedBy: { name: string; fullname: string | null; url: string } | null;
   url: string | null;
@@ -102449,7 +102501,7 @@ interface IgnGame {
   releases: { region: string /* "US" | "UK" | "AU" ... */; date: string | null; estimated: boolean; platforms: string[] }[];
   wikiSlug: string | null;
   review: IgnReview | null;
-  community: { score: number | null; ratings: number; liked: number; disliked: number } | null;
+  community: { score: number | null /* out of 10 */; ratings: number; liked: number; disliked: number } | null;
 }
 
 interface IgnGameArgs {
@@ -102487,7 +102539,7 @@ interface IgnArticleRow {
   imageUrl: string | null;
   authors: string[];
   game: { id: string; name: string | null; slug: string | null } | null;
-  score: number | null; // IGN review score, null unless a review
+  score: number | null; // IGN review score, null unless a review; out of 10
 }
 
 interface IgnArticle {
@@ -102502,10 +102554,10 @@ interface IgnArticle {
   imageUrl: string | null;
   authors: string[];
   game: { id: string; name: string | null; slug: string | null } | null;
-  score: number | null; // IGN review score, null unless a review
+  score: number | null; // IGN review score, null unless a review; out of 10
   updatedAt: string | null;
   text: string; // Body as plain text, paragraphs separated by a blank line
-  review: { score: number | null; scoreText: string | null; verdict: string | null; summary: string | null; editorsChoice: boolean } | null;
+  review: { score: number | null /* out of 10 */; scoreText: string | null; verdict: string | null; summary: string | null; editorsChoice: boolean } | null;
 }
 
 interface IgnFeed {
@@ -102581,7 +102633,7 @@ interface IgnVideo {
   imageUrl: string | null;
   authors: string[];
   game: { id: string; name: string | null; slug: string | null } | null;
-  score: number | null; // IGN review score, null unless a review
+  score: number | null; // IGN review score, null unless a review; out of 10
   description: string; // Description as plain text
   durationSeconds: number | null;
   isShort: boolean;
@@ -102785,7 +102837,7 @@ interface IgnReviewWritten {
   gameSlug: string;
   reviewId: number;
   liked: boolean;
-  score: number | null;
+  score: number | null; // out of 10
   text: string | null;
   isPrivate: boolean;
 }
@@ -103149,14 +103201,14 @@ interface ihgReview {
   nickname: string | null;
   title: string | null;
   text: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   location: string | null;
   recommended: boolean | null;
   pros: string | null;
   cons: string | null;
   memberStatus: string | null;
   checkoutDate: string | null;
-  ratings: { label: string; value: number }[];
+  ratings: { label: string; value: number /* out of 5 */ }[];
 }
 
 interface ihgReservation {
@@ -103327,7 +103379,7 @@ interface IkeaSearchProduct {
   typeName: string | null;
   price: number | null;
   currency: string | null;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   colors: string[];
   url: string;
   imageUrl: string | null;
@@ -103358,7 +103410,8 @@ interface IkeaProductRatings {
   average: number;
   ratingCount: number;
   reviewCount: number;
-  distribution: { stars: number; count: number }[]; // Count per star, 1 to 5.
+  // Count per star, 1 to 5.
+  distribution: { stars: number /* out of 5 */; count: number }[];
   aspects: { id: string; label: string; average: number }[]; // Per-aspect averages, e.g. "Ease of assembly/installation"; unrated aspects left out.
   recommendedCount: number | null;
   notRecommendedCount: number | null;
@@ -103398,7 +103451,7 @@ interface IkeaProduct {
   description: string | null;
   color: string | null;
   dimensions: { height: string | null; width: string | null; depth: string | null };
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   images: string[];
   materials: IkeaProductMaterial[];
   careInstructions: string[];
@@ -104278,7 +104331,7 @@ interface ImdbSearchResult {
   titleType: string | null; // Title only: "Movie", "TV Series", "Short"…
   year: number | null;
   endYear: number | null;
-  rating: number | null;
+  rating: number | null; // out of 10
   voteCount: number | null;
   professions: string[]; // Person only: their primary professions.
   knownFor: string | null; // Person only: the title they are best known for.
@@ -104325,9 +104378,9 @@ interface ImdbTitle {
   releaseDate: string | null; // ISO date, as precise as IMDb knows it (YYYY, YYYY-MM or YYYY-MM-DD).
   runtimeMinutes: number | null;
   certificate: string | null;
-  rating: number | null;
+  rating: number | null; // out of 10
   voteCount: number | null;
-  metascore: number | null;
+  metascore: number | null; // out of 100
   genres: string[];
   plot: string | null;
   posterUrl: string | null;
@@ -104401,7 +104454,7 @@ interface ImdbSearchTitlesResult {
   title: string;
   titleType: string | null;
   year: number | null;
-  rating: number | null;
+  rating: number | null; // out of 10
   voteCount: number | null;
 }
 
@@ -104424,7 +104477,7 @@ interface ImdbWatchlistItem {
   titleType: string | null;
   year: number | null;
   endYear: number | null;
-  rating: number | null;
+  rating: number | null; // out of 10
   voteCount: number | null;
   imageUrl: string | null;
   addedDate: string | null; // ISO instant the caller added this title to their Watchlist.
@@ -104448,7 +104501,7 @@ interface ImdbRatingsItem {
   titleType: string | null;
   year: number | null;
   endYear: number | null;
-  rating: number | null; // IMDb's own aggregate rating — distinct from the caller's own rating below.
+  rating: number | null; // IMDb's own aggregate rating — distinct from the caller's own rating below. Out of 10.
   voteCount: number | null;
   imageUrl: string | null;
   userRating: number | null; // The caller's own 1-10 star rating for this title.
@@ -104935,7 +104988,7 @@ interface IndeedSearchSalariesArgs {
 
 interface IndeedCompanyResult {
   name: string;
-  rating: number | null; // null when nobody has reviewed it
+  rating: number | null; // null when nobody has reviewed it; out of 5
   reviewsCount: number | null;
   highlightMessage: string | null;
   sectors: string[];
@@ -104960,7 +105013,7 @@ interface IndeedJobResult {
   location: string;
   remote: boolean; // done from home, also when `location` names a city
   hybrid: boolean; // part at home, part on site
-  salary: IndeedSalary | null;
+  salary: IndeedSalary | null; // null when the listing's card shows none
   postedRelative: string | null;
   postedAt: string | null; // ISO timestamp of the first publication; a reposted job reads older here than in `postedRelative`
   snippet: string | null;
@@ -105008,7 +105061,7 @@ interface IndeedCompanyReviewCategories {
 
 interface IndeedCompanyDetails {
   name: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewsCount: number | null;
   reviewCategories: IndeedCompanyReviewCategories;
   description: string | null;
@@ -105042,7 +105095,7 @@ interface IndeedTopPaidCity {
 
 interface IndeedTopPayingCompany {
   name: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewsCount: number | null;
   companyUrl: string | null;
   meanSalary: number | null; // per the period `salaryType` names
@@ -105803,7 +105856,7 @@ interface IndiamartListing {
   specs: IndiamartSpec[];
   image: string | null;
   url: string;
-  supplier: { name: string; location: string | null; country: string | null; businessType: string | null; gstVerified: boolean; rating: number | null; ratingCount: number | null; website: string | null; exportsTo: string[] };
+  supplier: { name: string; location: string | null; country: string | null; businessType: string | null; gstVerified: boolean; rating: number | null /* out of 5 */; ratingCount: number | null; website: string | null; exportsTo: string[] };
 }
 
   /**
@@ -106087,7 +106140,7 @@ interface InstacartProduct {
   sections: { kind: string; heading: string; text: string }[];
   ingredients: string | null;
   warnings: string | null;
-  startingPrice: number | null;
+  startingPrice: number | null; // a national "starting at" price, dollars, not the store's
   store: (InstacartItem & { shopId: string }) | null; // Null without a `shopId`, or when that store does not list the product.
   dietaryLabels: string[];
   nutrition: { label: string; value: string; unit: string | null }[];
@@ -107617,7 +107670,7 @@ interface insurifyAutoCarrierRatings {
   combinedTier: string | null;
   amBest: string | null;
   bbb: string | null;
-  jdPower: number | null;
+  jdPower: number | null; // J.D. Power's score as Insurify sends it, no stated top
 }
 
 interface insurifyAutoQuote {
@@ -108640,7 +108693,7 @@ interface IntroCoExpertSummary {
   url: string;
   sessionPrice: number | null; // USD, for the default call length.
   sessionMinutes: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number;
   verified: boolean;
 }
@@ -109844,7 +109897,7 @@ interface GetProductResult {
   orderable: boolean | null;
   stockLevel: number | null;
   listPrice: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   colours: string[];
   sizes: string[];
@@ -109854,7 +109907,7 @@ interface GetProductResult {
 }
 
 interface JcrewReview {
-  rating: number;
+  rating: number; // out of 5
   title: string;
   body: string;
   helpfulCount: number;
@@ -110370,7 +110423,7 @@ declare namespace BowmarkProvider_jlcpcb {
   // ── JLCPCB — the unit's own declarations, verbatim ──
 interface jlcpcbPriceTier {
   minQty: number;
-  maxQty: number | null;
+  maxQty: number | null; // null on the last tier: no upper end
   unitPriceUsd: number;
 }
 
@@ -110599,7 +110652,7 @@ interface JohnLewisProduct {
   priceMax: number | null; // highest price across variants
   wasPrice: number | null; // pre-reduction price, only when above price
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   inStock: boolean | null; // true when any variant can be ordered
   description: string | null;
@@ -111285,9 +111338,9 @@ interface JustWatchTitle {
   description: string | null;
   imdbId: string | null;
   tmdbId: string | null;
-  imdbScore: number | null;
+  imdbScore: number | null; // out of 10
   imdbVotes: number | null;
-  tmdbScore: number | null;
+  tmdbScore: number | null; // out of 10
   tomatoMeter: number | null; // Rotten Tomatoes percent
   url: string; // its JustWatch page; pass to getTitle
   posterUrl: string | null;
@@ -112663,12 +112716,12 @@ interface KbbConsumerReview {
   writtenOn: string | null; // YYYY-MM-DD
   carYear: number | null; // model year of the writer's car
   overallRating: number | null; // 1-5; null where not given
-  valueRating: number | null;
-  reliabilityRating: number | null;
-  performanceRating: number | null;
-  stylingRating: number | null;
-  comfortRating: number | null;
-  qualityRating: number | null;
+  valueRating: number | null; // out of 5
+  reliabilityRating: number | null; // out of 5
+  performanceRating: number | null; // out of 5
+  stylingRating: number | null; // out of 5
+  comfortRating: number | null; // out of 5
+  qualityRating: number | null; // out of 5
   recommends: boolean | null; // null where the writer did not say
   helpfulVotes: number;
   notHelpfulVotes: number;
@@ -114242,7 +114295,7 @@ interface KilimallListing {
   price: number | null; // In `currency` (KES).
   currency: string;
   availability: string | null; // e.g. "InStock".
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrls: string[];
   categories: string[];
@@ -114375,7 +114428,7 @@ interface KohlsProduct {
   regularPriceText: string | null;
   yourPriceText: string | null;
   onSale: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   url: string;
@@ -114412,7 +114465,7 @@ interface KohlsProductDetail {
   description: string | null;
   imageUrl: string | null;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   price: number | null; // USD
   offers: KohlsOffer[]; // every colour and size, sold out ones too
@@ -114437,7 +114490,7 @@ interface KohlsDeal {
   regularPriceText: string | null;
   yourPriceText: string | null;
   onSale: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   url: string;
@@ -114487,7 +114540,7 @@ interface KohlsGiftCardBalance {
 
 interface KohlsReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   text: string | null;
   submittedAt: string | null;
@@ -114501,7 +114554,7 @@ interface KohlsReview {
 interface KohlsReviewsResult {
   webId: string;
   productName: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   totalReviews: number;
   offset: number;
   reviews: KohlsReview[];
@@ -114768,7 +114821,7 @@ interface KrillionAnswerResult {
   accepted: boolean; // false = not a valid answer, scores 0
   answer: string | null; // Krillion's canonical spelling of the answer
   tier: string | null; // rarity tier, e.g. "plankton" (common), "schooler", "rare"
-  score: number;
+  score: number; // points: the rarer the answer, the more
 }
 
 interface KrillionDailyGame {
@@ -115498,7 +115551,7 @@ interface LandsEndProduct {
   onSale: boolean;
   promoCode: string | null;
   promoPrice: number | null;
-  rating: number | null; // Average stars; null with no reviews.
+  rating: number | null; // Average stars; null with no reviews. Out of 5.
   fabrics: string[];
   fit: string[];
   sizeRange: string | null;
@@ -116118,12 +116171,16 @@ interface ListCoverage {
      */
     getAuthor(args: GetAuthorArgs): Promise<Author>;
 
-    /** Lists the homepage's top headlines right now, newest first, with section and date. */
+    /**
+     * Lists the homepage's headlines right now, in the order the page lays them out (editors'
+     * choice, not by time), with section and date.
+     */
     listHeadlines(args?: ListHeadlinesArgs): Promise<HeadlineList>;
 
     /**
-     * Lists a section front's stories newest-first (section path such as "california" or
-     * "business"; omit for the homepage), paged by nextCursor.
+     * Lists a section front's stories in the order the page lays them out (editors' choice, not by
+     * time), paged by nextCursor. `section` is a path such as "california" or "business"; omit it
+     * for the homepage.
      */
     browseSection(args?: BrowseSectionArgs): Promise<StoryPage>;
 
@@ -116152,8 +116209,9 @@ interface ListCoverage {
     listTopics(): Promise<TopicList>;
 
     /**
-     * Lists a topic page's stories newest-first (topic slug such as "earthquakes" from
-     * listTopics), paged by nextCursor.
+     * Lists a topic page's stories in the page's own order, a featured block first and then
+     * roughly newest first (topic slug such as "earthquakes" from listTopics), paged by
+     * nextCursor.
      */
     browseTopic(args: BrowseTopicArgs): Promise<StoryPage>;
 
@@ -116364,7 +116422,7 @@ interface LazadaSearchRow {
   voucher_price: number | null; // with the vouchers the shopper has to collect
   list_price: number | null; // before the discount, when one is running
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody rated it
   review_count: number | null;
   sold: string | null; // as printed, e.g. "8.6K sold"
   seller: string | null;
@@ -116398,7 +116456,7 @@ interface LazadaCategoryPage {
 
 interface LazadaReview {
   id: string;
-  stars: number;
+  stars: number; // out of 5
   text: string; // "" for stars alone
   date: string | null; // as printed: "09 Apr 2024", "1 day ago"
   variant: string | null; // what was bought: "Color:Mickey"
@@ -116411,7 +116469,7 @@ interface LazadaReviewPage {
   country: string;
   product_id: string;
   title: string | null;
-  rating: number | null; // of all buyers, whatever `stars` asks
+  rating: number | null; // of all buyers, whatever `stars` asks; out of 5
   rating_count: number | null;
   star_counts: { "1": number; "2": number; "3": number; "4": number; "5": number } | null;
   results: LazadaReview[];
@@ -117036,7 +117094,7 @@ interface LegoProductRow {
   listPrice: string | null;
   onSale: boolean;
   isNew: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   ageRange: string | null;
   pieceCount: number | null;
   availability: string | null;
@@ -117071,7 +117129,7 @@ interface LegoProductDetail {
   currency: string | null;
   onSale: boolean;
   isNew: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   ageRange: string | null;
   pieceCount: number | null;
   minifigureCount: number | null;
@@ -117176,11 +117234,11 @@ interface GetProductReviewsResult {
   productCode: string;
   url: string;
   count: number; // reviews matching the filter
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   valueForMoney: number | null;
   playExperience: number | null;
   wouldRecommendPercent: number | null;
-  ratingDistribution: { stars: number; count: number }[];
+  ratingDistribution: { stars: number /* out of 5 */; count: number }[];
   sort: string;
   reviews: LegoReview[];
   coverage: ListCoverage; // pass coverage.nextCursor back as after
@@ -117188,7 +117246,7 @@ interface GetProductReviewsResult {
 
 interface LegoReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   content: string | null;
   date: string | null;
@@ -117658,7 +117716,7 @@ interface LetterboxdFilm {
   runtimeMinutes: number | null;
   description: string | null;
   posterUrl: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number | null;
   reviewCount: number | null;
 }
@@ -117675,7 +117733,7 @@ interface LetterboxdDiaryEntry {
   filmYear: number | null;
   slug: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   watchedDate: string | null;
   rewatch: boolean;
   liked: boolean;
@@ -117714,7 +117772,7 @@ interface LetterboxdList {
 interface LetterboxdFilmReview {
   author: string;
   displayName: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   liked: boolean;
   date: string | null;
   text: string;
@@ -117728,7 +117786,7 @@ interface LetterboxdReview {
   filmSlug: string;
   filmTitle: string;
   filmYear: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   watchedDate: string | null;
   text: string;
   likeCount: number | null;
@@ -117739,7 +117797,7 @@ interface LetterboxdMemberReview {
   filmSlug: string;
   filmTitle: string;
   filmYear: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   date: string | null;
   text: string;
   truncated: boolean;
@@ -117789,7 +117847,7 @@ interface LetterboxdActivity {
   filmSlug: string | null;
   filmTitle: string | null;
   filmYear: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   isReview: boolean;
 }
 
@@ -117848,7 +117906,7 @@ interface LetterboxdDiaryLog {
   entryId: string | null; // deleteDiaryEntry takes it
   filmSlug: string;
   date: string;
-  rating: number | null;
+  rating: number | null; // out of 5, in halves
   liked: boolean;
   rewatch: boolean;
   tags: string[];
@@ -117862,7 +117920,7 @@ interface LetterboxdFilmStats {
   likedCount: number | null;
   topFilmRank: number | null;
   ratingCount: number | null;
-  ratingHistogram: { rating: number; count: number; percent: number }[];
+  ratingHistogram: { rating: number /* out of 5, in halves */; count: number; percent: number }[];
   warnings: string[];
 }
 
@@ -117924,11 +117982,13 @@ interface LetterboxdMemberProfile {
     film(args: {slug: string}): Promise<LetterboxdFilm>;
 
     /**
-     * Lists the films a member has logged, newest first — { member: "davidehrlich" }, with `limit`
-     * capping rows (default 72, max 200). Returns slug, title, year and URL per film, which is
-     * what `film` takes to go deeper on any one of them. The array's `coverage` says whether the
-     * list was cut: `coverage.stopReason` is "limit" at your `limit`, "source-failed" when a later
-     * page could not be read. For the rest, pass `coverage.nextCursor` back as `after`.
+     * Lists the films a member has marked watched, the last added first — not the order they were
+     * released or watched (memberDiary gives watch dates). { member: "davidehrlich" }, with
+     * `limit` capping rows (default 72, max 200). Returns slug, title, year and URL per film,
+     * which is what `film` takes to go deeper on any one of them. The array's `coverage` says
+     * whether the list was cut: `coverage.stopReason` is "limit" at your `limit`, "source-failed"
+     * when a later page could not be read. For the rest, pass `coverage.nextCursor` back as
+     * `after`.
      */
     memberFilms(args: {member: string, limit?: number, after?: string /* coverage.nextCursor of an earlier answer for the same member */}): Promise<LetterboxdMemberFilm[]>;
 
@@ -118113,14 +118173,14 @@ interface LetterboxdMemberProfile {
      * entry's entryId, which deleteDiaryEntry takes. A review is public on the caller's profile.
      * Signed-in only (it pauses the run for a sign-in when there is none).
      */
-    logFilm(args: {slug: string, date?: string, rating?: number | null, liked?: boolean, rewatch?: boolean, review?: string, containsSpoilers?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdDiaryLog>;
+    logFilm(args: {slug: string, date?: string, rating?: number | null /* out of 5, in halves */, liked?: boolean, rewatch?: boolean, review?: string, containsSpoilers?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdDiaryLog>;
 
     /**
      * Sets or clears the signed-in caller's star rating on a film without a diary entry — { slug,
      * rating } with rating 0.5 to 5 in half steps, or null to clear. Signed-in only (it pauses the
      * run for a sign-in when there is none).
      */
-    rateFilm(args: {slug: string, rating: number | null}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
+    rateFilm(args: {slug: string, rating: number | null /* out of 5, in halves */}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
 
     /**
      * Creates a list on the signed-in caller's account — { name, films? (slugs, up to 50),
@@ -118249,7 +118309,7 @@ interface LeverPosting {
   url: string;
   applyUrl: string | null;
   createdAt: string | null; // ISO
-  salaryRange: LeverSalaryRange | null;
+  salaryRange: LeverSalaryRange | null; // only when the company publishes one
 }
 
 interface LeverBoard {
@@ -118323,7 +118383,7 @@ interface LichessOnlineStatus {
 
 interface LichessRatingHistory {
   perf: string;
-  points: { date: string; rating: number }[];
+  points: { date: string; rating: number /* Lichess rating points, no fixed top */ }[];
 }
 
 interface TopPlayersArgs {
@@ -118333,7 +118393,7 @@ interface TopPlayersArgs {
 
 interface LichessRating {
   perf: string;
-  rating: number;
+  rating: number; // Lichess rating points, no fixed top
   games: number;
   provisional: boolean;
 }
@@ -118364,14 +118424,14 @@ interface LichessTopPlayer {
   id: string;
   username: string;
   title: string | null;
-  rating: number;
+  rating: number; // Lichess rating points, no fixed top
   progress: number | null;
 }
 
 interface LichessGamePlayer {
   username: string | null;
   title: string | null;
-  rating: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
   ratingDiff: number | null;
   aiLevel: number | null;
 }
@@ -118401,7 +118461,7 @@ interface CrosstableArgs {
 interface LichessDailyPuzzle {
   id: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
   plays: number | null;
   fen: string | null;
   initialPly: number | null;
@@ -118463,8 +118523,8 @@ interface LichessMastersPosition {
   white: number;
   draws: number;
   black: number;
-  moves: { uci: string; san: string; averageRating: number | null; white: number; draws: number; black: number; opening: { eco: string | null; name: string | null } | null }[];
-  topGames: { id: string; white: string | null; whiteRating: number | null; black: string | null; blackRating: number | null; winner: string | null; year: number | null }[];
+  moves: { uci: string; san: string; averageRating: number | null /* Lichess rating points, no fixed top */; white: number; draws: number; black: number; opening: { eco: string | null; name: string | null } | null }[];
+  topGames: { id: string; white: string | null; whiteRating: number | null /* rating points, no fixed top */; black: string | null; blackRating: number | null /* rating points, no fixed top */; winner: string | null; year: number | null }[];
 }
 
 interface TablebaseArgs {
@@ -118512,8 +118572,8 @@ interface LichessTournamentPlayer {
   username: string;
   title: string | null;
   rank: number;
-  rating: number | null;
-  score: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
+  score: number | null; // tournament points
   performance: number | null;
 }
 
@@ -118531,7 +118591,7 @@ interface LichessTournamentDetail {
   startsAt: string | null;
   finished: boolean;
   games: number | null;
-  averageRating: number | null;
+  averageRating: number | null; // Lichess rating points, no fixed top
   podium: LichessTournamentPlayer[];
   standings: LichessTournamentPlayer[];
 }
@@ -118565,7 +118625,7 @@ interface LichessTvChannel {
   channel: string;
   player: string;
   title: string | null;
-  rating: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
   color: string | null;
   gameId: string;
   url: string;
@@ -118577,7 +118637,7 @@ interface LichessSimul {
   name: string;
   host: string;
   hostTitle: string | null;
-  hostRating: number | null;
+  hostRating: number | null; // Lichess rating points, no fixed top
   variants: string[];
   applicants: number;
   pairings: number;
@@ -118646,11 +118706,11 @@ interface LichessFidePlayer {
 interface LichessBroadcastPlayer {
   name: string;
   title: string | null;
-  rating: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
   fideId: number | null;
   federation: string | null;
   played: number | null;
-  score: number | null;
+  score: number | null; // game points: 1 a win, 0.5 a draw
   rank: number | null;
 }
 
@@ -118678,9 +118738,9 @@ interface LichessTvGame {
   variant: string | null;
   rated: boolean;
   white: string | null;
-  whiteRating: number | null;
+  whiteRating: number | null; // rating points, no fixed top
   black: string | null;
-  blackRating: number | null;
+  blackRating: number | null; // rating points, no fixed top
   moves: string;
   clockSeconds: number | null;
   clockIncrement: number | null;
@@ -118755,7 +118815,7 @@ interface LichessPuzzleTheme {
   played: number;
   firstWins: number;
   replayWins: number;
-  averageRating: number | null;
+  averageRating: number | null; // Lichess rating points, no fixed top
   performance: number | null;
 }
 
@@ -118764,7 +118824,7 @@ interface LichessPuzzleDashboard {
   played: number;
   firstWins: number;
   replayWins: number;
-  averageRating: number | null;
+  averageRating: number | null; // Lichess rating points, no fixed top
   performance: number | null;
   themes: LichessPuzzleTheme[];
 }
@@ -118782,18 +118842,18 @@ interface UserPerformanceArgs {
 interface LichessPerformance {
   username: string;
   perf: string;
-  rating: number | null;
+  rating: number | null; // Lichess rating points, no fixed top
   deviation: number | null;
   provisional: boolean;
   games: number | null;
   progress: number | null;
   rank: number | null;
   percentile: number | null;
-  highest: { rating: number | null; at: string | null; gameId: string | null } | null;
-  lowest: { rating: number | null; at: string | null; gameId: string | null } | null;
-  bestWins: { opponent: string | null; opponentRating: number | null; at: string | null; gameId: string | null }[];
-  worstLosses: { opponent: string | null; opponentRating: number | null; at: string | null; gameId: string | null }[];
-  count: { all: number | null; rated: number | null; win: number | null; loss: number | null; draw: number | null; tournament: number | null; berserk: number | null; averageOpponentRating: number | null; seconds: number | null };
+  highest: { rating: number | null /* Lichess rating points, no fixed top */; at: string | null; gameId: string | null } | null;
+  lowest: { rating: number | null /* Lichess rating points, no fixed top */; at: string | null; gameId: string | null } | null;
+  bestWins: { opponent: string | null; opponentRating: number | null /* Lichess rating points, no fixed top */; at: string | null; gameId: string | null }[];
+  worstLosses: { opponent: string | null; opponentRating: number | null /* Lichess rating points, no fixed top */; at: string | null; gameId: string | null }[];
+  count: { all: number | null; rated: number | null; win: number | null; loss: number | null; draw: number | null; tournament: number | null; berserk: number | null; averageOpponentRating: number | null /* Lichess rating points, no fixed top */; seconds: number | null };
   winStreak: { current: number | null; best: number | null };
   lossStreak: { current: number | null; best: number | null };
 }
@@ -119239,7 +119299,7 @@ interface LinkedinJobPosting {
   location: string | null;
   description: string;
   descriptionHtml: string;
-  seniority: string | null;
+  seniority: string | null; // this and the next three are null when the posting leaves the row out
   employmentType: string | null;
   jobFunction: string | null;
   industries: string | null;
@@ -119249,7 +119309,7 @@ interface LinkedinJobPosting {
   salaryPeriod: string | null; // "yr" | "hr" | … as printed in salaryRange
   salaryNote: string | null; // set when the printed period looks wrong (e.g. "/yr" on $20)
   salaryInDescription: string | null; // the description's own words that state pay, quoted up to 300 characters, e.g. "Base Pay Range: $180,000 - $210,000 + Bonus"; it can be for one city only. null when no such words were recognised
-  closed: boolean;
+  closed: boolean; // true when it takes no more applications; the text is still whole
 }
 
 interface LinkedinPeopleSearch {
@@ -119278,7 +119338,7 @@ interface LinkedinProfile {
   photoUrl: string | null;
   followers: number | null;
   connections: number | null; // first-degree connections, where the page shows them (capped at 500)
-  currentTitle: string | null;
+  currentTitle: string | null; // null on a profile that lists no positions
   currentTitleSource: "position" | "headline" | null; // "position" only when LinkedIn publishes the current position title. A masked
     // position remains null; the anonymous headline is not promoted into a current title.
   currentEmployer: string | null;
@@ -119341,8 +119401,8 @@ interface LinkedinPost {
   imageUrl: string | null; // null for a pure video or text-only post
   videoUrl: string | null; // set only when the post IS a video
   postedDate: string | null; // a real ISO timestamp, to the millisecond
-  likeCount: number | null;
-  commentCount: number | null;
+  likeCount: number | null; // every kind of reaction, not likes alone
+  commentCount: number | null; // LinkedIn's count; listPostComments may reach fewer
 }
 
 interface LinkedinPostComment {
@@ -120885,7 +120945,7 @@ interface LiquidspaceWorkspaceRow {
   bookingUrl: string; // this workspace's own LiquidSpace page
   latitude: number;
   longitude: number;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5; null when nobody has rated it
   ratesCount: number | null;
 }
 
@@ -121130,7 +121190,7 @@ interface llbeanProduct {
   maxPrice: number | null;
   fullPrice: number | null; // Lowest regular (pre-sale) price in USD.
   onSale: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   color: string | null; // The default colourway shown on the grid.
   colors: string[];
@@ -121160,7 +121220,7 @@ interface llbeanProductPage {
   colors: string[];
   sizes: string[];
   material: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   images: string[];
 }
@@ -121244,7 +121304,7 @@ interface LobehubMcpListing {
   description: string;
   author: string | null;
   category: string | null;
-  github: { url: string; stars: number; language: string | null } | null;
+  github: { url: string; stars: number /* number of GitHub stars */; language: string | null } | null;
   installCount: number | null;
   isOfficial: boolean;
   isValidated: boolean;
@@ -121272,7 +121332,7 @@ interface LobstersStory {
   id: string;
   title: string;
   url: string | null;
-  score: number | null;
+  score: number | null; // up votes less down votes
   commentCount: number | null;
   author: string | null;
   createdAt: string | null;
@@ -121294,7 +121354,7 @@ interface LobstersComment {
   id: string;
   author: string | null;
   text: string;
-  score: number | null;
+  score: number | null; // up votes less down votes
   createdAt: string | null;
   depth: number;
   parentId: string | null;
@@ -121305,7 +121365,7 @@ interface LobstersStoryWithComments {
   id: string;
   title: string;
   url: string | null;
-  score: number | null;
+  score: number | null; // up votes less down votes
   commentCount: number | null;
   author: string | null;
   createdAt: string | null;
@@ -121899,7 +121959,7 @@ interface LowesProduct {
   price: number | null; // current selling price, USD; null when Lowe's shows none
   priceMax: number | null; // USD. the top of the range when the row stands for several sizes or kinds; `price` is the bottom, and a size in `title` is that of the linked one
   wasPrice: number | null; // USD. the regular price, only when it is above the selling price
-  rating: number | null; // out of 5
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   imageUrl: string | null;
   url: string; // the product page
@@ -121935,7 +121995,7 @@ interface LowesProductDetail {
   description: string | null;
   price: number | null; // selling price at the nearest store, USD
   wasPrice: number | null; // USD. regular price, only when above the selling price
-  rating: number | null; // out of 5
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   bullets: string[]; // marketing feature bullets
   specs: LowesSpec[];
@@ -122584,7 +122644,7 @@ interface LululemonProduct {
   country: "us" | "ca"; // Which storefront answered: "us" (the default) or "ca".
   currency: string | null; // ISO 4217 for every price on this record: "USD", or "CAD" for Canada.
   gender: string | null; // The store's own audience attribute, e.g. "women".
-  rating: number | null; // Average stars the product page shows (its English reviews), null when it has none; a review service that did not answer is named in warnings.
+  rating: number | null; // Average stars the product page shows (its English reviews), null when it has none; a review service that did not answer is named in warnings. Out of 5.
   reviewCount: number | null;
   inStock: boolean;
   priceLow: number | null;
@@ -122621,7 +122681,7 @@ interface LululemonProductAttributes {
   fit: string | null;
   rise: string | null; // "High-Rise" / "Mid-Rise" / "Low-Rise", as the title spells it.
   features: LululemonFeature[]; // Every detail block, unmapped and in page order.
-  ratingValue: number | null; // Average stars the product page shows (its English reviews). Null with
+  ratingValue: number | null; // Average stars out of 5 the product page shows (its English reviews). Null with
     // provenance "absent" when it has none, "unreachable" when the review service
     // did not answer.
   reviewCount: number | null;
@@ -122897,7 +122957,7 @@ interface LumaEvent {
   startAt: string;
   endAt: string | null;
   timezone: string | null;
-  localStart: string | null;
+  localStart: string | null; // the event's own clock
   locationType: string | null;
   venue: string | null;
   address: string | null;
@@ -122918,7 +122978,7 @@ interface LumaEvent {
   calendar: LumaCalendar | null; // Pass this straight to listCalendarEvents({ calendar }). `name` is a label, never an argument.
   categories: string[];
   coverUrl: string | null;
-  description: string | null;
+  description: string | null; // null on list rows: getEvent has it
   registrationQuestions: LumaRegistrationQuestion[] | null; // The RSVP / application form, in order. null on discover and calendar rows.
 }
 
@@ -122934,7 +122994,7 @@ interface LumaRegistrationQuestion {
 interface LumaCalendar {
   id: string; // cal-…
   name: string | null;
-  slug: string | null;
+  slug: string | null; // null for a personal calendar
   url: string | null;
   website: string | null; // The owner's own website, e.g. "https://modal.com".
 }
@@ -124153,7 +124213,7 @@ interface ManufactServer {
   instructions: string | null;
   readyForChatgpt: boolean | null;
   readyForClaude: boolean | null;
-  documentationScore: number | null;
+  documentationScore: number | null; // out of 100
   tools: ManufactTool[];
   failedChecks: ManufactFailedCheck[];
 }
@@ -124450,7 +124510,7 @@ interface MapquestPlace {
 }
 
 interface MapquestPlaceReviews {
-  place: { id: string; name: string; rating: number | null; ratingSource: string | null; reviewCount: number | null } | null;
+  place: { id: string; name: string; rating: number | null /* out of 5 */; ratingSource: string | null; reviewCount: number | null } | null;
   reviews: { author: string | null; rating: number | null /* out of 5 */; date: string | null; title: string | null; text: string | null; url: string | null }[];
 }
 
@@ -125476,7 +125536,7 @@ interface marketplaceExtensionStats {
   version: string;
   lastUpdated: string;
   installCount: number;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number;
 }
 
@@ -125486,7 +125546,7 @@ interface marketplaceSearchResult {
   publisherDisplayName: string;
   shortDescription: string;
   installCount: number;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number;
 }
 
@@ -125926,8 +125986,9 @@ interface HistoricalPriceRow {
     listSections(): Promise<SectionRow[]>;
 
     /**
-     * Lists the articles on one MarketWatch section front, newest first, with headline, URL,
-     * byline and time — the finder for getArticle.
+     * Lists the articles on one MarketWatch section front, in the order the page lays them out
+     * (not by time), with headline, URL, byline and time where the page gives one — the finder for
+     * getArticle.
      */
     listArticles(args: ListArticlesArgs): Promise<ArticleRow[]>;
 
@@ -126059,7 +126120,7 @@ interface MarksSearchHit {
   onSale: boolean; // any colour on sale
   salePercent: number | null;
   saleEndsOn: string | null;
-  rating: number | null; // always null: the site's search sends the count only; getProduct has the rating
+  rating: number | null; // always null, out of 5 in getProduct: the site's search sends the count only
   ratingsCount: number | null;
   badges: string[]; // e.g. "SALE", "BESTSELLER", "Flash_Sale"
   colours: MarksColour[];
@@ -126127,7 +126188,7 @@ interface MarksProduct {
   onSale: boolean;
   salePercent: number | null;
   saleEndsOn: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingsCount: number | null;
   description: string | null;
   features: string[];
@@ -126255,7 +126316,7 @@ interface MarriottHotelDetails {
   petPolicy: string | null;
   parking: string | null;
   amenities: string[];
-  rating: { value: number; reviewCount: number | null } | null;
+  rating: { value: number; reviewCount: number | null } | null; // out of 5
   description: string | null;
   faq: { question: string; answer: string }[];
 }
@@ -126277,7 +126338,7 @@ interface MarriottHotelRate {
   nightlyTotal: number | null;
   nightlyPoints: number | null;
   membersOnly: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   feeNotes: string[]; // the hotel's resort/destination fee text
 }
@@ -126516,7 +126577,7 @@ interface MauricesProduct extends MauricesProductSummary {
   care: string[];
   sizeDetails: string[];
   material: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   images: string[];
   variants: MauricesVariant[];
@@ -126571,7 +126632,7 @@ interface MaxprepsAthlete {
 
 interface MaxprepsGameTeam {
   school: string;
-  score: number | null; // null until the game has a result
+  score: number | null; // null until the game has a result; points or goals
   result: string | null;
   record: string | null; // "2-2"
 }
@@ -127124,8 +127185,8 @@ interface McpDirectoryServer {
   description: string;
   classification: string | null;
   transportTypes: string[];
-  stars: number | null;
-  githubStars: number | null;
+  stars: number | null; // number of people who starred it
+  githubStars: number | null; // number of GitHub stars
   npmWeeklyDownloads: number | null;
   toolCount: number | null;
   publisher: { name: string; avatarUrl: string | null; verified: boolean } | null;
@@ -127357,7 +127418,7 @@ interface McpServersOrgServer {
   name: string;
   category: string | null;
   description: string;
-  stars: number | null;
+  stars: number | null; // number of GitHub stars
   repository: string | null;
   url: string;
 }
@@ -127406,7 +127467,7 @@ type MedicalguardianRiskLevel = "low" | "medium" | "high";
 interface MedicalguardianRiskQuestion {
   id: string;
   prompt: string;
-  options: { value: string; score: number }[];
+  options: { value: string; score: number /* points this answer adds to the risk total */ }[];
 }
 
 interface MedicalguardianFallRiskAnswers {
@@ -127531,17 +127592,17 @@ interface medicareNursingHomeRatings {
     // Facility, "1" for too-few-cases / newly certified). Deliberately not mapped
     // to text: the PDC "Footnote Crosswalk" dataset is the HOSPITAL code set and
     // its wording for the same numbers is about hospitals.
-  healthInspection: number | null; // The three components CMS computes `overall` from. They frequently
+  healthInspection: number | null; // 1-5. The three components CMS computes `overall` from. They frequently
     // disagree, and `staffing` is the one tied to resident outcomes — a
     // five-star overall on a one-star staffing is a real, common combination, so
     // the rollup alone is a worse answer than the website's.
   healthInspectionFootnote: string | null;
-  staffing: number | null;
+  staffing: number | null; // 1-5
   staffingFootnote: string | null;
-  qualityMeasures: number | null;
+  qualityMeasures: number | null; // 1-5
   qualityMeasuresFootnote: string | null;
-  longStayQualityMeasures: number | null;
-  shortStayQualityMeasures: number | null;
+  longStayQualityMeasures: number | null; // 1-5
+  shortStayQualityMeasures: number | null; // 1-5
 }
 
 interface medicareNursingHomeStaffing {
@@ -128190,7 +128251,7 @@ interface MeetupGroup {
   country: string;
   timezone: string;
   memberCount: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   joinMode: string;
   isPrivate: boolean;
   organizerName: string;
@@ -128420,7 +128481,7 @@ interface SearchRow {
   condition: string | null;
   seller: string | null;
   officialStore: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   soldAtLeast: number | null;
   freeShipping: boolean | null;
   image: string | null;
@@ -128461,7 +128522,7 @@ interface Product {
   sold: string | null;
   seller: { id: number | null; name: string | null; officialStore: boolean; reputation: string | null } | null;
   brand: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   freeShipping: boolean | null;
   description: string | null;
@@ -129165,7 +129226,7 @@ interface StoreProduct {
   price: number | null; // USD
   currency: string;
   availability: string | null; // "InStock" / "OutOfStock" / …
-  rating: number | null; // mean customer rating; null when unrated
+  rating: number | null; // mean customer rating; null when unrated; out of 5
   description: string | null;
   images: string[];
   specs: StoreSpec[]; // the store's own spec sheet, in its own groups
@@ -130011,7 +130072,7 @@ interface DirectoryStudio {
   country: string;
   phone: string;
   distanceMiles: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number;
   timezone: string;
 }
@@ -130390,7 +130451,7 @@ interface MiswagCard {
   price: number | null; // Iraqi dinars
   originalPrice: number | null;
   currency: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   ratingCount: number | null;
   merchant: string | null;
   image: string | null;
@@ -130441,7 +130502,7 @@ interface MiswagProduct {
   itemCode: string | null;
   images: string[];
   labels: string[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   ratingCount: number | null;
   ratingBreakdown: Record<string, number> | null;
   freeDelivery: boolean | null;
@@ -130465,7 +130526,7 @@ interface MiswagProduct {
     getProduct(args: {productId: string /* product number or miswag.com link */}): Promise<MiswagProduct>;
 
     /** List a product's written customer reviews. */
-    listProductReviews(args: {productId: string /* product number or miswag.com link */, cursor?: string /* coverage.nextCursor of the previous page */}): Promise<{ results: { id: string | null; author: string | null; rating: number | null; text: string | null; date: string | null; helpfulVotes: number | null }[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null /* pass back as `cursor` */ } }>;
+    listProductReviews(args: {productId: string /* product number or miswag.com link */, cursor?: string /* coverage.nextCursor of the previous page */}): Promise<{ results: { id: string | null; author: string | null; rating: number | null /* out of 5; null when nobody has rated it */; text: string | null; date: string | null; helpfulVotes: number | null }[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null /* pass back as `cursor` */ } }>;
 
     /** Read the seller's replacement, return and maintenance guarantees for an item. */
     getProductGuarantees(args: {itemId: string /* `itemId` from getProduct */}): Promise<{ itemId: string; guarantees: { type: string | null; supported: boolean; title: string | null; days: number | null; duration: string | null; conditions: string[]; note: string | null /* the seller's own words */; contacts: { type: string | null; phone: string | null; address: string | null; allCities: boolean; cities: string[] }[] }[] }>;
@@ -130489,13 +130550,13 @@ interface MiswagProduct {
     getCollection(args: {collection: string, page?: number /* from 1 */, sort?: "relevance" | "price_asc" | "price_desc" | "newest" | "most_popular", minPrice?: number /* Iraqi dinars */, maxPrice?: number, filters?: Record<string, string[]> /* keys and values from getProductFilters, e.g. { brand_alias: ['samsung'] } */}): Promise<{ results: MiswagCard[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; name: string | null }>;
 
     /** Read a seller's profile, rating, delivery terms and offers. */
-    getMerchant(args: {merchant: string /* seller alias from listMerchants */}): Promise<{ alias: string; name: string | null; rating: number | null; ratingCount: number | null; description: string | null; badges: string[]; delivery: { minDays: number | null; maxDays: number | null; minimumOrder: number | null; free: boolean | null; shipsFrom: string | null }; guarantees: { type: string | null; title: string | null; scope: string | null /* e.g. On some products */; available: boolean }[]; offers: { target: string; id: string; title: string | null }[] }>;
+    getMerchant(args: {merchant: string /* seller alias from listMerchants */}): Promise<{ alias: string; name: string | null; rating: number | null /* out of 5; null when nobody has rated it */; ratingCount: number | null; description: string | null; badges: string[]; delivery: { minDays: number | null; maxDays: number | null; minimumOrder: number | null; free: boolean | null; shipsFrom: string | null }; guarantees: { type: string | null; title: string | null; scope: string | null /* e.g. On some products */; available: boolean }[]; offers: { target: string; id: string; title: string | null }[] }>;
 
     /** List a seller's products, 16 per page. */
     listMerchantProducts(args: {merchant: string /* seller alias from listMerchants */, page?: number /* from 1 */, sort?: "relevance" | "price_asc" | "price_desc" | "newest" | "most_popular", minPrice?: number /* Iraqi dinars */, maxPrice?: number, filters?: Record<string, string[]> /* keys and values from getProductFilters, e.g. { brand_alias: ['samsung'] } */}): Promise<MiswagProductPage>;
 
     /** List a seller's rating histogram and written reviews. */
-    listMerchantReviews(args: {merchant: string /* seller alias from listMerchants */, cursor?: string /* coverage.nextCursor of the previous page */}): Promise<{ results: { id: string | null; rating: number | null; text: string | null; date: string | null; productId: string | null; productTitle: string | null }[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null /* pass back as `cursor` */ }; averageRating: number | null; ratingCount: number | null; histogram: { stars: number | null; count: number | null }[] }>;
+    listMerchantReviews(args: {merchant: string /* seller alias from listMerchants */, cursor?: string /* coverage.nextCursor of the previous page */}): Promise<{ results: { id: string | null; rating: number | null /* out of 5; null when nobody has rated it */; text: string | null; date: string | null; productId: string | null; productTitle: string | null }[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: { returned: number; found: number; available: number | null; partial: boolean | null; stopReason: string; nextCursor: string | null /* pass back as `cursor` */ }; averageRating: number | null /* out of 5; null when nobody has rated it */; ratingCount: number | null; histogram: { stars: number | null /* out of 5 */; count: number | null }[] }>;
 
     /** List Miswag's seller directory. */
     listMerchants(args: {cursor?: string /* coverage.nextCursor of the previous page */}): Promise<MiswagDirectoryPage>;
@@ -130937,7 +130998,7 @@ interface MlbGetScheduleArgs {
 interface MlbGameSide {
   teamId: number | null;
   team: string | null;
-  score: number | null;
+  score: number | null; // runs
   isWinner: boolean | null;
   record: string | null;
   probablePitcher: { id: number; name: string } | null;
@@ -132270,7 +132331,7 @@ interface MoglixSearchRow {
   stockQuantity: number | null;
   inStock: boolean;
   category: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   attributes: Record<string, string>;
   imageUrl: string | null;
@@ -132310,7 +132371,7 @@ interface MoglixProduct {
   keyFeatures: string[];
   description: string | null;
   variants: { attribute: string; value: string; id: string }[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number;
   imageUrls: string[];
 }
@@ -133563,7 +133624,7 @@ interface MsnScoreTeam {
   name: string;
   alias: string;
   homeAway: string; // the site's own label, "Home" or "Away"
-  score: number | null;
+  score: number | null; // points or goals so far
   outcome: string | null; // the site's own label, e.g. "Won", "Lost"; null before the game ends
   record: string | null; // wins-losses[-ties]
 }
@@ -134208,7 +134269,7 @@ interface myanimelistHit {
   mediaType: string | null;
   startYear: number | null;
   aired: string | null;
-  score: number | null;
+  score: number | null; // out of 10
   status: string | null;
   imageUrl: string | null;
 }
@@ -134226,7 +134287,7 @@ interface myanimelistAnime {
   titleJapanese: string | null;
   synonyms: string | null;
   synopsis: string | null;
-  score: number | null;
+  score: number | null; // out of 10
   scoredBy: number | null;
   rank: number | null; // null when unranked (not yet aired, R18+)
   popularity: number | null;
@@ -134254,7 +134315,7 @@ interface myanimelistTopRow {
   episodes: number | null;
   aired: string | null;
   members: number | null;
-  score: number | null;
+  score: number | null; // out of 10
 }
 
 interface myanimelistTop {
@@ -134270,7 +134331,7 @@ interface myanimelistSeasonRow {
   url: string;
   group: string | null; // TV (New), TV (Continuing), ONAs, Movies...
   members: number | null;
-  score: number | null;
+  score: number | null; // out of 10
   startDate: string | null; // YYYY-MM-DD
   genres: string[];
   synopsis: string | null;
@@ -135765,7 +135826,7 @@ interface Recipe {
   prepTime?: string; // ISO 8601 duration, only when the page has it
   cookTime?: string;
   totalTime?: string;
-  ratingValue?: number;
+  ratingValue?: number; // out of 5
   ratingCount?: number;
   ingredients: { title?: string /* the group, e.g. 'For the glaze' */; items: { text: string; quantity?: string; unit?: string }[] }[];
   steps: string[];
@@ -136351,7 +136412,7 @@ interface nebius_comSpotPrice {
 interface nebius_comDocHit {
   title: string;
   url: string;
-  score: number;
+  score: number; // relevance, 0 to 1
   snippet: string;
 }
 
@@ -136407,7 +136468,7 @@ interface NerdWalletCreditCard {
   rank: number;
   bestFor?: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   annualFee?: string;
   rewardsRate?: string;
   introOffer?: string;
@@ -136863,7 +136924,7 @@ interface StoreProduct {
   price: number | null; // USD
   currency: string;
   availability: string | null; // "InStock" / "OutOfStock" / …
-  rating: number | null; // mean customer rating; null when unrated
+  rating: number | null; // mean customer rating; null when unrated; out of 5
   description: string | null;
   images: string[];
   specs: StoreSpec[]; // the store's own spec sheet, in its own groups
@@ -138453,7 +138514,7 @@ declare namespace BowmarkProvider_nhl {
 interface NhlSide {
   team: string;
   name: string | null;
-  score: number | null;
+  score: number | null; // goals
   shotsOnGoal: number | null;
 }
 
@@ -138898,7 +138959,7 @@ interface NikeReviewArgs {
 
 interface NikeReview {
   id: number;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string;
   text: string;
   date: string; // YYYY-MM-DD
@@ -138915,7 +138976,7 @@ interface NikeReview {
 interface NikeReviews {
   styleCode: string;
   title: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   totalReviews: number;
   offset: number;
   reviews: NikeReview[];
@@ -142018,7 +142079,7 @@ interface NytCookingRecipe {
   prepTime: string | null;
   cookTime: string | null;
   totalTime: string | null;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // every cook's average, out of 5
   authors: string[];
   ingredients: string[];
   steps: string[];
@@ -142154,7 +142215,7 @@ interface NytCookingRelatedRecipe {
   id: string;
   title: string;
   url: string;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // every cook's average, out of 5
   totalTimeDisplay: string | null;
 }
 
@@ -142204,7 +142265,7 @@ interface NytCookingRateRecipeArgs {
 
 interface NytCookingRateRecipeResult {
   recipeId: number;
-  rating: number;
+  rating: number; // your own, 1 to 4: Terrible, Not Good, OK, Great
 }
 
 interface NytCookingGetMyRatingArgs {
@@ -142213,7 +142274,7 @@ interface NytCookingGetMyRatingArgs {
 
 interface NytCookingGetMyRatingResult {
   recipeId: number;
-  rating: number | null;
+  rating: number | null; // your own, 1 to 4: Terrible, Not Good, OK, Great
 }
 
 interface NytCookingMarkRecipeCookedArgs {
@@ -142382,7 +142443,7 @@ interface NytCookingSavedRecipe {
   url: string;
   byline: string | null;
   totalTime: string | null;
-  rating: number | null;
+  rating: number | null; // every cook's average, out of 5
   ratingCount: number | null;
   imageUrl: string | null;
 }
@@ -142797,7 +142858,7 @@ interface SudokuDifficulty {
   dayOfWeek: string;
   difficulty: "Easy" | "Medium" | "Hard";
   printDate: string;
-  puzzle: number[];
+  puzzle: number[]; // 81 cells, row by row; 0 is blank
   solution: number[];
   hints: number[];
 }
@@ -143608,15 +143669,15 @@ interface OcadoProduct {
   url: string;
   size: string | null;
   price: OcadoPrice | null;
-  wasPrice: OcadoPrice | null;
+  wasPrice: OcadoPrice | null; // null when it is not on offer
   unitPrice: (OcadoPrice & { per: string | null }) | null;
   offer: string | null;
   available: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   categoryPath: string[];
   imageUrl: string | null;
-  sponsored: boolean;
+  sponsored: boolean; // a paid placement, put ahead of the ranked ones
 }
 
 interface OcadoSearchResult {
@@ -143626,7 +143687,7 @@ interface OcadoSearchResult {
   products: OcadoProduct[];
   coverage: ListCoverage; // of `products`
   warnings?: string[];
-  retriedWith?: string;
+  retriedWith?: string; // the shorter term these products are for, when yours matched nothing
 }
 
 interface OcadoSearchProductsArgs {
@@ -143768,7 +143829,7 @@ interface OldNavySearchHit {
   inStock: boolean; // "In Stock", "Low" and "Very Low" are all in stock
   lowStock: boolean; // "Low" / "Very Low"
   inventoryStatus: string | null; // "In Stock" | "Low" | "Very Low" | …
-  reviewScore: number | null;
+  reviewScore: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   image: string | null; // this color's product photo
 }
@@ -144485,12 +144546,12 @@ declare namespace BowmarkProvider_on3 {
 type On3Stats = Record<string, Record<string, string>>;
 
 interface On3Rating {
-  stars: number | null;
+  stars: number | null; // recruiting stars, 1 to 5
   rating: number | null;
   nationalRank: number | null;
   positionRank: number | null;
   stateRank: number | null;
-  industryStars: number | null;
+  industryStars: number | null; // recruiting stars, 1 to 5
   industryRating: number | null;
   industryNationalRank: number | null;
   industryPositionRank: number | null;
@@ -144528,7 +144589,7 @@ interface On3Side {
   teamId: string | null;
   name: string;
   abbreviation: string | null;
-  score: number | null;
+  score: number | null; // points
   rank: number | null;
   record: string | null;
 }
@@ -144690,12 +144751,12 @@ interface On3TeamRanking {
   rank: number | null;
   team: string;
   teamId: string | null;
-  score: number | null;
-  averageRating: number | null;
+  score: number | null; // out of 100
+  averageRating: number | null; // out of 100
   commits: number | null;
-  fiveStars: number | null;
-  fourStars: number | null;
-  threeStars: number | null;
+  fiveStars: number | null; // number of five-star recruits
+  fourStars: number | null; // number of four-star recruits
+  threeStars: number | null; // number of three-star recruits
   conferenceRank: number | null;
   averageNilValuation: number | null; // USD
 }
@@ -146077,7 +146138,7 @@ interface Product {
   price: number | null; // USD. lowest model price
   currency: string | null;
   availability: string | null; // InStock if any model is
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   variants: Variant[];
 }
@@ -146695,7 +146756,7 @@ interface ottoProduct {
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
   soldOut: boolean;
   delivery: { text: string; minDays: number | null; maxDays: number | null } | null;
-  rating: { value: number; count: number } | null;
+  rating: { value: number; count: number } | null; // out of 5
   images: string[];
   sizes: { label: string; selected: boolean; available: boolean }[];
   colors: { label: string; selected: boolean; available: boolean; image: string | null }[];
@@ -146742,7 +146803,7 @@ interface ottoSearchResult {
   price: ottoSearchPrice;
   availability: { state: string; detail: string };
   thumbnail: string | null;
-  rating: { value: number; count: number } | null;
+  rating: { value: number; count: number } | null; // out of 5
   matchType: string;
   totalCount: number;
 }
@@ -149631,7 +149692,7 @@ interface PcppPartRow {
   imageUrl: string | null;
   price: number | null;
   priceText: string | null;
-  stars: number | null; // Star display, rounded to the half star
+  stars: number | null; // Star display, rounded to the half star; out of 5
   ratingCount: number | null;
   specs: Record<string, string>; // Spec label → value, as the site prints it
 }
@@ -149734,7 +149795,7 @@ interface PeekExperienceRow {
   address: string | null;
   lat: number | null;
   lng: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   description: string;
   bookingUrl: string;
@@ -149754,7 +149815,7 @@ interface PeekGetExperienceArgs {
 }
 
 interface PeekReview {
-  rating: number;
+  rating: number; // out of 5
   title: string;
   text: string;
   date: string | null;
@@ -149779,7 +149840,7 @@ interface PeekExperience {
   lng: number | null;
   region: string | null;
   price: { amount: number; currency: string } | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   recentReviews: PeekReview[];
   categories: string[];
@@ -149848,7 +149909,7 @@ interface PeekSimilarExperience {
   title: string;
   url: string;
   price: { amount: number; currency: string } | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   region: string | null;
 }
@@ -149872,7 +149933,7 @@ interface PeekUpdateProfileResult {
 
 interface PeekReviewList {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   reviews: PeekReview[];
 }
@@ -149979,7 +150040,7 @@ interface PeerspaceListing {
   isInstantBook: boolean;
   spaceType: string;
   category: "party" | "photo-shoot" | "off-site";
-  reviewStars: number | null;
+  reviewStars: number | null; // out of 5; null when nobody has rated it
   reviewCount: number;
   minimumDurationHours: number;
 }
@@ -151510,7 +151571,7 @@ interface PinterestPin {
   pinner?: { username: string; full_name?: string };
   board?: { id: string; name: string; url?: string };
   images?: Record<string, { width: number; height: number; url: string }>;
-  product_metadata?: { price_val?: number; price_currency?: string; rating?: number; review_count?: number };
+  product_metadata?: { price_val?: number; price_currency?: string; rating?: number /* out of 5 */; review_count?: number };
 }
 
 interface PinterestBoard {
@@ -151577,7 +151638,7 @@ interface PinterestProduct {
   id: string;
   price?: number;
   currency?: string;
-  rating?: number;
+  rating?: number; // out of 5
   review_count?: number;
   availability?: boolean;
   item_id?: string;
@@ -151591,7 +151652,7 @@ interface PinterestVisualObject {
   h: number;
   label?: string;
   label_id?: number;
-  score?: number;
+  score?: number; // how sure Pinterest is, 0 to 1
 }
 
 interface PinterestRelatedProduct {
@@ -151601,7 +151662,7 @@ interface PinterestRelatedProduct {
   image_url?: string;
   price?: number;
   currency?: string;
-  rating?: number;
+  rating?: number; // out of 5
   review_count?: number;
 }
 
@@ -154134,7 +154195,7 @@ interface postgresqlVersion {
 interface postgresqlSearchHit {
   title: string;
   url: string;
-  score: number | null;
+  score: number | null; // relevance, no fixed top
   snippet: string;
 }
 
@@ -154640,7 +154701,7 @@ interface PricelineHotel {
   hotelId: string;
   name: string;
   address: string | null;
-  stars: number | null;
+  stars: number | null; // hotel class, 1 to 5
   guestRating: number | null; // out of 10
   reviewCount: number | null;
   pricePerNight: number | null; // USD per night. includes all fees, for checkIn..checkOut
@@ -154764,7 +154825,7 @@ interface PrimeVideoTitleDetail {
   cast: PrimeVideoCredit[];
   directors: PrimeVideoCredit[];
   studios: string[];
-  amazonRating: { value: number; count: number } | null;
+  amazonRating: { value: number; count: number } | null; // out of 5
   ratingsHistogram: PrimeVideoRatingBucket[];
   imdbScore: number | null; // out of 10
   audioTracks: string[];
@@ -156521,7 +156582,7 @@ interface PrusaProductRow {
   inStock: boolean | null;
   canBuy: boolean | null;
   availability: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5; null when nobody has rated it
   price: PrusaPrice | null;
 }
 
@@ -156587,10 +156648,10 @@ interface PrusaReviewsArgs {
 interface PrusaReviews {
   productUuid: string;
   totalCount: number;
-  averageRating: number | null;
-  ratingCounts: { rating: number | null; count: number | null }[];
+  averageRating: number | null; // out of 5; null when nobody has rated it
+  ratingCounts: { rating: number | null /* out of 5 */; count: number | null }[];
   endCursor: string | null;
-  reviews: { uuid: string | null; rating: number | null; text: string | null; author: string | null; createdAt: string | null }[];
+  reviews: { uuid: string | null; rating: number | null /* out of 5 */; text: string | null; author: string | null; createdAt: string | null }[];
 }
 
 interface PrusaCountry {
@@ -158130,7 +158191,7 @@ interface QuickbooksFeaturedAccountant {
   name: string;
   firm: string | null;
   location: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   badge: string | null;
   searchId: string | null; // The searchId getAccountant takes.
@@ -158307,7 +158368,7 @@ interface QuickbooksAppReview {
   id: string;
   title: string | null;
   text: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null;
   reviewer: string | null;
   reviewerLocation: string | null;
@@ -158318,8 +158379,8 @@ interface QuickbooksAppReview {
 
 interface QuickbooksAppReviews {
   totalReviews: number;
-  averageRating: number | null;
-  ratingDistribution: { rating: number; count: number }[];
+  averageRating: number | null; // out of 5; null when nobody has rated it
+  ratingDistribution: { rating: number /* out of 5 */; count: number }[];
   reviews: QuickbooksAppReview[];
 }
 
@@ -158337,7 +158398,7 @@ interface QuickbooksAppSummary {
   shortName: string;
   developer: string | null;
   tagline: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number;
   premium: boolean; // Whether the App Store marks this a paid listing — the search index carries
     // no price, so this is the closest thing to a pricing summary it offers.
@@ -158463,7 +158524,7 @@ interface QuickbooksAccountantSummary {
   professionalDesignations: string[];
   certifications: string[]; // Certification abbreviations, e.g. "QBOADV".
   consultationPrice: number | null; // 0 = offers a free consultation.
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number;
   profileUrl: string;
 }
@@ -158478,7 +158539,7 @@ interface QuickbooksAccountantReview {
   id: string;
   title: string | null;
   text: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   recommended: boolean | null;
   reviewer: string | null;
   date: string | null;
@@ -158507,9 +158568,9 @@ interface QuickbooksAccountant {
   numberOfPartners: number | null;
   consultationPrice: number | null;
   socialLinks: { name: string | null; url: string }[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number;
-  ratings: { responsiveness: number | null; professionalism: number | null; expertise: number | null; helpfulness: number | null };
+  ratings: { responsiveness: number | null /* out of 5 */; professionalism: number | null /* out of 5 */; expertise: number | null /* out of 5 */; helpfulness: number | null /* out of 5 */ };
   reviews: QuickbooksAccountantReview[]; // Up to the 100 newest reviews.
   profileUrl: string;
 }
@@ -159200,7 +159261,7 @@ interface qvcProductSummary {
   price: number | null;
   qvcPrice: number | null;
   priceBadge: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   inStock: boolean;
   imageUrl: string | null;
@@ -160033,7 +160094,7 @@ interface recreation_govCampground {
   reservable: boolean | null;
   campsiteCount: number | null;
   operator: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number | null;
   url: string;
 }
@@ -160235,7 +160296,7 @@ interface RedditPost {
   domain: string | null;
   isSelfPost: boolean;
   selfText: string | null; // the post's text body: a self post's markdown ("" when empty), or the write-up a gallery or link post carries; null when a non-self post has none
-  score: number;
+  score: number; // up votes less down votes
   upvoteRatio: number | null;
   numComments: number;
   createdAt: string;
@@ -160258,7 +160319,7 @@ interface RedditComment {
   id: string; // fullname "t1_…"
   author: string | null; // null = deleted account
   body: string; // markdown as written (plain rendered text from getPost)
-  score: number | null; // null while reddit hides a new comment's score
+  score: number | null; // up votes less down votes; null while reddit hides a new comment's score
   createdAt: string;
   editedAt: string | null;
   permalink: string; // this exact reply
@@ -160309,10 +160370,10 @@ interface RedditSearchResult {
 interface RedditPostBrief { // a search row as reddit's search page shows it — detail "brief", no per-post read
   id: string; // fullname "t3_…" — what getPost takes
   title: string;
-  author: string | null;
+  author: string | null; // null when the account is deleted
   subreddit: string;
   permalink: string;
-  score: number | null;
+  score: number | null; // up votes less down votes
   numComments: number | null;
   createdAt: string | null;
   over18: boolean;
@@ -160330,7 +160391,7 @@ interface RedditFeedPost { // a post as the community's feed page carries it —
   url: string; // what the post points AT; the permalink for a self post
   domain: string | null; // null for a self post
   postType: string | null; // reddit's own word: "text", "link", "multi_media", …
-  score: number | null;
+  score: number | null; // up votes less down votes
   upvoteRatio: number | null;
   numComments: number | null;
   createdAt: string | null; // ISO 8601
@@ -160523,12 +160584,12 @@ interface RedditCommentHit {
   id: string; // "t1_…"
   author: string | null;
   body: string; // plain text
-  score: number | null;
+  score: number | null; // up votes less down votes
   createdAt: string | null; // ISO
   permalink: string | null; // to this exact reply
   parentId: string | null; // "t1_…" when it answers a comment
   subreddit: string;
-  thread: { id: string; title: string; permalink: string | null; score: number | null; numComments: number | null };
+  thread: { id: string; title: string; permalink: string | null; score: number | null /* up votes less down votes */; numComments: number | null };
 }
 
 interface RedditCommentSearch {
@@ -161282,7 +161343,7 @@ interface RedfinAgentHit {
   url: string | null; // the agent's redfin.com profile; pass the slug to getAgent
   phone: string | null;
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   dealsPastYear: number | null;
   dealsPastYearInRegion: number | null;
@@ -161474,7 +161535,7 @@ interface RedfinAgent {
   description: string | null;
   phone: string | null;
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   reviews: RedfinAgentReview[]; // the reviews Redfin prints on the page
   warnings: string[];
@@ -161482,7 +161543,7 @@ interface RedfinAgent {
 
 interface RedfinAgentReview {
   author: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null;
   text: string | null;
 }
@@ -161741,7 +161802,7 @@ interface ReiProduct {
   clearance: boolean; // an REI Outlet or clearance price: past-season stock
   partialClearance: boolean; // only some colors or sizes are on clearance
   available: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   colors: { name: string; family: string; sampleSku: string }[]; // One per colourway; sampleSku feeds getSku.
@@ -161807,7 +161868,7 @@ interface ReiProductDetails {
     // is not listed is sold out. A listed SKU may be backordered: REI's grid does not say.
   warnings: string[]; // Read this first: that the product is not the very one named, and what could not be read, so a
     // missing flag is not mistaken for a plain "no".
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
   specs?: { name: string; value: string }[]; // REI's spec table ("Weight", "288 grams"); read by URL only, as rating is by name only
@@ -162454,7 +162515,7 @@ interface Merchant {
   merchantId: string;
   name: string;
   photos: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   coordinates: { lat: number; lng: number } | null;
   address: string;
   phone: string | null;
@@ -162694,7 +162755,7 @@ interface ResyVenueRow {
   country: string;
   cuisine: string[];
   priceRangeId: number | null;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   maxPartySize: number | null;
   distanceKm: number | null; // from { latitude, longitude } when passed, else null
 }
@@ -163752,7 +163813,7 @@ interface RevisionRecommendedProduct {
   imageUrl: string;
   price: number | null;
   currencyCode: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   approvedReviewsCount: number | null;
 }
 
@@ -164270,7 +164331,7 @@ interface RingReview {
   id: string;
   title: string | null;
   text: string;
-  stars: number | null;
+  stars: number | null; // out of 5
   reviewedLine: string | null;
   verifiedPurchase: boolean;
   imageCount: number;
@@ -164548,7 +164609,7 @@ interface TeaFinderProduct {
   url: string;
   description: string;
   imageUrl: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   approvedReviewsCount: number;
   price: number | null;
   currencyCode: string | null;
@@ -165224,7 +165285,7 @@ interface RtBrowseRow {
   url: string;
   tomatometer: number | null;
   certifiedFresh: boolean;
-  audienceScore: number | null;
+  audienceScore: number | null; // percent who liked it
   releaseText: string | null; // As worded, e.g. "Opened Dec 22, 2026".
 }
 
@@ -165292,7 +165353,7 @@ interface RtCredit {
   character: string | null;
   tomatometer: number | null;
   certifiedFresh: boolean;
-  audienceScore: number | null;
+  audienceScore: number | null; // percent who liked it
 }
 
 interface RtCelebrity {
@@ -165501,7 +165562,7 @@ declare namespace BowmarkProvider_rover {
 interface RoverBoardingRow {
   name: string;
   profileUrl: string;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   reviewCount: number | null;
   repeatClientCount: number | null;
   startingNightlyRate: { amount: number; currency: string };
@@ -165686,7 +165747,7 @@ interface rtingsGetReviewArgs {
 
 interface rtingsUsageRating {
   usage: string; // "Mixed Usage", "Sports", "Gaming"…
-  score: number | null; // null when RTINGS hides it behind its membership paywall
+  score: number | null; // null when RTINGS hides it behind its membership paywall; out of 10
   description: string;
 }
 
@@ -165959,7 +166020,7 @@ interface NeChapter {
 }
 
 interface NeSearchHit {
-  score: number;
+  score: number; // relevance, no fixed top
   chapterId: number;
   agencyId: number;
   agencyName: string;
@@ -166406,7 +166467,7 @@ interface RvshareListing {
   currency: "USD";
   sleeps: number | null;
   distanceMiles: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   detailUrl: string;
 }
@@ -167316,7 +167377,7 @@ interface SamsclubCategoryItem {
   image: string | null;
   price: string | null;
   wasPrice: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
 }
@@ -167342,7 +167403,7 @@ interface SamsclubProduct {
   price: string | null;
   wasPrice: string | null;
   nonMemberPrice: string | null; // null on every item read so far (38 on 2026-12-26): the page gives one price, `price`
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null; // the page's "N ratings"
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
   description: string | null;
@@ -167515,7 +167576,7 @@ interface SamsungSearchResult {
   name: string;
   price: string | null;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  rating: number | null;
+  rating: number | null; // out of 5
   url: string;
 }
 
@@ -167545,7 +167606,7 @@ interface SamsungCategoryProduct {
   name: string;
   price: string | null;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
 }
@@ -167568,7 +167629,7 @@ interface ProductVariant {
 interface SamsungProductDetail {
   name: string;
   price: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   availability: string | null; // the site's own labels — read the values off a result, never guess one from prose
   image: string | null;
@@ -167942,7 +168003,7 @@ interface ScentbirdProduct {
   brand: string | null;
   category: string | null;
   gender: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   sku: string | null;
   inStock: boolean | null;
   volume: { unit: string; amount: number } | null;
@@ -167983,7 +168044,7 @@ interface ScheelsSearchItem {
   imageUrl: string | null;
   price: number | null; // Current USD price (the sale price when on sale).
   regularPrice: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
 }
 
@@ -168191,14 +168252,14 @@ interface SchwabMarketSummary {
 
 interface SchwabTradingActivityIndex {
   date: string;
-  staxScore: number;
+  staxScore: number; // index points, no fixed top
   scoreChange: number | null;
   scoreChangePercent: number | null;
   sp500: number;
   sp500ChangePercent: number | null;
   trendDirection: string | null;
   summary: string | null;
-  history: { date: string; staxScore: number; sp500: number }[];
+  history: { date: string; staxScore: number /* index points, no fixed top */; sp500: number }[];
   url: string;
 }
 
@@ -168415,7 +168476,7 @@ interface ScComment {
   bodyHtml: string | null;
   createdUtc: number | null; // unix seconds
   createdAt: string | null;
-  score: number | null;
+  score: number | null; // up votes less down votes
   ups: number | null;
   permalink: string;
   url: string | null;
@@ -168438,7 +168499,7 @@ interface ScPost {
   permalink: string | null;
   createdUtc: number | null;
   createdAt: string | null;
-  score: number;
+  score: number; // up votes less down votes
   upvoteRatio: number | null;
   over18: boolean;
   spoiler: boolean;
@@ -168557,7 +168618,7 @@ interface ScribdDocument {
   pageDimensions?: { width: number; height: number };
   wordCount?: number; // absent when Scribd read no text in the document
   views?: string;
-  rating: { upvoteCount: number; downvoteCount: number; ratingCount: number; averageRating?: number /* absent when nobody rated it */ };
+  rating: { upvoteCount: number; downvoteCount: number; ratingCount: number; averageRating?: number /* absent when nobody rated it; out of 5 */ };
   formats: { extension: string; filesize?: string }[];
   isDownloadable: boolean;
   isViewRestricted: boolean;
@@ -169107,7 +169168,7 @@ interface SearsSearchResult {
   brand: string | null;
   price: SearsSearchPrice;
   thumbnail: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   totalCount: number;
 }
@@ -170103,7 +170164,7 @@ interface SerperShoppingResult {
   link: string; // the product / offer page
   price: string | null; // as Google prints it, e.g. "$249.99"
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   productId: string | null;
 }
@@ -170558,14 +170619,14 @@ interface SetmoreReview {
   id: string;
   author: string;
   date: string | null; // ISO instant, UTC
-  rating: number | null;
+  rating: number | null; // out of 5
   review: string | null;
   source: string | null; // "google" | ...
 }
 
 interface SetmoreReviews {
   reviews: SetmoreReview[];
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   reviewCount: number | null;
 }
 
@@ -170939,7 +171000,7 @@ interface SevenroomsVenue {
 interface SevenroomsSlot {
   time: string;
   timeIso: string; // "YYYY-MM-DD HH:mm:ss", the venue's own local wall clock.
-  type: string;
+  type: string; // "book" is an open table; others are the site's upsell or waitlist slots
   duration: number | null; // Minutes.
   description: string | null;
   requireCreditCard: boolean;
@@ -171956,7 +172017,7 @@ interface ShopAppProduct {
   descriptionHtml: string | null;
   url: string;
   store: { id: string; name: string; handle: string | null };
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   variantsCount: number | null;
   options: ShopAppProductOption[];
@@ -171973,7 +172034,7 @@ interface ShopAppStore {
   url: string;
   handle: string;
   logoUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   followerCount: number | null;
   collections: { id: string; title: string; url: string }[];
@@ -171986,7 +172047,7 @@ interface ShopAppStoreProduct {
   price: number | null;
   currency: string | null;
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
 }
@@ -172004,7 +172065,7 @@ interface ShopAppSearchSuggestion {
   type: string;
   storeHandle?: string;
   storeName?: string;
-  storeRating?: number | null;
+  storeRating?: number | null; // out of 5
   storeReviewCount?: number | null;
 }
 
@@ -172021,7 +172082,7 @@ interface ShopAppStoreSearchResults {
 
 interface ShopAppStoreReview {
   id: string;
-  rating: number;
+  rating: number; // out of 5
   body: string | null;
   reviewerName: string | null;
   submittedAt: string | null;
@@ -172030,7 +172091,7 @@ interface ShopAppStoreReview {
 }
 
 interface ShopAppStoreReviews {
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   reviews: ShopAppStoreReview[];
   hasNextPage: boolean;
@@ -172097,7 +172158,7 @@ interface ShopAppGetProductReviewsArgs {
 
 interface ShopAppProductReview {
   id: string;
-  rating: number;
+  rating: number; // out of 5
   title: string | null;
   body: string | null;
   reviewerName: string | null;
@@ -172131,7 +172192,7 @@ interface ShopAppDiscoveryProduct {
   originalPrice: number | null;
   currency: string | null;
   imageUrl: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   variantsCount: number | null;
   store: { id: string | null; name: string | null; handle: string | null };
@@ -172142,7 +172203,7 @@ interface ShopAppFeedSection {
   title: string | null;
   categoryId: string | null;
   products: ShopAppDiscoveryProduct[];
-  stores: { id: string; name: string | null; handle: string | null; rating: number | null }[];
+  stores: { id: string; name: string | null; handle: string | null; rating: number | null /* out of 5 */ }[];
 }
 
 interface ShopAppDiscoveryFeed {
@@ -172268,7 +172329,7 @@ interface ShopAppWriteReviewArgs {
 
 interface ShopAppReviewWritten {
   lineItemId: string;
-  rating: number;
+  rating: number; // out of 5
   result: "created" | "updated";
   warnings: string[];
 }
@@ -172857,7 +172918,7 @@ interface ShopDisneyProduct {
   subcategory: string | null;
   character: string | null; // e.g. "Mickey Mouse", "Stitch".
   targetAge: string | null; // e.g. "Adults", "Kids".
-  rating: number | null;
+  rating: number | null; // out of 5
 }
 
 interface ShopDisneySearchResult {
@@ -173190,7 +173251,7 @@ interface SkiplaggedFareCalendar {
 interface SkiplaggedHotel {
   id: number;
   name: string;
-  stars: number | null;
+  stars: number | null; // hotel class, 1 to 5
   chain: string | null;
   address: string | null;
   pricePerNight: number | null;
@@ -173839,7 +173900,7 @@ interface SlicePromoCodeResult {
 
 interface SliceReview {
   id: number;
-  rating: number;
+  rating: number; // out of 5
   body: string | null;
   reviewerFirstName: string | null; // never the reviewer's email or last name
   orderedItemNames: string[];
@@ -173847,7 +173908,7 @@ interface SliceReview {
 }
 
 interface SliceRatingSummary {
-  rating: number | null; // null when the shop has too few reviews to show one
+  rating: number | null; // null when the shop has too few reviews to show one; out of 5
   ratingCount: number | null;
 }
 
@@ -173966,7 +174027,7 @@ interface SlickdealsDeal {
   url: string;
   price: number | null;
   store: string | null; // The host of the post's first link to a shop; null where it links to none (a video or a forum is not one).
-  thumbScore: number | null;
+  thumbScore: number | null; // up votes less down votes
   summary: string | null;
   image: string | null;
   postedAt: string | null;
@@ -175022,10 +175083,10 @@ interface SoftwareAdviceReview {
   cons: string | null;
   benefits: string | null;
   overallRating: number | null; // 1-5 stars.
-  easeOfUseRating: number | null;
-  customerSupportRating: number | null;
-  valueForMoneyRating: number | null;
-  functionalityRating: number | null;
+  easeOfUseRating: number | null; // out of 5
+  customerSupportRating: number | null; // out of 5
+  valueForMoneyRating: number | null; // out of 5
+  functionalityRating: number | null; // out of 5
   reviewerName: string | null; // As the page shows it; an anonymous reviewer is "Jennifer E."
   reviewerIndustry: string | null;
   reviewerCompanySize: string | null; // Software Advice's size letter, A (self-employed) to I (10,001+).
@@ -176674,7 +176735,7 @@ interface SpectrumWifiNetwork {
 }
 
 interface SpectrumPodHealth {
-  score: number | null;
+  score: number | null; // no stated top: read `status`
   status: string | null; // the site's own labels — read the values off a result, never guess one from prose
   connectedDeviceCount: number | null;
 }
@@ -177182,10 +177243,10 @@ interface Sports247TeamRanking {
   name: string;
   fullName: string | null;
   commits: number | null;
-  fiveStars: number | null;
-  fourStars: number | null;
-  threeStars: number | null;
-  averageRating: number | null;
+  fiveStars: number | null; // number of five-star recruits
+  fourStars: number | null; // number of four-star recruits
+  threeStars: number | null; // number of three-star recruits
+  averageRating: number | null; // out of 100
   points: number | null;
   sports247Points: number | null;
   city: string | null;
@@ -177222,13 +177283,13 @@ interface Sports247Recruit {
   state: string | null;
   committedTo: string | null;
   offerCount: number | null;
-  stars: number | null;
-  rating: number | null;
+  stars: number | null; // recruiting stars, 1 to 5
+  rating: number | null; // out of 100
   nationalRank: number | null;
   positionRank: number | null;
   stateRank: number | null;
-  compositeStars: number | null;
-  compositeRating: number | null;
+  compositeStars: number | null; // recruiting stars, 1 to 5
+  compositeRating: number | null; // out of 100
   compositeNationalRank: number | null;
   photoUrl: string | null;
 }
@@ -179182,7 +179243,7 @@ interface SquireBarberSummary {
 interface SquireBarber extends SquireBarberSummary {
   photos: string[];
   portfolio: string[]; // portfolio = image/video URLs
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number | null;
   shop: { id: string; name: string | null; route: string | null } | null;
   advanceBookDays: number | null;
@@ -179273,7 +179334,7 @@ interface SquireReviewsArgs {
 
 interface SquireReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   createdAt: string | null;
   barber: { id: string; name: string } | null;
@@ -179281,7 +179342,7 @@ interface SquireReview {
 }
 
 interface SquireReviews {
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   ratingCount: number | null;
   summary: string | null;
   reviews: SquireReview[];
@@ -179985,7 +180046,7 @@ interface StackExchangeQuestionHit {
   title: string;
   link: string;
   tags: string[];
-  score: number | null;
+  score: number | null; // up votes less down votes
   answerCount: number | null;
   isAnswered: boolean;
   acceptedAnswerId: number | null;
@@ -179996,7 +180057,7 @@ interface StackExchangeQuestionHit {
 
 interface StackExchangeAnswer {
   answerId: number;
-  score: number | null;
+  score: number | null; // up votes less down votes
   isAccepted: boolean;
   author: string | null;
   createdAt: string | null;
@@ -180058,7 +180119,7 @@ interface StackOverflowQuestionHit {
   title: string;
   link: string;
   tags: string[];
-  score: number | null;
+  score: number | null; // up votes less down votes
   answerCount: number | null;
   isAnswered: boolean;
   acceptedAnswerId: number | null;
@@ -180069,7 +180130,7 @@ interface StackOverflowQuestionHit {
 
 interface StackOverflowAnswer {
   answerId: number;
-  score: number | null;
+  score: number | null; // up votes less down votes
   isAccepted: boolean;
   author: string | null;
   createdAt: string | null;
@@ -181008,7 +181069,7 @@ interface SteamSearchResult {
   appid: string;
   name: string;
   price: { currency: string; initial: number; final: number /* in hundredths of the currency, whichever it is: 600600 JPY is ¥6,006 */ } | null;
-  metascore: number | null;
+  metascore: number | null; // out of 100
   platforms: { windows: boolean; mac: boolean; linux: boolean };
   url: string;
 }
@@ -181038,7 +181099,7 @@ interface SteamGameDetails {
   platforms: { windows: boolean; mac: boolean; linux: boolean };
   genres: string[];
   categories: string[];
-  metacriticScore: number | null;
+  metacriticScore: number | null; // out of 100
   recommendationsTotal: number | null;
   systemRequirements: { pcMinimum: string | null; pcRecommended: string | null; macMinimum: string | null; linuxMinimum: string | null };
   screenshots: string[];
@@ -181134,7 +181195,7 @@ interface SteamReview {
 
 interface GetGameReviewsResponse {
   reviews: SteamReview[];
-  summary: { reviewScore: number; reviewScoreDescription: string; totalPositive: number; totalNegative: number; totalReviews: number };
+  summary: { reviewScore: number /* Steam's own step, 0 to 9: 9 is Overwhelmingly Positive, 0 too few reviews */; reviewScoreDescription: string; totalPositive: number; totalNegative: number; totalReviews: number };
   cursor: string;
 }
 
@@ -181508,7 +181569,7 @@ interface SteamHubItem {
   author: string | null;
   imageUrl: string | null;
   commentCount: number | null;
-  rating: number | null;
+  rating: number | null; // a count: how many people voted it up
 }
 
 interface GetCommunityHubResponse {
@@ -181964,7 +182025,7 @@ interface StripeDocHit {
   markdownUrl: string;
   description: string | null;
   section: string | null;
-  score: number;
+  score: number; // relevance, no fixed top
 }
 
 interface StripeDoc {
@@ -182927,7 +182988,7 @@ interface StyleseatProfessionalSummary {
   vanityUrl: string;
   profileUrl: string;
   businessName: string | null;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   numRatings: number | null;
   photoUrl: string | null;
   onlineBookable: boolean;
@@ -182980,7 +183041,7 @@ interface StyleseatProfessional {
   address: { street1: string | null; street2: string | null; city: string | null; state: string | null; zip: string | null };
   latitude: number | null;
   longitude: number | null;
-  ratingStars: number | null;
+  ratingStars: number | null; // out of 5
   photoUrl: string | null;
   socialLinks: { instagram: string | null; twitter: string | null; facebook: string | null; website: string | null; yelp: string | null };
   canProcessPayments: boolean;
@@ -183114,7 +183175,7 @@ interface StyleseatSalonProvider {
   vanityUrl: string;
   profileUrl: string;
   profession: string | null;
-  ratingStars: number | null;
+  ratingStars: number | null; // out of 5
   numRatings: number | null;
   photoUrl: string | null;
   onlineBookable: boolean;
@@ -185063,7 +185124,7 @@ interface TalabatRestaurantDetail { // status, delivery time, fee and minimum or
   name: string;
   branch_name: string | null;
   cuisines: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratings_count: number | null;
   live_tracking: boolean;
   pays_cash: boolean;
@@ -185080,7 +185141,7 @@ interface TalabatRestaurantDetail { // status, delivery time, fee and minimum or
 
 interface TalabatReview {
   date: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string;
 }
 
@@ -185118,7 +185179,7 @@ interface TalabatBrand {
   brand_id: string;
   name: string;
   cuisines: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   ratings_count: number | null;
   logo: string | null;
   best_sellers: { name: string; category: string | null; image: string | null }[];
@@ -185573,7 +185634,7 @@ interface TargetSearchResult {
   wasPrice: number | null; // USD. the price the site strikes through beside `price` (its "reg", "was" or "MSRP")
   availabilityStatus: string | null; // the site's own labels — read the values off a result, never guess one from prose
   inStock: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   sponsored: boolean;
 }
@@ -185734,7 +185795,7 @@ interface TargetQuestions {
 
 interface TargetReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   text: string | null;
   verifiedPurchase: boolean; // the site's own "is_verified" flag
@@ -185806,7 +185867,7 @@ interface TargetAddToCartResult {
 interface TargetWriteReviewResult {
   tcin: string;
   reviewId: string;
-  rating: number;
+  rating: number; // out of 5
   title: string;
   text: string;
   submitted: boolean;
@@ -186052,7 +186113,7 @@ interface ListCoverage {
      * is published immediately and publicly attributed to the caller's Target account. Needs the
      * caller signed in.
      */
-    writeReview(args: {tcin: string, rating: number, title: string, text: string}, opts?: ConnectionOption): Promise<TargetWriteReviewResult>;
+    writeReview(args: {tcin: string, rating: number /* out of 5 */, title: string, text: string}, opts?: ConnectionOption): Promise<TargetWriteReviewResult>;
   }
 }
 
@@ -186197,7 +186258,7 @@ interface TastingTableRecipe {
   cuisine: string | null;
   course: string | null;
   keywords: string[];
-  rating: { value: number; count: number } | null;
+  rating: { value: number; count: number } | null; // out of 5
   nutrition: Record<string, string> | null; // per serving, e.g. { calories: "519 calories", protein: "1 g protein" }
   image: string | null;
 }
@@ -186448,7 +186509,7 @@ interface TptResourceDetail {
   price: number | null; // USD
   salePrice: number | null; // USD
   isFree: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   store: string | null;
   storeUrl: string | null;
@@ -186968,7 +187029,7 @@ interface WriteReviewArgs {
 interface TemuReview {
   orderId: string;
   productId: string;
-  rating: number;
+  rating: number; // out of 5
   reviewIds: string[];
 }
 
@@ -189851,7 +189912,7 @@ interface PioneerWomanRecipe {
   categories: string[];
   ingredients: string[];
   instructions: string[];
-  rating: { value: number; count: number } | null;
+  rating: { value: number; count: number } | null; // out of 5
   nutrition: Record<string, string> | null; // calories, fat, protein, …
   published: string | null;
 }
@@ -191594,7 +191655,7 @@ interface TicketmasterEvent {
   name: string;
   url: string;
   startDate: string | null;
-  onsaleDate: string | null;
+  onsaleDate: string | null; // null when the site gives none
   timeZone: string | null;
   status: string; // the site's own labels — read the values off a result, never guess one from prose
   partner: boolean;
@@ -191717,7 +191778,7 @@ interface ListAttractionReviewsArgs {
 }
 
 interface TicketmasterReview {
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   text: string | null;
   venue: string | null;
@@ -191743,7 +191804,7 @@ interface TicketmasterEventDetail {
   name: string;
   url: string;
   startDate: string | null;
-  onsaleDate: string | null;
+  onsaleDate: string | null; // null when the site gives none
   offsaleDate: string | null;
   timeZone: string | null;
   changeStatus: string | null; // the site's own label, such as "none" when nothing changed
@@ -192072,8 +192133,8 @@ interface tiktokVideo {
   music: { id: string; title: string; playUrl?: string; authorName?: string; original?: boolean };
   coverUrl?: string;
   playAddr?: string;
-  videoUrl?: string;
-  region?: string;
+  videoUrl?: string; // TikTok refuses it (403) without its page's cookie, so it is no download link
+  region?: string; // the country it was posted from
   brandOrganicType?: string;
   location?: { id: string; name: string; address?: string; city?: string; category?: string; subcategory?: string }; // The place the creator tagged; absent with no location tag.
   isPaidPartnership: boolean; // TikTok shows its "Paid partnership" label (adLabelVersion 2). Not the same as isAd.
@@ -192082,7 +192143,7 @@ interface tiktokVideo {
     // not (the usual case) and these are the caption's @-mentions. Absent when sponsors is empty.
   isPromotionalContent: boolean; // TikTok shows its "Promotional content" label (the creator's own brand).
   showAigcLabel: boolean;
-  isAd?: boolean;
+  isAd?: boolean; // absent with `lite: true`
   duetEnabled: boolean;
   stitchEnabled: boolean;
 }
@@ -194436,7 +194497,7 @@ interface ToastRestaurant {
   waitlistEnabled: boolean;
   websiteUrl: string | null;
   logoUrl: string | null;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
 }
 
 interface ToastAddress {
@@ -194475,7 +194536,7 @@ interface ToastSearchResult {
   address: ToastAddress;
   imageUrl: string | null;
   priceTier: { label: string | null; range: string | null } | null;
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   onlineOrderingEnabled: boolean;
   deliveryOffered: boolean;
   asapDelivery: boolean;
@@ -194507,7 +194568,7 @@ interface ToastCityRestaurant {
   cuisine: string | null;
   neighborhood: string | null; // the card's place line
   priceTier: string | null; // "$" … "$$$$"
-  rating: { average: number; count: number } | null;
+  rating: { average: number; count: number } | null; // out of 5
   imageUrl: string | null;
 }
 
@@ -194661,7 +194722,7 @@ interface ToastReview {
 
 interface ToastReviews {
   restaurantGuid: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   totalReviewCount: number | null;
   reviews: ToastReview[];
   nextPageToken: string | null; // pass as pageToken for the next page
@@ -194731,7 +194792,7 @@ interface ToastReservationVenue {
   externalVenueId: string | null;
   cuisines: string[];
   priceTier: { label: string | null; range: string | null } | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   onlineReservationsEnabled: boolean;
   bookingUrl: string | null; // a Resy venue's page
   availabilityChecked: boolean; // false: the site could not answer for this venue, slots is empty
@@ -195028,7 +195089,7 @@ interface TockCollection {
 interface TockAccolade {
   accolade: string; // Tock's award code, e.g. "MichelinGuide"
   year: string;
-  rating: number | null; // stars, rank or rating; null when none
+  rating: number | null; // stars, rank or rating; null when none; on the award's own scale, no fixed top
 }
 
 interface TockFaq {
@@ -195435,7 +195496,7 @@ interface torridProduct {
   originalPrice: number | null; // null when not reduced
   currency: "USD";
   promotion: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   clearance: boolean;
   inStock: boolean | null; // online; null = unknown
   sizesInStock: string[] | null; // online, unordered; null = unknown
@@ -195468,7 +195529,7 @@ interface torridProductDetail {
   promotions: string[];
   finalSale: boolean;
   inStock: boolean | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   colors: torridColor[];
   sizes: torridSize[];
@@ -195936,11 +195997,11 @@ interface TechnicalAnalysis {
   symbol: string;
   exchange: string;
   summaryRecommendation: string;
-  summaryScore: number;
+  summaryScore: number; // -1 to 1: strong sell to strong buy
   movingAverageRecommendation: string;
-  movingAverageScore: number;
+  movingAverageScore: number; // -1 to 1: strong sell to strong buy
   oscillatorRecommendation: string;
-  oscillatorScore: number;
+  oscillatorScore: number; // -1 to 1: strong sell to strong buy
   movingAverages: { sma10?: number; sma20?: number; sma50?: number; sma100?: number; sma200?: number; ema10?: number; ema20?: number; ema50?: number; ema100?: number; ema200?: number };
   oscillators: { rsi?: number; stochK?: number; stochD?: number; cci20?: number; adx?: number; ao?: number; momentum?: number; macd?: number; macdSignal?: number; williamsPercentR?: number; ultimateOscillator?: number; bullBearPower?: number };
 }
@@ -196614,7 +196675,7 @@ interface TravelodgeHotelSummary {
   lowAvailability: boolean;
   currency: string | null;
   fromPrice: number | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   facilities: string[];
   openingSoon: boolean;
@@ -197105,7 +197166,7 @@ interface TripadvisorLocation {
 interface TripadvisorHotel {
   id: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   address?: string;
   latitude?: number;
@@ -197140,7 +197201,7 @@ interface SearchHotelsResult {
 interface TripadvisorRestaurant {
   id: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   address?: string;
   latitude?: number;
@@ -197180,7 +197241,7 @@ interface GetReviewsArgs {
 
 interface TripadvisorReview {
   id: string;
-  rating?: number;
+  rating?: number; // out of 5
   title?: string;
   text?: string;
   visitDate?: string;
@@ -197188,7 +197249,7 @@ interface TripadvisorReview {
   writtenDate?: string;
   author?: { handle: string; name?: string };
   helpfulVotes?: number;
-  subRatings?: { name: string; rating: number }[];
+  subRatings?: { name: string; rating: number /* out of 5 */ }[];
   url: string;
 }
 
@@ -197209,7 +197270,7 @@ interface TripadvisorAttractionDetail {
   id: string;
   name: string;
   description?: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   rank?: { position: number; outOf: number; category: string };
   address?: string;
@@ -197234,7 +197295,7 @@ interface GetHotelPricesArgs {
 interface TripadvisorHotelDetail {
   id: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   address?: string;
   phone?: string;
@@ -197261,7 +197322,7 @@ interface TripadvisorHotelPriceOffer {
 interface TripadvisorRestaurantDetail {
   id: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   rank?: { position: number; outOf: number; category: string };
   address?: string;
@@ -197285,7 +197346,7 @@ interface TripadvisorAttraction {
   id: string;
   name: string;
   rank?: number;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   categories?: string[];
   neighborhood?: string;
@@ -197308,7 +197369,7 @@ interface SearchAttractionsResult {
 interface TripadvisorDestinationListing {
   id: string;
   name: string;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   detail?: string; // Restaurants only: the "$$ - $$$ • Cuisine, …" line under the name.
   url: string;
@@ -197366,7 +197427,7 @@ interface TripadvisorNearbyListing {
   id: string;
   name: string;
   rank?: number;
-  rating?: number;
+  rating?: number; // out of 5
   reviewCount?: number;
   distance?: string;
   address?: string;
@@ -197750,7 +197811,7 @@ interface TrustpilotReview {
   url: string | null;
   title: string | null;
   text: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   publishedDate: string | null;
   author: string | null;
   reply: { text: string; publishedDate: string | null } | null;
@@ -197761,8 +197822,8 @@ interface TrustpilotCompany {
   domain: string;
   url: string;
   websiteUrl: string | null;
-  trustScore: number | null;
-  stars: number | null;
+  trustScore: number | null; // out of 5
+  stars: number | null; // out of 5
   reviewCount: number | null;
   reviewsLast12Months: number | null;
   ratingDistribution: { one: number; two: number; three: number; four: number; five: number } | null;
@@ -198721,7 +198782,7 @@ interface TwiddyRentalRow {
   bedrooms: number | null;
   priceFromUsd: number | null;
   priceFromFormatted: string | null;
-  ratingValue: number | null;
+  ratingValue: number | null; // out of 5
   isAvailable: boolean;
 }
 
@@ -199461,7 +199522,7 @@ interface UbereatsStore {
   url: string;
   isOpen: boolean;
   closedMessage: string | null;
-  rating: { value: number | null; reviewCount: string | null };
+  rating: { value: number | null; reviewCount: string | null }; // out of 5
   etaText: string | null;
   address: { formatted: string | null; street: string | null; city: string | null; region: string | null; country: string | null; postalCode: string | null };
   latitude: number | null;
@@ -199532,7 +199593,7 @@ interface UbereatsFeedStore {
   uuid: string;
   title: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   etaText: string | null;
   deliveryFeeText: string | null;
   isClosed: boolean;
@@ -200139,7 +200200,7 @@ interface UkshListingCard {
 interface UkshContract {
   title: string;
   startDate: string | null;
-  endDate: string | null;
+  endDate: string | null; // null = the site gives no end
   pricePerPersonPerWeek: number | null; // GBP
   deposit: number | null; // GBP
   viewingUrl: string | null;
@@ -200479,7 +200540,7 @@ interface ultimate_guitarFavoriteResult {
 
 interface ultimate_guitarRateResult {
   tabId: number;
-  rating: number;
+  rating: number; // out of 5
   status: number;
 }
 
@@ -200585,7 +200646,7 @@ interface ultimate_guitarChordDiagrams {
      * Rates a tab one to five stars as the signed-in caller, by tab URL or id from search. Pauses
      * for sign-in when the caller has none
      */
-    rateTab(args: {tab: string | number, rating: number}, opts?: ConnectionOption): Promise<ultimate_guitarRateResult>;
+    rateTab(args: {tab: string | number, rating: number /* out of 5 */}, opts?: ConnectionOption): Promise<ultimate_guitarRateResult>;
 
     /**
      * Posts a public comment under a tab as the signed-in caller (optionally a reply via parentId)
@@ -200730,7 +200791,7 @@ interface UniqloSearchHit {
   regularPrice: number | null; // the original, ONLY when the site publishes one — usually null on a Sale item
   onSale: boolean; // the site marks it Sale
   currency: string | null; // "USD" | "CAD"
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   colors: UniqloColorRef[];
   sizes: string[];
@@ -200787,7 +200848,7 @@ interface UniqloProduct {
   regularPrice: number | null; // original, when published; else null
   onSale: boolean;
   currency: string | null; // "USD" | "CAD"
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   composition: string | null; // "100% Cotton\nImported"
   sizes: string[];
@@ -203148,7 +203209,7 @@ interface VagaroReview {
   rating: number | null; // 1-5 overall.
   staffName: string | null;
   text: string | null;
-  ratings: { venue: number | null; punctuality: number | null; value: number | null; staff: number | null };
+  ratings: { venue: number | null; punctuality: number | null; value: number | null; staff: number | null }; // each out of 5
   businessResponse: string | null;
 }
 
@@ -203159,7 +203220,8 @@ interface VagaroReviewList {
   page: number;
   total: number | null; // Total reviews matching (all pages).
   hasMore: boolean;
-  breakdown: { stars: number; count: number }[]; // 5-to-1-star counts for the whole business; empty when filtered by staffId.
+  // 5-to-1-star counts for the whole business; empty when filtered by staffId.
+  breakdown: { stars: number /* out of 5 */; count: number }[];
   reviews: VagaroReview[];
 }
 
@@ -203170,7 +203232,7 @@ interface VagaroStaffProfile {
   staffId: string;
   name: string | null;
   photo: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   acceptsOnlineBooking: boolean;
   services: { serviceId: string; name: string; category: string | null; price: number | null; durationMinutes: number | null }[]; // Services this person performs, at their own price (null when hidden online).
@@ -203946,7 +204008,7 @@ interface VerizonPhone {
   colors: string[];
   certifiedPreOwned: boolean;
   outOfStock: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
 }
 
@@ -204009,7 +204071,7 @@ interface VerizonDevice {
   url: string;
   description: string | null;
   image: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   promotions: string[];
   colors: string[];
@@ -204024,7 +204086,7 @@ interface VerizonDeviceQuery {
 
 interface VerizonDeviceReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   title: string | null;
   text: string;
   pros: string[];
@@ -204052,7 +204114,7 @@ interface VerizonDeviceReviews {
   warnings: string[];
   productId: string;
   url: string;
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   reviewCount: number;
 }
 
@@ -204107,7 +204169,7 @@ interface VerizonAccessory {
   priceUsd: number | null;
   originalPriceUsd: number | null;
   colors: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   outOfStock: boolean;
 }
@@ -204137,7 +204199,7 @@ interface VerizonAccessoryDetail {
   priceUsd: number | null;
   originalPriceUsd: number | null;
   color: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   inStock: boolean | null; // any color shippable
 }
@@ -204948,7 +205010,7 @@ interface VintedMemberHit {
   id: string;
   username: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   itemCount: number;
   country: string | null;
@@ -206460,13 +206522,13 @@ interface walmartSearchResult {
   price: number | null; // USD
   wasPrice: number | null; // USD
   priceRangeMin: number | null; // USD
-  conditionCode: number | null;
-  sellerName: string | null;
+  conditionCode: number | null; // 1 is new
+  sellerName: string | null; // "Walmart.com", or the marketplace seller's name
   inStock: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5; null with no ratings yet
   reviewCount: number;
   sponsored: boolean;
-  totalMatches: number;
+  totalMatches: number; // Walmart's count for the query, the same on every row
 }
 
 interface walmartSuggestion {
@@ -206476,7 +206538,7 @@ interface walmartSuggestion {
 
 interface walmartReview {
   reviewId: string;
-  rating: number;
+  rating: number; // out of 5
   title: string | null;
   text: string | null;
   date: string | null;
@@ -206486,7 +206548,7 @@ interface walmartReview {
 }
 
 interface walmartReviewSummary {
-  averageRating: number | null;
+  averageRating: number | null; // out of 5
   totalReviewCount: number;
   ratingCounts: { 1: number; 2: number; 3: number; 4: number; 5: number };
   recommendedPercentage: number | null;
@@ -206507,7 +206569,7 @@ interface walmartProduct {
   wasPrice: number | null; // USD
   availability: string | null; // the site's own label, e.g. "IN_STOCK" or "OUT_OF_STOCK"
   sellerName: string | null; // who sells the offer `price` belongs to: "Walmart.com" or a Marketplace seller; listSellerOffers has the rest
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
   images: string[];
   description: string | null;
@@ -206559,7 +206621,7 @@ interface walmartWeeklyAd {
 interface walmartSeller {
   sellerId: string;
   name: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number;
 }
 
@@ -206803,7 +206865,7 @@ interface WalmartCaSearchResult {
   price: number | null; // CAD
   wasPrice: number | null; // CAD
   inStock: boolean;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number;
 }
 
@@ -207096,7 +207158,7 @@ interface waterfallRow {
   county: string | null; // e.g. "Skamania County"
   state: string | null;
   status: string | null; // Cataloged, Confirmed, Unconfirmed, …
-  rating: number | null; // the results table's Rating column
+  rating: number | null; // the results table's Rating column; out of 100
   heightFeet: number | null;
   access: string[]; // e.g. "roadside", "hike", "easy"
   url: string;
@@ -207118,7 +207180,7 @@ interface waterfallDetail {
   state: string | null;
   status: string | null;
   magnitude: number | null; // the Survey's own size score
-  iwcRating: number | null;
+  iwcRating: number | null; // International Waterfall Classification, 1 to 10
   totalHeightFeet: number | null;
   tallestDropFeet: number | null;
   drops: number | null;
@@ -208037,7 +208099,7 @@ interface NewsArticle {
   collection: "articles" | "videos" | string;
   publishDate: string;
   updatedAt: string;
-  score: number;
+  score: number; // relevance, 0 to 1
   thumbnailUrl: string | null;
   readTimeMinutes: number | null;
   watchTimeMinutes: number | null;
@@ -208571,7 +208633,7 @@ interface WegmansProduct {
   soldAtStore: boolean;
   aisle: string | null;
   categories: string[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
 }
 
@@ -208607,7 +208669,7 @@ interface WegmansProductDetail {
   soldAtStore: boolean;
   aisle: string | null;
   categories: string[];
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   storeNumber: number;
   shoppingMethod: WegmansShoppingMethod;
@@ -212834,9 +212896,9 @@ interface ListCoverage {
     listSections(): Promise<WsjSection[]>;
 
     /**
-     * Lists a section front's own article grid, newest first, with headline, byline, teaser and
-     * url. Go on with `after: coverage.nextCursor`: the section's newest 1,000 articles, 50 at a
-     * time.
+     * Lists a section front's own article grid in the order the page lays it out (lead story
+     * first, not by time), with headline, byline, teaser and url. Go on with `after:
+     * coverage.nextCursor` for the section's archive, newest first: 1,000 articles, 50 at a time.
      */
     listArticles(args: ListArticlesArgs): Promise<WsjArticleSummary[]>;
 
@@ -213722,6 +213784,7 @@ interface XFollowResult {
   handle: string;
   following: boolean; // true when the caller follows the account after the call
   changed: boolean; // false when it was already in that state
+  requested?: true; // the account is protected: a follow request is waiting, not yet a follow
 }
 
 interface XRelationResult {
@@ -214866,7 +214929,7 @@ interface YahooFinanceQuote {
   currency: string | null; // of price, change, range and target; "GBp", "ZAc", "ILA" are hundredths (pence, cents, agorot)
   asOf: string | null; // ISO time of the price
   price: number | null;
-  change: number | null;
+  change: number | null; // in the price's own money, not percent
   changePercent: number | null;
   marketCap: string | null;
   marketCapCurrency: string | null; // whole units: "GBP" where the price is in pence
@@ -214896,7 +214959,7 @@ interface YahooFinanceTrendingTicker {
   symbol: string;
   price: number | null;
   changePercent: number | null;
-  trendingScore: number;
+  trendingScore: number | null; // Yahoo's own trending points, no fixed top
   quoteType: string;
   currency: string | null; // of price, as on getQuote ("GBp" is pence); null for an index, whose price is points, and where Yahoo names none
 }
@@ -214931,12 +214994,12 @@ interface YahooFinanceMarketSummary {
 
 interface YahooFinancePriceBar {
   date: string; // ISO date "YYYY-MM-DD", the first day of the bar
-  open: number | null;
+  open: number | null; // adjusted for splits; null on a day the market was closed
   high: number | null;
   low: number | null;
-  close: number | null;
-  volume: number | null;
-  adjClose: number | null;
+  close: number | null; // adjusted for splits
+  volume: number | null; // shares
+  adjClose: number | null; // adjusted for splits and dividends
 }
 
 interface YahooFinanceHistoricalPrices {
@@ -214963,7 +215026,7 @@ interface YahooFinanceEstimateTable {
 
 interface YahooFinanceAnalystEstimates {
   symbol: string;
-  revenueEstimate: YahooFinanceEstimateTable | null;
+  revenueEstimate: YahooFinanceEstimateTable | null; // null when Yahoo shows no analyst coverage
   earningsEstimate: YahooFinanceEstimateTable | null;
 }
 
@@ -215941,7 +216004,7 @@ interface YahooFantasyMatchupTeam {
   teamId: string;
   teamName: string;
   record: string | null;
-  score: number;
+  score: number; // fantasy points
 }
 
 interface YahooFantasyMatchup {
@@ -216519,7 +216582,7 @@ interface yellowpagesBusiness {
   website: string | null;
   categories: string[];
   hours: string[];
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   url: string;
 }
@@ -216591,7 +216654,7 @@ interface YelpSearchResult {
   name: string;
   url: string;
   alias: string; // pass to getBusiness / getReviews
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   priceRange: string | null; // "$".."$$$$", or null
   neighborhood: string | null;
@@ -216624,7 +216687,7 @@ interface YelpNearbyBusiness {
   location: YelpLocation | null;
   distance: number | null; // meters from the point searched
   isClosed: boolean; // permanently closed; Yelp's search lists open businesses, getBusiness reads Yelp's own flag
-  rating: number | null;
+  rating: number | null; // out of 5; 0 beside a reviewCount of 0, as Yelp's own API answers
   reviewCount: number | null;
   price: string | null; // "$".."$$$$", or null
   phone: string | null; // "(415) 655-3556"
@@ -216650,7 +216713,7 @@ interface YelpBusiness {
   phone: string | null;
   address: { street: string | null; city: string | null; state: string | null; zip: string | null; country: string | null } | null;
   coordinates: { lat: number; lng: number } | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   priceRange: string | null;
   categories: string[]; // breadcrumb path, root first ("Restaurants", "Japanese", "Ramen")
@@ -216725,7 +216788,7 @@ interface YelpQuestionPage {
 
 interface YelpUserReview {
   id: string;
-  rating: number | null;
+  rating: number | null; // out of 5
   text: string | null;
   createdAt: string | null; // business-local ISO time
   business: { alias: string | null; name: string | null; city: string | null }; // alias → getBusiness
@@ -216752,7 +216815,7 @@ interface YelpCollectionBusiness {
   alias: string | null; // → getBusiness
   name: string;
   url: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   city: string | null;
   region: string | null;
@@ -216864,10 +216927,10 @@ interface YelpReviewsArgs {
 }
 
 interface YelpReviewPage {
-  business: { id: string; alias: string; name: string; rating: number | null; reviewCount: number | null };
+  business: { id: string; alias: string; name: string; rating: number | null /* out of 5; null when nobody has rated it */; reviewCount: number | null };
   totalCount: number | null; // reviews matching these filters; null when Yelp says only that there are more, as it does with a `query`
   countsByRating: { 1: number; 2: number; 3: number; 4: number; 5: number } | null;
-  reviews: { id: string; rating: number | null; text: string; language: string | null; date: string | null /* business-local ISO time */; author: { id: string | null; name: string | null; location: string | null; reviewCount: number | null; friendCount: number | null; photoCount: number | null; eliteYear: string | null }; photos: { url: string; caption: string | null }[]; reactions: { type: string; count: number }[] /* HELPFUL, THANKS, LOVE_THIS, OH_NO */; ownerReply: string | null }[];
+  reviews: { id: string; rating: number | null /* out of 5 */; text: string; language: string | null; date: string | null /* business-local ISO time */; author: { id: string | null; name: string | null; location: string | null; reviewCount: number | null; friendCount: number | null; photoCount: number | null; eliteYear: string | null }; photos: { url: string; caption: string | null }[]; reactions: { type: string; count: number }[] /* HELPFUL, THANKS, LOVE_THIS, OH_NO */; ownerReply: string | null }[];
   nextCursor: string | null; // pass as after; null on the last page
   coverage: ListCoverage; // how much of the filtered review list this page is: `available` is Yelp's own count for these filters, `nextCursor` (the same cursor, pass back as `after`) while Yelp has more, `complete` on the last page
 }
@@ -216877,7 +216940,7 @@ interface YelpBookmark {
   alias: string; // what getBusiness / getReviews take
   name: string;
   url: string;
-  rating: number | null;
+  rating: number | null; // out of 5; null when nobody has rated it
   reviewCount: number | null;
   categories: string[];
   city: string | null;
@@ -216965,7 +217028,7 @@ interface YelpQuestionAsked {
 
 interface YelpReviewPosted {
   business: string;
-  rating: number;
+  rating: number; // out of 5
   posted: true;
 }
 
@@ -217201,7 +217264,7 @@ interface YelpReviewPosted {
      * Needs the caller signed in to Yelp; runs through their own Chrome when Bowmark Buddy is
      * attached.
      */
-    writeReview(args: {business: string, rating: number, text: string}, opts?: ConnectionOption): Promise<YelpReviewPosted>;
+    writeReview(args: {business: string, rating: number /* out of 5 */, text: string}, opts?: ConnectionOption): Promise<YelpReviewPosted>;
 
     /**
      * Bookmarks a business (a /biz/ url or alias) into the signed-in caller's own Yelp Bookmarks
@@ -217855,7 +217918,7 @@ interface YoutubeDislikeItem {
   video: string;
   likes: number;
   dislikes: number;
-  rating: number | null;
+  rating: number | null; // out of 5
   viewCount: number | null;
   ratio: number | null;
   deleted: boolean;
@@ -219271,7 +219334,7 @@ interface ZeptoProduct {
   inStock: boolean | null;
   size: string | null;
   category: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   ratingCount: number | null;
   description: string | null;
   images: string[];
@@ -219559,7 +219622,7 @@ interface ZillowAgent {
   name: string;
   agentId: string | null; // Zillow's agent id, the stable key of the profile.
   brokerage: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   isTopAgent: boolean;
   stats: { label: string; value: string }[]; // The card's own stat lines, e.g. { label: "team sales last 12 months", value: "571" }.
@@ -219600,7 +219663,7 @@ interface ZillowAgentSale {
 }
 
 interface ZillowAgentReview {
-  rating: number | null;
+  rating: number | null; // out of 5
   date: string | null;
   comment: string | null;
   reviewer: string | null;
@@ -219613,7 +219676,7 @@ interface ZillowAgentProfile {
   agentId: string | null;
   brokerage: string | null;
   brokerAddress: string | null;
-  rating: number | null;
+  rating: number | null; // out of 5
   reviewCount: number | null;
   isTopAgent: boolean;
   phone: string | null;
@@ -219686,9 +219749,9 @@ interface ZillowBuilding {
   unitAmenities: string[];
   pets: ZillowPetPolicy[];
   officeHours: string[];
-  walkScore: number | null;
-  transitScore: number | null;
-  bikeScore: number | null;
+  walkScore: number | null; // out of 100
+  transitScore: number | null; // out of 100
+  bikeScore: number | null; // out of 100
   photoCount: number | null;
   photos: string[];
   url: string;
@@ -220346,6 +220409,56 @@ interface ZooplaProperty {
      * Returns properties with id, url, price, bedroom count and location.
      */
     search(args: {location: string, bedrooms?: number, minPrice?: number, maxPrice?: number}): Promise<ZooplaProperty[]>;
+  }
+}
+
+declare namespace BowmarkProvider_zoro {
+  // ── Zoro — the unit's own declarations, verbatim ──
+interface ZoroSearchArgs {
+  query: string;
+  page?: number;
+}
+
+interface ZoroRow {
+  id: string; // Zoro's part number
+  title: string;
+  brand: string | null;
+  mfrNo: string | null; // the manufacturer's number
+  price: number | null; // USD for one priceUnit
+  originalPrice: number | null; // only when marked down
+  currency: "USD";
+  priceUnit: string | null;
+  packageQty: number | null;
+  minQty: number | null; // the fewest you can order
+  leadTimeDays: number | null;
+  outOfStock: boolean;
+  discontinued: boolean;
+  category: string[]; // broadest first
+  attributes: { name: string; value: string }[];
+  imageUrl: string | null;
+  url: string;
+}
+
+interface ZoroSearchPage {
+  results: ZoroRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null; // 100 at most
+  returned: number;
+  warnings: string[];
+  searchUrl: string;
+}
+
+  /**
+   * Search Zoro (zoro.com), the industrial and hardware supply store: products with USD price,
+   * brand, manufacturer number, specs and link.
+   */
+  interface Unit {
+    /**
+     * Search zoro.com's catalog by product words, brand or manufacturer number: price, unit, pack
+     * size, specs, lead time and product link, 36 a page.
+     */
+    search(args: ZoroSearchArgs): Promise<ZoroSearchPage>;
   }
 }
 
@@ -1295915,6 +1296028,7 @@ interface BowmarkProviders {
   zillow: BowmarkProvider_zillow.Unit;
   zoom: BowmarkProvider_zoom.Unit;
   zoopla: BowmarkProvider_zoopla.Unit;
+  zoro: BowmarkProvider_zoro.Unit;
   "000000band": BowmarkSite_0eb976ff.Unit;
   "00008aa7": BowmarkSite_0eb976ff.Unit;
   "000091": BowmarkSite_0eb976ff.Unit;

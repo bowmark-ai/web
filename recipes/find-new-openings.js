@@ -29,7 +29,7 @@
 // within 10 km whose FIRST Google review is inside the window, with the listing's phone.
 //
 // With `maps: true` those Google Maps places are listed beside the public records too (not
-// inside the city of Chicago, whose licences cover every food business; no chains).
+// chains, and inside the city of Chicago only places with several reviews, all of them recent).
 //
 // With `find: "pest-citations"` it lists instead the open places inspectors cited for rats, mice,
 // roaches or flies (Chicago and New York City only).
@@ -689,7 +689,8 @@ const unrecorded = noRecords || outsideStates;
 // A chain's or a supermarket counter's first review is nearly always an old store listed late.
 const OLD_LISTING = /^(jewel[- ]?osco|farmer'?s fridge|auntie anne'?s|chili'?s|mariano'?s|meijer|kroger|walmart|costco|sam'?s club|target|whole foods|aldi|trader joe'?s|7-?eleven)\b/i;
 const STATE_CODES = { Illinois: "IL", "New York": "NY", Florida: "FL", Texas: "TX" };
-const doorOf = (address) => text(address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w)).slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1");
+// "2109-2111 W Chicago Ave" is the door at 2109.
+const doorOf = (address) => text(address).toLowerCase().replace(/^(\d+)\s*-\s*\d+\b/, "$1").replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w)).slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1");
 const plain = (n) => text(n).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const nameStart = (n) => plain(n).replace(/^the /, "").replace(/[^a-z0-9]+/g, "").slice(0, 5);
 const nameWords = (n) => plain(n).replace(/['\u2019]s\b/g, "s").split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !/^(the|and|restaurant|cafe|bar|grill|food|foods|llc|inc|corp)$/.test(w));
@@ -701,15 +702,21 @@ if (find === "openings" && (unrecorded || maps)) {
     const r = await (mapsAsked ?? askMaps());
     warnings.push(...r.warnings);
     if (radiusMiles * 1.609344 > 10) warnings.push(`${unrecorded ? "Here only places" : "Google Maps places are searched only"} within 10 km of the point${unrecorded ? " are searched" : ""}.`);
+    // The city's file keeps a name for as long as it is licensed: one held at the same door long
+    // before the window is an older business whose listing was made again.
+    const inCity = inChicago && !unrecorded ? r.places.filter((p) => p.city === "Chicago" && (p.reviewCount ?? 0) >= 4) : [];
+    const held = (await lookup(inCity.map((p) => doorOf(p.streetAddress || p.address).toUpperCase().split(" ")).filter(([number, street]) => /^\d+$/.test(number) && street), (chunk) => allRows({ datasetId: "r5kz-chrr", select: "doing_business_as_name, legal_name, address", where: `date_issued < '${iso(Date.parse(since) - 120 * 864e5)}' AND (${chunk.map(([number, street]) => `upper(address) like '${number}%${street}%'`).join(" OR ")})`, order: ":id" }, "earlier licenses at those addresses")));
+    const longHeld = (p, address) => held.some((l) => doorOf(l.address) === doorOf(address) && [l.doing_business_as_name, l.legal_name].some((name) => nameStart(name) === nameStart(p.name)));
     for (const p of r.places) {
       if (p.firstReviewDate > until || !p.categories.some((c) => FOOD.test(c) && !NOT_FOOD.test(c))) continue;
       const address = p.streetAddress || p.address;
-      // Chicago licenses every food business, so a place there with no record is an older one.
-      if (!unrecorded && ((inChicago && p.city === "Chicago") || CHAIN.test(p.name) || BRAND_ONLY.test(p.name) || OLD_LISTING.test(p.name) || onRecord(p, address))) continue;
+      // Chicago licenses every food business, so one stray first review there is an older place. Several,
+      // all inside the window, are an opening the licence file has under another name or an earlier tenant.
+      if (!unrecorded && ((inChicago && p.city === "Chicago" && ((p.reviewCount ?? 0) < 4 || longHeld(p, address))) || CHAIN.test(p.name) || BRAND_ONLY.test(p.name) || OLD_LISTING.test(p.name) || onRecord(p, address))) continue;
       add({ name: p.name, address, city: p.city ?? "", region: (!unrecorded && STATE_CODES[p.state]) || p.state || p.countryCode || "", postalCode: p.postalCode ?? "", distanceMiles: Math.round((p.distanceKm / 1.609344) * 10) / 10, event: "First Google review", date: p.firstReviewDate, owner: null, ownerTitle: null, phone: p.phone ?? null, source: "Google Maps reviews" });
     }
   });
-  warnings.push(!unrecorded ? `Places marked "Google Maps reviews" are not from a public record: their first review is inside the window, so an older business only now being reviewed can be among them.${inChicago ? " In the city of Chicago only the city's own records are listed." : ""}` : `${inZapopan ? "Outside Zapopan's licences, no" : "No"} public record of new businesses is read here: ${inZapopan ? "the others" : "these"} are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.`);
+  warnings.push(!unrecorded ? `Places marked "Google Maps reviews" are not from a public record: their first review is inside the window, so an older business only now being reviewed can be among them.${inChicago ? " In the city of Chicago only places with four or more reviews are added to the city's own records." : ""}` : `${inZapopan ? "Outside Zapopan's licences, no" : "No"} public record of new businesses is read here: ${inZapopan ? "the others" : "these"} are places Google Maps shows whose first review is inside the window. A place with no review yet is not listed, and an older business only now being reviewed can be.`);
 }
 if (zapopan) {
   await source("zapopan-business-licences", async () => {
@@ -735,8 +742,7 @@ if (areas.every((a) => a.status === "failed")) throw new Error(`Every source fai
 const key = (r) => {
   if (r.record) return `${r.source}|${r.record}`;
   if (["VIC", "NSW"].includes(r.region)) return [r.region, r.postalCode, r.address, r.source === "NSW Planning Portal" ? "" : r.name].join("|").toLowerCase().replace(/[^a-z0-9|]+/g, "");
-  const words = text(r.address).toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(/\s+/).filter((w) => w && !/^(n|s|e|w|north|south|east|west)$/.test(w));
-  return `${r.region}|${r.postalCode || r.city.toLowerCase()}|${words.slice(0, 2).join(" ").replace(/(\d+)(st|nd|rd|th)\b/g, "$1")}|${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 5)}`;
+  return `${r.region}|${r.postalCode || r.city.toLowerCase()}|${doorOf(r.address)}|${r.name.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 5)}`;
 };
 const places = new Map();
 for (const row of found.sort((a, b) => text(b.date).localeCompare(text(a.date)))) {

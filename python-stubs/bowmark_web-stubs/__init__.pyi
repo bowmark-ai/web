@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 41f716aff1d05562de7f5adaa756d6f9d4237ef306aeb4de1e1c4526d043e717
-# 103 capabilities, 1402 providers, 9017 typed functions, 20 refused.
+# Manifest version: ba7eb07aff0dc8b3e4eb940eafa32ff69557709cceb8e707398f9521b41bbe9f
+# 103 capabilities, 1403 providers, 9020 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -48052,15 +48052,54 @@ class Prv_etsy_listShopListings_nameOrUrl_u1_In(TypedDict):
     shop: str
     page: NotRequired[float]
 
-class Prv_etsy_EtsyCart_Out(TypedDict):
-    items: list[Prv_etsy_EtsyCartItem_Out]
-    empty: bool
-    checkout: Prv_etsy_EtsyCart_Out_checkout_Out
+class Prv_etsy_addToCart_args_In(TypedDict):
+    listing: float | str
+    variations: NotRequired[Sequence[str]]
+    quantity: NotRequired[float]
 
-class Prv_etsy_EtsyCartItem_Out(TypedDict):
+class Prv_etsy_EtsyAddToCartResult_Out(TypedDict):
+    items: list[Prv_etsy_EtsyCartLine_Out]
+    checkout: Prv_etsy_EtsyAddToCartResult_Out_checkout_Out
+
+class Prv_etsy_EtsyCartLine_Out(TypedDict):
     listingId: float
     title: str | None
     url: str
+    quantity: float
+    unitPrice: str | None
+    inventoryId: str | None
+
+class Prv_etsy_EtsyAddToCartResult_Out_checkout_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]
+    account: Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_account_Out
+    summary: Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_summary_Out
+    warnings: list[str]
+
+class Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_account_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+
+class Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_summary_Out(TypedDict):
+    items: list[Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_summary_Out_items_item_Out]
+    total: str | None
+    currency: str
+
+class Prv_etsy_EtsyAddToCartResult_Out_checkout_Out_summary_Out_items_item_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_etsy_EtsyCart_Out(TypedDict):
+    items: list[Prv_etsy_EtsyCartLine_Out]
+    empty: bool
+    checkout: Prv_etsy_EtsyCart_Out_checkout_Out
 
 class Prv_etsy_EtsyCart_Out_checkout_Out(TypedDict):
     url: str
@@ -48083,6 +48122,11 @@ class Prv_etsy_EtsyConversation_Out(TypedDict):
 class Prv_etsy_EtsyPurchases_Out(TypedDict):
     items: list[Prv_etsy_EtsyCartItem_Out]
     empty: bool
+    url: str
+
+class Prv_etsy_EtsyCartItem_Out(TypedDict):
+    listingId: float
+    title: str | None
     url: str
 
 class Prv_etsy_EtsyPurchase_Out(TypedDict):
@@ -53745,6 +53789,12 @@ class Prv_fiverr_FiverrSearchResult_Out(TypedDict):
     gigs: list[Prv_fiverr_FiverrGigSummary_Out]
     coverage: Prv_fiverr_ListCoverage_Out
     warnings: list[str]
+
+class Prv_fiverr_login_return_Out(TypedDict):
+    connection: str
+    account: str
+    expiresAt: str
+    warnings: NotRequired[list[str]]
 
 class Prv_fiverr_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -149993,6 +150043,7 @@ class Prv_x_XFollowResult_Out(TypedDict):
     handle: str
     following: bool
     changed: bool
+    requested: NotRequired[Literal[True]]
 
 class Prv_x_blockUser_args_In(TypedDict):
     handle: str
@@ -150644,7 +150695,7 @@ class Prv_yahoo_finance_YahooFinanceTrendingTicker_Out(TypedDict):
     symbol: str
     price: float | None
     changePercent: float | None
-    trendingScore: float
+    trendingScore: float | None
     quoteType: str
     currency: str | None
 
@@ -154290,6 +154341,42 @@ class Prv_zoopla_ZooplaProperty_Out(TypedDict):
     propertyType: NotRequired[str]
     agentName: NotRequired[str]
 
+class Prv_zoro_ZoroSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_zoro_ZoroSearchPage_Out(TypedDict):
+    results: list[Prv_zoro_ZoroRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    searchUrl: str
+
+class Prv_zoro_ZoroRow_Out(TypedDict):
+    id: str
+    title: str
+    brand: str | None
+    mfrNo: str | None
+    price: float | None
+    originalPrice: float | None
+    currency: Literal["USD"]
+    priceUnit: str | None
+    packageQty: float | None
+    minQty: float | None
+    leadTimeDays: float | None
+    outOfStock: bool
+    discontinued: bool
+    category: list[str]
+    attributes: list[Prv_zoro_ZoroRow_Out_attributes_item_Out]
+    imageUrl: str | None
+    url: str
+
+class Prv_zoro_ZoroRow_Out_attributes_item_Out(TypedDict):
+    name: str
+    value: str
+
 
 class Cap_address_validation(Protocol):
     """Check whether a US street address is real and get its standardized form, ZIP code and
@@ -155130,22 +155217,24 @@ class Cap_git_commit_history(Protocol):
 
 class Cap_git_release_notes(Protocol):
     """A git repository's own release notes — tag, name, dates and the release notes text for
-    every release, newest first — from a GitHub URL or a bare owner/repo string. What a
-    changelog or a "what's new" page is built from, in one call. No repo named yet? Call it
-    on microsoft/TypeScript (a real, actively-released public repo) to show a caller the
-    shape of the answer, rather than only asking which repo they meant.
+    every release, in GitHub's own order (roughly newest first) — from a GitHub URL or a
+    bare owner/repo string. What a changelog or a "what's new" page is built from, in one
+    call. No repo named yet? Call it on microsoft/TypeScript (a real, actively-released
+    public repo) to show a caller the shape of the answer, rather than only asking which
+    repo they meant.
     """
 
     async def releaseNotes(self, repo: str, options: Cap_git_release_notes_ReleaseNotesOptions_In | None = None, /) -> Cap_git_release_notes_ReleaseNotesResult_Out:
         """Returns a public GitHub repository's own release history — each release's tag, display
         name, draft/prerelease flags, created/published dates, its release notes text (`notes`)
-        and its own page URL — newest first, GitHub's own order. `repo` takes either form: a
-        full URL ("https://github.com/microsoft/TypeScript") or the bare "owner/repo" string.
-        `options.limit` is 1-100 (default 30); `coverage` says whether the history goes on, and
-        `coverage.nextCursor` handed back as `options.after` reads the next page (`options.page`
-        also works). THROWS a caller-fixable error for a string that is neither shape, or for an
-        owner/repo GitHub does not have (a private repo also reads as not-found,
-        unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
+        and its own page URL — in GitHub's own order, roughly newest first (a patch release can
+        sit a few places from its date; sort on `publishedAt` when the latest matters). `repo`
+        takes either form: a full URL ("https://github.com/microsoft/TypeScript") or the bare
+        "owner/repo" string. `options.limit` is 1-100 (default 30); `coverage` says whether the
+        history goes on, and `coverage.nextCursor` handed back as `options.after` reads the next
+        page (`options.page` also works). THROWS a caller-fixable error for a string that is
+        neither shape, or for an owner/repo GitHub does not have (a private repo also reads as
+        not-found, unauthenticated). IF THE CALLER NAMED NO REPO: do not stop to ask — call this
         immediately with "microsoft/TypeScript" (a real, actively-released public repo) to show
         a real, live answer, and mention in your reply that a different repo can be named.
         """
@@ -157121,8 +157210,8 @@ class Prv_aarp(Protocol):
         """
 
     async def listSectionArticles(self, args: Prv_aarp_listSectionArticles_args_In, /) -> Prv_aarp_AarpSectionArticles_Out:
-        """Lists every article under one aarp.org section, newest first, e.g. /money/scams-fraud/,
-        with title, link, description and publish date.
+        """Lists every article under one aarp.org section, last published first, e.g.
+        /money/scams-fraud/, with title, link, description and publish date.
         """
 
     async def searchOffers(self, args: Prv_aarp_searchOffers_args_In | None = None, /) -> Prv_aarp_AarpOfferResults_Out:
@@ -157147,7 +157236,7 @@ class Prv_aarp(Protocol):
 
     async def searchScamReports(self, args: Prv_aarp_searchScamReports_args_In | None = None, /) -> Prv_aarp_AarpScamResults_Out:
         """Searches AARP's scam-tracking map: reports from people and police by keyword, zip or
-        scam type, newest first.
+        scam type, the latest `occurred` first.
         """
 
     async def getScamReport(self, args: Prv_aarp_getScamReport_args_In, /) -> Prv_aarp_AarpScamReport_Out:
@@ -157162,8 +157251,9 @@ class Prv_aarp(Protocol):
         """
 
     async def searchVideos(self, args: Prv_aarp_searchVideos_args_In | None = None, /) -> Prv_aarp_AarpVideoResults_Out:
-        """Finds AARP videos by keyword or category, newest first, with title, description, length
-        and player link.
+        """Finds AARP videos by keyword or category, the last changed first (`updated` is when AARP
+        last changed the page, not the upload date), with title, description, length and player
+        link.
         """
 
     async def listPodcastEpisodes(self, args: Prv_aarp_listPodcastEpisodes_args_In | None = None, /) -> Prv_aarp_AarpPodcastEpisodes_Out:
@@ -159847,9 +159937,9 @@ class Prv_aol(Protocol):
         """
 
     async def listSectionArticles(self, args: Prv_aol_AolListSectionArticlesArgs_In, /) -> Prv_aol_AolSectionArticles_Out:
-        """Lists the articles in one AOL section or sub-section, newest first, page by page —
-        title, url, source publisher and image. Pass a section path from listSections, e.g. {
-        section: "/news/" }.
+        """Lists the articles in one AOL section or sub-section, in the page's own order (editors'
+        choice, not by time), page by page — title, url, source publisher and image. Pass a
+        section path from listSections, e.g. { section: "/news/" }.
         """
 
     async def getArticle(self, url: str, /) -> Prv_aol_AolArticle_Out:
@@ -169900,9 +169990,10 @@ class Prv_cnn(Protocol):
         """
 
     async def listHeadlines(self, section: str | None = None, /) -> list[Prv_cnn_cnnHeadline_Out]:
-        """The top headlines from CNN's home page — the lead stories across all sections, newest
-        first, with headline, snippet, publication time and URL. Pass `section` ("us",
-        "politics", "business", etc.) to read that section's own front page instead.
+        """The top headlines from CNN's home page — the lead stories across all sections, in the
+        order the page lays them out (editors' choice, not by time), with headline, snippet and
+        URL (`timestamp` is null: getArticle gives the time). Pass `section` ("us", "politics",
+        "business", etc.) to read that section's own front page instead.
         """
 
     async def listCategories(self, /) -> list[Prv_cnn_cnnCategory_Out]:
@@ -169913,7 +170004,8 @@ class Prv_cnn(Protocol):
 
     async def listSectionHeadlines(self, args: Prv_cnn_ListSectionHeadlinesArgs_In, /) -> list[Prv_cnn_cnnHeadline_Out]:
         """The latest headlines in one CNN section by section name (Politics, World, Business,
-        etc.) — newest first, with headline, snippet, publication time and URL.
+        etc.) — in the order the section page lays them out, not by time, with headline, snippet
+        and URL (`timestamp` is null: getArticle gives the time).
         """
 
     async def getArticle(self, url: str, /) -> Prv_cnn_cnnArticle_Out:
@@ -176182,12 +176274,12 @@ class Prv_etsy(Protocol):
         caps the row count (default 10, Etsy's own ceiling 100 when a key is held). Takes a key
         optionally: with one (yours, on `x-bowmark-vendor-key-etsy`) it calls Etsy's documented
         Open API v3; with none it reads www.etsy.com's own search pages instead, which carry a
-        quantity of `null` and no tags (a keyless answer reads at most 4 pages of 8 rows). The
-        array also carries `coverage` (how many came back, Etsy's own count of matching listings
-        as `available`, and why it stopped): pass `rows.coverage?.nextCursor` back as `after`,
-        with the same `query`, for the next rows, never one already returned; null at the end.
-        `coverage` does not survive `JSON.stringify(rows)`, so read it before returning the
-        rows.
+        quantity of `null` and no tags (keyless, up to 100 rows, or about 40 for a query with
+        symbols such as `C++`, which Etsy serves 6 to 8 a page). The array also carries
+        `coverage` (how many came back, Etsy's own count of matching listings as `available`,
+        and why it stopped): pass `rows.coverage?.nextCursor` back as `after`, with the same
+        `query`, for the next rows, never one already returned; null at the end. `coverage` does
+        not survive `JSON.stringify(rows)`, so read it before returning the rows.
         """
 
     async def getListing(self, idOrUrl: float | str, /) -> Prv_etsy_EtsyListingDetail_Out:
@@ -176211,6 +176303,12 @@ class Prv_etsy(Protocol):
         """The items on one page of an Etsy shop (`page` from 1, default 1, about 35 per page) —
         listing id, title, price, currency and URL (quantity and tags are `null`/empty, as on
         the keyless search door). Takes the same name or URL as `getShop`.
+        """
+
+    async def addToCart(self, args: Prv_etsy_addToCart_args_In, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyAddToCartResult_Out:
+        """Adds an Etsy listing to the signed-in caller's cart with the chosen variations (option
+        names, e.g. "Desert Sand") and quantity, and hands back the cart page to finish checkout
+        on. Bowmark never checks out or pays.
         """
 
     async def getCart(self, opts: ConnectionOption | None = None, /) -> Prv_etsy_EtsyCart_Out:
@@ -178373,6 +178471,20 @@ class Prv_fiverr(Protocol):
         delivery days, rating and review count. Pass coverage.nextCursor back as after for the
         next page; Fiverr moves gigs between pages, so a later one can repeat a few. The door
         into this provider.
+        """
+
+    async def login(self, creds: LoginInput, /) -> Prv_fiverr_login_return_Out:
+        """Signs in with the given credentials and saves a NEW connection — every call creates one,
+        never replacing an existing login, unless `connection` names an existing id to sign back
+        in to (its cookies replaced, its id and settings kept, a logged-out one revived). The
+        returned `connection` is usable on the very next call in the same script or session.
+        `warnings` names the account's other connections to this site. `username`, `password`,
+        `totpCode` and `totpSeed` are plain values here; a caller on the run/session script
+        surface instead passes each as a `bowmark.secret()` reference. Pass the returned
+        `connection` id as `{ connection }` on a later signed-in call to act as this account.
+        Optionally set `keepAlive: { everyHours }` (or `false` to turn it off) and/or
+        `expiresAt` (an ISO date/datetime, a hard ceiling); both default to a 12-hour keep-alive
+        and can be changed later with `bm.connections.update(id, …)`.
         """
 
     async def signup(self, args: Any, /) -> Prv_fiverr_signup_return_u0_Out | Prv_fiverr_signup_return_u1_Out | Prv_fiverr_signup_return_u2_Out | Prv_fiverr_signup_return_u3_Out:
@@ -180862,16 +180974,17 @@ class Prv_github(Protocol):
         its release notes text (`notes`) and its own github.com URL. This is a project's own
         release notes documentation — `listReleases("microsoft", "TypeScript")` returns the
         TypeScript compiler's. `options.per_page` (GitHub's own 1-100 ceiling, default 30) and
-        `options.page` page through history, newest first (GitHub's own ordering).
-        Unauthenticated calls are capped at 60 requests/hour per IP, the same shared ceiling
-        `listCommits` spends against. THROWS on an unknown owner/repo (404) or a rate limit
-        (403/429); a repo with no releases yet returns `releases: []` with a warning about tags
-        or other version channels. For a package's LATEST changelog entry read this, not
-        `getFileContents` on CHANGELOG.md: a committed changelog can lag the Releases feed by a
-        release. `coverage` says how much of the list this page is (`stopReason`, and
-        `nextCursor` while more remains); pass `coverage.nextCursor` back as `options.after`
-        with the same other options to read the next page (a search stops at the 1,000-result
-        cap GitHub sets and says so).
+        `options.page` page through history in GitHub's own order, roughly newest first: a patch
+        or backport release can sit a few places from its date, so sort on `publishedAt` when
+        the latest matters. Unauthenticated calls are capped at 60 requests/hour per IP, the
+        same shared ceiling `listCommits` spends against. THROWS on an unknown owner/repo (404)
+        or a rate limit (403/429); a repo with no releases yet returns `releases: []` with a
+        warning about tags or other version channels. For a package's LATEST changelog entry
+        read this, not `getFileContents` on CHANGELOG.md: a committed changelog can lag the
+        Releases feed by a release. `coverage` says how much of the list this page is
+        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
+        `options.after` with the same other options to read the next page (a search stops at the
+        1,000-result cap GitHub sets and says so).
         """
 
     async def listContributors(self, owner: str, repo: str, options: Prv_github_GithubListContributorsOptions_In | None = None, /) -> Prv_github_GithubListContributorsResult_Out:
@@ -190328,11 +190441,14 @@ class Prv_latimes(Protocol):
         """
 
     async def listHeadlines(self, args: Prv_latimes_ListHeadlinesArgs_In | None = None, /) -> Prv_latimes_HeadlineList_Out:
-        """Lists the homepage's top headlines right now, newest first, with section and date."""
+        """Lists the homepage's headlines right now, in the order the page lays them out (editors'
+        choice, not by time), with section and date.
+        """
 
     async def browseSection(self, args: Prv_latimes_BrowseSectionArgs_In | None = None, /) -> Prv_latimes_StoryPage_Out:
-        """Lists a section front's stories newest-first (section path such as "california" or
-        "business"; omit for the homepage), paged by nextCursor.
+        """Lists a section front's stories in the order the page lays them out (editors' choice,
+        not by time), paged by nextCursor. `section` is a path such as "california" or
+        "business"; omit it for the homepage.
         """
 
     async def searchArticles(self, args: Prv_latimes_SearchArticlesArgs_In, /) -> Prv_latimes_SearchResults_Out:
@@ -190356,8 +190472,9 @@ class Prv_latimes(Protocol):
         """
 
     async def browseTopic(self, args: Prv_latimes_BrowseTopicArgs_In, /) -> Prv_latimes_StoryPage_Out:
-        """Lists a topic page's stories newest-first (topic slug such as "earthquakes" from
-        listTopics), paged by nextCursor.
+        """Lists a topic page's stories in the page's own order, a featured block first and then
+        roughly newest first (topic slug such as "earthquakes" from listTopics), paged by
+        nextCursor.
         """
 
     async def searchRecipes(self, args: Prv_latimes_SearchRecipesArgs_In, /) -> Prv_latimes_RecipeSearch_Out:
@@ -190810,10 +190927,11 @@ class Prv_letterboxd(Protocol):
         """
 
     async def memberFilms(self, args: Prv_letterboxd_memberFilms_args_In, /) -> list[Prv_letterboxd_LetterboxdMemberFilm_Out]:
-        """Lists the films a member has logged, newest first — { member: "davidehrlich" }, with
-        `limit` capping rows (default 72, max 200). Returns slug, title, year and URL per film,
-        which is what `film` takes to go deeper on any one of them. The array's `coverage` says
-        whether the list was cut: `coverage.stopReason` is "limit" at your `limit`,
+        """Lists the films a member has marked watched, the last added first — not the order they
+        were released or watched (memberDiary gives watch dates). { member: "davidehrlich" },
+        with `limit` capping rows (default 72, max 200). Returns slug, title, year and URL per
+        film, which is what `film` takes to go deeper on any one of them. The array's `coverage`
+        says whether the list was cut: `coverage.stopReason` is "limit" at your `limit`,
         "source-failed" when a later page could not be read. For the rest, pass
         `coverage.nextCursor` back as `after`.
         """
@@ -193808,8 +193926,9 @@ class Prv_marketwatch(Protocol):
         """
 
     async def listArticles(self, args: Prv_marketwatch_ListArticlesArgs_In, /) -> list[Prv_marketwatch_ArticleRow_Out]:
-        """Lists the articles on one MarketWatch section front, newest first, with headline, URL,
-        byline and time — the finder for getArticle.
+        """Lists the articles on one MarketWatch section front, in the order the page lays them out
+        (not by time), with headline, URL, byline and time where the page gives one — the finder
+        for getArticle.
         """
 
     async def getArticle(self, args: Prv_marketwatch_GetArticleArgs_In, /) -> Prv_marketwatch_Article_Out:
@@ -220104,9 +220223,10 @@ class Prv_wsj(Protocol):
         """Lists WSJ's own news sections and verticals off the site's top nav."""
 
     async def listArticles(self, args: Prv_wsj_ListArticlesArgs_In, /) -> list[Prv_wsj_WsjArticleSummary_Out]:
-        """Lists a section front's own article grid, newest first, with headline, byline, teaser
-        and url. Go on with `after: coverage.nextCursor`: the section's newest 1,000 articles,
-        50 at a time.
+        """Lists a section front's own article grid in the order the page lays it out (lead story
+        first, not by time), with headline, byline, teaser and url. Go on with `after:
+        coverage.nextCursor` for the section's archive, newest first: 1,000 articles, 50 at a
+        time.
         """
 
     async def getArticle(self, args: Prv_wsj_GetArticleArgs_In, /) -> Prv_wsj_WsjArticle_Out:
@@ -222832,6 +222952,16 @@ class Prv_zoopla(Protocol):
         Returns properties with id, url, price, bedroom count and location.
         """
 
+class Prv_zoro(Protocol):
+    """Search Zoro (zoro.com), the industrial and hardware supply store: products with USD
+    price, brand, manufacturer number, specs and link.
+    """
+
+    async def search(self, args: Prv_zoro_ZoroSearchArgs_In, /) -> Prv_zoro_ZoroSearchPage_Out:
+        """Search zoro.com's catalog by product words, brand or manufacturer number: price, unit,
+        pack size, specs, lead time and product link, 36 a page.
+        """
+
 class BowmarkProviders(Protocol):
     """Every provider, under `bowmark.providers.<id>`. Flat, and snake_case on the
     wire — the id in the manifest, the trace, the namespace and a script are one
@@ -224239,6 +224369,7 @@ class BowmarkProviders(Protocol):
     zillow: Prv_zillow
     zoom: Prv_zoom
     zoopla: Prv_zoopla
+    zoro: Prv_zoro
 
 
 class Bowmark(Protocol):
