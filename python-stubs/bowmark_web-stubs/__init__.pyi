@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab
-# 103 capabilities, 1400 providers, 8955 typed functions, 20 refused.
+# Manifest version: aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92
+# 103 capabilities, 1400 providers, 8958 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -7295,6 +7295,53 @@ class Prv_affirm_affirmHelpArticle_Out(TypedDict):
     title: str
     url: str
     text: str
+
+class Prv_affirm_listBlogPosts_args_In(TypedDict):
+    category: NotRequired[str]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_affirm_affirmBlogPostList_Out(TypedDict):
+    posts: list[Prv_affirm_affirmBlogPost_Out]
+    total: float
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmBlogPost_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    excerpt: str | None
+    date: str | None
+    category: str | None
+
+class Prv_affirm_getBlogPost_args_In(TypedDict):
+    post: str
+
+class Prv_affirm_affirmBlogArticle_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    author: str | None
+    date: str | None
+    text: str
+
+class Prv_affirm_listPressReleases_args_In(TypedDict):
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_affirm_affirmPressReleaseList_Out(TypedDict):
+    releases: list[Prv_affirm_affirmPressRelease_Out]
+    page: float
+    pageCount: float
+    total: float
+    coverage: Prv_affirm_ListCoverage_Out
+
+class Prv_affirm_affirmPressRelease_Out(TypedDict):
+    slug: str
+    url: str
+    title: str
+    category: str | None
+    date: str | None
 
 class Prv_agakhanhospitals_getHospitalInfo_location_u1_In(TypedDict):
     location: str
@@ -35532,11 +35579,17 @@ class Prv_costco_CostcoOrderDetail_Out_items_item_Out(TypedDict):
     itemNumber: str | None
     quantity: float | None
     price: float | None
+    isFee: bool
+    status: str | None
+    deliveryDate: str | None
 
 class Prv_costco_CostcoOrderDetail_Out_tracking_item_Out(TypedDict):
     carrier: str | None
     number: str | None
     url: str | None
+    shippedAt: str | None
+    expectedAt: str | None
+    deliveredAt: str | None
 
 class Prv_costco_CostcoMembership_Out(TypedDict):
     tier: str
@@ -35554,6 +35607,7 @@ class Prv_costco_listOrders_args_In(TypedDict):
 class Prv_costco_CostcoSignedInOrderPage_Out(TypedDict):
     orders: list[Prv_costco_CostcoSignedInOrder_Out]
     nextCursor: str | None
+    warnings: list[str]
 
 class Prv_costco_CostcoSignedInOrder_Out(TypedDict):
     id: str
@@ -47568,6 +47622,7 @@ class Prv_estes_express_ShipmentRequest_In(TypedDict):
 class Prv_estes_express_FreightQuote_Out(TypedDict):
     rates: list[Prv_estes_express_FreightRateOption_Out]
     siteNotes: list[str]
+    warnings: list[str]
 
 class Prv_estes_express_FreightRateOption_Out(TypedDict):
     serviceLevel: str
@@ -81504,6 +81559,7 @@ class Prv_letterboxd_logFilm_args_In(TypedDict):
     tags: NotRequired[Sequence[str]]
 
 class Prv_letterboxd_LetterboxdDiaryLog_Out(TypedDict):
+    entryId: str | None
     filmSlug: str
     date: str
     rating: float | None
@@ -81517,6 +81573,7 @@ class Prv_letterboxd_rateFilm_args_In(TypedDict):
 
 class Prv_letterboxd_createList_args_In(TypedDict):
     name: str
+    films: NotRequired[Sequence[str]]
     description: NotRequired[str]
     public: NotRequired[bool]
     ranked: NotRequired[bool]
@@ -156654,6 +156711,15 @@ class Prv_affirm(Protocol):
     async def getHelpArticle(self, args: Prv_affirm_getHelpArticle_args_In, /) -> Prv_affirm_affirmHelpArticle_Out:
         """Read one Affirm help center article's full text."""
 
+    async def listBlogPosts(self, args: Prv_affirm_listBlogPosts_args_In | None = None, /) -> Prv_affirm_affirmBlogPostList_Out:
+        """List Affirm's business blog posts, newest first."""
+
+    async def getBlogPost(self, args: Prv_affirm_getBlogPost_args_In, /) -> Prv_affirm_affirmBlogArticle_Out:
+        """Read one Affirm business blog post's full text."""
+
+    async def listPressReleases(self, args: Prv_affirm_listPressReleases_args_In | None = None, /) -> Prv_affirm_affirmPressReleaseList_Out:
+        """List Affirm's newsroom releases and articles, newest first, 12 a page."""
+
 class Prv_agakhanhospitals(Protocol):
     """Reads the Aga Khan Hospital, Kisumu (AKHK)'s public contact info, department leadership
     and full specialty-clinic catalog straight off agakhanhospitals.org's own Next.js page
@@ -169229,8 +169295,9 @@ class Prv_costco(Protocol):
         """
 
     async def getOrder(self, orderNumber: str, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoOrderDetail_Out:
-        """One of the signed-in member's Costco.com orders, by order number from listOrders: its
-        items, status, total and tracking.
+        """One of the signed-in member's Costco.com orders, by order number from listOrders: each
+        item with its price, quantity, status and delivery date, the total, and every parcel's
+        tracking number with when it shipped, is expected and arrived.
         """
 
     async def getMembership(self, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoMembership_Out:
@@ -169240,7 +169307,8 @@ class Prv_costco(Protocol):
 
     async def listOrders(self, args: Prv_costco_listOrders_args_In | None = None, opts: ConnectionOption | None = None, /) -> Prv_costco_CostcoSignedInOrderPage_Out:
         """The signed-in member's own Costco.com orders, newest first — order number, date placed,
-        status, total and the order's page. Pass back nextCursor for older orders.
+        status, total and the order's page. Online orders only; what was bought in a warehouse
+        is in listWarehouseReceipts. Pass back nextCursor for older orders.
         """
 
     async def search(self, query: str, /) -> list[Prv_costco_CostcoSearchSuggestion_Out]:
@@ -174766,9 +174834,10 @@ class Prv_etsy(Protocol):
 
     async def estimateShipping(self, args: Prv_etsy_estimateShipping_args_In, /) -> Prv_etsy_EtsyShippingEstimate_Out:
         """What one Etsy listing costs to ship and when it would arrive at a destination — a US
-        ZIP, or a country the listing ships to (its own name, e.g. "Canada") with an optional
-        postal code. Returns Etsy's delivery window ("Nov 7-12"), the cost (0 when free), the
-        cost line as Etsy wrote it, the destination it used and where the item ships from.
+        ZIP, or a country the listing ships to (its name or two-letter code, e.g. "Canada" or
+        "CA") with an optional postal code. Returns Etsy's delivery window ("Nov 7-12"), the
+        cost (0 when free), the cost line as Etsy wrote it, the destination it used and where
+        the item ships from.
         """
 
     async def signup(self, args: Any, /) -> Prv_etsy_signup_return_u0_Out | Prv_etsy_signup_return_u1_Out | Prv_etsy_signup_return_u2_Out | Prv_etsy_signup_return_u3_Out:
@@ -189239,8 +189308,8 @@ class Prv_letterboxd(Protocol):
         takes), title, year and URL, newest-added first, with `total` the watchlist size and
         `coverage` saying how much of it this answer is; pass `coverage.nextCursor` back as
         `after` with the same member to read on (null on the last page). A private watchlist
-        throws. Reads the server-rendered poster grid without a browser. Signed-in own-watchlist
-        reads are not covered.
+        reads as an empty one, and a warning says so. Reads the server-rendered poster grid
+        without a browser. Signed-in own-watchlist reads are not covered.
         """
 
     async def memberDiary(self, args: Prv_letterboxd_memberDiary_args_In, /) -> list[Prv_letterboxd_LetterboxdDiaryEntry_Out]:
@@ -189284,9 +189353,9 @@ class Prv_letterboxd(Protocol):
 
     async def logFilm(self, args: Prv_letterboxd_logFilm_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdDiaryLog_Out:
         """Logs a film to the signed-in caller's diary — { slug, date? (YYYY-MM-DD, default today),
-        rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }. A review is
-        public on the caller's profile. Signed-in only (it pauses the run for a sign-in when
-        there is none).
+        rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }; returns the new
+        entry's entryId, which deleteDiaryEntry takes. A review is public on the caller's
+        profile. Signed-in only (it pauses the run for a sign-in when there is none).
         """
 
     async def rateFilm(self, args: Prv_letterboxd_rateFilm_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdFilmChange_Out:
@@ -189296,9 +189365,10 @@ class Prv_letterboxd(Protocol):
         """
 
     async def createList(self, args: Prv_letterboxd_createList_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdListRef_Out:
-        """Creates a list on the signed-in caller's account — { name, description?, public?
-        (default false), ranked?, tags? }; returns { listId, url }. Add films with
-        addFilmToList. Signed-in only (it pauses the run for a sign-in when there is none).
+        """Creates a list on the signed-in caller's account — { name, films? (slugs, up to 50),
+        description?, public? (default false; letterboxd takes no public list without films),
+        ranked?, tags? }; returns { listId, url }. Add more films with addFilmToList. Signed-in
+        only (it pauses the run for a sign-in when there is none).
         """
 
     async def deleteList(self, args: Prv_letterboxd_deleteList_args_In, opts: ConnectionOption | None = None, /) -> Prv_letterboxd_LetterboxdListDeleted_Out:
@@ -195319,8 +195389,8 @@ class Prv_netflix(Protocol):
     async def getTop10ByCountry(self, country: str, category: Literal["films"] | Literal["tv"] | None = None, /) -> Prv_netflix_NetflixCountryTop10_Out:
         """Gets this week's Netflix Top 10 in one country — e.g. getTop10ByCountry("United
         Kingdom") — films and TV (or just one with category "films" / "tv"), each ranked 1-10
-        with weeks on the list. Takes a country name or Netflix's slug (united-kingdom); an
-        unknown country lists the 94 Netflix publishes. No sign-in.
+        with weeks on the list. Takes a country name, a two-letter code or Netflix's slug
+        (united-kingdom); an unknown country lists the 94 Netflix publishes. No sign-in.
         """
 
     async def getMostPopular(self, /) -> list[Prv_netflix_NetflixMostPopularEntry_Out]:

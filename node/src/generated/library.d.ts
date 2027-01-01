@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab
-// 103 capabilities, 1400 providers, 8983 typed functions, 20 refused.
+// Manifest version: aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92
+// 103 capabilities, 1400 providers, 8986 typed functions, 20 refused.
 // 172,360 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,339 sites under bowmark.sites, 677,340 functions, sharing 7,229 interface(s).
 //
@@ -11539,6 +11539,46 @@ interface affirmHelpArticle {
   text: string;
 }
 
+interface affirmBlogPost {
+  slug: string;
+  url: string;
+  title: string;
+  excerpt: string | null;
+  date: string | null;
+  category: string | null;
+}
+
+interface affirmBlogPostList {
+  posts: affirmBlogPost[];
+  total: number;
+  coverage: ListCoverage;
+}
+
+interface affirmBlogArticle {
+  slug: string;
+  url: string;
+  title: string;
+  author: string | null;
+  date: string | null;
+  text: string;
+}
+
+interface affirmPressRelease {
+  slug: string;
+  url: string;
+  title: string;
+  category: string | null;
+  date: string | null;
+}
+
+interface affirmPressReleaseList {
+  releases: affirmPressRelease[];
+  page: number;
+  pageCount: number;
+  total: number;
+  coverage: ListCoverage;
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -11588,6 +11628,15 @@ interface ListCoverage {
 
     /** Read one Affirm help center article's full text. */
     getHelpArticle(args: {article: string}): Promise<affirmHelpArticle>;
+
+    /** List Affirm's business blog posts, newest first. */
+    listBlogPosts(args?: {category?: string, after?: string, limit?: number}): Promise<affirmBlogPostList>;
+
+    /** Read one Affirm business blog post's full text. */
+    getBlogPost(args: {post: string}): Promise<affirmBlogArticle>;
+
+    /** List Affirm's newsroom releases and articles, newest first, 12 a page. */
+    listPressReleases(args?: {page?: number, after?: string}): Promise<affirmPressReleaseList>;
   }
 }
 
@@ -52022,6 +52071,7 @@ interface CostcoSignedInOrder {
 interface CostcoSignedInOrderPage {
   orders: CostcoSignedInOrder[];
   nextCursor: string | null;
+  warnings: string[];
 }
 
 interface CostcoMembership {
@@ -52040,8 +52090,8 @@ interface CostcoOrderDetail {
   status: string;
   total: number | null;
   currency: string | null;
-  items: { name: string; itemNumber: string | null; quantity: number | null; price: number | null }[];
-  tracking: { carrier: string | null; number: string | null; url: string | null }[];
+  items: { name: string; itemNumber: string | null; quantity: number | null; price: number | null /* Per unit, before an order-wide discount */; isFee: boolean /* A charge on the order, not something bought */; status: string | null /* This item's own: one item of a delivered order can be Cancelled */; deliveryDate: string | null /* Scheduled, or Costco's estimate */ }[];
+  tracking: { carrier: string | null; number: string | null; url: string | null; shippedAt: string | null; expectedAt: string | null; deliveredAt: string | null }[];
   url: string;
 }
 
@@ -52128,8 +52178,9 @@ interface ListCoverage {
     listWarehouseReceipts(opts?: ConnectionOption): Promise<CostcoWarehouseReceipt[]>;
 
     /**
-     * One of the signed-in member's Costco.com orders, by order number from listOrders: its items,
-     * status, total and tracking.
+     * One of the signed-in member's Costco.com orders, by order number from listOrders: each item
+     * with its price, quantity, status and delivery date, the total, and every parcel's tracking
+     * number with when it shipped, is expected and arrived.
      */
     getOrder(orderNumber: string, opts?: ConnectionOption): Promise<CostcoOrderDetail>;
 
@@ -52141,7 +52192,8 @@ interface ListCoverage {
 
     /**
      * The signed-in member's own Costco.com orders, newest first — order number, date placed,
-     * status, total and the order's page. Pass back nextCursor for older orders.
+     * status, total and the order's page. Online orders only; what was bought in a warehouse is in
+     * listWarehouseReceipts. Pass back nextCursor for older orders.
      */
     listOrders(args?: {limit?: number, cursor?: string}, opts?: ConnectionOption): Promise<CostcoSignedInOrderPage>;
 
@@ -69240,6 +69292,7 @@ interface FreightRateOption {
 interface FreightQuote {
   rates: FreightRateOption[];
   siteNotes: string[];
+  warnings: string[];
 }
 
 interface ShipmentRequest {
@@ -69675,9 +69728,9 @@ interface EtsyShippingEstimate {
 
     /**
      * What one Etsy listing costs to ship and when it would arrive at a destination — a US ZIP, or
-     * a country the listing ships to (its own name, e.g. "Canada") with an optional postal code.
-     * Returns Etsy's delivery window ("Nov 7-12"), the cost (0 when free), the cost line as Etsy
-     * wrote it, the destination it used and where the item ships from.
+     * a country the listing ships to (its name or two-letter code, e.g. "Canada" or "CA") with an
+     * optional postal code. Returns Etsy's delivery window ("Nov 7-12"), the cost (0 when free),
+     * the cost line as Etsy wrote it, the destination it used and where the item ships from.
      */
     estimateShipping(args: {listing: number | string, zip?: string, country?: string}): Promise<EtsyShippingEstimate>;
 
@@ -117021,6 +117074,7 @@ interface LetterboxdDiaryEntryDeleted {
 }
 
 interface LetterboxdDiaryLog {
+  entryId: string | null; // deleteDiaryEntry takes it
   filmSlug: string;
   date: string;
   rating: number | null;
@@ -117232,9 +117286,9 @@ interface LetterboxdMemberProfile {
      * `limit` capping rows (default 28, max 112, 28 per page). Returns slug (what `film` takes),
      * title, year and URL, newest-added first, with `total` the watchlist size and `coverage`
      * saying how much of it this answer is; pass `coverage.nextCursor` back as `after` with the
-     * same member to read on (null on the last page). A private watchlist throws. Reads the
-     * server-rendered poster grid without a browser. Signed-in own-watchlist reads are not
-     * covered.
+     * same member to read on (null on the last page). A private watchlist reads as an empty one,
+     * and a warning says so. Reads the server-rendered poster grid without a browser. Signed-in
+     * own-watchlist reads are not covered.
      */
     getWatchlist(args: {member: string, limit?: number, after?: string /* coverage.nextCursor from the previous page of the SAME member watchlist */}): Promise<{ results: LetterboxdMemberFilm[]; total: number | null; page: number; pageCount: number | null; returned: number; warnings: string[]; coverage: ListCoverage /* How much of the watchlist this answer is; pass coverage.nextCursor back as after for the next page, null on the last */ }>;
 
@@ -117284,9 +117338,9 @@ interface LetterboxdMemberProfile {
 
     /**
      * Logs a film to the signed-in caller's diary — { slug, date? (YYYY-MM-DD, default today),
-     * rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }. A review is public
-     * on the caller's profile. Signed-in only (it pauses the run for a sign-in when there is
-     * none).
+     * rating? (0.5-5), liked?, rewatch?, review?, containsSpoilers?, tags? }; returns the new
+     * entry's entryId, which deleteDiaryEntry takes. A review is public on the caller's profile.
+     * Signed-in only (it pauses the run for a sign-in when there is none).
      */
     logFilm(args: {slug: string, date?: string, rating?: number | null, liked?: boolean, rewatch?: boolean, review?: string, containsSpoilers?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdDiaryLog>;
 
@@ -117298,11 +117352,12 @@ interface LetterboxdMemberProfile {
     rateFilm(args: {slug: string, rating: number | null}, opts?: ConnectionOption): Promise<LetterboxdFilmChange>;
 
     /**
-     * Creates a list on the signed-in caller's account — { name, description?, public? (default
-     * false), ranked?, tags? }; returns { listId, url }. Add films with addFilmToList. Signed-in
-     * only (it pauses the run for a sign-in when there is none).
+     * Creates a list on the signed-in caller's account — { name, films? (slugs, up to 50),
+     * description?, public? (default false; letterboxd takes no public list without films),
+     * ranked?, tags? }; returns { listId, url }. Add more films with addFilmToList. Signed-in only
+     * (it pauses the run for a sign-in when there is none).
      */
-    createList(args: {name: string, description?: string, public?: boolean, ranked?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdListRef>;
+    createList(args: {name: string, films?: string[], description?: string, public?: boolean, ranked?: boolean, tags?: string[]}, opts?: ConnectionOption): Promise<LetterboxdListRef>;
 
     /**
      * Deletes one of the signed-in caller's own lists — { listId } (the list's short id, e.g.
@@ -135813,8 +135868,8 @@ interface NetflixTudumSearchResult {
     /**
      * Gets this week's Netflix Top 10 in one country — e.g. getTop10ByCountry("United Kingdom") —
      * films and TV (or just one with category "films" / "tv"), each ranked 1-10 with weeks on the
-     * list. Takes a country name or Netflix's slug (united-kingdom); an unknown country lists the
-     * 94 Netflix publishes. No sign-in.
+     * list. Takes a country name, a two-letter code or Netflix's slug (united-kingdom); an unknown
+     * country lists the 94 Netflix publishes. No sign-in.
      */
     getTop10ByCountry(country: string, category?: "films" | "tv"): Promise<NetflixCountryTop10>;
 
@@ -179278,7 +179333,7 @@ type state_govUrlReference = string | { url: string }; // a page URL or a row re
 
 interface state_govAdvisoryRow {
   country: string; // Country name as the advisory titles it
-  countryCode: string; // ISO country code
+  countryCode: string; // ISO country code; empty for a place with none of its own, like Gaza
   level: number; // 1 to 4
   levelLabel: string; // e.g. "Do Not Travel"
   updated: string;
@@ -179287,7 +179342,7 @@ interface state_govAdvisoryRow {
 
 interface state_govAdvisory {
   country: string; // Country name as the advisory titles it
-  countryCode: string; // ISO country code
+  countryCode: string; // ISO country code; empty for a place with none of its own, like Gaza
   level: number; // 1 to 4
   levelLabel: string; // e.g. "Do Not Travel"
   updated: string;

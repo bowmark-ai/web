@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab
-// 8955 checked, 20 unchecked.
+// Manifest version: aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92
+// 8958 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c3111f1e0014e96adedc936fcdb9cbf7ee18cf6fd9b4b40a4306a1efde80faab",
+  "version": "aff19f569b1c8a2da21144c889f6342c7557d9ad7163ad099b16db2568112a92",
   "units": {
     "address_validation": {
       "defs": {
@@ -14516,20 +14516,98 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "listBlogPosts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "category",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getBlogPost": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "post",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPressReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
         ]
       },
       "digests": {
-        "listStoreCategories": "be605cda6a140afa",
-        "listStores": "9b21f8a798b866fd",
-        "getStore": "d9e51c296a73a70c",
-        "searchStores": "6f6c579df8398a67",
-        "estimatePayments": "9a685b60de7654bc",
-        "listWalletOptions": "6293152434a8e51f",
-        "getAffirmCard": "241513918cf46962",
-        "listPromotions": "50aa16cd7e592635",
-        "listCommercePartners": "315028a638f73050",
-        "searchHelpArticles": "c899ed017e0bf405",
-        "getHelpArticle": "b488260e99efa1cd"
+        "listStoreCategories": "1c9a1462553d95ee",
+        "listStores": "e4441be27067dfed",
+        "getStore": "b0d9ee9cd34e4303",
+        "searchStores": "9bb60d362fe9f4cc",
+        "estimatePayments": "80a21ce4c0034dff",
+        "listWalletOptions": "5272f1e9d653e1ce",
+        "getAffirmCard": "d056614b34b77ac7",
+        "listPromotions": "ef019df802c5dcc3",
+        "listCommercePartners": "dc5510c0b507c910",
+        "searchHelpArticles": "46da9f2f779dbeb6",
+        "getHelpArticle": "f70f06317730248f",
+        "listBlogPosts": "0bf7c5c134a97af8",
+        "getBlogPost": "3b30a9bc288dc573",
+        "listPressReleases": "3398eed441d24e6a"
       }
     },
     "providers.agakhanhospitals": {
@@ -70084,24 +70162,24 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listShoppingLists": "e4f9f716cf346484",
-        "addToList": "1317f9f4e876dc08",
-        "addToCart": "ab1f7dc95ae8b8c1",
-        "listAddresses": "860b5facf3fed4ce",
-        "listWarehouseReceipts": "36cf7a8d8537b22a",
-        "getOrder": "4e15c4f6663143a1",
-        "getMembership": "cd7b921b8daa9f92",
-        "listOrders": "2d70d7faad63899c",
-        "search": "c9ff5a3bbe9f083e",
-        "findProducts": "d3596b5adeef8672",
-        "getProduct": "345d41e9bfe9b84b",
-        "listCategories": "99836f6983bb205d",
-        "listGiftCards": "92bca58feb1607c1",
-        "findWarehouses": "48b06df8d5adfe2d",
-        "getGasPrices": "990d5f16662b4633",
-        "getMembershipPlans": "4bb77fab240cfc0d",
-        "signup": "ddb7d5c38b224778",
-        "confirmSignup": "df68d88dea62760b"
+        "listShoppingLists": "e373680287e928bb",
+        "addToList": "3a11d38199f6eebe",
+        "addToCart": "cf9c24f48ef43e1a",
+        "listAddresses": "16d39a9d61a86e7d",
+        "listWarehouseReceipts": "dff9bae944fc15ca",
+        "getOrder": "1f0708139c8b497d",
+        "getMembership": "1091d2f6b31aa5a2",
+        "listOrders": "61aa1bf377fd0033",
+        "search": "574b2125f74e357c",
+        "findProducts": "5386cd9980c12437",
+        "getProduct": "0f944c33ba7adba6",
+        "listCategories": "4e24954bc1fc2750",
+        "listGiftCards": "72d0f0bf2af0544a",
+        "findWarehouses": "7ca77b1fec4d58a8",
+        "getGasPrices": "13fee78ede16caa9",
+        "getMembershipPlans": "93216abe8dbdf96f",
+        "signup": "8201e54afb42e022",
+        "confirmSignup": "962250b82fbc9227"
       }
     },
     "providers.costco_ca": {
@@ -95791,7 +95869,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "estimateFreightQuote": "53f8eece07fd2827"
+        "estimateFreightQuote": "00a6aad181a9d55d"
       }
     },
     "providers.etsy": {
@@ -169851,6 +169929,16 @@ export const VALIDATORS: ValidatorTable = {
                   "optional": false
                 },
                 {
+                  "name": "films",
+                  "schema": {
+                    "k": "array",
+                    "of": {
+                      "k": "string"
+                    }
+                  },
+                  "optional": true
+                },
+                {
                   "name": "description",
                   "schema": {
                     "k": "string"
@@ -170149,43 +170237,43 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "followMember": "c19791dd815dedb5",
-        "commentOnReview": "40cc8f7ec0d82500",
-        "likeReview": "c41778b23ca16046",
-        "film": "af50394d4eca9912",
-        "memberFilms": "31c74ef66a022950",
-        "searchFilms": "dfb0b59102db1f51",
-        "searchMembers": "2f8ba782a636bb4f",
-        "searchLists": "2efbd1aba813d436",
-        "getList": "7ba4a4e2167251a2",
-        "getFilmReviews": "f61b4654097136e7",
-        "listMemberReviews": "d8b618d27b5184f7",
-        "listMemberLists": "92c7e6c0aa1caa18",
-        "getReview": "dbfa583aab4db143",
-        "getFilmStats": "de65afb6ddd289b1",
-        "getPerson": "4b5def357bf9dbdf",
-        "listFollowers": "b1c9e728e502c8ab",
-        "listFollowing": "b1c9e728e502c8ab",
-        "browseFilms": "641dcca916ad34ca",
-        "listMemberLikes": "49490d0b9021f501",
-        "getMemberProfile": "4a73a1f621d781f8",
-        "getWatchlist": "8745f98c1d21a01c",
-        "memberDiary": "6e0ab7aa5e7e0b76",
-        "listFriendsActivity": "958db6fd9004dd47",
-        "addToWatchlist": "519a2e669e0e067b",
-        "removeFromWatchlist": "519a2e669e0e067b",
-        "setFilmLike": "618f5eeac1baebb1",
-        "markWatched": "5a91ee723cbaf4de",
-        "logFilm": "207fe6ee7992278f",
-        "rateFilm": "217bd030f1f8f4e6",
-        "createList": "8aba31a592561f7d",
-        "deleteList": "2076ff49764c439f",
-        "addFilmToList": "f71efd18da59f6b4",
-        "deleteDiaryEntry": "2872c3b246828f03",
-        "getOwnAccount": "e3602e691f5ee0db",
-        "login": "997a84db9b72b3c1",
-        "signup": "667a64a447127784",
-        "confirmSignup": "8821a63cf944aa0d"
+        "followMember": "c9c4ee94fbf9961f",
+        "commentOnReview": "634d98e98f91782d",
+        "likeReview": "6a6dd9282a796fb2",
+        "film": "db8f5410f66f89c3",
+        "memberFilms": "b39371b69d9cd1a9",
+        "searchFilms": "02f31694cfe92e2a",
+        "searchMembers": "e752a74dfd7d5297",
+        "searchLists": "b7eabe189eafb5a9",
+        "getList": "afe3d33caa18b175",
+        "getFilmReviews": "3e71078420014ccc",
+        "listMemberReviews": "aa6680212a710a10",
+        "listMemberLists": "7e9ed3f740e56f35",
+        "getReview": "7facc403027577d9",
+        "getFilmStats": "bae26ea509bc74ff",
+        "getPerson": "dbd79b79d0e7f686",
+        "listFollowers": "57f61d19425744c0",
+        "listFollowing": "57f61d19425744c0",
+        "browseFilms": "9f4093e5bb1c4909",
+        "listMemberLikes": "ac185c2950b66782",
+        "getMemberProfile": "336e495297a3f74d",
+        "getWatchlist": "26fe336252b9a0d7",
+        "memberDiary": "f69a8b939a4db06a",
+        "listFriendsActivity": "c2d924c902f9e910",
+        "addToWatchlist": "4f663fa5985144ff",
+        "removeFromWatchlist": "4f663fa5985144ff",
+        "setFilmLike": "5171a774ba4dc8b1",
+        "markWatched": "b92eade651cb9fd8",
+        "logFilm": "192da624ef6a3153",
+        "rateFilm": "c1e439fa59b99f9b",
+        "createList": "f6b64f8e7c3bb763",
+        "deleteList": "738d3ee9e4cd8c2b",
+        "addFilmToList": "b3e953760b12939d",
+        "deleteDiaryEntry": "af71ab3fd3c7de75",
+        "getOwnAccount": "173eec314cf5d4dd",
+        "login": "11a6dbf1456b0a40",
+        "signup": "d5454cb9d0c9e224",
+        "confirmSignup": "4e5fb6dacf7137ad"
       }
     },
     "providers.levels_fyi": {
@@ -262556,22 +262644,22 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listTravelAdvisories": "65d80abeaafc2b12",
-        "getTravelAdvisory": "f5bd4bc82fa4a641",
-        "listCountries": "dff4b419aec0f2e1",
-        "getCountry": "6689d9f315f2c052",
-        "listPressReleases": "5bb8fe4f971d0b68",
-        "searchPressReleases": "fc5504a8ae59f966",
-        "getPressRelease": "4669a9a5c0d3360d",
-        "listBriefings": "7152a085b60a94ac",
-        "getBriefing": "de547a4be3e9c7c4",
-        "listOfficials": "e0d6b5aad8afe28f",
-        "getOfficial": "7c33d6224b3708d5",
-        "getVisaInformation": "5e966a34b64e0911",
-        "listBureaus": "2fcd00f014724a7b",
-        "getBureau": "d1c23df29556ea0d",
-        "listReports": "3558a3af15f6d67c",
-        "getReport": "b7b3a30b3a798a21"
+        "listTravelAdvisories": "9435ca1c205890b3",
+        "getTravelAdvisory": "7cdcf284fed8bc07",
+        "listCountries": "8a7efbd4c3f77e95",
+        "getCountry": "2b867cb6f544c40e",
+        "listPressReleases": "feb83493c6eeb487",
+        "searchPressReleases": "a46e068dc1b4d562",
+        "getPressRelease": "aabeecdf725f6bf5",
+        "listBriefings": "995a481815a6ee1f",
+        "getBriefing": "807a883bb1ad3155",
+        "listOfficials": "cb4df026b1528b0d",
+        "getOfficial": "63e28d73e7dff1bd",
+        "getVisaInformation": "8c20c10a8dd7d54c",
+        "listBureaus": "4210d375c431fad2",
+        "getBureau": "c42a0783dcfb3c88",
+        "listReports": "cadc4f7d8bb23057",
+        "getReport": "33912f49a5ead4d6"
       }
     },
     "providers.statefarm": {
