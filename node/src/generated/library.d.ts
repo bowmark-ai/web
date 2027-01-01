@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1
-// 103 capabilities, 1401 providers, 9028 typed functions, 20 refused.
+// Manifest version: f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989
+// 103 capabilities, 1401 providers, 9033 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,362 sites under bowmark.sites, 680,505 functions, sharing 7,252 interface(s).
 //
@@ -821,8 +821,8 @@ interface BusinessElectricityPlan {
   tariffName: string | null;
   referenceUsage: string; // what the price assumes, e.g. "10000 kWh / yearly"
   annualCost: number | null; // AUD at referenceUsage
-  monthlyCost: number | null;
-  referenceCost: number | null; // the regulated default offer it is benchmarked against
+  monthlyCost: number | null; // AUD
+  referenceCost: number | null; // AUD. the regulated default offer it is benchmarked against
   percentSavingVsReference: number | null;
 }
 
@@ -2642,7 +2642,7 @@ declare namespace BowmarkCapability_gas_prices {
 interface GasPriceResult {
   brand: string;
   address: string;
-  price: number | null;
+  price: number | null; // USD
   reportedAgo: string | null;
   url: string;
 }
@@ -3249,8 +3249,8 @@ interface HomeQuote {
   source: string; // which panel this came from
   carrier: string;
   package: string | null; // Progressive's bundling tier; always null for Insurify
-  annualPremium: number | null; // whole-term premium normalized to 12 months
-  monthlyPremium: number | null; // always null on a Progressive row — it publishes none
+  annualPremium: number | null; // USD. whole-term premium normalized to 12 months
+  monthlyPremium: number | null; // USD. always null on a Progressive row — it publishes none
   windHailIncluded: boolean | null; // Progressive only; always null for Insurify
   quoteUrl: string | null; // Insurify's own bindUrl; always null for Progressive
 }
@@ -3622,7 +3622,7 @@ declare namespace BowmarkCapability_kenya_fuel_prices {
   // ── Kenya fuel prices — the unit's own declarations, verbatim ──
 interface FuelPrice {
   product: "petrol" | "diesel" | "kerosene";
-  price: number;
+  price: number; // KES
   unit: "KES/liter";
 }
 
@@ -4372,7 +4372,7 @@ declare namespace BowmarkCapability_municipal_recreation_fees {
   // ── Municipal Recreation Centre Membership Fees — the unit's own declarations, verbatim ──
 interface FeeEntry {
   feeType: string;
-  cost: number; // for ONE period, never annualised
+  cost: number; // CAD. for ONE period, never annualised
   period: "year" | "month" | "visit" | "season";
   description?: string;
 }
@@ -5143,7 +5143,7 @@ interface PortalOption {
   portal: string; // the portal to click through ("Rakuten", "Chase Ultimate Rewards")
   rateText: string;
   ratePercent: number | null;
-  flatAmount: number | null; // flat dollars back, null otherwise
+  flatAmount: number | null; // USD. flat dollars back, null otherwise
   pointsPerDollar: number | null;
   program: string; // "cash" or the points program it pays in
   upTo: boolean;
@@ -5213,7 +5213,7 @@ interface PointValuation {
 
 interface BestWayToPayResult {
   merchant: MerchantInfo;
-  amount: number;
+  amount: number; // USD
   portals: PortalOption[]; // ranked by value, highest first
   cards: CardOption[]; // ranked by value, highest first
   offers: OfferOption[];
@@ -5225,7 +5225,7 @@ interface BestWayToPayResult {
 
 interface CompareCardsResult {
   category: SpendCategory;
-  amount: number;
+  amount: number; // USD
   cards: CardOption[];
   pointValues: PointValuation[];
   warnings: string[];
@@ -5775,7 +5775,7 @@ interface RetailOffer {
   store: "walmart" | "target" | "bestbuy"; // where this offer is from
   title: string; // the product as the store lists it
   price: number | null; // USD; null if unpriced
-  wasPrice: number | null; // the pre-markdown price, when the store publishes one
+  wasPrice: number | null; // USD. the pre-markdown price, when the store publishes one
   url: string | null; // product page
   inStock: boolean; // this store's OWN in-stock signal — not comparable
     // across stores as one normalized fact
@@ -5872,8 +5872,8 @@ interface retirement_ira_comparisonResult {
   contributionLimit: number;
   years: number;
   annualReturnRate: number;
-  traditional: { accountBalance: number; afterTaxValue: number };
-  roth: { accountBalance: number; afterTaxValue: number };
+  traditional: { accountBalance: number /* USD */; afterTaxValue: number /* USD */ };
+  roth: { accountBalance: number /* USD */; afterTaxValue: number /* USD */ };
   traditionalTaxSavingsIfInvested: number;
   traditionalTotalIfTaxSavingsInvested: number;
   differenceTraditionalMinusRoth: number;
@@ -9516,7 +9516,7 @@ interface AfsListing {
   availableFrom: string | null;
   forGroupsOnly: boolean;
   provider: { name: string | null; type: string | null; phone: string | null } | null;
-  rooms: { size: string | null; bed: string | null; ensuite: boolean; rentPerWeek: number | null; available: boolean }[];
+  rooms: { size: string | null; bed: string | null; ensuite: boolean; rentPerWeek: number | null /* GBP */; available: boolean }[];
   amenities: string[];
   description: string | null;
   images: string[];
@@ -9534,7 +9534,7 @@ interface AfsListingSummary {
   propertyType: string;
   address: string;
   area: string | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: "pw";
   billsIncluded: string | null;
   roomsAvailable: number | null;
@@ -11445,7 +11445,7 @@ interface affirmStorePage {
 }
 
 interface affirmPaymentEstimate {
-  amount: number;
+  amount: number; // USD
   merchantPublicKey: string;
   merchantId: string | null;
   monthlyPayment: number | null;
@@ -11612,7 +11612,7 @@ interface ListCoverage {
      * The monthly payment a given store would show for a price through Affirm; needs the store's
      * public key.
      */
-    estimatePayments(args: {amount: number, merchantPublicKey: string}): Promise<affirmPaymentEstimate>;
+    estimatePayments(args: {amount: number /* USD */, merchantPublicKey: string}): Promise<affirmPaymentEstimate>;
 
     /** List how to pay with Affirm through Apple Pay, Google Pay, Shop Pay and Amazon. */
     listWalletOptions(): Promise<affirmWalletOptionList>;
@@ -14610,7 +14610,7 @@ interface A1688ShopRow {
   response_rate: number | null; // percent
   service_score: number | null; // out of 5
   // up to 4 that 1688 shows for the keyword
-  offers: { id: string /* pass to getOffer() */; title: string; url: string; price_from: number | null /* yuan */; image: string | null }[];
+  offers: { id: string /* pass to getOffer() */; title: string; url: string; price_from: number | null /* CNY. yuan */; image: string | null }[];
 }
 
 interface A1688ShopPage {
@@ -14656,13 +14656,14 @@ interface A1688Offer {
   price_min: number;
   price_max: number;
   before_discount: { min: number; max: number } | null; // the struck-out price, when a discount is running
-  price_tiers: { min_quantity: number; price: number }[]; // price per unit from each quantity up; empty when each variant has its own
+  // price per unit from each quantity up; empty when each variant has its own
+  price_tiers: { min_quantity: number; price: number /* CNY */ }[];
   min_order: number | null;
   unit: string | null;
   stock: number | null;
   sold: string | null;
   sold_period: "month" | "year" | null; // what sold counts; lists say month, offers year; null when 1688 names none
-  skus: { id: string; options: Record<string, string>; price: number | null /* null when price_tiers sets it */; stock: number | null; weight_kg: number | null /* one piece packed, as the seller entered it for the freight; a few enter nonsense */ }[];
+  skus: { id: string; options: Record<string, string>; price: number | null /* CNY. null when price_tiers sets it */; stock: number | null; weight_kg: number | null /* one piece packed, as the seller entered it for the freight; a few enter nonsense */ }[];
   weight_kg: number | null; // one weight for all variants; null when each has its own, see skus
   images: string[];
   video: string | null;
@@ -14682,13 +14683,13 @@ interface A1688Offer {
      * Searches 1688.com's wholesale products by keyword (Chinese works best), with an optional
      * price range in yuan, place it ships from and quantity you want. 60 a page.
      */
-    search(args: {keyword: string, page?: number, min_price?: number /* yuan */, max_price?: number /* yuan */, province?: string /* ships from, in Chinese: "浙江" */, city?: string /* needs its province: "金华" */, quantity?: number /* units you want: only offers whose min_order allows it */}): Promise<A1688OfferPage>;
+    search(args: {keyword: string, page?: number, min_price?: number /* CNY. yuan */, max_price?: number /* CNY. yuan */, province?: string /* ships from, in Chinese: "浙江" */, city?: string /* needs its province: "金华" */, quantity?: number /* units you want: only offers whose min_order allows it */}): Promise<A1688OfferPage>;
 
     /**
      * Lists what one 1688.com shop sells, from the shop's address or member id: everything, or by
      * its own category, a keyword, a price range or an order.
      */
-    listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id, a 1688.com/factory/… page, or the address of the product list of the shop, whose category, keyword, order and price are used */, page?: number, keyword?: string /* Chinese works best */, category?: string | number /* an id from categories */, sort?: "sales" | "price_low" | "price_high" | "recent" /* recent: by when the shop last posted the offer */, min_price?: number /* yuan */, max_price?: number /* yuan */}): Promise<A1688ShopOfferPage>;
+    listShopOffers(args: {shop: string /* getOffer().seller.url or .member_id, a 1688.com/factory/… page, or the address of the product list of the shop, whose category, keyword, order and price are used */, page?: number, keyword?: string /* Chinese works best */, category?: string | number /* an id from categories */, sort?: "sales" | "price_low" | "price_high" | "recent" /* recent: by when the shop last posted the offer */, min_price?: number /* CNY. yuan */, max_price?: number /* CNY. yuan */}): Promise<A1688ShopOfferPage>;
 
     /**
      * Finds 1688.com factories and shops by what they make or sell, in one province or city if
@@ -15066,14 +15067,14 @@ interface AllegiantFlight {
   destination: string;
   departs: string;
   arrives: string;
-  price: number;
+  price: number; // USD
   seatsLeft: number | null;
   operatedBy: string;
 }
 
 interface AllegiantFare {
   date: string;
-  price: number;
+  price: number; // USD
 }
 
   /**
@@ -21210,6 +21211,7 @@ interface ArticleSearchRow {
 
 interface ArticleSearchResult {
   query: string;
+  currency: "USD" | "CAD"; // what every price is in
   totalGroups: number; // designs that matched; one design is a row for each of its colourways
   products: ArticleSearchRow[];
   coverage: ListCoverage; // available is null: Article counts designs (totalGroups), not rows
@@ -21272,8 +21274,8 @@ interface ListCoverage {
 
     /**
      * Search Article's furniture catalog by free text (e.g. 'sofa', 'oak dining table'). Rows
-     * carry productId, title, current price (dollars) and url. Pass `coverage.nextCursor` back as
-     * `after` for the next products, to the last design.
+     * carry productId, title, current price (in `currency`) and url. Pass `coverage.nextCursor`
+     * back as `after` for the next products, to the last design.
      */
     searchProducts(args: ArticleSearchArgs): Promise<ArticleSearchResult>;
 
@@ -22999,7 +23001,7 @@ interface AutotraderListing {
   year: number | null;
   make: string | null;
   model: string | null;
-  price: number | null; // asking price
+  price: number | null; // USD. asking price
   currency: string | null;
   mileage: number | null; // check it: demonstrators and loaners are listed as new
   exteriorColor: string | null;
@@ -31512,7 +31514,7 @@ interface BookerService {
   description: string | null;
   category: string | null;
   subCategory: string | null;
-  price: { amount: number; currencyCode: string } | null;
+  price: { amount: number; currencyCode: string | null } | null;
   totalDuration: number | null;
   treatmentDuration: number | null;
   requiresTwoTechnicians: boolean;
@@ -31559,6 +31561,7 @@ interface BookerAvailability {
   date: string;
   durationMinutes: number | null;
   price: number | null;
+  currency: string | null;
   slots: { start: string; staffIds: number[] }[]; // `start` is an ISO instant in the location's own offset; staffIds are listStaff ids.
 }
 
@@ -31571,7 +31574,7 @@ interface BookerFee {
 interface BookerBookingPolicies {
   locationId: number;
   onlineBookingEnabled: boolean | null;
-  cancellation: { active: boolean | null; text: string | null; hoursNotice: number | null /* Hours of notice a cancel needs to avoid the fee. */; appliesTo: string | null; fee: BookerFee; noShowFee: BookerFee; onlineCancelAllowed: boolean | null; reasons: string[] };
+  cancellation: { active: boolean | null; text: string | null; hoursNotice: number | null /* Hours of notice a cancel needs to avoid the fee. */; appliesTo: string | null; fee: BookerFee; noShowFee: BookerFee; currency: string | null /* what both fees' amounts are in */; onlineCancelAllowed: boolean | null; reasons: string[] };
   payment: { cardRequired: boolean | null; preAuthorizeCard: boolean | null; methods: string[] };
   bookAhead: { amount: number | null; unit: "day" | "week" | "month" | null }; // How far ahead the storefront books.
   minNoticeMinutes: number | null; // The latest an appointment can be booked before it starts.
@@ -31601,7 +31604,7 @@ interface BookerGiftCertificates {
 
 interface BookerMoney {
   amount: number;
-  currencyCode: string;
+  currencyCode: string | null;
 }
 
 interface BookerSeries {
@@ -31621,7 +31624,7 @@ interface BookerMembershipProgram {
   id: number; // The membership program id.
   name: string;
   description: string | null;
-  price: number | null; // Price charged up front.
+  price: number | null; // Price charged up front, in the location's currency (findLocation).
   priceDisplay: string | null; // The storefront's price line, e.g. "$0.00 One time membership fee".
   billing: string | null; // How the fee recurs, e.g. ONETIME or MONTHLY.
   termDisplay: string | null; // The storefront's term line, e.g. "Auto renews".
@@ -31708,6 +31711,7 @@ interface BookerGroupGuestOption {
 interface BookerGroupAvailability {
   serviceIds: number[];
   date: string; // Empty when nothing fits in the next 30 days.
+  currency: string | null; // what every option's price is in
   slots: { start: string; options: BookerGroupGuestOption[] }[];
 }
 
@@ -31885,7 +31889,7 @@ interface PropertyDetails {
   rating: number | null;
   reviewCount: number | null;
   amenities: string[]; // the whole property's, most popular first, in the site's own labels — read the values off a result, never guess one from prose
-  pricePerNight: number | null; // the cheapest room's, before any taxes the site adds; null unless the url carries checkin and checkout — checkPrice() lists every room
+  pricePerNight: number | null; // USD. the cheapest room's, before any taxes the site adds; null unless the url carries checkin and checkout — checkPrice() lists every room
   address: string;
   checkInTime: string | null; // "From 3:00 PM to 12:00 AM"
   checkOutTime: string | null;
@@ -38928,8 +38932,8 @@ interface CarmaxCar {
   model: string | null;
   trim: string | null;
   body: string | null;
-  price: number | null;
-  originalPrice: number | null; // the price before a drop, when there was one
+  price: number | null; // USD
+  originalPrice: number | null; // USD. the price before a drop, when there was one
   mileage: number | null;
   exteriorColor: string | null;
   interiorColor: string | null;
@@ -38973,7 +38977,7 @@ interface CarmaxCarDetail {
   make: string | null;
   model: string | null;
   trim: string | null;
-  price: number | null;
+  price: number | null; // USD
   currency: string | null;
   availability: string | null;
   mileage: number | null;
@@ -49649,9 +49653,9 @@ interface collegeboardCareer {
   url: string;
   description: string | null;
   typicalEducation: string | null;
-  medianEarnings: number | null;
-  lowEarnings: number | null;
-  highEarnings: number | null;
+  medianEarnings: number | null; // USD per year
+  lowEarnings: number | null; // USD per year
+  highEarnings: number | null; // USD per year
   currentJobs: number | null;
   futureJobs: number | null;
   projectedJobGrowth: number | null;
@@ -49692,8 +49696,8 @@ interface collegeboardScholarshipRow {
   slug: string; // pass to getScholarship
   name: string;
   sponsor: string | null;
-  minimumAward: number | null;
-  maximumAward: number | null;
+  minimumAward: number | null; // USD
+  maximumAward: number | null; // USD
   opens: string | null;
   closes: string | null;
   meritBased: boolean | null;
@@ -49714,8 +49718,8 @@ interface collegeboardScholarship {
   slug: string; // pass to getScholarship
   name: string;
   sponsor: string | null;
-  minimumAward: number | null;
-  maximumAward: number | null;
+  minimumAward: number | null; // USD
+  maximumAward: number | null; // USD
   opens: string | null;
   closes: string | null;
   meritBased: boolean | null;
@@ -49751,7 +49755,7 @@ interface collegeboardCollegeRow {
   control: string | null; // public or private
   years: number | null; // 2 or 4 year
   size: string | null;
-  averageNetPrice: number | null;
+  averageNetPrice: number | null; // USD per year
   graduationRate: number | null;
   satComposite25th: number | null;
   satComposite75th: number | null;
@@ -49771,7 +49775,7 @@ interface collegeboardCollegeDetail {
   control: string | null; // public or private
   years: number | null; // 2 or 4 year
   size: string | null;
-  averageNetPrice: number | null;
+  averageNetPrice: number | null; // USD per year
   graduationRate: number | null;
   satComposite25th: number | null;
   satComposite75th: number | null;
@@ -55942,8 +55946,8 @@ interface DamaiShow {
   venue: string | null;
   show_time: string | null; // the dates as printed, e.g. "2027.01.16 周六 20:00" or "2027.04.09-04.11"
   price_range: string | null; // ticket prices in yuan as printed, e.g. "228-588" or "199"
-  price_low: number | null; // cheapest ticket, yuan
-  price_high: number | null; // dearest ticket, yuan
+  price_low: number | null; // CNY. cheapest ticket, yuan
+  price_high: number | null; // CNY. dearest ticket, yuan
   category: string | null; // e.g. "演唱会", "话剧歌剧"
   performers: string[];
   status: string | null; // what the buy button says, e.g. "去购票", "即将开抢", "缺货登记"
@@ -58309,7 +58313,7 @@ interface delivery_yallago_netProduct {
   description: string | null;
   descriptionAr: string | null;
   price: number | null; // whole SYP, after any discount
-  originalPrice: number | null;
+  originalPrice: number | null; // SYP
   available: boolean;
   weight: number | null; // grams, 0 when not given
   tags: string[];
@@ -58339,12 +58343,12 @@ interface delivery_yallago_netMenuItem {
   description: string | null;
   descriptionAr: string | null;
   price: number | null; // whole SYP, after any discount
-  originalPrice: number | null;
+  originalPrice: number | null; // SYP
   available: boolean;
   weight: number | null; // grams, 0 when not given
   tags: string[];
   imageUrl: string | null;
-  optionGroups: { groupId: number | null; name: string | null; nameAr: string | null; required: boolean; multiSelection: boolean; maxChoices: number | null; defaultChoiceId: number | null; choices: { choiceId: number | null; name: string | null; nameAr: string | null; price: number | null; available: boolean }[] }[];
+  optionGroups: { groupId: number | null; name: string | null; nameAr: string | null; required: boolean; multiSelection: boolean; maxChoices: number | null; defaultChoiceId: number | null; choices: { choiceId: number | null; name: string | null; nameAr: string | null; price: number | null /* SYP */; available: boolean }[] }[];
 }
 
 interface delivery_yallago_netMenuHit {
@@ -61288,7 +61292,7 @@ interface DiscogsRelease {
   want: number | null;
   rating: { average: number | null; count: number | null };
   numForSale: number | null;
-  lowestPrice: number | null;
+  lowestPrice: number | null; // USD
   url: string | null;
 }
 
@@ -61303,7 +61307,7 @@ interface DiscogsMaster {
   mainRelease: number | null;
   mostRecentRelease: number | null; // always null: the page does not name it; listMasterVersions has the years
   numForSale: number | null;
-  lowestPrice: number | null;
+  lowestPrice: number | null; // USD
   url: string | null;
 }
 
@@ -63678,7 +63682,7 @@ interface DomainListingRow {
   id: string;
   url: string;
   price: string | null;
-  price_amount: number | null;
+  price_amount: number | null; // AUD
   address: string;
   suburb: string | null;
   state: string | null;
@@ -63711,7 +63715,7 @@ interface DomainListing {
   url: string;
   mode: string | null;
   price: string | null;
-  price_amount: number | null;
+  price_amount: number | null; // AUD
   address: string | null;
   suburb: string | null;
   state: string | null;
@@ -63723,7 +63727,7 @@ interface DomainListing {
   parking: number | null;
   property_type: string | null;
   land_size_m2: number | null;
-  bond: number | null;
+  bond: number | null; // AUD
   headline: string | null;
   description: string;
   features: string[];
@@ -64597,8 +64601,8 @@ interface DpdConfig {
   insuranceTiers: DpdInsuranceTier[];
   sameDayAvailable: boolean | null;
   minDomesticPrice: number | null; // GBP, ex VAT
-  minDomesticPriceWithVat: number | null;
-  minInternationalPrice: number | null;
+  minDomesticPriceWithVat: number | null; // GBP
+  minInternationalPrice: number | null; // GBP
   termsUrl: string | null;
   appStoreUrl: string | null;
   playStoreUrl: string | null;
@@ -64614,7 +64618,7 @@ interface DpdCountry {
   postcodePatterns: string[]; // A = letter, N = digit
   liabilityValue: number | null; // the carrier's liability cap when it has one
   minimumPrice: number | null; // GBP, cheapest send there
-  minimumPriceWithVat: number | null;
+  minimumPriceWithVat: number | null; // GBP
 }
 
 interface DpdListCountriesResult {
@@ -75841,7 +75845,7 @@ interface FindersListingSummary {
   url: string;
   address: string;
   postcode: string | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: "pcm";
   priceText: string | null; // the site's own, e.g. "£3,200 pcm"
   bedrooms: number | null;
@@ -75862,7 +75866,7 @@ interface FindersListing {
   statusLabel?: string;
   address?: string;
   postcode?: string | null;
-  priceAmount?: number | null;
+  priceAmount?: number | null; // GBP
   priceFrequency?: "pcm";
   priceText?: string | null;
   bedrooms?: number | null;
@@ -75872,7 +75876,7 @@ interface FindersListing {
   branchName?: string | null;
   summary?: string | null;
   image?: string | null;
-  depositAmount?: number;
+  depositAmount?: number; // GBP
   councilTaxBand?: string;
   availableDate?: string; // dd/mm/yyyy as printed
   furnishing?: string;
@@ -82998,7 +83002,7 @@ interface GasbuddyFindCheapestNearbyArgs {
 interface GasbuddyStation {
   brand: string;
   address: string; // "<street>, <city>, <state>"
-  price: number | null; // real, current fuel price; null if no recent report
+  price: number | null; // USD. real, current fuel price; null if no recent report
   reportedAgo: string | null; // e.g. "2 Hours Ago", or null alongside a null price
   url: string; // this exact station's own GasBuddy URL
 }
@@ -84066,7 +84070,7 @@ interface GeolocauxListing {
      * DEFAULT for a bare "geolocaux.com" or "www.geolocaux.com": call searchListings({}) at once.
      * Commercial property to rent or buy in France.
      */
-    searchListings(args: {location?: string /* town, department, postcode or placeId; omit for all France */, transaction?: "rent" | "sale" | "coworking" /* default rent; a rent search also shows some coworking */, propertyType?: "offices" | "warehouses" | "shops" | "business" | "land" /* default offices; warehouses includes activity premises */, minSurface?: number, maxSurface?: number, minPrice?: number, maxPrice?: number, priceUnit?: "total" | "perSquareMetre" /* what min/maxPrice count; default total (monthly for rent) */, sort?: "newest" | "priceAsc" | "priceDesc" | "surfaceAsc" | "surfaceDesc", page?: number /* from 1, 40 per page */}): Promise<GeolocauxPage>;
+    searchListings(args: {location?: string /* town, department, postcode or placeId; omit for all France */, transaction?: "rent" | "sale" | "coworking" /* default rent; a rent search also shows some coworking */, propertyType?: "offices" | "warehouses" | "shops" | "business" | "land" /* default offices; warehouses includes activity premises */, minSurface?: number, maxSurface?: number, minPrice?: number /* EUR */, maxPrice?: number /* EUR */, priceUnit?: "total" | "perSquareMetre" /* what min/maxPrice count; default total (monthly for rent) */, sort?: "newest" | "priceAsc" | "priceDesc" | "surfaceAsc" | "surfaceDesc", page?: number /* from 1, 40 per page */}): Promise<GeolocauxPage>;
 
     /** One listing's description, price, surface, features, nearby transport and agency contact. */
     getListing(url: string): Promise<GeolocauxListing>;
@@ -88954,7 +88958,7 @@ declare namespace BowmarkProvider_goldin {
 interface GoldinSoldLot {
   title: string; // Goldin's lot title: year, set, player, card number, grade
   price: number; // USD the winner paid, buyer's premium included
-  hammerPrice: number; // winning bid before the premium
+  hammerPrice: number; // USD. winning bid before the premium
   buyerPremiumPercent: number; // e.g. 20
   currency: "USD";
   soldAt: string; // ISO timestamp the lot closed
@@ -94334,7 +94338,7 @@ interface HarringtonsListingSummary {
   url: string;
   slug: string;
   title: string;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   price: string | null;
   bedrooms: number | null;
   bathrooms: number | null;
@@ -110336,7 +110340,7 @@ interface postedPay {
   min: number;
   max: number;
   period: "HOURLY" | "DAILY" | "WEEKLY" | "MONTHLY" | "YEARLY"; // As the page states it, never converted
-  currency: string;
+  currency: string | null; // What the posting names, else the dollar of the country the job is in; null when a bare "$" could be more than one
   basis: "structured" | "text"; // structured = the page's JobPosting baseSalary; text = a range in the description
   evidence: string | null; // The words the figure came from, for text figures
 }
@@ -114362,6 +114366,20 @@ interface KohlsStore {
   hours: { date: string; day: string; open: string; close: string }[];
 }
 
+interface KohlsStoreInventory {
+  sku: string;
+  zip: string;
+  stores: { storeNumber: string; name: string; address: string; city: string; state: string; postalCode: string; phone: string | null; distanceMiles: number | null; inStock: boolean | null; stockLevel: string | null; pickupQuantity: number | null; pickupEligible: boolean; shipToStoreEligible: boolean; shipToStoreWindow: string | null }[];
+}
+
+interface KohlsGiftCardBalance {
+  kind: "giftCard" | "kohlsCash";
+  cardNumber: string | null;
+  balance: number;
+  validFrom: string | null;
+  validTo: string | null;
+}
+
 interface KohlsReview {
   id: string;
   rating: number | null;
@@ -114461,6 +114479,20 @@ interface ListCoverage {
      * price, with savings and percent off. Takes an optional limit.
      */
     listDeals(limit?: number): Promise<KohlsDealsResult>;
+
+    /**
+     * Checks the balance of a Kohl's gift card (giftCardNumber and a 4-digit giftCardPin) or a
+     * Kohl's Cash certificate (kohlsCashNumber and kohlsCashPin). Returns the balance, and for
+     * Kohl's Cash the validity dates.
+     */
+    checkGiftCardBalance(args: {giftCardNumber?: string, giftCardPin?: string, kohlsCashNumber?: string, kohlsCashPin?: string}): Promise<KohlsGiftCardBalance>;
+
+    /**
+     * Checks one item's pickup stock at Kohl's stores near a ZIP, from the `sku` of a getProduct
+     * offer: for each store the quantity ready for pickup, stock level, ship-to-store window,
+     * address, phone and distance.
+     */
+    checkStoreInventory(args: {sku: string, zip: string}): Promise<KohlsStoreInventory>;
 
     /**
      * Finds Kohl's stores near a ZIP or city: store number, address, phone, distance, pickup
@@ -121268,7 +121300,7 @@ interface loc8meListing {
   listingType?: string; // the site's own labels — read the values off a result, never guess one from prose.
     // Blank on every row measured 2026-11-17, so usually absent. Never defaulted.
   bedrooms?: number;
-  priceAmount?: number;
+  priceAmount?: number; // GBP
   priceFrequency?: string;
   url?: string;
   description?: string;
@@ -121282,7 +121314,7 @@ interface loc8meListingSearchResult {
   listingId: string;
   title: string;
   bedrooms: number | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: string | null;
   available: boolean | null;
   city: string | null;
@@ -121760,8 +121792,8 @@ interface LowesProduct {
   brand: string | null;
   title: string; // brand + Lowe's own description; a size it leaves out is added in brackets from the product's url
   price: number | null; // current selling price, USD; null when Lowe's shows none
-  priceMax: number | null; // the top of the range when the row stands for several sizes or kinds; `price` is the bottom, and a size in `title` is that of the linked one
-  wasPrice: number | null; // the regular price, only when it is above the selling price
+  priceMax: number | null; // USD. the top of the range when the row stands for several sizes or kinds; `price` is the bottom, and a size in `title` is that of the linked one
+  wasPrice: number | null; // USD. the regular price, only when it is above the selling price
   rating: number | null; // out of 5
   reviewCount: number | null;
   imageUrl: string | null;
@@ -121797,7 +121829,7 @@ interface LowesProductDetail {
   title: string;
   description: string | null;
   price: number | null; // selling price at the nearest store, USD
-  wasPrice: number | null; // regular price, only when above the selling price
+  wasPrice: number | null; // USD. regular price, only when above the selling price
   rating: number | null; // out of 5
   reviewCount: number | null;
   bullets: string[]; // marketing feature bullets
@@ -121855,7 +121887,7 @@ interface LowesInventory {
   productId: string;
   store: { storeId: string | null; name: string | null; city: string | null; zip: string | null }; // the store asked for, or one Lowe's chose; everything here is about it
   price: number | null; // USD at `store`; Lowe's general price when that store does not carry the product
-  wasPrice: number | null;
+  wasPrice: number | null; // USD
   aisle: string | null; // where it is in `store`, when it is carried
   bay: string | null;
   inStoreQuantity: number | null; // units on hand at `store` for pickup
@@ -122007,9 +122039,9 @@ interface LowesCartItem {
   model: string | null;
   itemNumber: string | null;
   quantity: number;
-  unitPrice: number | null;
-  wasLineTotal: number | null; // the line before its reduction, whole quantity
-  lineTotal: number | null;
+  unitPrice: number | null; // USD
+  wasLineTotal: number | null; // USD. the line before its reduction, whole quantity
+  lineTotal: number | null; // USD
   fulfillment: "pickup" | "shipping" | "delivery" | null;
   url: string;
 }
@@ -123035,7 +123067,7 @@ interface LyrecoSearchResult {
 interface LyrecoVariant {
   sku: string;
   name: string;
-  price: number;
+  price: number; // SEK
 }
 
 interface LyrecoProduct {
@@ -123548,7 +123580,7 @@ interface ListCoverage {
      * stock — filterable to a size, on-sale and in-stock only, paged past 60 with
      * offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian one
      * (country: "ca", CAD). One call reads up to 400 listed products, which is most categories
-     * whole; the largest (women's dresses, tops, pants) and a query no category matches ("socks",
+     * whole; the largest (women's dresses, tops, pants) and a query no category matches ("fedora",
      * matched by name) run longer, so zero hits with hasMore true is not a none: keep paging.
      * Mango has no text search: words are matched to a category (a colour word, "red dress", to
      * the product's own colours), and words that narrowed nothing are named in the run notes. The
@@ -130085,7 +130117,7 @@ interface MintedCardPrice {
   groupSlug: string;
   styleSlug: string;
   selected: { color: string; paper: string; format: string; printMethod: string; quantity: number; customFoil: boolean; greeting: string; formFactor: string; shape: string };
-  basePrice: number;
+  basePrice: number; // USD
   optionUpcharges: Record<string, number>;
   totalPrice: number;
   promo: { code: string; discountedTotal: number; note: string } | null;
@@ -132617,7 +132649,7 @@ interface MonotaroVariant {
   fields: Record<string, string>; // Every other column of the variant table, keyed by the site's Japanese header (品番 = maker part no., 内容量, 種類, サイズ, …). Columns differ per product.
   price: number | null; // Sale price in JPY, tax excluded (販売価格 税別).
   priceTaxIncluded: number | null; // Sale price in JPY, tax included.
-  referencePrice: number | null; // 参考基準価格 (list/reference price, tax excl.), when shown.
+  referencePrice: number | null; // JPY. 参考基準価格 (list/reference price, tax excl.), when shown.
   shipping: string | null; // Ship estimate label, e.g. 当日出荷, 6日以内出荷, 欠品中 (out of stock).
   labels: string[]; // Every status label on the row (ship estimate, 返品不可 = no returns, …).
 }
@@ -132644,7 +132676,7 @@ interface MonotaroSearchHit {
   brand: string | null;
   image: string | null;
   priceFrom: number | null; // Lowest SKU price, JPY tax excluded.
-  priceFromTaxIncluded: number | null;
+  priceFromTaxIncluded: number | null; // JPY
   packSize: string | null;
   shipping: string | null;
   feature: string | null;
@@ -133653,7 +133685,7 @@ declare namespace BowmarkProvider_municipal_recreation_fees_fetcher {
   // ── New Brunswick Municipal Recreation Centre Fees — the unit's own declarations, verbatim ──
 interface FeeEntry {
   feeType: string;
-  cost: number;
+  cost: number; // CAD
   period: "year" | "month" | "visit" | "season";
   description?: string;
 }
@@ -138634,9 +138666,9 @@ interface NicholasHumphreysSearchRow {
   furnishing: string | null;
   bedrooms: number | null;
   bathrooms: number | null;
-  price_amount: number | null;
+  price_amount: number | null; // GBP
   rent_frequency: string | null;
-  deposit: number | null;
+  deposit: number | null; // GBP
   available_from: string | null;
   bills_included: boolean;
   features: string[];
@@ -139375,11 +139407,11 @@ interface NopsListing {
   statusLabel?: string; // the site's own badge, e.g. "To Let", "Let Agreed", "Under Offer"
   url: string;
   address?: string;
-  priceAmount?: number;
+  priceAmount?: number; // GBP
   priceFrequency?: string; // "pcm" on every listing measured
   bedrooms?: number;
   propertyType?: string; // the site's own label, e.g. "Flat", "House"
-  depositAmount?: number;
+  depositAmount?: number; // GBP
   councilTaxBand?: string;
   features?: string[];
   description?: string;
@@ -139391,7 +139423,7 @@ interface NopsListingSummary {
   url: string;
   address: string;
   postcode: string | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: "pcm";
   bedrooms: number | null;
   bathrooms: number | null;
@@ -139423,7 +139455,7 @@ interface NopsSearchResult {
      * filtered by address text, minimum bedrooms or maximum monthly rent; each row's url or
      * listingNumber goes straight into getListing.
      */
-    searchListings(filter?: {query?: string, minBedrooms?: number, maxPrice?: number}): Promise<NopsSearchResult>;
+    searchListings(filter?: {query?: string, minBedrooms?: number, maxPrice?: number /* GBP */}): Promise<NopsSearchResult>;
   }
 }
 
@@ -140202,7 +140234,7 @@ interface NpsPark {
   directions: string | null;
   directionsUrl: string | null;
   weather: string | null;
-  entranceFees: { title: string | null; cost: number | null; description: string | null }[];
+  entranceFees: { title: string | null; cost: number | null /* USD */; description: string | null }[];
   operatingHours: { name: string | null; description: string | null; standardHours: Record<string, string> }[];
   phoneNumbers: { number: string; type: string | null }[];
   emailAddresses: string[];
@@ -140256,7 +140288,7 @@ interface NpsCampground {
   totalSites: number | null;
   reservationInfo: string | null;
   reservationUrl: string | null;
-  fees: { title: string | null; cost: number | null; description: string | null }[];
+  fees: { title: string | null; cost: number | null /* USD */; description: string | null }[];
   url: string | null;
 }
 
@@ -140321,7 +140353,7 @@ interface NpsCampgroundDetail {
   totalSites: number | null;
   reservationInfo: string | null;
   reservationUrl: string | null;
-  fees: { title: string | null; cost: number | null; description: string | null }[];
+  fees: { title: string | null; cost: number | null /* USD */; description: string | null }[];
   url: string | null;
   directions: string | null;
   weatherOverview: string | null;
@@ -140921,7 +140953,7 @@ interface nsw_gov_auPlannedVenue {
   plans: string[]; // the development types applied for
   lodged: string;
   status: string;
-  estimatedCost: number | null; // Australian dollars
+  estimatedCost: number | null; // AUD. Australian dollars
   latitude: number;
   longitude: number;
   distanceMiles: number;
@@ -143532,8 +143564,8 @@ interface officedepotProduct {
   sku: string;
   name: string;
   url: string;
-  price: number | null;
-  regularPrice: number | null;
+  price: number | null; // USD
+  regularPrice: number | null; // USD
   unitPrice: string | null;
   reviewCount: number | null;
   imageUrl: string | null;
@@ -143563,7 +143595,7 @@ interface officedepotProductDetail {
   mpn: string | null;
   color: string | null;
   description: string | null;
-  price: number | null;
+  price: number | null; // USD
   currency: string | null;
   availability: string | null;
   imageUrl: string | null;
@@ -144273,8 +144305,8 @@ declare namespace BowmarkProvider_olx_br {
 interface OlxAdRow {
   ad_id: string;
   title: string;
-  price: number | null;
-  old_price: number | null;
+  price: number | null; // BRL
+  old_price: number | null; // BRL
   currency: string;
   posted_at: string | null;
   state: string | null;
@@ -144302,8 +144334,8 @@ interface OlxSearchResults {
 interface OlxAd {
   ad_id: string;
   title: string;
-  price: number | null;
-  old_price: number | null;
+  price: number | null; // BRL
+  old_price: number | null; // BRL
   currency: string;
   posted_at: string | null;
   state: string | null;
@@ -144317,7 +144349,7 @@ interface OlxAd {
   zipcode: string | null;
   seller_name: string | null;
   images: string[];
-  fipe_price: number | null;
+  fipe_price: number | null; // BRL
   market_price: { median: number | null; min: number | null; max: number | null; vehicle_count: number | null } | null;
 }
 
@@ -144330,7 +144362,7 @@ interface OlxAd {
      * Search OLX Brasil ads by keyword, category, state and price, sorted by relevance, newest or
      * cheapest, 50 a page with the site's total.
      */
-    search(args: {query?: string, category?: string, state?: string, minPrice?: number, maxPrice?: number, sort?: "relevance" | "newest" | "cheapest", page?: number}): Promise<OlxSearchResults>;
+    search(args: {query?: string, category?: string, state?: string, minPrice?: number /* BRL */, maxPrice?: number /* BRL */, sort?: "relevance" | "newest" | "cheapest", page?: number}): Promise<OlxSearchResults>;
 
     /**
      * Read one OLX ad in full: description, price, attributes, photos, and for cars the FIPE and
@@ -144380,7 +144412,7 @@ interface On3PlayerRow {
   weight: number | null;
   classYear: number | null;
   status: string | null;
-  nilValuation: number | null;
+  nilValuation: number | null; // USD
   rating: On3Rating | null;
 }
 
@@ -144483,7 +144515,7 @@ interface On3Player {
   statusDate: string | null;
   committedTo: string | null;
   recruitRating: On3Rating | null;
-  nilValuation: number | null;
+  nilValuation: number | null; // USD
   nilRank: number | null;
   seasonStats: { year: number | null; team: string | null; games: number | null; stats: On3Stats }[];
   careerStats: { games: number | null; stats: On3Stats } | null;
@@ -144504,7 +144536,7 @@ interface On3Commit {
   hometown: string | null;
   status: string | null;
   statusDate: string | null;
-  nilValuation: number | null;
+  nilValuation: number | null; // USD
   rating: On3Rating | null;
 }
 
@@ -144515,7 +144547,7 @@ interface On3Roster {
   year: number | null;
   headCoach: string | null;
   total: number | null;
-  players: { id: string; name: string; url: string; position: string | null; height: string | null; weight: number | null; class: string | null; classYear: number | null; highSchool: string | null; hometown: string | null; status: string | null; statusDate: string | null; nilValuation: number | null; rating: On3Rating | null; jersey: string | null }[];
+  players: { id: string; name: string; url: string; position: string | null; height: string | null; weight: number | null; class: string | null; classYear: number | null; highSchool: string | null; hometown: string | null; status: string | null; statusDate: string | null; nilValuation: number | null /* USD */; rating: On3Rating | null; jersey: string | null }[];
 }
 
 interface On3Transfer {
@@ -144531,7 +144563,7 @@ interface On3Transfer {
   hometown: string | null;
   status: string | null;
   statusDate: string | null;
-  nilValuation: number | null;
+  nilValuation: number | null; // USD
   rating: On3Rating | null;
   entered: string | null;
   currentTeam: string | null;
@@ -144557,7 +144589,7 @@ interface On3TeamRanking {
   fourStars: number | null;
   threeStars: number | null;
   conferenceRank: number | null;
-  averageNilValuation: number | null;
+  averageNilValuation: number | null; // USD
 }
 
 interface On3RankedPlayer {
@@ -144573,7 +144605,7 @@ interface On3RankedPlayer {
   classYear: number | null;
   committedTo: string | null;
   signed: boolean;
-  nilValuation: number | null;
+  nilValuation: number | null; // USD
   rating: On3Rating | null;
 }
 
@@ -145262,7 +145294,7 @@ interface OpenarchListing {
   priceAmount: number | null; // GBP; null when unpublished (student listings)
   priceFrequency: string | null; // "pcm"
   priceText: string | null; // "£885 pcm"
-  depositAmount: number | null;
+  depositAmount: number | null; // GBP
   availableFrom: string | null; // "9 December 2026", "Now"
   furnished: string | null;
   virtualTour: string | null;
@@ -145278,7 +145310,7 @@ interface OpenarchListingSummary {
   listingType: string | null;
   bedrooms: number | null;
   propertyType: string | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: string | null;
   priceText: string | null;
 }
@@ -145896,8 +145928,8 @@ interface SearchRow {
   brand: string | null;
   category: string | null;
   url: string; // pass to getProduct
-  price: number | null; // current price; lowest when there are several models
-  listPrice: number | null; // struck-through list price, when shown
+  price: number | null; // USD. current price; lowest when there are several models
+  listPrice: number | null; // USD. struck-through list price, when shown
   currency: "USD";
   rating: number | null; // out of 5
   reviewCount: number;
@@ -145922,7 +145954,7 @@ interface Variant {
   mpn: string | null;
   gtin: string | null;
   name: string | null;
-  price: number | null;
+  price: number | null; // USD
   availability: string | null;
   url: string | null;
 }
@@ -145934,7 +145966,7 @@ interface Product {
   url: string;
   description: string | null;
   image: string | null;
-  price: number | null; // lowest model price
+  price: number | null; // USD. lowest model price
   currency: string | null;
   availability: string | null; // InStock if any model is
   rating: number | null;
@@ -146131,9 +146163,9 @@ interface OriginBusinessElectricityPlan {
   distributor: string | null; // e.g. "Ausgrid Operations Partnership"
   tariffName: string | null; // e.g. "Business, single rate"
   referenceUsage: string; // e.g. "10000 kWh / yearly"
-  annualCost: number | null;
-  monthlyCost: number | null;
-  referenceCost: number | null; // the DMO/VDO benchmark this plan compares against
+  annualCost: number | null; // AUD
+  monthlyCost: number | null; // AUD
+  referenceCost: number | null; // AUD. the DMO/VDO benchmark this plan compares against
   percentSavingVsReference: number | null;
   isRegulated: boolean;
 }
@@ -146582,11 +146614,11 @@ interface ottoSellerOffers {
 }
 
 interface ottoSearchPrice {
-  currentAmount: number;
+  currentAmount: number; // EUR
   currentDisplay: string;
-  suggestedRetailAmount: number | null;
+  suggestedRetailAmount: number | null; // EUR
   suggestedRetailDisplay: string | null;
-  comparativeAmount: number | null;
+  comparativeAmount: number | null; // EUR
   comparativeDisplay: string | null;
   onSale: boolean;
   isStartingPrice: boolean;
@@ -149021,7 +149053,7 @@ interface PayaCompanyPage {
      * Searches homes, land and commercial property for sale, rent or daily rent in Iraq by city,
      * area, type, beds, price and furnishing, 15 per page.
      */
-    searchProperties(args?: {purpose?: "sale" | "rent" | "daily_rent", city?: string | number | (string | number)[], localityIds?: string | number | (string | number)[], propertyType?: string | number | (string | number)[], beds?: string | number | (string | number)[], minPrice?: number, maxPrice?: number, furnishing?: "furnished" | "semi_furnished" | "unfurnished", agencyId?: number, listerId?: string | number | (string | number)[], sort?: "newest" | "oldest" | "lowest_price" | "highest_price" | "smallest_area" | "largest_area", page?: number}): Promise<PayaPropertyPage>;
+    searchProperties(args?: {purpose?: "sale" | "rent" | "daily_rent", city?: string | number | (string | number)[], localityIds?: string | number | (string | number)[], propertyType?: string | number | (string | number)[], beds?: string | number | (string | number)[], minPrice?: number /* USD */, maxPrice?: number /* USD */, furnishing?: "furnished" | "semi_furnished" | "unfurnished", agencyId?: number, listerId?: string | number | (string | number)[], sort?: "newest" | "oldest" | "lowest_price" | "highest_price" | "smallest_area" | "largest_area", page?: number}): Promise<PayaPropertyPage>;
   }
 }
 
@@ -154501,7 +154533,7 @@ interface PricelineHotel {
   stars: number | null;
   guestRating: number | null; // out of 10
   reviewCount: number | null;
-  pricePerNight: number | null; // includes all fees, for checkIn..checkOut
+  pricePerNight: number | null; // USD per night. includes all fees, for checkIn..checkOut
   brand: string | null;
   neighborhood: string | null;
   propertyType: string | null;
@@ -154520,7 +154552,7 @@ interface SearchHotelsResult {
   region: string | null; // US state, or the country outside the US; null when not known
   cityId: string;
   pageUrl: string;
-  fromPricePerNight: number | null;
+  fromPricePerNight: number | null; // USD per night
   hotels: PricelineHotel[];
 }
 
@@ -155162,7 +155194,7 @@ interface PrimorVariant {
   sku: string | null; // Primor's SKU for this size; null in search rows
   size: string | null; // e.g. "30 ML"
   price: number | null; // current price, EUR
-  regularPrice: number | null; // crossed-out price, when shown
+  regularPrice: number | null; // EUR. crossed-out price, when shown
   discount: string | null; // e.g. "-39%"
   inStock: boolean | null;
   gtin: string | null; // EAN barcode; getProduct only
@@ -159688,7 +159720,7 @@ interface RealtorHomeSummary {
   propertyId: string;
   listingId: string | null;
   status: string | null;
-  price: number | null;
+  price: number | null; // USD
   listedAt: string | null;
   url: string | null;
   address: string | null;
@@ -159711,7 +159743,7 @@ interface RealtorHome {
   propertyId: string;
   listingId: string | null;
   status: string | null;
-  price: number | null;
+  price: number | null; // USD
   listedAt: string | null;
   url: string | null;
   address: string | null;
@@ -159731,9 +159763,9 @@ interface RealtorHome {
   description: string | null;
   photoUrls: string[];
   features: { category: string | null; parentCategory: string | null; lines: string[] }[];
-  hoaMonthlyFee: number | null;
-  priceHistory: { date: string | null; event: string | null; price: number | null; source: string | null }[];
-  taxHistory: { year: number | null; tax: number | null; assessedValue: number | null }[];
+  hoaMonthlyFee: number | null; // USD
+  priceHistory: { date: string | null; event: string | null; price: number | null /* USD */; source: string | null }[];
+  taxHistory: { year: number | null; tax: number | null /* USD */; assessedValue: number | null /* USD */ }[];
   contacts: { type: string | null /* seller, agent, … */; name: string | null; email: string | null; office: string | null; phones: string[] }[];
 }
 
@@ -159749,8 +159781,8 @@ interface RealtorRental {
   latitude: number | null;
   longitude: number | null;
   propertyType: string | null;
-  rentMin: number | null; // monthly; equals rentMax for a single unit
-  rentMax: number | null;
+  rentMin: number | null; // USD. monthly; equals rentMax for a single unit
+  rentMax: number | null; // USD
   bedsMin: number | null;
   bedsMax: number | null;
   bathsMin: number | null;
@@ -159767,7 +159799,7 @@ interface RealtorSoldHome {
   propertyId: string;
   listingId: string | null;
   status: string | null;
-  price: number | null;
+  price: number | null; // USD
   listedAt: string | null;
   url: string | null;
   address: string | null;
@@ -159784,26 +159816,26 @@ interface RealtorSoldHome {
   propertyType: string | null;
   photoUrl: string | null;
   brokerage: string | null;
-  soldPrice: number | null; // null where the state does not disclose sale prices, such as Texas
+  soldPrice: number | null; // USD. null where the state does not disclose sale prices, such as Texas
   soldDate: string | null;
 }
 
 interface RealtorHomeEstimate {
   propertyId: string;
-  listPrice: number | null;
-  estimates: { source: string | null; value: number | null; low: number | null; high: number | null; date: string | null; isBest: boolean }[];
-  history: { source: string | null; points: { date: string | null; value: number | null }[] }[];
-  mortgage: { monthlyPayment: number | null; loanAmount: number | null; downPayment: number | null; totalPayment: number | null; interestRate: number | null /* a fraction: 0.07 is 7% */; loanType: string | null; monthlyBreakdown: { label: string | null; amount: number | null }[] } | null;
+  listPrice: number | null; // USD
+  estimates: { source: string | null; value: number | null /* USD */; low: number | null /* USD */; high: number | null /* USD */; date: string | null; isBest: boolean }[];
+  history: { source: string | null; points: { date: string | null; value: number | null /* USD */ }[] }[];
+  mortgage: { monthlyPayment: number | null /* USD */; loanAmount: number | null /* USD */; downPayment: number | null /* USD */; totalPayment: number | null /* USD */; interestRate: number | null /* a fraction: 0.07 is 7% */; loanType: string | null; monthlyBreakdown: { label: string | null; amount: number | null /* USD */ }[] } | null;
 }
 
 interface RealtorMarketData {
   location: string;
   slugId: string;
-  medianListPrice: number | null;
-  medianSoldPrice: number | null;
-  medianPricePerSqft: number | null;
+  medianListPrice: number | null; // USD
+  medianSoldPrice: number | null; // USD
+  medianPricePerSqft: number | null; // USD
   medianDaysOnMarket: number | null;
-  medianRent: number | null;
+  medianRent: number | null; // USD
   listingCount: number | null;
   listingCountChangePercent: number | null; // month over month
   medianListPriceChangePercent: number | null; // month over month
@@ -161864,8 +161896,8 @@ declare namespace BowmarkProvider_rent_com {
   // ── Rent.com — the unit's own declarations, verbatim ──
 interface BedroomRent {
   bedrooms: number; // 0 means studio
-  priceMin: number;
-  priceMax: number;
+  priceMin: number; // USD per month
+  priceMax: number; // USD per month
 }
 
 interface RentComListing {
@@ -161879,8 +161911,8 @@ interface RentComListing {
   propertyType: string | null; // APARTMENTS, CONDOS, HOUSES…
   rentByBedroom: BedroomRent[]; // Monthly floor plan ranges by bedroom count. Empty when no plans have complete monthly prices.
   priceText: string | null; // as shown, e.g. "$1,250+"
-  priceMin: number | null;
-  priceMax: number | null;
+  priceMin: number | null; // USD per month
+  priceMax: number | null; // USD per month
   bedsMin: number | null;
   bedsMax: number | null;
   bedText: string | null;
@@ -164045,7 +164077,7 @@ interface RightmoveListing {
   id: string;
   title: string;
   price: string;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: string | null;
   address: string;
   url: string;
@@ -164072,7 +164104,7 @@ interface RightmoveSearchResult {
      * "LS1"), with price and bedroom filters. 24 per page; `resultCount` and `hasMore` say how
      * many more exist.
      */
-    search(args: {location: string, type: "sale" | "rent", minPrice?: number, maxPrice?: number, minBedrooms?: number, maxBedrooms?: number, page?: number}): Promise<RightmoveSearchResult>;
+    search(args: {location: string, type: "sale" | "rent", minPrice?: number /* GBP */, maxPrice?: number /* GBP */, minBedrooms?: number, maxBedrooms?: number, page?: number}): Promise<RightmoveSearchResult>;
   }
 }
 
@@ -164632,9 +164664,47 @@ interface RobinhoodAnalystRatings {
   reasons: { type: string; text: string }[];
 }
 
+type RobinhoodSearchArgs = string | { query: string; limit?: number; after?: string };
+
+interface RobinhoodSymbolSearch {
+  query: string;
+  items: { symbol: string; name: string; type: string; instrumentId: string; url: string; tradable: boolean }[];
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+type RobinhoodHistoryArgs = string | { symbol: string; span?: "day" | "week" | "month" | "3month" | "year" | "5year" };
+
+interface RobinhoodPriceHistory {
+  symbol: string;
+  url: string;
+  span: string;
+  interval: string;
+  points: { time: string; open: number; high: number; low: number; close: number; volume: number | null }[];
+}
+
+type RobinhoodNewsArgs = string | { symbol: string; type?: "stock" | "crypto"; limit?: number; after?: string };
+
+interface RobinhoodNews {
+  symbol: string;
+  items: { title: string; source: string | null; url: string; publishedAt: string | null; preview: string | null }[];
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
-   * Robinhood (robinhood.com) public stock and ETF pages by ticker: live quote, day and 52-week
-   * range, volume, market cap, P/E, dividend yield, company profile and analyst ratings.
+   * Robinhood (robinhood.com) public market data: ticker search by name, price history, news,
+   * live quote, day and 52-week range, volume, market cap, P/E, dividend yield, company profile
+   * and analyst ratings.
    */
   interface Unit {
     /**
@@ -164654,6 +164724,21 @@ interface RobinhoodAnalystRatings {
      * ticker.
      */
     getAnalystRatings(args: RobinhoodSymbolArgs): Promise<RobinhoodAnalystRatings>;
+
+    /**
+     * Finds stocks, ETFs and crypto by company, fund or coin name, with the ticker symbol each
+     * other function takes.
+     */
+    searchSymbols(args: RobinhoodSearchArgs): Promise<RobinhoodSymbolSearch>;
+
+    /**
+     * Gets a stock or ETF's past prices as open, high, low, close and volume rows over a chosen
+     * span.
+     */
+    getPriceHistory(args: RobinhoodHistoryArgs): Promise<RobinhoodPriceHistory>;
+
+    /** Lists recent news headlines for a stock, ETF or crypto, with source, date and link. */
+    getNews(args: RobinhoodNewsArgs): Promise<RobinhoodNews>;
   }
 }
 
@@ -168117,10 +168202,10 @@ interface ScottFraserListing {
   bedrooms: number | null;
   bathrooms: number | null;
   receptions: number | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: string | null;
-  depositAmount: number | null;
-  holdingDepositAmount: number | null;
+  depositAmount: number | null; // GBP
+  holdingDepositAmount: number | null; // GBP
   availableFrom: string | null;
   councilTaxBand: string | null;
   epcBand: string | null;
@@ -170614,7 +170699,7 @@ interface SevenroomsBooking {
   apiReservationId: string | null;
   manageToken: string | null; // Pass to cancelReservation / getReservation.
   manageUrl: string | null;
-  paymentTerms: { requireCreditCard: boolean; ccPartySizeMin: number | null; cost: number | null; computedAutoCancellationChargeCents: number | null } | null;
+  paymentTerms: { requireCreditCard: boolean; ccPartySizeMin: number | null; cost: number | null; currency: string | null; computedAutoCancellationChargeCents: number | null } | null;
   raw: unknown;
 }
 
@@ -170741,6 +170826,7 @@ interface SevenroomsShift {
 
 interface SevenroomsAvailabilityDay {
   date: string;
+  currency: string | null; // what each slot's cost and minSpend are in; null when no slot has one, or it is not known
   shifts: SevenroomsShift[];
 }
 
@@ -170786,7 +170872,7 @@ interface GetAvailableDatesArgs {
 interface SevenroomsBookingTerms {
   slot: { time: string; timeIso: string /* "YYYY-MM-DD HH:mm:ss", the venue's own local wall clock. */; accessPersistentId: string | null; shiftPersistentId: string | null; partySize: number | null; duration: number | null /* Minutes. */ };
   policy: { bookingText: string | null; cancellationText: string | null };
-  payment: { requireCreditCard: boolean; ccPaymentRule: string | null; ccPartySizeMin: number | null /* A card is required once the party reaches this size, independent of requireCreditCard. */; chargeType: string | null; cost: number | null; applyServiceCharge: boolean; serviceCharge: number | null; serviceChargeType: string | null; defaultServiceCharge: number | null; applyGratuityCharge: boolean; requireGratuityCharge: boolean; gratuityType: string | null; gratuity: number | null; defaultGratuity: number | null; taxRate: number | null; computedAutoCancellationChargeCents: number | null /* Cents charged for a late cancellation or no-show. */ };
+  payment: { requireCreditCard: boolean; ccPaymentRule: string | null; ccPartySizeMin: number | null /* A card is required once the party reaches this size, independent of requireCreditCard. */; chargeType: string | null; cost: number | null; currency: string | null; applyServiceCharge: boolean; serviceCharge: number | null; serviceChargeType: string | null; defaultServiceCharge: number | null; applyGratuityCharge: boolean; requireGratuityCharge: boolean; gratuityType: string | null; gratuity: number | null; defaultGratuity: number | null; taxRate: number | null; computedAutoCancellationChargeCents: number | null /* Cents charged for a late cancellation or no-show. */ };
 }
 
 interface GetBookingTermsArgs {
@@ -170820,6 +170906,7 @@ interface SevenroomsUpgradeItem {
 }
 
 interface SevenroomsUpgrades {
+  currency: string | null;
   categories: SevenroomsUpgradeCategory[];
   items: SevenroomsUpgradeItem[];
 }
@@ -170837,7 +170924,7 @@ interface SevenroomsPromoCode {
   name: string;
   promoType: string | null; // "DOLLAR_DISCOUNT" or "PERCENTAGE_DISCOUNT", as the site sends it.
   promoValue: number | null; // In the venue's currency when DOLLAR_DISCOUNT; a bare percentage otherwise.
-  minSubtotal: number | null;
+  minSubtotal: number | null; // In the venue's currency (getVenue's currencyCode).
   promoValueCap: number | null;
   status: "UPCOMING" | "ACTIVE" | "INACTIVE";
 }
@@ -176250,7 +176337,7 @@ declare namespace BowmarkProvider_spareroom {
 interface SpareroomSearchArgs {
   location: string; // A UK town, area, postcode or tube station, e.g. "Manchester" or "SE15".
   minRent?: number; // Rent bounds in GBP, in the 'per' period.
-  maxRent?: number;
+  maxRent?: number; // GBP
   per?: "pcm" | "pw"; // "pcm" (default) or "pw".
   offset?: number; // Result offset; pages are 10 ads. Default 0.
 }
@@ -176271,7 +176358,7 @@ interface SpareroomSearchRow {
   advertiserRole: string | null;
   rent: number | null; // GBP, as the ad states it.
   rentPeriod: "pcm" | "pw" | null;
-  rentNormalised: number | null;
+  rentNormalised: number | null; // GBP
   rentNormalisedPeriod: "pcm" | "pw" | null;
   availableNow: boolean;
   daysOld: number | null;
@@ -176289,9 +176376,9 @@ interface SpareroomSearchResult {
 
 interface SpareroomRoom {
   name: string;
-  rent: number | null;
+  rent: number | null; // GBP
   rentPeriod: "pcm" | "pw" | null;
-  deposit: number | null;
+  deposit: number | null; // GBP
   status: "available" | "let";
 }
 
@@ -182518,7 +182605,7 @@ interface StudentHomesListing {
   title: string | null;
   area: string | null;
   heading: string | null;
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   priceFrequency: "pppw";
   billsIncluded: boolean | null;
   price: StudentHomesPrice;
@@ -182542,12 +182629,12 @@ interface StudentHomesListingSummary {
   bedrooms: number | null;
   bathrooms: number | null;
   features: string[];
-  priceAmount: number | null;
+  priceAmount: number | null; // GBP
   weeklyPerPersonExclBills: number | null;
   weeklyPerPersonInclBills: number | null;
   billsIncluded: null;
   monthlyTotalInclBills: number | null;
-  deposit: number | null;
+  deposit: number | null; // GBP
   image: string | null;
 }
 
@@ -184789,8 +184876,8 @@ interface TalabatRestaurant {
   ratings_count: number | null;
   status: string | null;
   delivery_time: string | null;
-  delivery_fee: number | null;
-  minimum_order: number | null;
+  delivery_fee: number | null; // IQD
+  minimum_order: number | null; // IQD
   discount: string | null;
   deal: string | null;
   live_tracking: boolean;
@@ -184824,8 +184911,8 @@ interface TalabatMenuItem {
   name: string;
   section: string | null;
   description: string | null;
-  price: number | null;
-  old_price: number | null;
+  price: number | null; // IQD
+  old_price: number | null; // IQD
   image: string | null;
 }
 
@@ -186182,8 +186269,8 @@ interface TptResource {
   kind: "bundle" | "resource";
   author: string | null;
   authorUrl: string | null;
-  price: number | null;
-  salePrice: number | null;
+  price: number | null; // USD
+  salePrice: number | null; // USD
   rating: number | null;
   ratingCount: number | null;
   gradeAndSubjectTags: string[];
@@ -186217,8 +186304,8 @@ interface TptResourceDetail {
   url: string;
   kind: string;
   description: string;
-  price: number | null;
-  salePrice: number | null;
+  price: number | null; // USD
+  salePrice: number | null; // USD
   isFree: boolean;
   rating: number | null;
   ratingCount: number | null;
@@ -194955,7 +195042,7 @@ interface TokstokProduct {
   price: number | null; // Card price, BRL.
   listPrice: number | null; // Listed pre-discount price, BRL; null when not on sale.
   pixPrice: number | null; // Price paid by Pix, BRL.
-  installments: { count: number; amount: number } | null;
+  installments: { count: number; amount: number /* BRL */ } | null;
   discountPercentage: string | null;
   availability: string | null;
   availableQuantity: number | null;
@@ -196709,7 +196796,7 @@ interface TripadvisorHotel {
   address?: string;
   latitude?: number;
   longitude?: number;
-  priceFrom?: number;
+  priceFrom?: number; // USD
   url?: string;
 }
 
@@ -196845,7 +196932,7 @@ interface TripadvisorHotelDetail {
   amenities?: string[]; // the site's own labels — read the values off a result, never guess one from prose
   roomFeatures?: string[];
   nearbyPlaces?: { name: string; distance?: string }[];
-  priceFrom?: number;
+  priceFrom?: number; // USD
   warnings?: string[]; // What this answer could not read, e.g. room features the quick page leaves out. A field
     // named here is unknown, never "none".
 }
@@ -199068,6 +199155,7 @@ interface UbereatsStore {
   categories: string[];
   phoneNumber: string | null;
   hours: { dayRange: string; startMinutes: number | null; endMinutes: number | null }[];
+  currency: string | null; // What every menu price is in: GBP in London, JPY in Tokyo
   menu: { name: string; items: { uuid: string; title: string; description: string | null; price: number | null; imageUrl: string | null; isSoldOut: boolean; sectionUuid: string; subsectionUuid: string }[] }[];
 }
 
@@ -199083,6 +199171,7 @@ interface UbereatsMenuItemDetail {
   title: string;
   description: string | null;
   price: number | null;
+  currency: string | null;
   imageUrl: string | null;
   isSoldOut: boolean;
   customizations: { uuid: string; title: string; minPermitted: number; maxPermitted: number; options: { uuid: string; title: string; price: number; isSoldOut: boolean; defaultQuantity: number }[] }[];
@@ -199098,6 +199187,7 @@ interface UbereatsStoreProduct {
   uuid: string;
   title: string;
   price: number | null;
+  currency: string | null;
   imageUrl: string | null;
   isSoldOut: boolean;
   sectionUuid: string;
@@ -199159,7 +199249,7 @@ interface SignedInOrder {
   id: string; // the shop's own order id
   placedAt: string | null; // ISO 8601 (YYYY-MM-DD when the shop gives only a date)
   status: string; // the shop's own words; a cancelled or refunded order keeps them — the site's own labels — read the values off a result, never guess one from prose
-  total: number | null; // major units (dollars)
+  total: number | null; // in `currency`
   currency: string | null; // ISO 4217, e.g. "USD"
   merchant: string | null; // the store or restaurant
   itemCount: number | null;
@@ -199282,7 +199372,7 @@ interface UbereatsAddToCartArgs {
     /**
      * Returns one Uber Eats restaurant or store by store URL or uuid: name, address, hours,
      * rating, whether it is open, ETA text, and its full current menu with categories, items and
-     * prices in dollars. Read-only.
+     * prices in the store's own `currency`. Read-only.
      */
     getStore(args: {store: string}): Promise<UbereatsStore>;
 
@@ -199714,8 +199804,8 @@ interface UkshCardContract {
   academicYear: string | null; // e.g. "2026/27"
   startDate: string | null;
   endDate: string | null; // null = the site gives no end
-  pricePerPersonPerWeek: number | null;
-  pricePerPersonPerMonth: number | null;
+  pricePerPersonPerWeek: number | null; // GBP
+  pricePerPersonPerMonth: number | null; // GBP
   started: boolean | null; // true = can be moved into now
 }
 
@@ -199727,7 +199817,7 @@ interface UkshListingCard {
   postcode: string | null;
   bedrooms: number | null;
   bathrooms: number | null;
-  priceFromPerPersonPerMonth: number | null;
+  priceFromPerPersonPerMonth: number | null; // GBP
   availability: string | null;
   contracts?: UkshCardContract[]; // every contract, both years, earliest first
 }
@@ -199736,8 +199826,8 @@ interface UkshContract {
   title: string;
   startDate: string | null;
   endDate: string | null;
-  pricePerPersonPerWeek: number | null;
-  deposit: number | null;
+  pricePerPersonPerWeek: number | null; // GBP
+  deposit: number | null; // GBP
   viewingUrl: string | null;
 }
 
@@ -199753,7 +199843,7 @@ interface UkshListing {
   bathrooms: number | null;
   roomsAvailable: number | null;
   roomsLetIndividually: boolean;
-  pricePerPersonPerWeek: number | null;
+  pricePerPersonPerWeek: number | null; // GBP
   contracts: UkshContract[];
   amenities: string[];
   description: string | null;
@@ -200226,8 +200316,8 @@ interface UniHomesListing {
   status: "available" | "let" | "not_found";
   statusLabel: string;
   bedrooms: number | null;
-  priceAmount: number | null;
-  priceAmountMax: number | null;
+  priceAmount: number | null; // GBP
+  priceAmountMax: number | null; // GBP
   priceText: string | null;
   billsIncluded: boolean;
   includedBills: string[];
@@ -205923,8 +206013,8 @@ interface WalmartCartItem {
   itemId: string;
   name: string | null;
   quantity: number;
-  unitPrice: number | null;
-  linePrice: number | null;
+  unitPrice: number | null; // USD
+  linePrice: number | null; // USD
   imageUrl: string | null;
   url: string;
   problem: string | null; // why Walmart will not check this line out, e.g. "item out of stock"
@@ -205933,7 +206023,7 @@ interface WalmartCartItem {
 interface WalmartCart {
   items: WalmartCartItem[];
   itemCount: number; // how many of all of them together
-  subtotal: number | null;
+  subtotal: number | null; // USD
   warnings: string[];
   checkout?: WalmartCheckoutHandoff;
 }
@@ -205961,7 +206051,7 @@ interface WalmartOrderItem {
   itemId: string | null;
   name: string;
   quantity: number | null;
-  linePrice: number | null;
+  linePrice: number | null; // USD
 }
 
 /** One package, pickup or in-store part of an order. */
@@ -205981,7 +206071,7 @@ interface WalmartOrder {
   displayId: string | null; // the number as Walmart shows it
   orderDate: string | null;
   title: string | null;
-  total: number | null;
+  total: number | null; // USD
   itemCount: number | null;
   parts: WalmartOrderPart[];
   url: string;
@@ -205991,7 +206081,7 @@ interface WalmartListItem {
   itemId: string | null; // null for a line typed in by hand
   name: string | null;
   quantity: number | null;
-  price: number | null;
+  price: number | null; // USD
   availability: string | null;
   url: string | null;
 }
@@ -206044,9 +206134,9 @@ interface walmartSearchResult {
   brand: string | null;
   url: string;
   image: string | null;
-  price: number | null;
-  wasPrice: number | null;
-  priceRangeMin: number | null;
+  price: number | null; // USD
+  wasPrice: number | null; // USD
+  priceRangeMin: number | null; // USD
   conditionCode: number | null;
   sellerName: string | null;
   inStock: boolean;
@@ -206090,8 +206180,8 @@ interface walmartProduct {
   name: string;
   brand: string | null;
   url: string;
-  price: number | null;
-  wasPrice: number | null;
+  price: number | null; // USD
+  wasPrice: number | null; // USD
   availability: string | null; // the site's own label, e.g. "IN_STOCK" or "OUT_OF_STOCK"
   sellerName: string | null; // who sells the offer `price` belongs to: "Walmart.com" or a Marketplace seller; listSellerOffers has the rest
   rating: number | null;
@@ -206111,7 +206201,7 @@ interface walmartSellerOffer {
   sellerId: string | null;
   catalogSellerId: string | null;
   sellerName: string;
-  price: number | null;
+  price: number | null; // USD
   shipping: string | null;
   condition: string | null; // the site's own labels — read the values off a result, never guess one from prose
 }
@@ -206387,8 +206477,8 @@ interface WalmartCaSearchResult {
   brand: string | null;
   url: string;
   image: string | null;
-  price: number | null;
-  wasPrice: number | null;
+  price: number | null; // CAD
+  wasPrice: number | null; // CAD
   inStock: boolean;
   rating: number | null;
   reviewCount: number;
@@ -212238,7 +212328,7 @@ interface SearchArticlesArgs {
 interface WsjMarketIndex {
   name: string; // e.g. "Dow Jones Industrial Average"
   symbol: string; // e.g. "DJIA"
-  price: number;
+  price: number; // points for an index; USD for a stock on a watchlist
   change: number; // net change, same sign as the site's own display
   changePercent: number; // e.g. 0.59 for "+0.59%"
 }
@@ -212248,7 +212338,7 @@ interface WsjMarketInstrument {
   fullName: string | null; // e.g. "Crude Oil WTI (NYM $/bbl) Front Month"
   symbol: string; // WSJ's ticker, e.g. "CL.1", "EURUSD"
   kind: string; // "Future" | "Currency" | "CryptoCurrency"
-  price: number;
+  price: number; // in what fullName says ($/bbl, cents/bu); a currency pair's rate
   change: number;
   changePercent: number;
   dailyHigh: number | null;
@@ -212262,7 +212352,7 @@ interface WsjTreasuryYield {
   symbol: string; // e.g. "TMUBMUSD10Y"
   yieldPercent: number; // e.g. 5.04
   yieldChange: number; // percentage points
-  price: number | null; // trade price, e.g. 96.1
+  price: number | null; // trade price in percent of face value, e.g. 96.1
   priceChange: string | null; // in 32nds as WSJ shows it, e.g. "-2/32"
   couponRate: number | null;
   timestamp: string | null;
@@ -212274,7 +212364,7 @@ interface WsjQuote {
   kind: "index" | "stock" | "fund"; // "fund" for an ETF too
   name: string; // e.g. "Apple Inc."
   exchange: string | null; // e.g. "U.S.: Nasdaq"
-  price: number;
+  price: number; // USD; an index is in points
   change: number; // net change, same sign as the site's own display
   changePercent: number; // e.g. 0.93 for "+0.93%"
   open: number;
@@ -214383,8 +214473,8 @@ interface YahooAuctionListing {
   auctionId: string;
   title: string;
   url: string;
-  price: number | null; // yen; final price when closed, current price when live
-  buyNowPrice: number | null; // yen, null when no buy-now
+  price: number | null; // JPY. yen; final price when closed, current price when live
+  buyNowPrice: number | null; // JPY. yen, null when no buy-now
   bidCount: number;
   isFixedPrice: boolean;
   condition: string | null; // site code: NEW, USED10 (like new) … USED80 (junk)

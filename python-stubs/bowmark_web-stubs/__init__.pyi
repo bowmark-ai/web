@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1
-# 103 capabilities, 1401 providers, 9000 typed functions, 20 refused.
+# Manifest version: f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989
+# 103 capabilities, 1401 providers, 9005 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -14422,6 +14422,7 @@ class Prv_article_com_ArticleSearchArgs_In(TypedDict):
 
 class Prv_article_com_ArticleSearchResult_Out(TypedDict):
     query: str
+    currency: Literal["USD"] | Literal["CAD"]
     totalGroups: float
     products: list[Prv_article_com_ArticleSearchRow_Out]
     coverage: Prv_article_com_ListCoverage_Out
@@ -21092,7 +21093,7 @@ class Prv_booker_BookerService_Out(TypedDict):
 
 class Prv_booker_BookerService_Out_price_u0_Out(TypedDict):
     amount: float
-    currencyCode: str
+    currencyCode: str | None
 
 class Prv_booker_BookerStaff_Out(TypedDict):
     id: float
@@ -21127,6 +21128,7 @@ class Prv_booker_BookerAvailability_Out(TypedDict):
     date: str
     durationMinutes: float | None
     price: float | None
+    currency: str | None
     slots: list[Prv_booker_BookerAvailability_Out_slots_item_Out]
 
 class Prv_booker_BookerAvailability_Out_slots_item_Out(TypedDict):
@@ -21152,6 +21154,7 @@ class Prv_booker_BookerBookingPolicies_Out_cancellation_Out(TypedDict):
     appliesTo: str | None
     fee: Prv_booker_BookerFee_Out
     noShowFee: Prv_booker_BookerFee_Out
+    currency: str | None
     onlineCancelAllowed: bool | None
     reasons: list[str]
 
@@ -21223,7 +21226,7 @@ class Prv_booker_BookerSeries_Out(TypedDict):
 
 class Prv_booker_BookerMoney_Out(TypedDict):
     amount: float
-    currencyCode: str
+    currencyCode: str | None
 
 class Prv_booker_BookerMembershipList_Out(TypedDict):
     location: str
@@ -21283,6 +21286,7 @@ class Prv_booker_BookerVisitItem_Out(TypedDict):
 class Prv_booker_BookerGroupAvailability_Out(TypedDict):
     serviceIds: list[float]
     date: str
+    currency: str | None
     slots: list[Prv_booker_BookerGroupAvailability_Out_slots_item_Out]
 
 class Prv_booker_BookerGroupAvailability_Out_slots_item_Out(TypedDict):
@@ -76711,7 +76715,7 @@ class Prv_job_posting_postedPay_Out(TypedDict):
     min: float
     max: float
     period: Literal["HOURLY"] | Literal["DAILY"] | Literal["WEEKLY"] | Literal["MONTHLY"] | Literal["YEARLY"]
-    currency: str
+    currency: str | None
     basis: Literal["structured"] | Literal["text"]
     evidence: str | None
 
@@ -79515,6 +79519,44 @@ class Prv_kohls_KohlsDeal_Out(TypedDict):
     sponsored: bool
     savings: float
     percentOff: float | None
+
+class Prv_kohls_checkGiftCardBalance_args_In(TypedDict):
+    giftCardNumber: NotRequired[str]
+    giftCardPin: NotRequired[str]
+    kohlsCashNumber: NotRequired[str]
+    kohlsCashPin: NotRequired[str]
+
+class Prv_kohls_KohlsGiftCardBalance_Out(TypedDict):
+    kind: Literal["giftCard"] | Literal["kohlsCash"]
+    cardNumber: str | None
+    balance: float
+    validFrom: str | None
+    validTo: str | None
+
+class Prv_kohls_checkStoreInventory_args_In(TypedDict):
+    sku: str
+    zip: str
+
+class Prv_kohls_KohlsStoreInventory_Out(TypedDict):
+    sku: str
+    zip: str
+    stores: list[Prv_kohls_KohlsStoreInventory_Out_stores_item_Out]
+
+class Prv_kohls_KohlsStoreInventory_Out_stores_item_Out(TypedDict):
+    storeNumber: str
+    name: str
+    address: str
+    city: str
+    state: str
+    postalCode: str
+    phone: str | None
+    distanceMiles: float | None
+    inStock: bool | None
+    stockLevel: str | None
+    pickupQuantity: float | None
+    pickupEligible: bool
+    shipToStoreEligible: bool
+    shipToStoreWindow: str | None
 
 class Prv_kohls_KohlsStore_Out(TypedDict):
     storeNumber: str
@@ -115016,6 +115058,71 @@ class Prv_robinhood_com_RobinhoodAnalystRatings_Out_reasons_item_Out(TypedDict):
     type: str
     text: str
 
+class Prv_robinhood_com_RobinhoodSearchArgs_u1_In(TypedDict):
+    query: str
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_robinhood_com_RobinhoodSymbolSearch_Out(TypedDict):
+    query: str
+    items: list[Prv_robinhood_com_RobinhoodSymbolSearch_Out_items_item_Out]
+    coverage: Prv_robinhood_com_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_robinhood_com_RobinhoodSymbolSearch_Out_items_item_Out(TypedDict):
+    symbol: str
+    name: str
+    type: str
+    instrumentId: str
+    url: str
+    tradable: bool
+
+class Prv_robinhood_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_robinhood_com_RobinhoodHistoryArgs_u1_In(TypedDict):
+    symbol: str
+    span: NotRequired[Literal["day"] | Literal["week"] | Literal["month"] | Literal["3month"] | Literal["year"] | Literal["5year"]]
+
+class Prv_robinhood_com_RobinhoodPriceHistory_Out(TypedDict):
+    symbol: str
+    url: str
+    span: str
+    interval: str
+    points: list[Prv_robinhood_com_RobinhoodPriceHistory_Out_points_item_Out]
+
+class Prv_robinhood_com_RobinhoodPriceHistory_Out_points_item_Out(TypedDict):
+    time: str
+    open: float
+    high: float
+    low: float
+    close: float
+    volume: float | None
+
+class Prv_robinhood_com_RobinhoodNewsArgs_u1_In(TypedDict):
+    symbol: str
+    type: NotRequired[Literal["stock"] | Literal["crypto"]]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_robinhood_com_RobinhoodNews_Out(TypedDict):
+    symbol: str
+    items: list[Prv_robinhood_com_RobinhoodNews_Out_items_item_Out]
+    coverage: Prv_robinhood_com_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_robinhood_com_RobinhoodNews_Out_items_item_Out(TypedDict):
+    title: str
+    source: str | None
+    url: str
+    publishedAt: str | None
+    preview: str | None
+
 class Prv_roblox_robloxGame_Out(TypedDict):
     universeId: float
     name: str
@@ -119125,6 +119232,7 @@ class Prv_sevenrooms_GetAvailabilityArgs_In(TypedDict):
 
 class Prv_sevenrooms_SevenroomsAvailabilityDay_Out(TypedDict):
     date: str
+    currency: str | None
     shifts: list[Prv_sevenrooms_SevenroomsShift_Out]
 
 class Prv_sevenrooms_SevenroomsShift_Out(TypedDict):
@@ -119178,6 +119286,7 @@ class Prv_sevenrooms_SevenroomsBookingTerms_Out_payment_Out(TypedDict):
     ccPartySizeMin: float | None
     chargeType: str | None
     cost: float | None
+    currency: str | None
     applyServiceCharge: bool
     serviceCharge: float | None
     serviceChargeType: str | None
@@ -119191,6 +119300,7 @@ class Prv_sevenrooms_SevenroomsBookingTerms_Out_payment_Out(TypedDict):
     computedAutoCancellationChargeCents: float | None
 
 class Prv_sevenrooms_SevenroomsUpgrades_Out(TypedDict):
+    currency: str | None
     categories: list[Prv_sevenrooms_SevenroomsUpgradeCategory_Out]
     items: list[Prv_sevenrooms_SevenroomsUpgradeItem_Out]
 
@@ -119284,6 +119394,7 @@ class Prv_sevenrooms_SevenroomsBooking_Out_paymentTerms_u0_Out(TypedDict):
     requireCreditCard: bool
     ccPartySizeMin: float | None
     cost: float | None
+    currency: str | None
     computedAutoCancellationChargeCents: float | None
 
 class Prv_sevenrooms_GetReservationArgs_In(TypedDict):
@@ -139332,6 +139443,7 @@ class Prv_ubereats_UbereatsStore_Out(TypedDict):
     categories: list[str]
     phoneNumber: str | None
     hours: list[Prv_ubereats_UbereatsStore_Out_hours_item_Out]
+    currency: str | None
     menu: list[Prv_ubereats_UbereatsStore_Out_menu_item_Out]
 
 class Prv_ubereats_UbereatsStore_Out_rating_Out(TypedDict):
@@ -139407,6 +139519,7 @@ class Prv_ubereats_UbereatsMenuItemDetail_Out(TypedDict):
     title: str
     description: str | None
     price: float | None
+    currency: str | None
     imageUrl: str | None
     isSoldOut: bool
     customizations: list[Prv_ubereats_UbereatsMenuItemDetail_Out_customizations_item_Out]
@@ -139434,6 +139547,7 @@ class Prv_ubereats_UbereatsStoreProduct_Out(TypedDict):
     uuid: str
     title: str
     price: float | None
+    currency: str | None
     imageUrl: str | None
     isSoldOut: bool
     sectionUuid: str
@@ -160673,8 +160787,8 @@ class Prv_article_com(Protocol):
 
     async def searchProducts(self, args: Prv_article_com_ArticleSearchArgs_In, /) -> Prv_article_com_ArticleSearchResult_Out:
         """Search Article's furniture catalog by free text (e.g. 'sofa', 'oak dining table'). Rows
-        carry productId, title, current price (dollars) and url. Pass `coverage.nextCursor` back
-        as `after` for the next products, to the last design.
+        carry productId, title, current price (in `currency`) and url. Pass
+        `coverage.nextCursor` back as `after` for the next products, to the last design.
         """
 
     async def getProduct(self, productId: str, /) -> Prv_article_com_ArticleProduct_Out:
@@ -189528,6 +189642,18 @@ class Prv_kohls(Protocol):
         price, with savings and percent off. Takes an optional limit.
         """
 
+    async def checkGiftCardBalance(self, args: Prv_kohls_checkGiftCardBalance_args_In, /) -> Prv_kohls_KohlsGiftCardBalance_Out:
+        """Checks the balance of a Kohl's gift card (giftCardNumber and a 4-digit giftCardPin) or a
+        Kohl's Cash certificate (kohlsCashNumber and kohlsCashPin). Returns the balance, and for
+        Kohl's Cash the validity dates.
+        """
+
+    async def checkStoreInventory(self, args: Prv_kohls_checkStoreInventory_args_In, /) -> Prv_kohls_KohlsStoreInventory_Out:
+        """Checks one item's pickup stock at Kohl's stores near a ZIP, from the `sku` of a
+        getProduct offer: for each store the quantity ready for pickup, stock level,
+        ship-to-store window, address, phone and distance.
+        """
+
     async def findStores(self, query: str, limit: float | None = None, /) -> list[Prv_kohls_KohlsStore_Out]:
         """Finds Kohl's stores near a ZIP or city: store number, address, phone, distance, pickup
         support and the next days' opening hours.
@@ -192837,7 +192963,7 @@ class Prv_mango(Protocol):
         offset/nextOffset (hasMore says the category goes on), from the US store or the Canadian
         one (country: "ca", CAD). One call reads up to 400 listed products, which is most
         categories whole; the largest (women's dresses, tops, pants) and a query no category
-        matches ("socks", matched by name) run longer, so zero hits with hasMore true is not a
+        matches ("fedora", matched by name) run longer, so zero hits with hasMore true is not a
         none: keep paging. Mango has no text search: words are matched to a category (a colour
         word, "red dress", to the product's own colours), and words that narrowed nothing are
         named in the run notes. The way in; returns the productId getProduct takes.
@@ -205181,9 +205307,9 @@ class Prv_roame(Protocol):
         """
 
 class Prv_robinhood_com(Protocol):
-    """Robinhood (robinhood.com) public stock and ETF pages by ticker: live quote, day and
-    52-week range, volume, market cap, P/E, dividend yield, company profile and analyst
-    ratings.
+    """Robinhood (robinhood.com) public market data: ticker search by name, price history,
+    news, live quote, day and 52-week range, volume, market cap, P/E, dividend yield,
+    company profile and analyst ratings.
     """
 
     async def getQuote(self, args: str | Prv_robinhood_com_RobinhoodSymbolArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodQuote_Out:
@@ -205200,6 +205326,19 @@ class Prv_robinhood_com(Protocol):
         """Gets a stock's analyst rating split (buy, hold, sell), price targets and written reasons
         by ticker.
         """
+
+    async def searchSymbols(self, args: str | Prv_robinhood_com_RobinhoodSearchArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodSymbolSearch_Out:
+        """Finds stocks, ETFs and crypto by company, fund or coin name, with the ticker symbol each
+        other function takes.
+        """
+
+    async def getPriceHistory(self, args: str | Prv_robinhood_com_RobinhoodHistoryArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodPriceHistory_Out:
+        """Gets a stock or ETF's past prices as open, high, low, close and volume rows over a
+        chosen span.
+        """
+
+    async def getNews(self, args: str | Prv_robinhood_com_RobinhoodNewsArgs_u1_In, /) -> Prv_robinhood_com_RobinhoodNews_Out:
+        """Lists recent news headlines for a stock, ETF or crypto, with source, date and link."""
 
 class Prv_roblox(Protocol):
     """Search and discover games on Roblox."""
@@ -215433,7 +215572,7 @@ class Prv_ubereats(Protocol):
     async def getStore(self, args: Prv_ubereats_getStore_args_In, /) -> Prv_ubereats_UbereatsStore_Out:
         """Returns one Uber Eats restaurant or store by store URL or uuid: name, address, hours,
         rating, whether it is open, ETA text, and its full current menu with categories, items
-        and prices in dollars. Read-only.
+        and prices in the store's own `currency`. Read-only.
         """
 
     async def browseStores(self, args: Prv_ubereats_UbereatsBrowseStoresArgs_In, /) -> list[Prv_ubereats_UbereatsFeedStore_Out]:

@@ -1,5 +1,5 @@
 {
-  "version": "3a57ac4db611e425cf545482a8209715eb72e14d4ac239d1e6cb2aede9b589f1",
+  "version": "f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989",
   "units": {
     "address_validation": {
       "defs": {
@@ -1255,7 +1255,7 @@
         ]
       },
       "digests": {
-        "getQuote": "41065da67ed067ad"
+        "getQuote": "6ec193e30e86c418"
       }
     },
     "cable_railing_quote": {
@@ -3752,7 +3752,7 @@
         ]
       },
       "digests": {
-        "search": "bf474c660de847de"
+        "search": "c5cda43b7f5dda5a"
       }
     },
     "git_commit_history": {
@@ -4438,11 +4438,11 @@
         ]
       },
       "digests": {
-        "searchCarriers": "26070172af44e2c9",
-        "findAgent": "9f499619f23e4b34",
-        "getLicensing": "8cf36b3f4cf275c2",
-        "listReferralCarriers": "b19e64dd802c1010",
-        "getHomeQuotes": "78e485b066fb0d96"
+        "searchCarriers": "0a31812260617d76",
+        "findAgent": "967b91b1cdce8da9",
+        "getLicensing": "7c4792aa86fc0f78",
+        "listReferralCarriers": "c292d29c138daa24",
+        "getHomeQuotes": "6d5814e4d70f6919"
       }
     },
     "ip_asn_lookup": {
@@ -4639,7 +4639,7 @@
         ]
       },
       "digests": {
-        "search": "671a1910ece7b03f"
+        "search": "338a3fd1f2bd318d"
       }
     },
     "lawyer_directory": {
@@ -5561,7 +5561,7 @@
         ]
       },
       "digests": {
-        "getFeeSchedule": "b04110a0913ab279"
+        "getFeeSchedule": "372263e94b4417ad"
       }
     },
     "music": {
@@ -6604,8 +6604,8 @@
         ]
       },
       "digests": {
-        "bestWayToPay": "dc8cceb1c19a0d18",
-        "compareCards": "66370e0aeb76a08d"
+        "bestWayToPay": "0fb41d0e7b933154",
+        "compareCards": "d886dbc3b6134190"
       }
     },
     "read": {
@@ -7173,7 +7173,7 @@
         ]
       },
       "digests": {
-        "search": "0d2a45e2a1ff6721"
+        "search": "969c0d9aec0d8051"
       }
     },
     "retirement_ira_comparison": {
@@ -7239,7 +7239,7 @@
         ]
       },
       "digests": {
-        "compare": "d07dd9e1b7d203bf"
+        "compare": "5f389bcec1809e52"
       }
     },
     "reviews": {
@@ -11785,9 +11785,9 @@
         ]
       },
       "digests": {
-        "getListing": "e8fce114fc15bf52",
-        "listCities": "49a089b5aca422bf",
-        "searchListings": "61976a15d3f294ff"
+        "getListing": "f1e1395d113bbfbf",
+        "listCities": "2c7465eaae93f6fc",
+        "searchListings": "864c38f72b41e496"
       }
     },
     "providers.accuweather": {
@@ -14582,20 +14582,20 @@
         ]
       },
       "digests": {
-        "listStoreCategories": "1c9a1462553d95ee",
-        "listStores": "e4441be27067dfed",
-        "getStore": "b0d9ee9cd34e4303",
-        "searchStores": "9bb60d362fe9f4cc",
-        "estimatePayments": "80a21ce4c0034dff",
-        "listWalletOptions": "5272f1e9d653e1ce",
-        "getAffirmCard": "d056614b34b77ac7",
-        "listPromotions": "ef019df802c5dcc3",
-        "listCommercePartners": "dc5510c0b507c910",
-        "searchHelpArticles": "46da9f2f779dbeb6",
-        "getHelpArticle": "f70f06317730248f",
-        "listBlogPosts": "0bf7c5c134a97af8",
-        "getBlogPost": "3b30a9bc288dc573",
-        "listPressReleases": "3398eed441d24e6a"
+        "listStoreCategories": "2944a8b681f25a8b",
+        "listStores": "54c35aa4810050a7",
+        "getStore": "073da9bef2551368",
+        "searchStores": "4e0e091435642e3b",
+        "estimatePayments": "6e27b8c77a4c46ae",
+        "listWalletOptions": "30976cba5bfe51c1",
+        "getAffirmCard": "0f0e6b5f6a4be25b",
+        "listPromotions": "e7bd8b1a66320ec1",
+        "listCommercePartners": "11391da2f2ec0548",
+        "searchHelpArticles": "9023a07a0244a7a4",
+        "getHelpArticle": "9b6a63f8e4eceefe",
+        "listBlogPosts": "784ed14d411f4e96",
+        "getBlogPost": "56be15aa78043cc0",
+        "listPressReleases": "7dc26208d9ee3eff"
       }
     },
     "providers.agakhanhospitals": {
@@ -19191,11 +19191,11 @@
         ]
       },
       "digests": {
-        "search": "a35846288bf97d04",
-        "listShopOffers": "a2be975943a2d27f",
-        "searchShops": "15576e7d7681af5e",
-        "getShop": "bf30b0418a9bab20",
-        "getOffer": "f1248fc1df48cea3"
+        "search": "71cb8e8b34d94943",
+        "listShopOffers": "008dd2d55a5299f4",
+        "searchShops": "5d89c3912a6018ab",
+        "getShop": "607ee464488b79fb",
+        "getOffer": "9f24f27cd02a8a50"
       }
     },
     "providers.aliexpress": {
@@ -19813,9 +19813,9 @@
         ]
       },
       "digests": {
-        "getDestinations": "8815f7c24e64947e",
-        "getFareCalendar": "0ea6cbfb627f065f",
-        "getFlights": "37763d1f0f90f405"
+        "getDestinations": "f0183812cd19b600",
+        "getFareCalendar": "cb8310103275b1f9",
+        "getFlights": "1d4689f09581d0e5"
       }
     },
     "providers.allied": {
@@ -28067,9 +28067,9 @@
         ]
       },
       "digests": {
-        "read": "2369e7e120e242e1",
-        "searchProducts": "9f9e70a4a324e497",
-        "getProduct": "3db5f3ce97c22239"
+        "read": "f68f20f3e3c70127",
+        "searchProducts": "ab8ddfa58e47cd1c",
+        "getProduct": "919d2af097da50f1"
       }
     },
     "providers.artificialanalysis_ai": {
@@ -30044,7 +30044,7 @@
         ]
       },
       "digests": {
-        "searchListings": "d02bc9edab9dc622"
+        "searchListings": "339a99992134151f"
       }
     },
     "providers.avalonmalibu_com": {
@@ -41704,23 +41704,23 @@
         ]
       },
       "digests": {
-        "findLocation": "74458ee7c8778bfb",
-        "searchLocations": "570e9d3cbc4e6264",
-        "listBrandLocations": "8acadcbfb1179351",
-        "getServiceMenu": "002df9af7358d171",
-        "getService": "73b0f6dd467c1091",
-        "listStaff": "6efd0ae295fd62a0",
-        "getAvailableDates": "750c90977f83e23d",
-        "getAvailability": "f0b1056b920fb8cd",
-        "getBookingPolicies": "dd04c3775f4f3459",
-        "getLocationHours": "5d83dd3e42b8d55a",
-        "listGiftCertificates": "41571a62e7fd3524",
-        "getSpecial": "818802fb97e6ce83",
-        "listSeries": "caaa27d83a7bd842",
-        "listMemberships": "fae288411345a35b",
-        "listPackages": "3071ac498724d3d7",
-        "getMultiServiceAvailability": "13fba9faf39fd3c5",
-        "getGroupAvailability": "dc0fc52fa9795ee9"
+        "findLocation": "f5e382a74fa56a64",
+        "searchLocations": "08c591bea9c6aa23",
+        "listBrandLocations": "1a0d2ce91e319a31",
+        "getServiceMenu": "e82200018410c731",
+        "getService": "d7d7dd5f3ca56f63",
+        "listStaff": "a3e7318bbbb1b504",
+        "getAvailableDates": "4ba002503ca9b734",
+        "getAvailability": "b6e39f2cf07c9f8a",
+        "getBookingPolicies": "b277a9c844406297",
+        "getLocationHours": "a9de47efae78bb2a",
+        "listGiftCertificates": "bebe82a87d750a00",
+        "getSpecial": "51e949ede91d6f2f",
+        "listSeries": "2a3ec019f4c07050",
+        "listMemberships": "64395f51ea935890",
+        "listPackages": "7995d791796aa4ab",
+        "getMultiServiceAvailability": "3a85dd46a9cf6de8",
+        "getGroupAvailability": "e0ef13bf196b4a83"
       }
     },
     "providers.booking_com": {
@@ -42264,21 +42264,21 @@
         ]
       },
       "digests": {
-        "autocompleteDestination": "d1b7b857aa7919b7",
-        "search": "cdc136a41acc0f40",
-        "getProperty": "b0ab388276e1a845",
-        "listAvailability": "6be5eafa43ebadc5",
-        "checkPrice": "5aa65c865fecc336",
-        "listPropertyReviews": "7a956f753bb70052",
-        "listFilterOptions": "af830dd48ea70e6c",
-        "listPropertyPhotos": "0b56290cf393b643",
-        "getReviewBreakdown": "07a4505000758fe7",
-        "listBookings": "30ea44b8eb8de513",
-        "getBooking": "78c1b99232492c54",
-        "listWishlist": "8fc465980064f34a",
-        "addToWishlist": "48797b5d38101b96",
-        "removeFromWishlist": "48797b5d38101b96",
-        "getAccountProfile": "399b7f6e24a3507f"
+        "autocompleteDestination": "c481083deca79993",
+        "search": "202cdf19099a4b73",
+        "getProperty": "3306291945844962",
+        "listAvailability": "e67fdcf07a5f2441",
+        "checkPrice": "d3f103090a5fa430",
+        "listPropertyReviews": "86e6d6541dfcda85",
+        "listFilterOptions": "a805cd333ed3e8d3",
+        "listPropertyPhotos": "e81aa3db1720b5cc",
+        "getReviewBreakdown": "50a97d3b9bd406a5",
+        "listBookings": "28237a02a5eab1a5",
+        "getBooking": "17af2301642e437a",
+        "listWishlist": "6a771790eaf92e8a",
+        "addToWishlist": "32aef5de1125af28",
+        "removeFromWishlist": "32aef5de1125af28",
+        "getAccountProfile": "37f01aeffbc93ca0"
       }
     },
     "providers.booksy": {
@@ -51382,8 +51382,8 @@
         ]
       },
       "digests": {
-        "getCar": "a391af0a7d3ff682",
-        "searchCars": "e821122e0e799852"
+        "getCar": "99f5146566aae9f2",
+        "searchCars": "fd0d7b86addbf5e5"
       }
     },
     "providers.carmelrealtycompany": {
@@ -67190,31 +67190,31 @@
         ]
       },
       "digests": {
-        "getCareerList": "aa3fc4a2e1bea8ac",
-        "getScholarshipList": "be0cc7626019e3d9",
-        "getSatFees": "57077bcc8259e4fb",
-        "listSatPracticeTests": "a3320d78c5e36d2b",
-        "findSatTestCenters": "b79e871b1ba78bfa",
-        "searchApCreditPolicies": "4afa59fcaf07d238",
-        "getApCreditPolicy": "b4de3fb58c3ae438",
-        "searchCareers": "0f7596e714bd54da",
-        "getCareer": "938130af8354adb7",
-        "listSatTestCenterClosings": "ae893edddf608e22",
-        "searchScholarships": "39487bae4dba265a",
-        "getScholarship": "857f2a65cfb2c6b3",
-        "listMajors": "4f1419e9701e2dbc",
-        "searchMajors": "8b0a63a2a7b59733",
-        "getMajor": "060aaef80502d539",
-        "suggestColleges": "71136181e7b38f53",
-        "searchColleges": "1c5951600001e611",
-        "getCollege": "7691109c59aa7c64",
-        "listSatTestDates": "0ecf77366512600e",
-        "listSatScoreReleaseDates": "c9220b0627a6a006",
-        "listApCourses": "b738ebbe56afdc2f",
-        "getApCourse": "803c29f09f54a2f4",
-        "listApExamDates": "abd1f7d7f4c8ea38",
-        "signup": "9b9e93767fb0fefe",
-        "confirmSignup": "27f513219251b8ac"
+        "getCareerList": "a00f215c22a063e0",
+        "getScholarshipList": "3b2554aa86877223",
+        "getSatFees": "294cba7880303d11",
+        "listSatPracticeTests": "dad02092475bc99a",
+        "findSatTestCenters": "8b45bedbe4a68c7a",
+        "searchApCreditPolicies": "ff1892b79e300776",
+        "getApCreditPolicy": "fab0adf012995594",
+        "searchCareers": "b81c16dbe9301ab2",
+        "getCareer": "975d07ddf9e3272b",
+        "listSatTestCenterClosings": "23be991b61359641",
+        "searchScholarships": "d80b66151f5457d4",
+        "getScholarship": "428889c8c4dcb0a2",
+        "listMajors": "25f8a48c44a2e835",
+        "searchMajors": "55ad83eb3d4c38de",
+        "getMajor": "32f3a19ffa203508",
+        "suggestColleges": "c1f1b0ca9b042bd9",
+        "searchColleges": "b177fe8e68c51103",
+        "getCollege": "542dbcbb0a022b12",
+        "listSatTestDates": "ba8965c669dfa50f",
+        "listSatScoreReleaseDates": "26315f4fe51c3133",
+        "listApCourses": "8757585f490b7bb1",
+        "getApCourse": "58a2c46e2b678546",
+        "listApExamDates": "cdabe73f2388362b",
+        "signup": "c439b10cc0da9430",
+        "confirmSignup": "dbb90ddb8160ec48"
       }
     },
     "providers.comeet": {
@@ -76136,8 +76136,8 @@
         ]
       },
       "digests": {
-        "listFeatured": "734de7bc75666628",
-        "search": "1f73d367572745e2"
+        "listFeatured": "444b0b8fc3615938",
+        "search": "fd795f6d184796ec"
       }
     },
     "providers.dangotecement": {
@@ -79314,18 +79314,18 @@
         ]
       },
       "digests": {
-        "listCities": "760778c921af1087",
-        "getCityInfo": "bf5f079b6001fa99",
-        "getHomePage": "41ab4b99755a04ca",
-        "listCategories": "bd3b9e63fefeeff2",
-        "searchRestaurants": "57c9530fa111c8ac",
-        "listRestaurants": "ed715acfae584d1d",
-        "getRestaurant": "d0ce8c854518e924",
-        "getMenu": "d51e0c8cad564d64",
-        "getMenuItem": "91ee1d3d98ca34bd",
-        "searchMenuItems": "35502eadb1836c00",
-        "listInfoPages": "057b7d876a67e518",
-        "getInfoPage": "fce7df8ef6cd8483"
+        "listCities": "2c0e3bda06a70f92",
+        "getCityInfo": "c07c4761db1ee12b",
+        "getHomePage": "6c78288613d9ec50",
+        "listCategories": "8c13303c78764fa7",
+        "searchRestaurants": "68652f7b47de7225",
+        "listRestaurants": "74304678dfec5be5",
+        "getRestaurant": "683806679d4d4125",
+        "getMenu": "9ce657567fda6b01",
+        "getMenuItem": "a0044773e50b4a6b",
+        "searchMenuItems": "9da1facf17d3cb04",
+        "listInfoPages": "513c5c16d3bf3f08",
+        "getInfoPage": "dd79a331c3452d81"
       }
     },
     "providers.dell": {
@@ -83789,33 +83789,33 @@
         ]
       },
       "digests": {
-        "searchDatabase": "dd6ac697f6994780",
-        "getArtist": "7a117d50d587e2e0",
-        "listArtistReleases": "45970bf69bbc1469",
-        "getLabel": "70307842a127b489",
-        "listLabelReleases": "f26e731f34617cd1",
-        "getRelease": "3d0804f9cc261393",
-        "getMaster": "155f5aded3fcd557",
-        "listMasterVersions": "487d790fbcdec7b5",
-        "getReleaseRating": "1eda7d4d7e67249d",
-        "getReleaseMarketStats": "43eeed2e93a2e406",
-        "listReleaseListings": "a33f8da88e76e357",
-        "getSalesHistory": "af1c2e0ca0e9649d",
-        "searchMarketplace": "8e3d25be788168ed",
-        "listReleaseReviews": "63b50cc25669e285",
-        "searchForum": "c3d0ab2e6c7e1e5a",
-        "getForumThread": "f5522bcdef9b1350",
-        "getMyIdentity": "eea9680c13a91f18",
-        "getSellerFeedback": "948fa3634ddb6786",
-        "getUserProfile": "4a8ac8fe49afa4a6",
-        "listSellerInventory": "e423cc6f29634fc9",
-        "getListing": "483fc70349e8ecc2",
-        "listCollectionFolders": "c831502174a0f7a5",
-        "listCollectionItems": "b2fefcb6b7a7e574",
-        "listUserContributions": "c1df7295712e9398",
-        "listWantlist": "3ab875a323f1efcb",
-        "listUserLists": "3768c2cc265a74aa",
-        "getList": "bf88f5592f7ac2b8"
+        "searchDatabase": "4731f1ab05f8d868",
+        "getArtist": "4af630d86b1a565b",
+        "listArtistReleases": "a41dfa3d2ac3f2cb",
+        "getLabel": "18184eb82d73d90c",
+        "listLabelReleases": "49addd32449ed98d",
+        "getRelease": "f534c042f67fb1ab",
+        "getMaster": "bfe4992a5c02f0dc",
+        "listMasterVersions": "67c47aeb661e8732",
+        "getReleaseRating": "a22a58086b6547ae",
+        "getReleaseMarketStats": "aefe81928d12026b",
+        "listReleaseListings": "1a64df03f3f93c3f",
+        "getSalesHistory": "25081c459f566d3b",
+        "searchMarketplace": "15796716d72bcaff",
+        "listReleaseReviews": "1cc5c1ab374f78ef",
+        "searchForum": "405b0015430ccaaf",
+        "getForumThread": "20971337a33be014",
+        "getMyIdentity": "40beeab0d12527e4",
+        "getSellerFeedback": "1ee473847dd0869c",
+        "getUserProfile": "af763eb3c542371b",
+        "listSellerInventory": "6db57f48dc2d0722",
+        "getListing": "017f1040480da555",
+        "listCollectionFolders": "dbfe1acc5e69ed26",
+        "listCollectionItems": "76ecc1d5d82b4997",
+        "listUserContributions": "17f8f8b2a56ee442",
+        "listWantlist": "c62e9e37a801947e",
+        "listUserLists": "3aa5cfc28e074bcb",
+        "getList": "be89b6b2cdef28ac"
       }
     },
     "providers.discord": {
@@ -87108,11 +87108,11 @@
         ]
       },
       "digests": {
-        "findSuburbs": "97829bbf5a08fb85",
-        "searchRentals": "4188bb6139909dc5",
-        "searchSales": "4188bb6139909dc5",
-        "searchSold": "4188bb6139909dc5",
-        "getListing": "106c2f66e41a14c1"
+        "findSuburbs": "9dfac6d212febf49",
+        "searchRentals": "655634f760196b91",
+        "searchSales": "655634f760196b91",
+        "searchSold": "655634f760196b91",
+        "getListing": "57a3149870951154"
       }
     },
     "providers.domainregistrar_ai": {
@@ -88197,10 +88197,10 @@
         ]
       },
       "digests": {
-        "searchAddresses": "d7b87469b7e74013",
-        "getAddress": "6bdbc783a893b058",
-        "getConfig": "ed295cedf7a27e04",
-        "listCountries": "56d90fefe8798df6"
+        "searchAddresses": "daa9d783b0fc0540",
+        "getAddress": "95b8f7fdd707f221",
+        "getConfig": "b2600a1ff8a71ab0",
+        "listCountries": "a79db0c68e0cd2f0"
       }
     },
     "providers.drafthouse": {
@@ -106864,8 +106864,8 @@
         ]
       },
       "digests": {
-        "getListing": "b4990356ae701be9",
-        "searchListings": "578da27d360537c2"
+        "getListing": "8c8e222e45ba10d3",
+        "searchListings": "411fd564486b7f9a"
       }
     },
     "providers.findmcp_app": {
@@ -117253,7 +117253,7 @@
         ]
       },
       "digests": {
-        "findCheapestNearby": "fa98886ea91c9e4f"
+        "findCheapestNearby": "a205f53231f77183"
       }
     },
     "providers.gazelle": {
@@ -118846,7 +118846,7 @@
       },
       "digests": {
         "findLocations": "92af39679cdcdb74",
-        "searchListings": "73745969afad5ffb",
+        "searchListings": "fc9258d26bd19412",
         "getListing": "6bedd64596f1f1be"
       }
     },
@@ -126439,7 +126439,7 @@
         ]
       },
       "digests": {
-        "searchResults": "1bc4f3b3352a1ba8"
+        "searchResults": "cd8e683abaa4b39b"
       }
     },
     "providers.goldsky": {
@@ -133917,8 +133917,8 @@
         ]
       },
       "digests": {
-        "getListing": "30b8eb1c02f1c6ce",
-        "listListings": "07b4a912282f8972"
+        "getListing": "d1fb30ea2c510171",
+        "listListings": "33999a4ea3672573"
       }
     },
     "providers.hauslabs": {
@@ -157868,8 +157868,8 @@
         ]
       },
       "digests": {
-        "getPosting": "a1db4946da0d5746",
-        "readPay": "e67e8e74d9fed434"
+        "getPosting": "e1140f13b59387f5",
+        "readPay": "d47fcdc8179651cd"
       }
     },
     "providers.jobvite": {
@@ -165038,6 +165038,70 @@
             "optional": true
           }
         ],
+        "checkGiftCardBalance": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "giftCardNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "giftCardPin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "kohlsCashNumber",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "kohlsCashPin",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "checkStoreInventory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "sku",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "zip",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "findStores": [
           {
             "name": "query",
@@ -165468,24 +165532,26 @@
         ]
       },
       "digests": {
-        "search": "f750eff3d0f48431",
-        "getProduct": "4c0ad1c437eb09a9",
-        "listCategories": "a05f91f821c5cb21",
-        "listDeals": "59790fe7f88180c5",
-        "findStores": "6f2e7439513afeab",
-        "getProductReviews": "301295b1410b3ccf",
-        "getCart": "0b92605451d8c35f",
-        "addToCart": "0bb67ca7c0235b7f",
-        "applyCoupon": "fa47e3d5f3edb3d7",
-        "removeFromCart": "f6caa08103a30476",
-        "getRewards": "46381ea6f62f9cf1",
-        "listWishlist": "c166168082ed02b5",
-        "addToWishlist": "6a02a788553884de",
-        "listOrders": "67cef28f105017da",
-        "getOrder": "50517f5f7ceb68d3",
-        "updateProfile": "bbcfd8a3335c8078",
-        "signup": "665927f157e78e9c",
-        "confirmSignup": "a4c26642f407ec93"
+        "search": "fdfed3920bfc7bd0",
+        "getProduct": "8ad6dfa6ae4c96c8",
+        "listCategories": "266faa089e0b317b",
+        "listDeals": "4da46bdd04245292",
+        "checkGiftCardBalance": "e7bb62b38d18ace8",
+        "checkStoreInventory": "79184c6c4e706ae6",
+        "findStores": "532759a45864a042",
+        "getProductReviews": "a426ee3c9c8025f9",
+        "getCart": "486d11abff80adfb",
+        "addToCart": "0c3f982622d41402",
+        "applyCoupon": "bb5c6007726cb4b6",
+        "removeFromCart": "505a4fac3d8920bc",
+        "getRewards": "d9a1943520ebc254",
+        "listWishlist": "c59f48d7a0c4d634",
+        "addToWishlist": "11582474001afc91",
+        "listOrders": "07323a28fdfb702b",
+        "getOrder": "06ba1d53f8ec0f0f",
+        "updateProfile": "5cb526ea70fca7fe",
+        "signup": "6baecc75f1d46101",
+        "confirmSignup": "7c8c36796c5625f0"
       }
     },
     "providers.kompan": {
@@ -176463,8 +176529,8 @@
         ]
       },
       "digests": {
-        "getListing": "a48a233a5c0e656f",
-        "searchListings": "da8f6906a7a9cab7"
+        "getListing": "4160f613df865cd4",
+        "searchListings": "5b88d7f30910f6e6"
       }
     },
     "providers.loc_gov": {
@@ -177392,23 +177458,23 @@
         "listDeals": []
       },
       "digests": {
-        "listOrders": "b15f68e1902b2336",
-        "getOrder": "4a5945fbecfb8835",
-        "getRewards": "aa418a718f8c563e",
-        "getMyProfile": "d10e9dea6a5aeadc",
-        "addToCart": "3c555785067f5ac6",
-        "getCart": "420192b5e8b06a90",
-        "removeFromCart": "17e1129c95d2292a",
-        "search": "d11d58d5377542e6",
-        "getProduct": "5b458a11ba395452",
-        "getProductReviews": "338eea782856cb53",
-        "checkStoreInventory": "ea5c6a92e98a3de7",
-        "findStores": "c9d402c11b8faea9",
-        "getStore": "2d105332ffa9afbe",
-        "listCategories": "e2dbd93c41d1c8cd",
-        "listCategoryProducts": "b12a2aec6b661ea1",
-        "getProductQuestions": "39f40c2ab4db6ce1",
-        "listDeals": "9f22d9ad7f3ad8fb"
+        "listOrders": "6cfc76391e74df01",
+        "getOrder": "289b0eb4e5538629",
+        "getRewards": "f631ed9ec4b2d308",
+        "getMyProfile": "7b0f62b5500e4c7d",
+        "addToCart": "e702873f209997e6",
+        "getCart": "cdb3ba90bca23bd9",
+        "removeFromCart": "e0740baca3d80137",
+        "search": "3076972bc76e5470",
+        "getProduct": "7133630b4d876aec",
+        "getProductReviews": "0237adc5f07812b6",
+        "checkStoreInventory": "15d2e2645509eeec",
+        "findStores": "6e40923422267bd5",
+        "getStore": "52f86feee4b5fad1",
+        "listCategories": "255bd286e4bf28fe",
+        "listCategoryProducts": "3de2d39ce872b303",
+        "getProductQuestions": "5e0ec6e71c4d53b4",
+        "listDeals": "945d421b69239df2"
       }
     },
     "providers.lufthansa": {
@@ -178487,8 +178553,8 @@
         ]
       },
       "digests": {
-        "search": "e59728ec590acd21",
-        "getProduct": "9e54e24e02bdb320"
+        "search": "8957352db328ad26",
+        "getProduct": "cc3a57d07f114250"
       }
     },
     "providers.maersk": {
@@ -190079,8 +190145,8 @@
         ]
       },
       "digests": {
-        "priceCard": "f95e1c8a1196c8ea",
-        "searchCards": "6f6a5915af732242"
+        "priceCard": "0578fac497499f84",
+        "searchCards": "8d6401a18f96d71b"
       }
     },
     "providers.mintmobile": {
@@ -195554,8 +195620,8 @@
         ]
       },
       "digests": {
-        "getProduct": "3753f410321ba7ce",
-        "search": "6b27745fe50a7678"
+        "getProduct": "a75cd63dab95c105",
+        "search": "429551401fc05573"
       }
     },
     "providers.mossyoak": {
@@ -196692,7 +196758,7 @@
         ]
       },
       "digests": {
-        "getFeeSchedule": "848e3cfdbe44b508"
+        "getFeeSchedule": "7fdbf667e20b5d28"
       }
     },
     "providers.muze_gov_tr": {
@@ -203048,8 +203114,8 @@
         ]
       },
       "digests": {
-        "searchLettings": "daf4ea6792ce34dd",
-        "getListing": "43fa2e8124a4efa5"
+        "searchLettings": "9ae81d04556915f1",
+        "getListing": "7f1a13d4a7b3eeda"
       }
     },
     "providers.nike": {
@@ -204093,8 +204159,8 @@
         ]
       },
       "digests": {
-        "getListing": "d700acdc6169412e",
-        "searchListings": "b333fece0695b9c6"
+        "getListing": "923ee1380cce0cb3",
+        "searchListings": "9429c110fb0391f3"
       }
     },
     "providers.nordstrom": {
@@ -206195,34 +206261,34 @@
         ]
       },
       "digests": {
-        "findParks": "8a39bc0f18eba488",
-        "getPark": "27a6b45c2e208808",
-        "listAlerts": "578d0772b06942ae",
-        "listCampgrounds": "de62473c43998d49",
-        "listEvents": "625d7057e4358fdf",
-        "listThingsToDo": "50b96e3325bd0b30",
-        "getCampground": "ee3117608c10d8fb",
-        "getThingToDo": "8ffaf1606e83f42a",
-        "listVisitorCenters": "b4d729198c076280",
-        "listRoadEvents": "216f5ea65ede7856",
-        "listWebcams": "94c3a9e1d9d77bf9",
-        "getPasses": "51ef315c35f67f64",
-        "listActivities": "dcffff1695548b55",
-        "listTopics": "d7a6163cb5390f23",
-        "listParksByActivity": "bb1855976ca9b14d",
-        "listParksByTopic": "a5574b75bc59894e",
-        "listNewsReleases": "6765fc6aed3d7dcb",
-        "getNewsRelease": "f2029dbaced67724",
-        "listArticles": "751228af22cda481",
-        "getArticle": "f2029dbaced67724",
-        "listPlaces": "6883a4bd29488f07",
-        "listAmenities": "4e126dc847f518f7",
-        "listParkingLots": "51c998ab2c3f2c77",
-        "listTours": "f224de314eeed8ba",
-        "listPassportStampLocations": "85dab3d3bec7a766",
-        "listPeople": "cb42287f158f4b2f",
-        "listLessonPlans": "7c3a12cd0c9b00be",
-        "listVideos": "b03e1722029741ea"
+        "findParks": "4ccce8ce61c401d5",
+        "getPark": "a0ba6cf45899a082",
+        "listAlerts": "bbf1ca4aa986cb44",
+        "listCampgrounds": "3cdb4b1a86d4964e",
+        "listEvents": "db9cc875c8002d80",
+        "listThingsToDo": "81adc74d9f9f78d5",
+        "getCampground": "7f436abcc570c9ff",
+        "getThingToDo": "74a465635f253dd8",
+        "listVisitorCenters": "4f0a2852c1be73b4",
+        "listRoadEvents": "63bacca9006054d8",
+        "listWebcams": "5d378f55ac518681",
+        "getPasses": "83c8cd6339e0fb70",
+        "listActivities": "0aee2fd0aa7c9562",
+        "listTopics": "0a78dc17db5bf27b",
+        "listParksByActivity": "b3685f5a239485e9",
+        "listParksByTopic": "e0163636b0c64fae",
+        "listNewsReleases": "02758574a428c766",
+        "getNewsRelease": "5df00c21e9dff005",
+        "listArticles": "9d4c3b4fe870647d",
+        "getArticle": "5df00c21e9dff005",
+        "listPlaces": "bdd391506be4fe0a",
+        "listAmenities": "b3c00138d7aea417",
+        "listParkingLots": "ff464d1f58566f41",
+        "listTours": "8dfe6d62eb7b7428",
+        "listPassportStampLocations": "d9853547ca73f2b1",
+        "listPeople": "fb36a00209f5608c",
+        "listLessonPlans": "cacd3d7bb26abfb2",
+        "listVideos": "dc5b115ad92355d0"
       }
     },
     "providers.nsw_gov_au": {
@@ -206305,8 +206371,8 @@
         ]
       },
       "digests": {
-        "newLiquorLicences": "f31df0b6d470cc98",
-        "foodVenueApplications": "6cf96b7b18b313c1"
+        "newLiquorLicences": "541960b7f99da306",
+        "foodVenueApplications": "3028b396e4190777"
       }
     },
     "providers.nuget": {
@@ -210150,8 +210216,8 @@
         ]
       },
       "digests": {
-        "searchProducts": "05494e0f64dca747",
-        "getProduct": "2d744c94152a5a0f"
+        "searchProducts": "565b55d0d423dae3",
+        "getProduct": "0d6111514f928495"
       }
     },
     "providers.old_navy": {
@@ -211573,8 +211639,8 @@
         ]
       },
       "digests": {
-        "search": "6dbb1970861d648e",
-        "getAd": "8ebbb34f4cf6bc9e"
+        "search": "5ab1c13600172e8b",
+        "getAd": "1d6a2ac86a9ce638"
       }
     },
     "providers.on3": {
@@ -212128,19 +212194,19 @@
         ]
       },
       "digests": {
-        "findTeams": "bf5a01f149cff98c",
-        "searchPlayers": "e6ac0856a31d0ae6",
-        "getPlayer": "492e3d3ae0e63bcd",
-        "getTeamSchedule": "ba2018c45f2fead3",
-        "getScoreboard": "0684dbcc11d40699",
-        "getGame": "0c92ff55eccdda3e",
-        "getTeamRoster": "a687cb5410c4fe9b",
-        "getPollRankings": "2cddb18718243cb1",
-        "listTeamCommits": "7a58ba5f94313411",
-        "listTeamRecruitingRankings": "157b0641cbe19367",
-        "listPlayerRankings": "3e77448bd2f630a9",
-        "listTransferPortal": "2f5a7ead2f001f71",
-        "getNews": "f7fde9a15ffee2cf"
+        "findTeams": "b1b7f1ca2cc8df1c",
+        "searchPlayers": "f344232750c7fa67",
+        "getPlayer": "a775eca4da68d541",
+        "getTeamSchedule": "6706a3f9c0629bd2",
+        "getScoreboard": "d3e6eed97d9e602e",
+        "getGame": "b25e6befe2439ada",
+        "getTeamRoster": "50f8e03ab584b577",
+        "getPollRankings": "782de3f922dfc8a6",
+        "listTeamCommits": "d76a00bd3d9407f5",
+        "listTeamRecruitingRankings": "ae74cbafbed40512",
+        "listPlayerRankings": "d5c54fdb4b2088ab",
+        "listTransferPortal": "138914169cf1e411",
+        "getNews": "48cb856656d2fa45"
       }
     },
     "providers.onlyfans": {
@@ -212749,8 +212815,8 @@
         ]
       },
       "digests": {
-        "getListing": "12e61c870726a605",
-        "listListings": "64f48e3ce93f4bf1"
+        "getListing": "76e32493bd8bdbd7",
+        "listListings": "7971eb16bf0e862c"
       }
     },
     "providers.opencorporates": {
@@ -213550,8 +213616,8 @@
         ]
       },
       "digests": {
-        "searchProducts": "5a665d292825cabd",
-        "getProduct": "7626ee1672ddf763"
+        "searchProducts": "cf68347a3865fe92",
+        "getProduct": "65f919926b526464"
       }
     },
     "providers.oracle_recruiting": {
@@ -213730,7 +213796,7 @@
         ]
       },
       "digests": {
-        "getBusinessElectricityQuote": "e326dd171cd7943e"
+        "getBusinessElectricityQuote": "2274ea8089159b54"
       }
     },
     "providers.ornn": {
@@ -214291,9 +214357,9 @@
         ]
       },
       "digests": {
-        "getProduct": "bdd56c9258d7baac",
-        "listSellerOffers": "477beb482f9f6ea6",
-        "search": "f9d9c4d175641683"
+        "getProduct": "f141c4d28a324b8f",
+        "listSellerOffers": "c909507b958add11",
+        "search": "d9a4005d1afd51f1"
       }
     },
     "providers.outdoorresearch": {
@@ -218009,7 +218075,7 @@
         "searchAgencies": "4b3d83ec5bcd2519",
         "searchLocalities": "4f6daa6b5d9b546f",
         "searchProjects": "53b4d6c24c1f62ec",
-        "searchProperties": "a6fcf460622794ca"
+        "searchProperties": "49590256f5f0bab1"
       }
     },
     "providers.paycom": {
@@ -225767,8 +225833,8 @@
         ]
       },
       "digests": {
-        "listHotelDestinations": "89807c4896871b1a",
-        "searchHotels": "97854c0e749383ed"
+        "listHotelDestinations": "5395e46ef9c1477f",
+        "searchHotels": "59404cdf7a4029da"
       }
     },
     "providers.prime_video": {
@@ -226182,8 +226248,8 @@
         ]
       },
       "digests": {
-        "searchProducts": "297f5e3ca370d40a",
-        "getProduct": "9de9c7f7eaa02464"
+        "searchProducts": "27e81df9796ac366",
+        "getProduct": "1480f867a0dbb198"
       }
     },
     "providers.printful": {
@@ -234431,15 +234497,15 @@
         ]
       },
       "digests": {
-        "findLocation": "c7c65fe2fddf3bb9",
-        "searchHomes": "4715733379c73f79",
-        "getHome": "ccda3f12dc916c61",
-        "getHomeEstimate": "4bcc150e4a4cab23",
-        "searchRentals": "bed03a3a0b4a12c3",
-        "searchSold": "1cc7af3b420b7b07",
-        "getMarketData": "f97f3de9f7fe1103",
-        "signup": "4ec7c8351af3e3dc",
-        "confirmSignup": "d81ba0d5bea8c5f4"
+        "findLocation": "80ebb16e41f64f0b",
+        "searchHomes": "33f0993b91c05523",
+        "getHome": "091e82a52ffe3c22",
+        "getHomeEstimate": "bf0563e9006ac5cf",
+        "searchRentals": "f091f83ea74cff8b",
+        "searchSold": "1b18dfd6f885a239",
+        "getMarketData": "49cbcb92535fb59d",
+        "signup": "e886d7c65b789662",
+        "confirmSignup": "3c52c4f4e517489f"
       }
     },
     "providers.recreation_gov": {
@@ -238485,7 +238551,7 @@
         ]
       },
       "digests": {
-        "searchListings": "e761cbc5e15eb287"
+        "searchListings": "2f9e11e14a6612c5"
       }
     },
     "providers.rentmanager": {
@@ -242223,7 +242289,7 @@
         ]
       },
       "digests": {
-        "search": "f0ad225f22169d50"
+        "search": "99dc26c0e044ffa0"
       }
     },
     "providers.ring": {
@@ -243100,6 +243166,144 @@
     },
     "providers.robinhood_com": {
       "defs": {
+        "RobinhoodHistoryArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "symbol",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "span",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "day"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "week"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "month"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "3month"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "year"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "5year"
+                      }
+                    ]
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        "RobinhoodNewsArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "symbol",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "type",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "stock"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "crypto"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
+        "RobinhoodSearchArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
+        },
         "RobinhoodSymbolArgs": {
           "k": "union",
           "of": [
@@ -243151,12 +243355,45 @@
             },
             "optional": false
           }
+        ],
+        "searchSymbols": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RobinhoodSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPriceHistory": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RobinhoodHistoryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "RobinhoodNewsArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "getQuote": "59fd0b32c7c7080f",
-        "getFundamentals": "fef13f9f6224c019",
-        "getAnalystRatings": "cc88d79b7613b480"
+        "getQuote": "9c114375962c5043",
+        "getFundamentals": "b4b022079dbcb454",
+        "getAnalystRatings": "98f06dfdc565c237",
+        "searchSymbols": "58da16b9a496ce8c",
+        "getPriceHistory": "8f0f45759366b61a",
+        "getNews": "ea7f49e0b601ce83"
       }
     },
     "providers.roblox": {
@@ -247017,8 +247254,8 @@
         ]
       },
       "digests": {
-        "getListing": "f9d1ff55b6bfb363",
-        "listLettings": "c64a8371ef455384"
+        "getListing": "82ad6db91f92ebd0",
+        "listLettings": "0a8099d9e140517f"
       }
     },
     "providers.scrapecreators": {
@@ -250989,22 +251226,22 @@
         ]
       },
       "digests": {
-        "findVenue": "27af426a668f2792",
-        "getVenue": "88a5ccaf1eb5c493",
-        "getAvailableDates": "1f08a6006289a2b4",
-        "getAvailability": "944a7eefec01da16",
-        "getBookingTerms": "3f37fd492c9bf5ad",
-        "listUpgrades": "b46ca3d22012f7fe",
-        "listMyReservations": "d4a9ad39a4bfcefa",
-        "validatePromoCode": "5e4b98bc60ab5957",
-        "bookReservation": "0ae1c405dcb721df",
-        "getReservation": "ec4a70f66ef1bb6c",
-        "getRequest": "abd90bd7f79db4c6",
-        "modifyReservation": "a22d7d9c11261db5",
-        "submitRequest": "415dc45757473946",
-        "cancelRequest": "d2c3cfc5ef8a0b2b",
-        "updateReservationPreferences": "ef1117cf2be63161",
-        "cancelReservation": "3b425a16bcb7c8d5"
+        "findVenue": "ea03e4c78b95d8a0",
+        "getVenue": "8fd2044649cd20e8",
+        "getAvailableDates": "d5697864dd8c309f",
+        "getAvailability": "eb4d63f0d5c931f5",
+        "getBookingTerms": "ef10778e63b0313a",
+        "listUpgrades": "67e2b39c8b922a25",
+        "listMyReservations": "1fb46fac86b6c11b",
+        "validatePromoCode": "6ff67620af334be8",
+        "bookReservation": "52fccbeb3c55a1bb",
+        "getReservation": "e770bc47e046e9fd",
+        "getRequest": "575aa5970e6cc359",
+        "modifyReservation": "e19e986081ae5e6a",
+        "submitRequest": "a520c9f951c85939",
+        "cancelRequest": "c76eb3e136a44c1e",
+        "updateReservationPreferences": "8ed58db67464c00d",
+        "cancelReservation": "ccdfda493dfd5e95"
       }
     },
     "providers.sf_courts_ca_gov": {
@@ -258681,8 +258918,8 @@
         ]
       },
       "digests": {
-        "getListing": "d7a4d2bba656b596",
-        "searchRooms": "c73b42fd63dd4a21"
+        "getListing": "5f19f9d11f3c1fa0",
+        "searchRooms": "268ffd1d462be81b"
       }
     },
     "providers.spectrum": {
@@ -267389,8 +267626,8 @@
         ]
       },
       "digests": {
-        "getListing": "d164272aeff54be6",
-        "searchListings": "b6a928a1f5d1de5e"
+        "getListing": "2f62f10e4d309732",
+        "searchListings": "695c2dcb003bec00"
       }
     },
     "providers.sturents": {
@@ -270752,12 +270989,12 @@
         ]
       },
       "digests": {
-        "listAreas": "4af028a6ff05f48b",
-        "listRestaurants": "795f7116025da4c6",
-        "getRestaurant": "d94711a307b52a98",
-        "listReviews": "cd195250747a169c",
-        "listBrands": "eee4676020e45e41",
-        "getBrand": "90d6769380b5f2ab"
+        "listAreas": "86425e4ed010c51a",
+        "listRestaurants": "76f6d740d5cc88f5",
+        "getRestaurant": "a67cf0b21189b287",
+        "listReviews": "297f432c404aef4a",
+        "listBrands": "1f69e712c0898c33",
+        "getBrand": "4b4314e17cf14de8"
       }
     },
     "providers.talbots": {
@@ -272189,8 +272426,8 @@
         ]
       },
       "digests": {
-        "searchResources": "81310b1293c63592",
-        "getResource": "9d39aea5291d0e51"
+        "searchResources": "87f8b5a0ebeef71b",
+        "getResource": "ee5993d27018a9e4"
       }
     },
     "providers.teamtailor": {
@@ -285411,8 +285648,8 @@
         ]
       },
       "digests": {
-        "search": "b9fe515374c60404",
-        "getProduct": "c6833ff6caf6d015"
+        "search": "7e0ef5ba9c459299",
+        "getProduct": "ec75faa2b1ac66d7"
       }
     },
     "providers.tomsguide": {
@@ -288092,20 +288329,20 @@
         ]
       },
       "digests": {
-        "search": "88848f40b12d8d01",
-        "searchHotels": "83b15664d81e0439",
-        "getHotel": "79674154875a9af9",
-        "getHotelPrices": "cea2c63379ec7cbc",
-        "getRestaurant": "5fc1ad03bd20b05e",
-        "searchRestaurants": "d15206a1c0d2a80c",
-        "getAttraction": "30b7cd334e5e1369",
-        "searchAttractions": "480b5f0a5b4fbc5c",
-        "getReviews": "08f348676c51fa2b",
-        "getDestination": "25cb88b0b279f9cf",
-        "getReview": "d24c13c163137cfb",
-        "getQuestions": "072566ee8405cd44",
-        "getPhotos": "7c075353fbf2dbe8",
-        "getNearby": "84256abe748d12e9"
+        "search": "faf7ecd16cb92453",
+        "searchHotels": "f603c550fa5b5e9b",
+        "getHotel": "c9f79c9ccdbfa4bf",
+        "getHotelPrices": "4d9b0a5d174b091d",
+        "getRestaurant": "ec864c24786cdfde",
+        "searchRestaurants": "8b27f6b787c83e02",
+        "getAttraction": "63777dc4f7c2db29",
+        "searchAttractions": "1fd148f073853b23",
+        "getReviews": "4f2062992fc7e926",
+        "getDestination": "665043b5d9a00c0d",
+        "getReview": "d0d72f92e7eb623f",
+        "getQuestions": "cc4e1839e22fab51",
+        "getPhotos": "f738f0737f54ac3a",
+        "getNearby": "cc6e4d74e5e1fba9"
       }
     },
     "providers.trojanstorage": {
@@ -292580,26 +292817,26 @@
         ]
       },
       "digests": {
-        "search": "f005d94c682af801",
-        "findAddress": "20895a81d6ea8817",
-        "getStore": "d05c82f3ece029d9",
-        "browseStores": "85b6723c374f410d",
-        "checkDeliveryAvailability": "3a99dccf869e3056",
-        "findChainStore": "d0404cd7a2823a68",
-        "getMenuItem": "fd12ddbb75e4db96",
-        "searchStoreProducts": "70e775241732b2db",
-        "listOrders": "d94068783d50b671",
-        "getOrder": "968790d3f2b8b63d",
-        "listActiveOrders": "3802b05dd8c0936b",
-        "getCart": "777ce2ce7b737b4b",
-        "getCheckoutTotal": "6bc6f3c6da67f275",
-        "applyPromoCode": "8163c484870fe58b",
-        "getMyAccount": "1c591e621c32a3a5",
-        "listMyAddresses": "33799e1e0e362299",
-        "addToCart": "1011f569b0ebe271",
-        "updateCartItem": "3f7d13b6ca846341",
-        "removeFromCart": "7680838e9bfae0c1",
-        "clearCart": "7680838e9bfae0c1"
+        "search": "f77f5f85055a0680",
+        "findAddress": "e1230545d44c6757",
+        "getStore": "9220f8481815c75c",
+        "browseStores": "5c29258bd932b793",
+        "checkDeliveryAvailability": "934202f2e06f67ea",
+        "findChainStore": "0f8f2dc5e549d57b",
+        "getMenuItem": "685af7337b7b2bc5",
+        "searchStoreProducts": "781cd3f463914db0",
+        "listOrders": "a7dc6a5ca7080e20",
+        "getOrder": "30b39459d2f04231",
+        "listActiveOrders": "033b738a5f1e8ffe",
+        "getCart": "d05966edc907e86f",
+        "getCheckoutTotal": "60bae97a1341b235",
+        "applyPromoCode": "3e25a2f99328f26f",
+        "getMyAccount": "7ffe09b5c4dd5b76",
+        "listMyAddresses": "a585f0f8bf0314c2",
+        "addToCart": "7a5e504fe624ca83",
+        "updateCartItem": "56483ec176fdf73c",
+        "removeFromCart": "b6b94e0777e659c1",
+        "clearCart": "b6b94e0777e659c1"
       }
     },
     "providers.ubuntu_keyserver": {
@@ -292956,9 +293193,9 @@
         ]
       },
       "digests": {
-        "listCities": "609c23ab70a45f46",
-        "searchListings": "bb76f56b1926383c",
-        "getListing": "7522da563d8b98f5"
+        "listCities": "5f0436ef131de266",
+        "searchListings": "abbcdeec984ea80d",
+        "getListing": "8e021fee8ed4b098"
       }
     },
     "providers.uline": {
@@ -293884,7 +294121,7 @@
         ]
       },
       "digests": {
-        "getListing": "e159a7c239cd5145"
+        "getListing": "620a0acbbee9d544"
       }
     },
     "providers.unipv_elearning": {
@@ -302000,34 +302237,34 @@
         ]
       },
       "digests": {
-        "getCart": "7f24e5dbabf34dfc",
-        "addToCart": "aea754f4b6172f41",
-        "updateCartItem": "acbc4535af174f7a",
-        "removeFromCart": "d8f5898604c6bf3a",
-        "getAccountProfile": "6849ec559c45cdbc",
-        "listAddresses": "0a322240be0c1655",
-        "listOrders": "173c28cf972fe7b7",
-        "getOrder": "5cdcd52b54994913",
-        "listLists": "4e737e9b2575ef83",
-        "getList": "66411aaf85225edc",
-        "createList": "acd20c2f635d94c2",
-        "addToList": "19b32b94931e16db",
-        "removeFromList": "d716845105965781",
-        "updateProfile": "e345924f95a149ce",
-        "search": "563d5937a71399ea",
-        "getWeeklyAd": "d34b5217c84fa97f",
-        "findStores": "20ea451ff1b3303d",
-        "listDepartments": "0c486ff74b04c980",
-        "browseCategory": "a6ec59b590c41021",
-        "findBrand": "b948fbe839887efb",
-        "browseBrand": "2de8dc1aa1877bc1",
-        "listDeals": "74e2f85bca4643f3",
-        "suggestSearches": "197e09859521e0a1",
-        "listReviews": "102f226e4eba1e8e",
-        "listSellerOffers": "f68fc20f2f170fad",
-        "getProduct": "8077c8ad9e112177",
-        "getSeller": "71a1b5d6415a7ca1",
-        "getStore": "53cc4a2ab43718a3"
+        "getCart": "6ea6a8a1508d2648",
+        "addToCart": "e554a5ddb56c73bf",
+        "updateCartItem": "b494162301914be1",
+        "removeFromCart": "a192f0c438860137",
+        "getAccountProfile": "b0579c52861ed9a4",
+        "listAddresses": "f9e1d15ba4c61f3a",
+        "listOrders": "44ca1783ef0605f6",
+        "getOrder": "ba5a7bde1f1a24c7",
+        "listLists": "5d928f8d291e7471",
+        "getList": "f1e4b77a18b3a352",
+        "createList": "825fb3736f131b55",
+        "addToList": "fae781c34451af39",
+        "removeFromList": "0b3a3048b176bcd8",
+        "updateProfile": "fe7c229bc61bfc0d",
+        "search": "67899a30f9b8c1f6",
+        "getWeeklyAd": "0966c1d8b95f25af",
+        "findStores": "6c254a3345d6552e",
+        "listDepartments": "b1739509d557e663",
+        "browseCategory": "77ec6f0a5cd61318",
+        "findBrand": "06c5530f2804b13c",
+        "browseBrand": "28c815546eb6624c",
+        "listDeals": "bb07f37db8d3bcc6",
+        "suggestSearches": "414ba8162fdfdb6c",
+        "listReviews": "598152bc5856692c",
+        "listSellerOffers": "73cb7a14a6dea73a",
+        "getProduct": "cd6b2bd40c5e1f59",
+        "getSeller": "34e8ad4224231fda",
+        "getStore": "88899c59b1174424"
       }
     },
     "providers.walmart_ca": {
@@ -302058,7 +302295,7 @@
         ]
       },
       "digests": {
-        "search": "3401992ba00a8cc7"
+        "search": "a0e77ce0113765a1"
       }
     },
     "providers.washingtonpost": {
@@ -311863,31 +312100,31 @@
         "listTrending": []
       },
       "digests": {
-        "listSections": "0baca3e9e0a368f0",
-        "listArticles": "0f762afb95fe9b17",
-        "getArticle": "edd661dd32aa5f5e",
-        "getArticleFullText": "188051a2ca78e080",
-        "listSavedArticles": "0aac5e52014f6c8a",
-        "getWatchlist": "f06256b376e44824",
-        "addToWatchlist": "1d60f8ea65018b7d",
-        "removeFromWatchlist": "1d60f8ea65018b7d",
-        "saveArticle": "7c69758b23ce3ec3",
-        "unsaveArticle": "7c69758b23ce3ec3",
-        "searchArticles": "d76c6162c82e0157",
-        "listMarketIndices": "ac729b9867a2eb3d",
-        "listCommodities": "1f830a8065a1cbd2",
-        "listTreasuryYields": "7aee0b9044e0010d",
-        "listCurrencies": "1f830a8065a1cbd2",
-        "getQuote": "7a5a7a46d070abc9",
-        "listQuotes": "760cfa936dab5134",
-        "listPodcasts": "42fda006410bb80d",
-        "getPodcast": "fe0aa919e14a08fd",
-        "listEpisodes": "4e91060b4270297c",
-        "getAuthor": "ccce5dd552fcc86c",
-        "listArticlesByAuthor": "10bee6722117b109",
-        "listNewsletters": "8f7dd529cdfabbdf",
-        "getNewsletter": "75584eecbe8d2d0b",
-        "listTrending": "83ae404dfc42d0d4"
+        "listSections": "8e63be7d04a77479",
+        "listArticles": "9a6ce3a0592e52e9",
+        "getArticle": "0599df5ddaea085b",
+        "getArticleFullText": "6fa949e7928f2b7d",
+        "listSavedArticles": "0bb67bb26dae7793",
+        "getWatchlist": "b3d24a8c3777311e",
+        "addToWatchlist": "f7092a22899ce8fd",
+        "removeFromWatchlist": "f7092a22899ce8fd",
+        "saveArticle": "2e0b711c369cd9b1",
+        "unsaveArticle": "2e0b711c369cd9b1",
+        "searchArticles": "cbce8b5417ff00c2",
+        "listMarketIndices": "2c31b86430ade30b",
+        "listCommodities": "62e8508e04c3e831",
+        "listTreasuryYields": "e0b15f648dbf1519",
+        "listCurrencies": "62e8508e04c3e831",
+        "getQuote": "b9a9383cc6908809",
+        "listQuotes": "9bde6002ce4bd624",
+        "listPodcasts": "470aa91f5cb3bc64",
+        "getPodcast": "69ecf14bd6e065a3",
+        "listEpisodes": "7c6f371a39d765bb",
+        "getAuthor": "265c3b097ad936e6",
+        "listArticlesByAuthor": "c8299a0fac3edc2f",
+        "listNewsletters": "48f45c682ff907ab",
+        "getNewsletter": "9458da003d486d31",
+        "listTrending": "2bfb4567b9b6907e"
       }
     },
     "providers.wunderflats": {
@@ -314679,8 +314916,8 @@
         ]
       },
       "digests": {
-        "searchClosed": "7e42044f93c57114",
-        "searchActive": "7e42044f93c57114"
+        "searchClosed": "bb4d8ec57b061070",
+        "searchActive": "bb4d8ec57b061070"
       }
     },
     "providers.yahoo_finance": {
