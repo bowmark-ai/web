@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 825e65cace9dd250620132cec5d97e7b2d8d451328022e6b1852a3ac076ab8e6
+// Manifest version: bb349bfefcebbeba569be3a8e92d8b1bbe39bca02d46156275149196286b4fe6
 // 8979 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "825e65cace9dd250620132cec5d97e7b2d8d451328022e6b1852a3ac076ab8e6",
+  "version": "bb349bfefcebbeba569be3a8e92d8b1bbe39bca02d46156275149196286b4fe6",
   "units": {
     "address_validation": {
       "defs": {
@@ -6950,10 +6950,10 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "page": "3bd357ea86cf67c3",
-        "pages": "fe4e3e9b6866817f",
-        "contacts": "3ac4166feafeeac8",
-        "urls": "8708c98300193e1b"
+        "page": "60d09b926e764568",
+        "pages": "89d75dd9b65e0328",
+        "contacts": "fca5b76b1a22106d",
+        "urls": "5fcd33d7959f2cf0"
       }
     },
     "real_estate_listings": {
@@ -19681,16 +19681,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "4c181bdf943677db",
-        "getProduct": "0c0992bf343fcfab",
-        "listReviews": "b1f2c9dac8d9f683",
-        "getStore": "5ad59d1a092b9ba7",
-        "listStoreProducts": "a723cd3dccafafcf",
-        "listCart": "a3d2daa32e28556a",
-        "addToCart": "e0b2e856897880ef",
-        "listOrders": "725e819f98289814",
-        "listCategories": "c14b21de37fe790a",
-        "listWishlist": "1b96a31e1b7fd962"
+        "search": "becc30291e8db139",
+        "getProduct": "442ba5aa1c60a1bc",
+        "listReviews": "b4ca4594f39e760d",
+        "getStore": "b9d1f2fb9abd3db8",
+        "listStoreProducts": "29c8802e27559292",
+        "listCart": "51abbac099199632",
+        "addToCart": "e33f1543b1c34da2",
+        "listOrders": "7aab84c246144cce",
+        "listCategories": "49b189bb207c1288",
+        "listWishlist": "a91ae891d73eb7ef"
       }
     },
     "providers.allegiantair_com": {
