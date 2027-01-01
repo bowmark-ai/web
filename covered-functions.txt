@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,999 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 187,002 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -4621,7 +4621,6 @@
 = b679b0ee create_course#ded7a120 edit_course#4b6034ef generate_course_outline#31338740 get_branding#743bef8a get_course#0e711696 get_current_user#c1f72b67 list_courses#7421adfe
 = b6848de0 get_file_tree#5bf7e1f9 list_pages#99a82ecf list_source_files#06c1a83c list_sources#99a82ecf read_page#cbdc0ec2 read_source_file#d78ea833 search_docs#3cba88cf search_source#c3b2d7a4 submit_feedback#d79f2734
 = b6850e68 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2da312f8 resolveUrl#2ae161e6 searchProducts#5ac04471
-= b68f110c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#c8bb71b4 read#8641c7b6 resolveUrl#2ae161e6 searchProducts#5ac04471
 = b69410c1 findStores
 = b69f787c check_shipping#24a2e410 get_cigar_line#2d38ba12 search_cigars#8bcaf4be search_products#f8a58dfb similar_cigars#d57bacab
 = b6a6e4d3 ask_achieve#ac16d287
@@ -64477,7 +64476,6 @@ bigpotato.com	bbc58b40
 bigquant.com	577e481c
 bigrattheatre.myshopify.com	61e64875
 bigreams.com	05a9bb9e
-bigredpowertools.co.uk	b68f110c
 bigredshotsauce.myshopify.com	a9af6443
 bigredwire.com.au	bb34c1bd
 bigrentz.com	2f1aa83f
@@ -90943,6 +90941,7 @@ evinmed.myshopify.com	a9af6443
 eviqo.io	bbc58b40
 eviralstore.com	bb34c1bd
 evisionservices.com	d4328d3f
+evisu.com	da39a3ee
 evisu.com.au	8b50d914
 evisu.jp	bbc58b40
 evit.mk	05a9bb9e
@@ -120667,6 +120666,7 @@ layerr.com	bbc58b40
 layers.shop	bbc58b40
 layers.to	d67c4379
 layerscoffee-official.myshopify.com	a9af6443
+layerswap.io	da39a3ee
 layinggamemaster.com	bb34c1bd
 layitflat.com	bbc58b40
 layla-love-art.myshopify.com	a9af6443
@@ -135758,6 +135758,7 @@ naeh-dich-gluecklich.myshopify.com	a9af6443
 naeh-paradies.de	bbc58b40
 naehmaschinen.at	a9af6443
 naehwelt-flach.de	e6c30c75
+naelofar.com	da39a3ee
 nafdac.gov.ng	729b969e
 nafiartstudio.myshopify.com	a9af6443
 nafiriguitar.com	bbc58b40
@@ -162793,6 +162794,7 @@ shower-hardware.com	bb34c1bd
 shower-pan-tester.myshopify.com	a9af6443
 showerheadpro.shop	05a9bb9e
 showermiser.com	bb34c1bd
+showerpart.co.uk	da39a3ee
 showertrays.co.nz	bb34c1bd
 showgearonline.com	bb34c1bd
 showman.co.il	05a9bb9e
@@ -177234,6 +177236,7 @@ thetartanweavingmill.com	97e5c747
 thetastytravelers.myshopify.com	a9af6443
 thetaxidermystore.com	c44fbb86
 thetaylorrealestategroup.ca	05a9bb9e
+thetea.app	da39a3ee
 theteacherbag.com	bb34c1bd
 theteachhub.co.uk	bb34c1bd
 theteachingbank.com	bb34c1bd
@@ -178952,7 +178955,6 @@ tokyo-beerzilla.myshopify.com	a9af6443
 tokyo-heartbeats.myshopify.com	a9af6443
 tokyo-m-plus.co.jp	bbc58b40
 tokyo-recycle.net	bbc58b40
-tokyo-tiger.com	e029e283
 tokyo-wines.myshopify.com	a9af6443
 tokyo-yamagawa-dmc.myshopify.com	a9af6443
 tokyo.shop	a9af6443
