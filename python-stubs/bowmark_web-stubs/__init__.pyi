@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 17388a336600248c272c863af2b42c06f239fc0b88c5596b758393ee79f292be
-# 103 capabilities, 1404 providers, 9025 typed functions, 20 refused.
+# Manifest version: 05382ebf0188a1bc4545a46ed936348d4b3b46778dae99a4c522fa18fc584338
+# 103 capabilities, 1406 providers, 9030 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -1593,7 +1593,7 @@ class Cap_event_space_quote_EventSpaceQuote_Out(TypedDict):
     currency: str
     capacity: float
     neighborhood: str
-    minimumDurationHours: float
+    minimumDurationHours: float | None
     hoursQuoted: float
     estimatedTotal: float
     isInstantBook: bool
@@ -2839,7 +2839,7 @@ class Cap_music_Track_Out(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
 
 class Cap_music_Track_In(TypedDict):
@@ -2848,7 +2848,7 @@ class Cap_music_Track_In(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
 
 class Cap_music_MusicTrackResult_Out(TypedDict):
@@ -2861,7 +2861,7 @@ class Cap_music_TrackDetail_Out(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
     artworkUrl: str | None
     description: str | None
@@ -2906,8 +2906,8 @@ class Cap_pallet_freight_quote_PalletDims_Out(TypedDict):
 class Cap_pallet_freight_quote_PalletQuote_Out(TypedDict):
     serviceName: str
     price: float
-    vat: float
-    priceIncVat: float
+    vat: float | None
+    priceIncVat: float | None
     currency: str
     earliestCollection: str | None
     transit: str | None
@@ -4845,9 +4845,9 @@ class Prv_a1storage_a1storageFacility_Out(TypedDict):
 
 class Prv_a1storage_a1storageUnitGroup_Out(TypedDict):
     unitId: str
-    length: float
-    width: float
-    areaSqFt: float
+    length: float | None
+    width: float | None
+    areaSqFt: float | None
     categoryName: str
     features: list[str]
     availableCount: float
@@ -5716,7 +5716,7 @@ class Prv_abercrombie_abercrombieSku_Out(TypedDict):
     sizePrimary: str | None
     sizeSecondary: str | None
     available: bool
-    quantity: float
+    quantity: float | None
     price: float | None
     listPrice: float | None
 
@@ -5774,7 +5774,7 @@ class Prv_abercrombie_abercrombieStock_Out(TypedDict):
     primaryDimension: str | None
     secondaryDimension: str | None
     inStockOnline: bool
-    onlineQuantity: float
+    onlineQuantity: float | None
     onlineStatus: str
     preorderEligible: bool
     price: float | None
@@ -5788,7 +5788,7 @@ class Prv_abercrombie_abercrombieStock_Out(TypedDict):
 class Prv_abercrombie_abercrombieStoreStock_Out(TypedDict):
     store: Prv_abercrombie_abercrombieStore_Out
     inventoryStatus: str
-    availableQuantity: float
+    availableQuantity: float | None
     inStock: bool
     availableFrom: str | None
     availableFromLabel: str | None
@@ -6330,8 +6330,8 @@ class Prv_acehardware_AcehardwareInventoryArgs_In(TypedDict):
 class Prv_acehardware_AcehardwareInventory_Out(TypedDict):
     productCode: str
     storeCode: str
-    inStock: bool
-    stockAvailable: float
+    inStock: bool | None
+    stockAvailable: float | None
 
 class Prv_acerentacar_AcerentacarSearchArgs_In(TypedDict):
     pickupLocationCode: str
@@ -6504,7 +6504,7 @@ class Prv_acuityscheduling_AcuityAppointmentType_Out(TypedDict):
     category: str
     active: bool
     description: str
-    duration: float
+    duration: float | None
     price: str
     private: bool
     type: str
@@ -6844,8 +6844,8 @@ class Prv_adobe_StockAssetDetail_Out(TypedDict):
     id: str
     title: str
     mediaType: Literal["photo"] | Literal["vector"] | Literal["illustration"] | Literal["template"] | Literal["video"] | Literal["3d-asset"]
-    width: float
-    height: float
+    width: float | None
+    height: float | None
     keywords: list[str]
     contributor: str
     licensing: list[Prv_adobe_StockAssetDetail_Out_licensing_item_Out]
@@ -8696,7 +8696,7 @@ class Prv_albertsons_AlbertsonsFindStoresResult_Out(TypedDict):
 class Prv_albertsons_AlbertsonsStore_Out(TypedDict):
     storeId: str
     address: Prv_albertsons_AlbertsonsStore_Out_address_Out
-    distanceMiles: float
+    distanceMiles: float | None
     timezone: str
     offersInStoreShopping: bool
     offersPickup: bool
@@ -11522,9 +11522,9 @@ class Prv_andersenwindows_AndersenDealer_Out(TypedDict):
     phone: str | None
     tier: str
     accountType: str
-    distanceMiles: float
-    lat: float
-    lng: float
+    distanceMiles: float | None
+    lat: float | None
+    lng: float | None
     url: str
 
 class Prv_andersenwindows_AndersenDealerAddress_Out(TypedDict):
@@ -11552,9 +11552,9 @@ class Prv_andstr_AndstrListingSummary_Out(TypedDict):
     title: str
     city: str
     region: str
-    bedrooms: float
-    bathrooms: float
-    maxGuests: float
+    bedrooms: float | None
+    bathrooms: float | None
+    maxGuests: float | None
     pricePerNight: float | None
     stayTotal: float | None
     nights: float | None
@@ -11573,10 +11573,10 @@ class Prv_andstr_AndstrListingDetail_Out(TypedDict):
     title: str
     city: str
     region: str
-    bedrooms: float
-    bathrooms: float
-    maxGuests: float
-    listedFromPerNight: float
+    bedrooms: float | None
+    bathrooms: float | None
+    maxGuests: float | None
+    listedFromPerNight: float | None
     currency: str
     amenities: list[str]
     cancellationPolicy: str | None
@@ -12194,7 +12194,7 @@ class Prv_aosom_AosomSearchResult_Out(TypedDict):
     brand: str | None
     price: float
     originalPrice: float | None
-    stockQty: float
+    stockQty: float | None
     urlkey: str
     url: str
     categoryName: str | None
@@ -13644,7 +13644,7 @@ Prv_arajet_ArajetFlightOption_Out = TypedDict(
     "to": Prv_arajet_ArajetAirport_Out,
     "departureDate": str,
     "arrivalDate": str,
-    "flightTimeMinutes": float,
+    "flightTimeMinutes": float | None,
     "stops": float,
     "legs": list[Prv_arajet_ArajetFlightLeg_Out],
     "soldOut": bool,
@@ -13664,7 +13664,7 @@ Prv_arajet_ArajetFlightLeg_Out = TypedDict(
     "to": Prv_arajet_ArajetAirport_Out,
     "departureDate": str,
     "arrivalDate": str,
-    "flightTimeMinutes": float,
+    "flightTimeMinutes": float | None,
     "equipmentType": str | None,
     },
 )
@@ -13679,7 +13679,7 @@ class Prv_archipelago_ArchipelagoAsset_Out(TypedDict):
     name: str
     platform: Literal["windows"] | Literal["linux"] | Literal["android"] | Literal["macos"] | Literal["unknown"]
     downloadUrl: str
-    size: float
+    size: float | None
 
 class Prv_archipelago_ArchipelagoGameOptions_Out(TypedDict):
     game: str
@@ -13801,9 +13801,9 @@ class Prv_archive_org_archive_orgLendingAvailability_Out(TypedDict):
     isReadable: bool
     availableToBorrow: bool
     availableToBrowse: bool
-    availableBorrowableCopies: float
+    availableBorrowableCopies: float | None
     maxBorrowableCopies: float
-    waitlistSize: float
+    waitlistSize: float | None
 
 class Prv_arketa_ArketaStudio_Out(TypedDict):
     id: str
@@ -14694,7 +14694,7 @@ class Prv_ashleyfurniture_AshleyFurnitureStockResult_Out(TypedDict):
     name: str
     price: float
     orderable: bool
-    availableToSell: float
+    availableToSell: float | None
     backorderable: bool
     preorderable: bool
 
@@ -14725,9 +14725,9 @@ class Prv_ashleyfurniture_AshleyFurnitureProductResult_Out_colorOptions_item_Out
     orderable: bool
 
 class Prv_ashleyfurniture_AshleyFurnitureProductResult_Out_dimensions_Out(TypedDict):
-    widthIn: float
-    heightIn: float
-    depthIn: float
+    widthIn: float | None
+    heightIn: float | None
+    depthIn: float | None
     friendly: str
     details: list[Prv_ashleyfurniture_AshleyFurnitureProductResult_Out_dimensions_Out_details_item_Out]
 
@@ -14747,9 +14747,9 @@ class Prv_ashleyfurniture_AshleyFurnitureStore_Out(TypedDict):
     accountHolder: str
     storeType: str
     address: Prv_ashleyfurniture_AshleyFurnitureStore_Out_address_Out
-    latitude: float
-    longitude: float
-    distanceMi: float
+    latitude: float | None
+    longitude: float | None
+    distanceMi: float | None
     phone: str | None
     timeZone: str | None
     hours: list[Prv_ashleyfurniture_AshleyFurnitureStore_Out_hours_item_Out]
@@ -14933,7 +14933,7 @@ class Prv_atlasoceanvoyages_AtlasVoyageSummary_Out(TypedDict):
     title: str
     destinations: list[str]
     ship: str
-    durationNights: float
+    durationNights: float | None
     departDate: str
     endDate: str
     startingPrice: float | None
@@ -14955,7 +14955,7 @@ class Prv_atlasoceanvoyages_AtlasVoyageDetail_Out(TypedDict):
     heroTitle: str | None
     summary: str | None
     ship: str
-    durationNights: float
+    durationNights: float | None
     departDate: str
     endDate: str
     ports: list[Prv_atlasoceanvoyages_AtlasPortStop_Out]
@@ -15000,9 +15000,9 @@ class Prv_atlasseniorliving_AtlasCommunity_Out(TypedDict):
     state: str
     zip: str
     phone: str
-    distanceMiles: float
-    lat: float
-    lng: float
+    distanceMiles: float | None
+    lat: float | None
+    lng: float | None
     url: str
 
 class Prv_atom_com_AtomSearchArgs_In(TypedDict):
@@ -16865,7 +16865,7 @@ class Prv_bankofamerica_BankofamericaMortgageRates_Out(TypedDict):
     purpose: Literal["purchase"] | Literal["refinance"]
     zip: str
     loanAmount: float | None
-    ficoScore: float
+    ficoScore: float | None
     rates: list[Prv_bankofamerica_BankofamericaMortgageRate_Out]
 
 class Prv_bankofamerica_BankofamericaMortgageRate_Out(TypedDict):
@@ -20177,7 +20177,7 @@ class Prv_bmwusa_BmwusaBuiltVehicle_Out(TypedDict):
     modelName: str
     series: str
     bodyStyle: str
-    year: float
+    year: float | None
     basePrice: float | None
     destinationAndHandling: float | None
     selectedOptions: list[Prv_bmwusa_BmwusaBuiltVehicleOption_Out]
@@ -20200,13 +20200,13 @@ class Prv_bmwusa_searchCertifiedPreOwned_options_In(TypedDict):
 
 class Prv_bmwusa_BmwusaCpoVehicle_Out(TypedDict):
     vin: str
-    year: float
+    year: float | None
     model: str
     trim: str
     bodyStyle: str
     exteriorColor: str
     interiorColor: str
-    odometer: float
+    odometer: float | None
     price: float | None
     drivetrain: str
     fuelType: str
@@ -20220,7 +20220,7 @@ class Prv_bmwusa_BmwusaCpoDealer_Out(TypedDict):
     city: str
     state: str
     postalCode: str
-    distance: float
+    distance: float | None
 
 class Prv_bmwusa_BmwusaModel_Out(TypedDict):
     name: str
@@ -20803,7 +20803,7 @@ class Prv_bookedin_BookedinClassSessionSlot_Out(TypedDict):
     start: str
     localTime: str
     instructor: str | None
-    freeSpaces: float
+    freeSpaces: float | None
 
 class Prv_bookedin_BookedinRequestArgs_In(TypedDict):
     merchant: str
@@ -22952,7 +22952,7 @@ class Prv_bungalow_BungalowListingDetail_Out(TypedDict):
     headline: str | None
     marketingType: Literal["co_living"] | Literal["group_living"] | str
     totalRoomCount: float
-    availableRoomCount: float
+    availableRoomCount: float | None
     earliestAvailableDate: str | None
     roomPrices: list[float]
     fullPropertyPrice: float | None
@@ -28151,7 +28151,7 @@ class Prv_chappellet_ChappelletVariant_Out(TypedDict):
 
 class Prv_chappellet_ChappelletVariantInventory_Out(TypedDict):
     inventoryLocationId: str
-    availableForSaleCount: float
+    availableForSaleCount: float | None
 
 class Prv_chappellet_ChappelletShippingCheck_Out(TypedDict):
     stateCode: str
@@ -30066,13 +30066,13 @@ class Prv_christianbrothersauto_ChristianBrothersAutoAvailability_Out(TypedDict)
 
 class Prv_christianbrothersauto_ChristianBrothersAutoDaySlots_Out(TypedDict):
     date: str
-    availableTimes: float
+    availableTimes: float | None
     slots: list[Prv_christianbrothersauto_ChristianBrothersAutoSlotWindow_Out]
 
 class Prv_christianbrothersauto_ChristianBrothersAutoSlotWindow_Out(TypedDict):
     fromTime: str
     endTime: str
-    availableSlots: float
+    availableSlots: float | None
     totalSlots: float
 
 class Prv_christydawn_ChristydawnProduct_Out(TypedDict):
@@ -31529,8 +31529,8 @@ class Prv_cleartrip_CleartripFlight_Out_layovers_item_Out(TypedDict):
 class Prv_cleartrip_CleartripFare_Out(TypedDict):
     name: str
     totalPrice: float
-    baseFare: float
-    tax: float
+    baseFare: float | None
+    tax: float | None
     pricePerAdult: float | None
     refundability: str | None
     seatsLeft: float | None
@@ -32173,7 +32173,7 @@ class Prv_cloudbeds_CloudbedsRoomType_Out(TypedDict):
     maxChildren: float | None
     beds: float | None
     private: bool
-    roomsLeft: float
+    roomsLeft: float | None
     total: float | None
     nightlyRates: list[Prv_cloudbeds_CloudbedsRoomType_Out_nightlyRates_item_Out]
     minStay: float | None
@@ -32222,7 +32222,7 @@ class Prv_cloudbeds_CloudbedsCalendarResult_Out_days_item_Out_open_item_Out(Type
     rateId: str
     packageId: str
     rate: float | None
-    roomsLeft: float
+    roomsLeft: float | None
     minStay: float | None
     maxStay: float | None
     closedToArrival: bool
@@ -34909,7 +34909,7 @@ class Prv_computemarket_place_ComputeMarketGpuPrices_Out(TypedDict):
 class Prv_computemarket_place_ComputeMarketPrice_Out(TypedDict):
     provider: str
     market: str
-    termHours: float
+    termHours: float | None
     priceKind: str
     usdPerGpuHour: float
     low: float | None
@@ -35475,7 +35475,7 @@ class Prv_corepoweryoga_CorePowerYogaOnDemandVideo_Out(TypedDict):
     id: float
     title: str
     instructor: str | None
-    durationSeconds: float
+    durationSeconds: float | None
     durationFormatted: str
     thumbnailUrl: str | None
     isFree: bool
@@ -35486,7 +35486,7 @@ class Prv_corepoweryoga_CorePowerYogaOnDemandVideoDetail_Out(TypedDict):
     id: float
     title: str
     instructor: str | None
-    durationSeconds: float
+    durationSeconds: float | None
     durationFormatted: str
     thumbnailUrl: str | None
     isFree: bool
@@ -37855,7 +37855,7 @@ class Prv_dailymotion_DailymotionVideo_Out(TypedDict):
     url: str
     embedUrl: str | None
     thumbnailUrl: str | None
-    durationSeconds: float
+    durationSeconds: float | None
     views: float | None
     likes: float | None
     channel: str | None
@@ -39199,10 +39199,10 @@ class Prv_davidsonhomes_DavidsonhomesHomeSummary_Out(TypedDict):
     path: str
     price: float
     oldPrice: float | None
-    sqft: float
-    beds: float
-    baths: float
-    halfBaths: float
+    sqft: float | None
+    beds: float | None
+    baths: float | None
+    halfBaths: float | None
     status: str
     estCompletionMonth: str | None
     floorPlanName: str | None
@@ -39213,10 +39213,10 @@ class Prv_davidsonhomes_DavidsonhomesHomeDetail_Out(TypedDict):
     path: str
     price: float
     oldPrice: float | None
-    sqft: float
-    beds: float
-    baths: float
-    halfBaths: float
+    sqft: float | None
+    beds: float | None
+    baths: float | None
+    halfBaths: float | None
     status: str
     estCompletionMonth: str | None
     floorPlanName: str | None
@@ -40226,7 +40226,7 @@ class Prv_dentalplans_DentalplansProcedureSaving_Out(TypedDict):
     code: str
     priceWithoutPlan: float
     priceWithPlan: float
-    savingsPercent: float
+    savingsPercent: float | None
 
 class Prv_dentaquest_dentaquestFindDentistArgs_In(TypedDict):
     zip: str
@@ -41650,7 +41650,7 @@ class Prv_direct_book_DirectBookRoomRate_Out(TypedDict):
     meals: Prv_direct_book_DirectBookRoomRate_Out_meals_Out
     occupancy: Prv_direct_book_DirectBookRoomRate_Out_occupancy_Out
     policies: list[Prv_direct_book_DirectBookRoomRate_Out_policies_item_Out]
-    available: float
+    available: float | None
     promotionApplies: bool
     price: Prv_direct_book_DirectBookRoomRate_Out_price_Out
     nightly: list[Prv_direct_book_DirectBookRoomRate_Out_nightly_item_Out]
@@ -44175,8 +44175,8 @@ class Prv_doordash_AddressPrediction_Out(TypedDict):
     region: str | None
     postalCode: str | None
     country: str | None
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     placeId: str | None
 
 class Prv_doordash_DoordashSearchArgs_In(TypedDict):
@@ -47039,8 +47039,8 @@ class Prv_epromos_EpromosCategoryProduct_Out(TypedDict):
 class Prv_eq3_Eq3SofaListing_Out(TypedDict):
     instanceId: str
     name: str
-    regularPrice: float
-    salePrice: float
+    regularPrice: float | None
+    salePrice: float | None
     currency: str | None
     isCustomMade: bool
     coloursAvailable: bool
@@ -50705,8 +50705,8 @@ class Prv_fandom_GetImageArgs_In(TypedDict):
 class Prv_fandom_ImageInfo_Out(TypedDict):
     title: str
     url: str
-    width: float
-    height: float
+    width: float | None
+    height: float | None
     mime: str
     extmetadata: NotRequired[Mapping[str, str]]
 
@@ -53339,7 +53339,7 @@ class Prv_fitdegree_FitdegreePrivateSessionType_Out(TypedDict):
 
 class Prv_fitdegree_FitdegreePrivateSessionType_Out_durations_item_Out(TypedDict):
     durationId: str
-    minutes: float
+    minutes: float | None
     priceCents: float | None
 
 class Prv_fitdegree_FitdegreeMyProfile_Out(TypedDict):
@@ -53712,6 +53712,8 @@ class Prv_fiverr_FiverrCategoryLink_Out(TypedDict):
     depth: Literal[1] | Literal[2] | Literal[3]
 
 class Prv_fiverr_FiverrSavedLists_Out(TypedDict):
+    coverage: Prv_fiverr_ListCoverage_Out
+    warnings: list[str]
     lists: list[Prv_fiverr_FiverrSavedLists_Out_lists_item_Out]
 
 class Prv_fiverr_FiverrSavedLists_Out_lists_item_Out(TypedDict):
@@ -53751,14 +53753,19 @@ class Prv_fiverr_FiverrConversationThread_Out_messages_item_Out(TypedDict):
 
 class Prv_fiverr_FiverrOrders_Out(TypedDict):
     coverage: Prv_fiverr_ListCoverage_Out
+    warnings: list[str]
     orders: list[Prv_fiverr_FiverrOrders_Out_orders_item_Out]
 
 class Prv_fiverr_FiverrOrders_Out_orders_item_Out(TypedDict):
     id: str
     gigTitle: str | None
     seller: str | None
+    orderedBy: str | None
     status: str | None
     price: float | None
+    hourlyRate: float | None
+    currency: str | None
+    orderedAt: str | None
     dueAt: str | None
 
 class Prv_fiverr_FiverrSeller_Out(TypedDict):
@@ -55273,7 +55280,7 @@ class Prv_fourseasonsyachts_ListCoverage_Out(TypedDict):
 
 class Prv_fourseasonsyachts_FourseasonsyachtsSailing_Out(TypedDict):
     voyageCode: str
-    sailDays: float
+    sailDays: float | None
     fromPort: str
     fromDateTime: str
     toPort: str
@@ -55284,7 +55291,7 @@ class Prv_fourseasonsyachts_FourseasonsyachtsSailing_Out(TypedDict):
 class Prv_fourseasonsyachts_FourseasonsyachtsSuite_Out(TypedDict):
     description: str
     totalCabins: float
-    availableCabins: float
+    availableCabins: float | None
     waitlistOnly: bool
     price: float | None
     currency: str
@@ -56505,8 +56512,8 @@ class Prv_furniture_furnitureProduct_Out(TypedDict):
     slug: str
     brand: str | None
     seller: str | None
-    listPrice: float
-    salePrice: float
+    listPrice: float | None
+    salePrice: float | None
     inStock: str | None
     averageRating: float | None
     totalRatings: float | None
@@ -61053,7 +61060,7 @@ class Prv_glossgenius_GlossGeniusService_Out(TypedDict):
     description: str | None
     price: str | None
     priceVaries: bool
-    durationMinutes: float
+    durationMinutes: float | None
     processingMinutes: float
     depositAmount: str | None
     depositForNewClientsOnly: bool
@@ -63993,7 +64000,7 @@ class Prv_goteamup_classes_GoteamupClass_Out(TypedDict):
     endsAt: str
     status: str
     attendingCount: float
-    maxOccupancy: float
+    maxOccupancy: float | None
     isFull: bool
     waitingCount: float
     registrationsOpenAt: str | None
@@ -64022,7 +64029,7 @@ class Prv_goteamup_classes_GoteamupOfferingType_Out(TypedDict):
     scheduleType: str
     allowsDropins: bool
     dropinPrice: Prv_goteamup_classes_GoteamupPrice_Out | None
-    cancellationNoticeMinutes: float
+    cancellationNoticeMinutes: float | None
 
 class Prv_goteamup_classes_GoteamupPrice_Out(TypedDict):
     decimal: float
@@ -65826,7 +65833,7 @@ class Prv_healthcaresource_ListCoverage_Out(TypedDict):
 class Prv_heatherwood_HeatherwoodFloorplanSummary_Out(TypedDict):
     id: str
     name: str
-    availableUnits: float
+    availableUnits: float | None
     minRent: float | None
     maxRent: float | None
     tourUrl: str | None
@@ -65834,8 +65841,8 @@ class Prv_heatherwood_HeatherwoodFloorplanSummary_Out(TypedDict):
 class Prv_heatherwood_HeatherwoodFloorplanDetail_Out(TypedDict):
     id: str
     name: str
-    beds: float
-    baths: float
+    beds: float | None
+    baths: float | None
     sqft: float | None
     image: str | None
     units: list[Prv_heatherwood_HeatherwoodUnit_Out]
@@ -66179,11 +66186,11 @@ class Prv_highlandhomes_HighlandHomesHome_Out(TypedDict):
     city: str
     state: str
     zip: str
-    beds: float
-    baths: float
-    halfBaths: float
-    garage: float
-    sqft: float
+    beds: float | None
+    baths: float | None
+    halfBaths: float | None
+    garage: float | None
+    sqft: float | None
     price: float | None
     status: str
     moveInDate: str | None
@@ -67237,8 +67244,8 @@ class Prv_historymaker_HistorymakerHomeSummary_Out(TypedDict):
     price: float | None
     formattedCurrentPrice: str
     formattedOriginalPrice: str
-    beds: float
-    baths: float
+    beds: float | None
+    baths: float | None
     sqft: str
     garage: float | None
     floors: float | None
@@ -68313,9 +68320,9 @@ class Prv_holidaybuilders_HolidaybuildersHome_Out(TypedDict):
     address: str
     price: float
     priceFormatted: str
-    sqft: float
-    beds: float
-    baths: float
+    sqft: float | None
+    beds: float | None
+    baths: float | None
     plan: str
     status: str
     imageUrl: str | None
@@ -70724,7 +70731,7 @@ class Prv_ibuypower_IbuypowerPrebuilt_Out(TypedDict):
     specSummary: str | None
     cpuBrand: str | None
     inStock: bool
-    stockCount: float
+    stockCount: float | None
     discontinued: bool
     badge: str | None
     imageUrl: str | None
@@ -70745,7 +70752,7 @@ class Prv_ibuypower_IbuypowerLaptop_Out(TypedDict):
     listPriceValue: float | None
     specs: Prv_ibuypower_IbuypowerLaptopSpecs_Out
     inStock: bool
-    stockCount: float
+    stockCount: float | None
     discontinued: bool
     badge: str | None
     imageUrl: str | None
@@ -76838,7 +76845,7 @@ class Prv_jlcpcb_jlcpcbPart_Out(TypedDict):
     category: str | None
     package: str | None
     description: str | None
-    stock: float
+    stock: float | None
     libraryType: Literal["basic"] | Literal["extended"] | Literal["other"]
     preferred: bool
     rohs: bool
@@ -77539,8 +77546,8 @@ class Prv_jw_org_JwFindMeetingsArgs_In(TypedDict):
 
 class Prv_jw_org_JwMeetingPlace_Out(TypedDict):
     id: str
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     distanceMeters: float | None
     meetings: list[Prv_jw_org_JwMeeting_Out]
 
@@ -77558,7 +77565,7 @@ class Prv_jw_org_JwMeeting_Out(TypedDict):
 class Prv_jw_org_JwMemorialInfo_Out(TypedDict):
     memorialDate: str
     isAvailable: bool
-    availabilityDays: float
+    availabilityDays: float | None
 
 class Prv_jw_org_JwCongregationSearchArgs_In(TypedDict):
     name: str
@@ -77610,7 +77617,7 @@ class Prv_jw_org_JwWorkbookWeek_Out(TypedDict):
 class Prv_jw_org_JwWorkbookPart_Out(TypedDict):
     section: str
     title: str
-    minutes: float
+    minutes: float | None
     details: list[str]
 
 class Prv_jw_org_JwWatchtowerStudy_Out(TypedDict):
@@ -77960,10 +77967,10 @@ class Prv_kaleidescape_KaleidescapeDealer_Out(TypedDict):
     email: str | None
     url: str | None
     phone: str
-    latitude: float
-    longitude: float
-    distanceMiles: float
-    rank: float
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    rank: float | None
     certified: bool
     demo: bool
     dealerStatus: float
@@ -80510,7 +80517,7 @@ class Prv_lasikplus_LasikPlusCenter_Out(TypedDict):
     address1: str
     address2: str
     url: str
-    distanceMiles: float
+    distanceMiles: float | None
     ratings: float
     userRatingsTotal: float
 
@@ -82810,7 +82817,7 @@ class Prv_lichess_LichessTournamentDetail_Out(TypedDict):
 class Prv_lichess_LichessTournamentPlayer_Out(TypedDict):
     username: str
     title: str | None
-    rank: float
+    rank: float | None
     rating: float | None
     score: float | None
     performance: float | None
@@ -86219,7 +86226,7 @@ class Prv_mangomint_MangomintServiceOption_Out(TypedDict):
     id: float
     name: str
     description: str | None
-    durationMinutes: float
+    durationMinutes: float | None
     price: float | None
 
 class Prv_mangomint_MangomintServiceStaffPricing_Out(TypedDict):
@@ -93630,7 +93637,7 @@ class Prv_my_best_studio_MyBestStudioClass_Out(TypedDict):
     className: str
     instructor: str
     booked: float
-    capacity: float
+    capacity: float | None
     bookingLabel: str | None
     reviewScore: str | None
 
@@ -96546,14 +96553,14 @@ class Prv_nhc_getForecastDiscussion_args_In(TypedDict):
     discussionUrl: str
 
 class Prv_nhc_nhcForecastDiscussion_Out(TypedDict):
-    number: float
+    number: float | None
     text: str
 
 class Prv_nhc_getWindSpeedProbabilities_args_In(TypedDict):
     productUrl: str
 
 class Prv_nhc_nhcWindSpeedProbabilities_Out(TypedDict):
-    number: float
+    number: float | None
     storm: str
     locations: list[Prv_nhc_nhcWindProbability_Out]
     text: str
@@ -97294,7 +97301,7 @@ class Prv_nike_NikeReview_Out(TypedDict):
     rating: float | None
     title: str
     text: str
-    date: str
+    date: str | None
     author: str | None
     location: str | None
     ratings: Mapping[str, str]
@@ -100589,7 +100596,7 @@ class Prv_olo_OloOptionGroup_Out(TypedDict):
 class Prv_olo_OloOptionChoice_Out(TypedDict):
     id: float
     name: str
-    priceDifference: float
+    priceDifference: float | None
     nestedOptionGroupIds: list[float]
 
 class Prv_olo_OloListOrderDaysArgs_In(TypedDict):
@@ -101708,8 +101715,8 @@ class Prv_openrent_OpenRentSearchListing_Out(TypedDict):
     title: str | None
     imageUrl: str | None
     rentPcm: float | None
-    bedrooms: float
-    bathrooms: float
+    bedrooms: float | None
+    bathrooms: float | None
     isStudio: bool
     isShared: bool
     furnished: bool
@@ -102437,14 +102444,14 @@ class Prv_othership_OthershipClass_Out(TypedDict):
     id: str
     name: str
     description: str
-    durationMinutes: float
+    durationMinutes: float | None
     classroomName: str
     instructorNames: list[str]
     tags: list[str]
     startDateTime: str
     bookingStartDateTime: str
-    availableSpotCount: float
-    capacity: float
+    availableSpotCount: float | None
+    capacity: float | None
     spotCountIsPublic: bool
     isCancelled: bool
 
@@ -102774,7 +102781,7 @@ class Prv_packlane_packlaneQuote_Out(TypedDict):
     totalPrice: Prv_packlane_packlaneQuote_Out_totalPrice_Out
     sku: str
     itemName: str
-    turnaroundDays: float
+    turnaroundDays: float | None
 
 class Prv_packlane_packlaneQuote_Out_unitPrice_Out(TypedDict):
     amount: float
@@ -102806,8 +102813,8 @@ class Prv_pallet2ship_Pallet2ShipPallet_Out(TypedDict):
 class Prv_pallet2ship_Pallet2ShipQuote_Out(TypedDict):
     serviceName: str
     price: float
-    vat: float
-    priceIncVat: float
+    vat: float | None
+    priceIncVat: float | None
     currency: Literal["GBP"]
     earliestCollection: str | None
     transit: str | None
@@ -104406,7 +104413,7 @@ class Prv_paypal_PaypalHelpSearchResult_Out(TypedDict):
     articleId: str
     title: str
     excerpt: str
-    rank: float
+    rank: float | None
 
 class Prv_paypal_getHelpArticle_args_In(TypedDict):
     articleId: str
@@ -104738,7 +104745,7 @@ class Prv_peerspace_PeerspaceListing_Out(TypedDict):
     category: Literal["party"] | Literal["photo-shoot"] | Literal["off-site"]
     reviewStars: float | None
     reviewCount: float
-    minimumDurationHours: float
+    minimumDurationHours: float | None
 
 class Prv_people_SubscribeToNewsletterArgs_In(TypedDict):
     email: str
@@ -109930,7 +109937,7 @@ class Prv_pushpress_PushpressCoach_Out(TypedDict):
 class Prv_pushpress_PushpressAppointmentType_Out(TypedDict):
     id: str
     name: str
-    durationSeconds: float
+    durationSeconds: float | None
     weeklyHours: list[Prv_pushpress_PushpressWeeklyHours_Out]
     staffIds: list[str]
     minimumSchedulingNoticeSeconds: float
@@ -116589,7 +116596,7 @@ class Prv_safeway_FindStoresResult_Out(TypedDict):
 class Prv_safeway_SafewayStore_Out(TypedDict):
     storeId: str
     address: Prv_safeway_SafewayStoreAddress_Out
-    distanceMiles: float
+    distanceMiles: float | None
     timezone: str
     offersInStoreShopping: bool
     offersPickup: bool
@@ -118424,7 +118431,7 @@ class Prv_seatgeek_seatgeekVenue_Out(TypedDict):
     state: NotRequired[str | None]
     country: NotRequired[str]
     slug: NotRequired[str]
-    capacity: NotRequired[float]
+    capacity: NotRequired[float | None]
 
 class Prv_seatgeek_GetEventArgs_In(TypedDict):
     id: float
@@ -120894,6 +120901,47 @@ class Prv_sitmeanssit_SitmeanssitLocation_Out(TypedDict):
     handoffUrl: str
     distanceMiles: float
 
+class Prv_sittercity_listCaregivers_args_In(TypedDict):
+    location: str
+    careType: NotRequired[Literal["babysitter"] | Literal["nanny"]]
+
+class Prv_sittercity_SittercityCaregivers_Out(TypedDict):
+    location: str
+    careType: Literal["babysitter"] | Literal["nanny"]
+    url: str
+    activeCaregivers: float | None
+    averageHourlyRate: float | None
+    caregivers: list[Prv_sittercity_SittercityCaregiver_Out]
+    coverage: Prv_sittercity_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_sittercity_SittercityCaregiver_Out(TypedDict):
+    name: str
+    profileUrl: str
+    hourlyRateMin: float | None
+    hourlyRateMax: float | None
+    yearsPaidExperience: float | None
+    distanceMiles: float | None
+    rating: float | None
+    reviewCount: float | None
+    summary: str | None
+    badges: list[str]
+    recentReview: Prv_sittercity_SittercityCaregiver_Out_recentReview_u0_Out | None
+    photoUrl: str | None
+
+class Prv_sittercity_SittercityCaregiver_Out_recentReview_u0_Out(TypedDict):
+    rating: float | None
+    author: str | None
+    text: str
+
+class Prv_sittercity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_sixflags_SixFlagsTicketsResult_Out(TypedDict):
     parkSlug: str
     parkTitle: str
@@ -122490,7 +122538,7 @@ class Prv_solostove_SolostoveBundleComponent_Out(TypedDict):
     price: float | None
     quantity: float
     orderable: bool
-    availableToSell: float
+    availableToSell: float | None
 
 class Prv_songkick_searchArtists_args_In(TypedDict):
     query: str
@@ -123010,7 +123058,7 @@ class Prv_soundcloud_ScTrack_Out(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
 
 class Prv_soundcloud_ScTrack_In(TypedDict):
@@ -123018,7 +123066,7 @@ class Prv_soundcloud_ScTrack_In(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
 
 class Prv_soundcloud_ScTrackDetail_Out(TypedDict):
@@ -123026,7 +123074,7 @@ class Prv_soundcloud_ScTrackDetail_Out(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     playCount: float | None
     artworkUrl: str | None
     description: str | None
@@ -123044,7 +123092,7 @@ class Prv_soundcloud_ScPlayback_Out(TypedDict):
     title: str
     artist: str
     url: str
-    durationMs: float
+    durationMs: float | None
     artworkUrl: str | None
     live: Literal[False]
     preview: bool
@@ -123089,7 +123137,7 @@ class Prv_soundcloud_ScPlaylist_In(TypedDict):
     isAlbum: bool
     setType: str | None
     trackCount: float
-    durationMs: float
+    durationMs: float | None
     likeCount: float | None
     createdAt: str | None
     tracks: Sequence[Prv_soundcloud_ScTrack_In]
@@ -123105,7 +123153,7 @@ class Prv_soundcloud_ScPlaylist_Out(TypedDict):
     isAlbum: bool
     setType: str | None
     trackCount: float
-    durationMs: float
+    durationMs: float | None
     likeCount: float | None
     createdAt: str | None
     tracks: list[Prv_soundcloud_ScTrack_Out]
@@ -123205,7 +123253,7 @@ Prv_southwest_SouthwestFlight_Out = TypedDict(
     "to": str,
     "departs": str,
     "arrives": str,
-    "durationMinutes": float,
+    "durationMinutes": float | None,
     "stops": float,
     "nonstop": bool,
     "segments": list[Prv_southwest_SouthwestSegment_Out],
@@ -124205,7 +124253,7 @@ class Prv_spotify_SpotifyTrack_Out(TypedDict):
     name: str
     artists: list[Prv_spotify_SpotifyTrack_Out_artists_item_Out]
     album: NotRequired[Prv_spotify_SpotifyTrack_Out_album_Out]
-    duration_ms: float
+    duration_ms: float | None
     explicit: bool
     popularity: float
     external_urls: Prv_spotify_SpotifyTrack_Out_external_urls_Out
@@ -124390,7 +124438,7 @@ class Prv_spotify_SpotifyEpisode_Out(TypedDict):
     name: str
     description: str
     releaseDate: str
-    durationMs: float
+    durationMs: float | None
     explicit: bool
     show: NotRequired[Prv_spotify_SpotifyEpisode_Out_show_Out]
     images: list[Prv_spotify_SpotifyEpisode_Out_images_item_Out]
@@ -124423,7 +124471,7 @@ class Prv_spotify_SpotifyAlbumTrack_Out(TypedDict):
     id: str
     name: str
     artists: list[Prv_spotify_SpotifyAlbumTrack_Out_artists_item_Out]
-    durationMs: float
+    durationMs: float | None
     explicit: bool
     trackNumber: float
     external_urls: Prv_spotify_SpotifyAlbumTrack_Out_external_urls_Out
@@ -126133,9 +126181,9 @@ class Prv_starlighthomes_StarlighthomesAvailableHome_Out(TypedDict):
     listPrice: float | None
     planName: str
     planPath: str
-    beds: float
-    baths: float
-    sqft: float
+    beds: float | None
+    baths: float | None
+    sqft: float | None
     availability: str
 
 class Prv_start_gg_SearchTournamentsArgs_In(TypedDict):
@@ -126742,7 +126790,7 @@ class Prv_steam_SteamReview_Out(TypedDict):
     author: Prv_steam_SteamReviewAuthor_Out
     language: str
     review: str
-    timestampCreated: float
+    timestampCreated: float | None
     votedUp: bool
     votesUp: float
     votesFunny: float
@@ -126752,7 +126800,7 @@ class Prv_steam_SteamReview_Out(TypedDict):
 
 class Prv_steam_SteamReviewAuthor_Out(TypedDict):
     steamId: str
-    numGamesOwned: float
+    numGamesOwned: float | None
     numReviews: float
     playtimeForeverMinutes: float
     profileUrl: str
@@ -126814,7 +126862,7 @@ class Prv_steam_SteamNewsItem_Out(TypedDict):
     author: str
     contents: str
     feedLabel: str
-    date: float
+    date: float | None
     feedName: str
     feedType: float
     tags: list[str]
@@ -126827,7 +126875,7 @@ class Prv_steam_NewsItemResponse_Out(TypedDict):
     id: str
     title: str
     author: str
-    date: float
+    date: float | None
     content: str
     url: str
 
@@ -126849,7 +126897,7 @@ class Prv_steam_SteamSearchNewsItem_Out(TypedDict):
     author: str
     contents: str
     feedLabel: str
-    date: float
+    date: float | None
     tags: list[str]
 
 class Prv_steam_ListGameTagsArgs_In(TypedDict):
@@ -127230,8 +127278,8 @@ class Prv_stickergiant_StickergiantPriceResult_Out(TypedDict):
     quantityPrices: list[Prv_stickergiant_StickergiantQuantityPrice_Out]
 
 class Prv_stickergiant_StickergiantPriceResult_Out_selections_Out(TypedDict):
-    widthInches: float
-    heightInches: float
+    widthInches: float | None
+    heightInches: float | None
     lamination: Literal["OGL"] | Literal["MAL"]
     product: str
     material: str
@@ -128975,6 +129023,81 @@ class Prv_swagbucks_SwagbucksStoreSearch_Out(TypedDict):
     totalMatches: float
     warnings: list[str]
 
+class Prv_swampbooking_com_listArtists_args_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_swampbooking_com_SwampArtistPage_Out(TypedDict):
+    results: list[Prv_swampbooking_com_SwampArtistRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_swampbooking_com_SwampArtistRow_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+    updated: str | None
+
+class Prv_swampbooking_com_listEvents_args_In(TypedDict):
+    artist: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_swampbooking_com_SwampEventPage_Out(TypedDict):
+    results: list[Prv_swampbooking_com_SwampEvent_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_swampbooking_com_SwampEvent_Out(TypedDict):
+    artist: str
+    date: str
+    endDate: str | None
+    city: str
+    venue: str
+    venueUrl: str | None
+    country: str
+    time: str | None
+    admission: str | None
+    ticketsUrl: str | None
+
+class Prv_swampbooking_com_getArtist_args_In(TypedDict):
+    artist: str
+
+class Prv_swampbooking_com_SwampArtist_Out(TypedDict):
+    id: float
+    name: str
+    slug: str
+    url: str
+    updated: str | None
+    booking: list[str]
+    agents: list[Prv_swampbooking_com_SwampAgentContact_Out]
+    links: list[Prv_swampbooking_com_SwampArtist_Out_links_item_Out]
+    bio: str | None
+
+class Prv_swampbooking_com_SwampAgentContact_Out(TypedDict):
+    name: str
+    email: str | None
+
+class Prv_swampbooking_com_SwampArtist_Out_links_item_Out(TypedDict):
+    label: str
+    url: str
+
+class Prv_swampbooking_com_getAgents_return_Out(TypedDict):
+    agents: list[Prv_swampbooking_com_SwampAgent_Out]
+    total: float
+
+class Prv_swampbooking_com_SwampAgent_Out(TypedDict):
+    name: str
+    id: float
+    slug: str
+    url: str
+    acts: float
+
 class Prv_sweathouz_SweathouzListStudiosArgs_In(TypedDict):
     query: NotRequired[str]
     includeComingSoon: NotRequired[bool]
@@ -129078,7 +129201,7 @@ class Prv_sweathouz_SweathouzPlans_Out(TypedDict):
 class Prv_sweathouz_SweathouzPlan_Out(TypedDict):
     id: str
     name: str
-    price: float
+    price: float | None
     billing: str
     duration: str
     perks: list[str]
@@ -133216,8 +133339,8 @@ class Prv_therowhouse_TheRowHouseClass_Out(TypedDict):
     description: str | None
     startsAt: str
     endsAt: str
-    capacity: float
-    freeSpots: float
+    capacity: float | None
+    freeSpots: float | None
     instructorName: str | None
     bookingUrl: str
 
@@ -134408,8 +134531,8 @@ class Prv_tiktok_tiktokVideo_Out(TypedDict):
     caption: str
     hashtags: list[str]
     mentions: list[str]
-    createTime: float
-    duration: float
+    createTime: float | None
+    duration: float | None
     stats: Prv_tiktok_tiktokVideo_Out_stats_Out
     author: Prv_tiktok_tiktokVideo_Out_author_Out
     music: Prv_tiktok_tiktokVideo_Out_music_Out
@@ -134552,7 +134675,7 @@ class Prv_tiktok_tiktokComment_Out(TypedDict):
     author: Prv_tiktok_tiktokComment_Out_author_Out
     likeCount: float
     replyCount: float
-    createTime: float
+    createTime: float | None
     isLikedByAuthor: bool
 
 class Prv_tiktok_tiktokComment_Out_author_Out(TypedDict):
@@ -134571,7 +134694,7 @@ class Prv_tiktok_tiktokCommentReply_Out(TypedDict):
     text: str
     author: Prv_tiktok_tiktokCommentReply_Out_author_Out
     likeCount: float
-    createTime: float
+    createTime: float | None
 
 class Prv_tiktok_tiktokCommentReply_Out_author_Out(TypedDict):
     id: str
@@ -134684,7 +134807,7 @@ class Prv_tiktok_tiktokSound_Out(TypedDict):
     id: str
     title: str
     artist: str
-    duration: float
+    duration: float | None
     videoCount: float
 
 class Prv_tiktok_ListSoundVideosArgs_In(TypedDict):
@@ -136654,8 +136777,8 @@ class Prv_tock_TockExperienceDetail_Out_pricePerPersonCents_u0_Out(TypedDict):
 
 class Prv_tock_TockSeatingArea_Out(TypedDict):
     name: str
-    minPartySize: float
-    maxPartySize: float
+    minPartySize: float | None
+    maxPartySize: float | None
 
 class Prv_tock_TockExperienceLocation_Out(TypedDict):
     name: str
@@ -137336,7 +137459,7 @@ class Prv_tradingview_OptionContract_Out(TypedDict):
     symbol: str
     optionType: Literal["call"] | Literal["put"]
     strike: float
-    expiration: float
+    expiration: float | None
     currency: NotRequired[str]
     bid: NotRequired[float]
     ask: NotRequired[float]
@@ -137356,7 +137479,7 @@ class Prv_tradingview_EconomicEvent_Out(TypedDict):
     country: str
     indicator: str
     period: str
-    date: float
+    date: float | None
     actual: NotRequired[float]
     forecast: NotRequired[float]
     previous: NotRequired[float]
@@ -137368,11 +137491,11 @@ class Prv_tradingview_Idea_Out(TypedDict):
     title: str
     description: str
     author: str
-    createdAt: float
+    createdAt: float | None
     updatedAt: NotRequired[float]
     chartUrl: str
     commentsCount: float
-    viewsCount: float
+    viewsCount: float | None
     likesCount: float
     isHot: bool
 
@@ -138547,8 +138670,8 @@ class Prv_tripadvisor_TripadvisorPhoto_Out(TypedDict):
     id: str
     caption: NotRequired[str]
     url: str
-    width: float
-    height: float
+    width: float | None
+    height: float | None
     urlTemplate: NotRequired[str]
     album: str
 
@@ -138617,10 +138740,10 @@ class Prv_trophysignaturehomes_TrophysignaturehomesHomeSummary_Out(TypedDict):
     uniqueName: str
     address: Prv_trophysignaturehomes_TrophysignaturehomesAddress_Out
     price: float | None
-    sqft: float
-    beds: float
-    bathsFull: float
-    bathsHalf: float
+    sqft: float | None
+    beds: float | None
+    bathsFull: float | None
+    bathsHalf: float | None
     status: str
     communityId: str
     communityName: str
@@ -138637,10 +138760,10 @@ class Prv_trophysignaturehomes_TrophysignaturehomesHomeDetail_Out(TypedDict):
     uniqueName: str
     address: Prv_trophysignaturehomes_TrophysignaturehomesAddress_Out
     price: float | None
-    sqft: float
-    beds: float
-    bathsFull: float
-    bathsHalf: float
+    sqft: float | None
+    beds: float | None
+    bathsFull: float | None
+    bathsHalf: float | None
     status: str
     communityId: str
     communityName: str
@@ -139408,7 +139531,7 @@ class Prv_twitch_GetVideoArgs_In(TypedDict):
 class Prv_twitch_TwitchVideo_Out(TypedDict):
     id: str
     title: str
-    lengthSeconds: float
+    lengthSeconds: float | None
     status: str
     type: str
     createdAt: str
@@ -139538,7 +139661,7 @@ class Prv_twitch_TwitchClip_Out(TypedDict):
     title: str
     createdAt: str
     viewCount: float
-    durationSeconds: float
+    durationSeconds: float | None
     broadcasterLogin: str
     creatorLogin: str | None
     gameName: str | None
@@ -141141,7 +141264,7 @@ class Prv_ups_getRate_args_In(TypedDict):
 class Prv_ups_upsRatedShipment_Out(TypedDict):
     serviceCode: str
     serviceName: str
-    price: float
+    price: float | None
     currency: str
     transitDays: float | None
 
@@ -141673,8 +141796,8 @@ class Prv_usatoday_usatodayCrossword_Out(TypedDict):
     author: NotRequired[str]
     editor: NotRequired[str]
     copyright: NotRequired[str]
-    width: float
-    height: float
+    width: float | None
+    height: float | None
     across: list[Prv_usatoday_usatodayCrosswordClue_Out]
     down: list[Prv_usatoday_usatodayCrosswordClue_Out]
     url: str
@@ -144399,7 +144522,7 @@ class Prv_walla_WallaStudio_Out_bookingRules_Out(TypedDict):
     phoneRequired: bool
     allowWaitlist: bool
     allowLivestream: bool
-    bookingWindowDays: float
+    bookingWindowDays: float | None
 
 class Prv_walla_ListLocationsArgs_In(TypedDict):
     studio: str
@@ -144474,7 +144597,7 @@ class Prv_walla_WallaClass_Out(TypedDict):
     name: str
     start: str
     end: str
-    durationMins: float
+    durationMins: float | None
     instructor: Prv_walla_WallaClass_Out_instructor_u0_Out | None
     location: Prv_walla_WallaClass_Out_location_u0_Out | None
     room: str | None
@@ -144507,7 +144630,7 @@ class Prv_walla_WallaClassDetail_Out(TypedDict):
     name: str
     start: str
     end: str
-    durationMins: float
+    durationMins: float | None
     instructor: Prv_walla_WallaClassDetail_Out_instructor_u0_Out | None
     location: Prv_walla_WallaClassDetail_Out_location_u0_Out | None
     room: str | None
@@ -144613,7 +144736,7 @@ class Prv_walla_WallaPrivateSession_Out(TypedDict):
     id: float
     name: str
     description: str | None
-    durationMins: float
+    durationMins: float | None
     location: Prv_walla_WallaPrivateSession_Out_location_u0_Out | None
     category: Prv_walla_WallaCategory_Out | None
     memberPrice: float | None
@@ -145456,9 +145579,9 @@ class Prv_waterfurnace_WaterfurnaceHomeDetails_Out(TypedDict):
     address: str
     postalCode: str
     homeAgeYears: float
-    livingSqft: float
-    basementSqft: float
-    lotAcreage: float
+    livingSqft: float | None
+    basementSqft: float | None
+    lotAcreage: float | None
 
 class Prv_waterfurnace_estimateGeothermalSavings_input_In(TypedDict):
     zipCode: str
@@ -145754,8 +145877,8 @@ class Prv_weather_channel_WeatherLocation_Out(TypedDict):
     country: str | None
     countryCode: str | None
     postalCode: str | None
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     timeZone: str | None
     placeId: str | None
     type: str | None
@@ -145934,8 +146057,8 @@ class Prv_weather_channel_NearbyStationsResult_Out(TypedDict):
 class Prv_weather_channel_NearbyStation_Out(TypedDict):
     stationId: str
     neighborhood: str | None
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     observedAt: str
     temperatureF: float | None
     dewPointF: float | None
@@ -146067,8 +146190,8 @@ class Prv_weather_channel_TropicalSystem_Out(TypedDict):
     advisoryNumber: str
     issuedAt: str
     finalAdvisory: bool
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     stormType: str
     stormSubType: str | None
     headline: list[str]
@@ -146088,8 +146211,8 @@ class Prv_weather_channel_TropicalConeSystem_Out(TypedDict):
     basin: str
     advisoryNumber: str
     issuedAt: str
-    latitude: float
-    longitude: float
+    latitude: float | None
+    longitude: float | None
     stormType: str
     stormSubType: str | None
     headline: list[str]
@@ -146628,12 +146751,12 @@ class Prv_wellnessliving_WellnesslivingClassSession_Out(TypedDict):
     localStart: str
     utcStart: str
     timezone: str
-    durationMinutes: float
+    durationMinutes: float | None
     description: str
     staffIds: list[str]
     room: str
     booked: float
-    capacity: float
+    capacity: float | None
     waitlisted: float
     waitlistEnabled: bool
     isCancelled: bool
@@ -146719,7 +146842,7 @@ class Prv_wellnessliving_WellnesslivingClassDetails_Out(TypedDict):
     locationTitle: str
     title: str
     description: str
-    durationMinutes: float
+    durationMinutes: float | None
     price: str
     room: str
     timezone: str
@@ -146740,7 +146863,7 @@ class Prv_wellnessliving_WellnesslivingClassCapacity_Out(TypedDict):
     classPeriodId: str
     booked: float
     bookedActive: float
-    capacity: float
+    capacity: float | None
     waitlisted: float
     waitlistLimit: float | None
     waitlistEnabled: bool
@@ -148338,8 +148461,9 @@ class Prv_winestyles_WinestylesProduct_Out(TypedDict):
     name: str
     department: str
     style: str
-    quantityAvailable: float
+    quantityAvailable: float | None
     price: Prv_winestyles_WinestylesProduct_Out_price_Out
+    wasPrice: float | None
 
 class Prv_winestyles_WinestylesProduct_Out_price_Out(TypedDict):
     value: float | None
@@ -148639,7 +148763,7 @@ class Prv_wodify_WodifyScheduleClass_Out(TypedDict):
 class Prv_wodify_WodifyScheduleClass_Out_capacity_Out(TypedDict):
     limit: float
     reserved: float
-    available: float
+    available: float | None
     waitlisted: float
 
 class Prv_wodify_getClassDetails_args_In(TypedDict):
@@ -148665,7 +148789,7 @@ class Prv_wodify_WodifyClassDetails_Out(TypedDict):
 class Prv_wodify_WodifyClassDetails_Out_capacity_Out(TypedDict):
     limit: float
     reserved: float
-    available: float
+    available: float | None
     waitlisted: float
 
 class Prv_wodify_listMemberships_args_In(TypedDict):
@@ -149110,8 +149234,8 @@ class Prv_wsj_WsjMarketInstrument_Out(TypedDict):
     symbol: str
     kind: str
     price: float
-    change: float
-    changePercent: float
+    change: float | None
+    changePercent: float | None
     dailyHigh: float | None
     dailyLow: float | None
     timestamp: str | None
@@ -149121,7 +149245,7 @@ class Prv_wsj_WsjTreasuryYield_Out(TypedDict):
     maturity: str
     symbol: str
     yieldPercent: float
-    yieldChange: float
+    yieldChange: float | None
     price: float | None
     priceChange: str | None
     couponRate: float | None
@@ -150594,7 +150718,7 @@ class Prv_xola_XolaAvailability_Out(TypedDict):
 class Prv_xola_XolaSession_Out(TypedDict):
     date: str
     time: str
-    seatsLeft: float
+    seatsLeft: float | None
 
 class Prv_xola_XolaDemographicPrice_Out(TypedDict):
     demographicId: str
@@ -151406,7 +151530,7 @@ class Prv_yahoo_sports_YahooFantasyLeagueDetail_Out(TypedDict):
 class Prv_yahoo_sports_YahooFantasyStandingsRow_Out(TypedDict):
     teamId: str
     teamName: str
-    rank: float
+    rank: float | None
     wins: float
     losses: float
     ties: float
@@ -151766,7 +151890,7 @@ class Prv_yelp_YelpBusiness_Out(TypedDict):
     amenities: list[Prv_yelp_YelpBusiness_Out_amenities_item_Out]
     paymentAccepted: list[str]
     photoUrl: str | None
-    videoCount: float
+    videoCount: float | None
 
 class Prv_yelp_YelpBusiness_Out_address_u0_Out(TypedDict):
     street: str | None
@@ -152526,9 +152650,9 @@ class Prv_youtube_YoutubeVideo_Out(TypedDict):
     channel: str
     channelId: str
     description: str
-    viewCount: float
+    viewCount: float | None
     likeCount: float | None
-    lengthSeconds: float
+    lengthSeconds: float | None
     publishDate: str | None
     uploadDate: str | None
     category: str | None
@@ -153397,7 +153521,7 @@ class Prv_zennioptical_ZenniFrame_Out(TypedDict):
 
 class Prv_zennioptical_ZenniFrame_Out_colors_item_Out(TypedDict):
     sku: str
-    price: float
+    price: float | None
 
 class Prv_zennioptical_ZenniStock_Out(TypedDict):
     skuId: str
@@ -159391,16 +159515,17 @@ class Prv_amazon(Protocol):
         headline, date, the variant they bought, whether the purchase was Verified, the review
         body, and how many people found it helpful. Amazon usually shows a logged-out visitor up
         to eight reviews on the product page (fewer when the product has fewer). Some calls get
-        a page variant with the ratings but no review text (about half of calls on 2026-10-30,
-        four high-volume products on 2026-11-06; five amazon.de listings all answered on
-        2026-11-28); then this refuses with a sign-in error naming getReviewSummary rather than
-        answer an empty list, unless the caller has a saved Amazon login (the default one, or a
-        trailing `{ connection }` naming it), which reads them signed in on amazon.com; asking
-        again later can answer. Which reviews it shows is Amazon's own pick, and `coverage` says
-        when Amazon holds more than it shows; it gives no way on to those: sorting, filtering
-        and paging need a signed-in account, and getReviewSummary says what all of them add up
-        to. The read an agent needs to answer "is this any good" rather than "what does it
-        cost".
+        a page variant with the ratings but no review text (on amazon.com most product pages
+        since November 2026). Then the few that the Canadian and Indian Amazon stores print for
+        the same product are returned, those written by buyers of the store asked listed first
+        (each row's `date` names the country), and only when those stores print none either this
+        refuses with a sign-in error naming getReviewSummary rather than answer an empty list. A
+        saved Amazon login (the default one, or a trailing `{ connection }` naming it) is tried
+        first and reads them signed in on amazon.com. Which reviews it shows is Amazon's own
+        pick, and `coverage` says when Amazon holds more than it shows; it gives no way on to
+        those: sorting, filtering and paging need a signed-in account, and getReviewSummary says
+        what all of them add up to. The read an agent needs to answer "is this any good" rather
+        than "what does it cost".
         """
 
     async def getReviewSummary(self, asinOrUrl: str | Prv_amazon_AmazonProductReference_u1_In | Prv_amazon_AmazonProductReference_u2_In | Prv_amazon_AmazonProductReference_u3_In | Prv_amazon_AmazonProductReference_u4_In, options: Prv_amazon_AmazonMarketOptions_In | None = None, /) -> Prv_amazon_AmazonReviewSummary_Out:
@@ -178509,13 +178634,15 @@ class Prv_fiverr(Protocol):
         """
 
     async def listOrders(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrOrders_Out:
-        """The signed-in caller's Fiverr orders: id, gig title, seller, status, price and due date.
-        Needs the caller signed in.
+        """What the signed-in caller bought on Fiverr, active and past: id, gig title, seller, who
+        ordered, status, price (or hourly rate) and its currency, order and due dates. Needs the
+        caller signed in.
         """
 
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSeller_Out:
-        """The signed-in caller's own Fiverr profile (what getSeller returns for their username),
-        read through their saved sign-in. Needs the caller signed in.
+        """The signed-in caller's own Fiverr profile: what getSeller returns for a seller; for an
+        account that only buys, its username and join date (Fiverr has no profile page for it).
+        Needs the caller signed in.
         """
 
     async def getSeller(self, args: Prv_fiverr_GetSellerArgs_In, /) -> Prv_fiverr_FiverrSeller_Out:
@@ -208294,6 +208421,18 @@ class Prv_sitmeanssit(Protocol):
         with its real contact name, phone, reciprocity level and a handoff URL.
         """
 
+class Prv_sittercity(Protocol):
+    """Sittercity (sittercity.com), the US marketplace for babysitters and nannies: the
+    caregivers near a town with hourly rates, experience, ratings and a recent review, plus
+    the area's average rate.
+    """
+
+    async def listCaregivers(self, args: Prv_sittercity_listCaregivers_args_In, /) -> Prv_sittercity_SittercityCaregivers_Out:
+        """Babysitters or nannies near a US town or ZIP: hourly rate range, years of experience,
+        rating, badges, bio and a recent review, plus the area's active count and average hourly
+        rate. Sittercity shows at most 10 per town without an account.
+        """
+
 class Prv_sixflags(Protocol):
     """Reads a Six Flags/Cedar Fair park's own daily-tickets page — every park in the merged
     portfolio (Six Flags Magic Mountain, Cedar Point, Kings Island, Knott's Berry Farm,
@@ -211630,6 +211769,27 @@ class Prv_swagbucks(Protocol):
         Swagbucks shows rates only to members; matches without a Swagbucks offer are named in
         notOffered.
         """
+
+class Prv_swampbooking_com(Protocol):
+    """SWAMP Booking, a music booking agency: its artist roster, upcoming tour dates, and who
+    books each act (agent names and emails).
+    """
+
+    async def listArtists(self, args: Prv_swampbooking_com_listArtists_args_In | None = None, /) -> Prv_swampbooking_com_SwampArtistPage_Out:
+        """Lists the SWAMP Booking roster A to Z, 100 acts per page."""
+
+    async def listEvents(self, args: Prv_swampbooking_com_listEvents_args_In | None = None, /) -> Prv_swampbooking_com_SwampEventPage_Out:
+        """Lists upcoming shows from SWAMP Booking's on-tour page, 100 per page, optionally for one
+        act.
+        """
+
+    async def getArtist(self, args: Prv_swampbooking_com_getArtist_args_In, /) -> Prv_swampbooking_com_SwampArtist_Out:
+        """Reads one act's page: booking lines, agent names and emails, links and bio. Takes a
+        name, slug or page URL.
+        """
+
+    async def getAgents(self, /) -> Prv_swampbooking_com_getAgents_return_Out:
+        """Reads SWAMP Booking's booking agents A to Z and how many acts each carries."""
 
 class Prv_sweathouz(Protocol):
     """SWTHZ (sweathouz.com) private contrast-therapy suites (sauna, cold plunge, shower)
@@ -221620,11 +221780,11 @@ class Prv_yelp(Protocol):
 
     async def getBusiness(self, ref: str, options: Prv_yelp_getBusiness_options_In | None = None, /) -> Prv_yelp_YelpBusiness_Out:
         """Reads one business by /biz/ url, alias or Yelp business id. By default it uses Yelp's
-        browserless batch for core fields in well under three seconds; hours, amenities,
-        accepted payment and videoCount are empty and isClosed is null. An old id Yelp has since
-        moved or merged answers with the business under its current `id`. Pass `{ light: false
-        }` only when those page-only fields are required; that path is slower and may meet
-        Yelp's bot wall. Read-only.
+        browserless batch for core fields in well under three seconds; hours, amenities and
+        accepted payment are empty, videoCount and isClosed null. An old id Yelp has since moved
+        or merged answers with the business under its current `id`. Pass `{ light: false }` only
+        when those page-only fields are required; that path is slower and may meet Yelp's bot
+        wall. Read-only.
         """
 
     async def searchNearby(self, args: Prv_yelp_YelpNearbyArgs_In, /) -> Prv_yelp_YelpNearbyPage_Out:
@@ -224168,6 +224328,7 @@ class BowmarkProviders(Protocol):
     si: Prv_si
     simplisafe: Prv_simplisafe
     sitmeanssit: Prv_sitmeanssit
+    sittercity: Prv_sittercity
     sixflags: Prv_sixflags
     skills_rest: Prv_skills_rest
     skiplagged: Prv_skiplagged
@@ -224239,6 +224400,7 @@ class BowmarkProviders(Protocol):
     surfshark: Prv_surfshark
     surveymonkey: Prv_surveymonkey
     swagbucks: Prv_swagbucks
+    swampbooking_com: Prv_swampbooking_com
     sweathouz: Prv_sweathouz
     szukajwarchiwach_gov_pl: Prv_szukajwarchiwach_gov_pl
     tableau_public: Prv_tableau_public
