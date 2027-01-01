@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989
-# 103 capabilities, 1401 providers, 9005 typed functions, 20 refused.
+# Manifest version: 269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6
+# 103 capabilities, 1401 providers, 9010 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -2466,6 +2466,7 @@ class Cap_leads_LeadInput_In(TypedDict):
 class Cap_leads_EnrichOptions_In(TypedDict):
     linkedin: NotRequired[bool]
     githubSearch: NotRequired[bool]
+    xGuess: NotRequired[bool]
     talks: NotRequired[bool]
     events: NotRequired[bool]
     web: NotRequired[bool]
@@ -44089,6 +44090,72 @@ class Prv_donsappliances_DonsAppliancesProduct_Out(TypedDict):
     inStock: bool
     inventoryLabel: str | None
     url: str
+
+class Prv_doordash_DoordashAddToCartArgs_In(TypedDict):
+    store: str
+    item: str
+    quantity: NotRequired[float]
+    instructions: NotRequired[str]
+
+class Prv_doordash_DoordashCart_Out(TypedDict):
+    cartId: str | None
+    store: Prv_doordash_DoordashCart_Out_store_u0_Out | None
+    items: list[Prv_doordash_DoordashCart_Out_items_item_Out]
+    subtotal: float | None
+    currency: str | None
+    checkout: Prv_doordash_DoordashCheckoutHandoff_Out
+
+class Prv_doordash_DoordashCart_Out_store_u0_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_doordash_DoordashCart_Out_items_item_Out(TypedDict):
+    lineId: str
+    itemId: str
+    name: str
+    quantity: float
+    options: list[str]
+    instructions: str | None
+    lineTotal: float | None
+
+class Prv_doordash_DoordashCheckoutHandoff_Out(TypedDict):
+    status: Literal["ready_to_checkout"] | Literal["needs_login"] | Literal["unavailable"]
+    url: str
+    urlKind: NotRequired[Literal["carries_items"] | Literal["signed_in_cart"] | Literal["product_page"]]
+    account: Prv_doordash_DoordashCheckoutAccount_Out
+    summary: Prv_doordash_DoordashCheckoutSummary_Out | None
+    reason: NotRequired[str]
+    detail: NotRequired[str]
+    expiresAt: NotRequired[str]
+    warnings: list[str]
+
+class Prv_doordash_DoordashCheckoutAccount_Out(TypedDict):
+    site: str
+    hint: str
+    signedInAs: NotRequired[str]
+    signInUrl: NotRequired[str]
+
+class Prv_doordash_DoordashCheckoutSummary_Out(TypedDict):
+    items: list[Prv_doordash_DoordashCheckoutItem_Out]
+    total: str | None
+    currency: str
+
+class Prv_doordash_DoordashCheckoutItem_Out(TypedDict):
+    title: str
+    variant: str | None
+    quantity: float
+    unitPrice: str | None
+    lineTotal: str | None
+    url: NotRequired[str]
+    id: NotRequired[str]
+
+class Prv_doordash_updateCartItem_args_In(TypedDict):
+    lineId: str
+    quantity: float
+
+class Prv_doordash_removeFromCart_args_In(TypedDict):
+    lineId: str
 
 class Prv_doordash_DoordashFindAddressArgs_In(TypedDict):
     address: str
@@ -174118,6 +174185,36 @@ class Prv_doordash(Protocol):
     query with the delivery fee, rating and ETA DoorDash itself advertises on the results
     card.
     """
+
+    async def addToCart(self, args: Prv_doordash_DoordashAddToCartArgs_In, /) -> Prv_doordash_DoordashCart_Out:
+        """Adds one menu item (store, item name exactly as getMenu returned it, quantity,
+        instructions) to a guest DoorDash cart and returns the cart with a `checkout` handoff.
+        The cart lasts for this script run only, so chain getCart and the other cart calls in
+        the same script. An item that needs a required choice (protein, size) cannot be added
+        yet and is refused with DoorDash's reason. Never checks out or pays.
+        """
+
+    async def getCart(self, /) -> Prv_doordash_DoordashCart_Out:
+        """Returns this run's guest DoorDash cart: each line (lineId, name, quantity, line total),
+        the subtotal, the store and a `checkout` handoff. Empty until addToCart is called in the
+        same script; it does not read a signed-in customer's own cart. Read-only.
+        """
+
+    async def updateCartItem(self, args: Prv_doordash_updateCartItem_args_In, /) -> Prv_doordash_DoordashCart_Out:
+        """Sets the quantity of one line (lineId from addToCart or getCart) of this run's guest
+        DoorDash cart and returns the cart with its `checkout` handoff. Never checks out or
+        pays.
+        """
+
+    async def removeFromCart(self, args: Prv_doordash_removeFromCart_args_In, /) -> Prv_doordash_DoordashCart_Out:
+        """Removes one line (lineId) from this run's guest DoorDash cart and returns what is left
+        with its `checkout` handoff. Never checks out or pays.
+        """
+
+    async def clearCart(self, /) -> Prv_doordash_DoordashCart_Out:
+        """Empties this run's guest DoorDash cart, line by line, and returns the empty cart. Never
+        checks out or pays.
+        """
 
     async def findAddress(self, args: Prv_doordash_DoordashFindAddressArgs_In, /) -> list[Prv_doordash_AddressPrediction_Out]:
         """Turns a street address or place the caller types into DoorDash's own geocoded candidates

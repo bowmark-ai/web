@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989
-// 103 capabilities, 1401 providers, 9033 typed functions, 20 refused.
+// Manifest version: 269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6
+// 103 capabilities, 1401 providers, 9038 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,362 sites under bowmark.sites, 680,505 functions, sharing 7,252 interface(s).
 //
@@ -3728,6 +3728,7 @@ interface LeadInput {
 interface EnrichOptions {
   linkedin?: boolean; // read the LinkedIn profile, default true; needs a saved LinkedIn login on the run. Pass false once your daily LinkedIn budget (~80 profiles) is spent
   githubSearch?: boolean; // search GitHub for the person's own account, default true; false skips it (a passed `github` and the company's commits are still read), for a caller that wants only the work email
+  xGuess?: boolean; // guess their X handle from the name, default true; false skips it, for a caller that wants only the work email
   talks?: boolean; // talks, podcasts and speaker pages (YouTube + transcripts, Apple Podcasts episodes, the Sessionize profile), default true; the slowest leg
   events?: boolean; // the company's own Luma calendar (needs `domain`): events they host, and the LinkedIn, X and site on their Luma host record; default true
   web?: boolean; // open-web search for booking pages, events and articles, default false: each query is a metered Serper credit (up to 4 per person)
@@ -64349,11 +64350,97 @@ interface DoordashRetailSearch {
   nextCursor: string | null; // pass back as `cursor` for the next page; null on the last
 }
 
+interface DoordashAddToCartArgs {
+  store: string; // store id or store URL
+  item: string; // the item's name exactly as getMenu returned it
+  quantity?: number; // default 1, at most 99
+  instructions?: string;
+}
+
+interface DoordashCheckoutAccount {
+  site: string;
+  hint: string;
+  signedInAs?: string;
+  signInUrl?: string;
+}
+
+interface DoordashCheckoutItem {
+  title: string;
+  variant: string | null;
+  quantity: number;
+  unitPrice: string | null;
+  lineTotal: string | null;
+  url?: string;
+  id?: string;
+} // prices are decimal strings
+
+interface DoordashCheckoutSummary {
+  items: DoordashCheckoutItem[];
+  total: string | null;
+  currency: string;
+}
+
+/** Where to finish: open url, signed in as account. Bowmark never pays. status is ready_to_checkout, needs_login or unavailable (reason + detail say why). */
+interface DoordashCheckoutHandoff {
+  status: "ready_to_checkout" | "needs_login" | "unavailable";
+  url: string;
+  urlKind?: "carries_items" | "signed_in_cart" | "product_page";
+  account: DoordashCheckoutAccount;
+  summary: DoordashCheckoutSummary | null;
+  reason?: string;
+  detail?: string;
+  expiresAt?: string;
+  warnings: string[];
+}
+
+interface DoordashCart {
+  cartId: string | null;
+  store: { id: string; name: string; url: string } | null;
+  items: { lineId: string; itemId: string; name: string; quantity: number; options: string[]; instructions: string | null; lineTotal: number | null /* dollars */ }[];
+  subtotal: number | null; // dollars, before fees and tax
+  currency: string | null;
+  checkout: DoordashCheckoutHandoff;
+}
+
   /**
    * DoorDash's own store search — returns real, currently-listed stores for a free-text query
    * with the delivery fee, rating and ETA DoorDash itself advertises on the results card.
    */
   interface Unit {
+    /**
+     * Adds one menu item (store, item name exactly as getMenu returned it, quantity, instructions)
+     * to a guest DoorDash cart and returns the cart with a `checkout` handoff. The cart lasts for
+     * this script run only, so chain getCart and the other cart calls in the same script. An item
+     * that needs a required choice (protein, size) cannot be added yet and is refused with
+     * DoorDash's reason. Never checks out or pays.
+     */
+    addToCart(args: DoordashAddToCartArgs): Promise<DoordashCart>;
+
+    /**
+     * Returns this run's guest DoorDash cart: each line (lineId, name, quantity, line total), the
+     * subtotal, the store and a `checkout` handoff. Empty until addToCart is called in the same
+     * script; it does not read a signed-in customer's own cart. Read-only.
+     */
+    getCart(): Promise<DoordashCart>;
+
+    /**
+     * Sets the quantity of one line (lineId from addToCart or getCart) of this run's guest
+     * DoorDash cart and returns the cart with its `checkout` handoff. Never checks out or pays.
+     */
+    updateCartItem(args: {lineId: string, quantity: number}): Promise<DoordashCart>;
+
+    /**
+     * Removes one line (lineId) from this run's guest DoorDash cart and returns what is left with
+     * its `checkout` handoff. Never checks out or pays.
+     */
+    removeFromCart(args: {lineId: string}): Promise<DoordashCart>;
+
+    /**
+     * Empties this run's guest DoorDash cart, line by line, and returns the empty cart. Never
+     * checks out or pays.
+     */
+    clearCart(): Promise<DoordashCart>;
+
     /**
      * Turns a street address or place the caller types into DoorDash's own geocoded candidates —
      * formatted address, latitude/longitude and DoorDash's own place id for each. Read-only.

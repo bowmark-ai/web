@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989
-// 9005 checked, 20 unchecked.
+// Manifest version: 269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6
+// 9010 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "f341aa1eb9583d667187c9c8795987016952153a80bf54b6cee971a46b2f5989",
+  "version": "269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6",
   "units": {
     "address_validation": {
       "defs": {
@@ -4743,6 +4743,13 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             },
             {
+              "name": "xGuess",
+              "schema": {
+                "k": "boolean"
+              },
+              "optional": true
+            },
+            {
               "name": "talks",
               "schema": {
                 "k": "boolean"
@@ -4893,7 +4900,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "enrich": "6aa1bb713d2bce41"
+        "enrich": "0c31b3445bcaa018"
       }
     },
     "llm": {
@@ -87576,6 +87583,39 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.doordash": {
       "defs": {
+        "DoordashAddToCartArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "store",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "item",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "quantity",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "instructions",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "DoordashFindAddressArgs": {
           "k": "object",
           "props": [
@@ -87696,6 +87736,61 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "addToCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DoordashAddToCartArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCart": [],
+        "updateCartItem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "lineId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "quantity",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "removeFromCart": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "lineId",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "clearCart": [],
         "findAddress": [
           {
             "name": "args",
@@ -88052,22 +88147,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "findAddress": "12c84df5bc008721",
-        "search": "a529b7bd07f23f33",
-        "getStore": "7304d35df4ab7f73",
-        "getStoreReviews": "078cba230fb185c9",
-        "getMenu": "9725bce1ab0f39ac",
-        "getMenuItem": "55f8024a0f9034f0",
-        "browseStores": "d40b76ffec954c51",
-        "listCuisines": "82e3d24d2d3e06db",
-        "searchDishes": "02211c7ef531c0d2",
-        "listOrders": "b8c3c2ba784eb1bb",
-        "getMyAccount": "db4b8e03d31dcb3b",
-        "listMyAddresses": "59c3d0c1e5de1b61",
-        "listSavedStores": "b98b591546d5eda0",
-        "getOrder": "4d521c6408008b91",
-        "getRetailStore": "7cc014a05aea2da2",
-        "searchStoreProducts": "9565600a640d17bd"
+        "addToCart": "3ff01b16d56168ea",
+        "getCart": "1a657d8f2fe731ce",
+        "updateCartItem": "5b4fc35adbf5122f",
+        "removeFromCart": "1aea6b4ecd4947e4",
+        "clearCart": "1a657d8f2fe731ce",
+        "findAddress": "444fc9d65d2888de",
+        "search": "4d966b56e433a5c8",
+        "getStore": "7742871ed8f26489",
+        "getStoreReviews": "617c8ba1f3f930ad",
+        "getMenu": "26f927399f9e3087",
+        "getMenuItem": "7ffacef743023e40",
+        "browseStores": "f92b329619120941",
+        "listCuisines": "5fe829aa277d2294",
+        "searchDishes": "34f122fb32117b88",
+        "listOrders": "203044215ab0e524",
+        "getMyAccount": "3d81a35adb390ce4",
+        "listMyAddresses": "3e50100be8f2de57",
+        "listSavedStores": "c27fef9a90bc29c5",
+        "getOrder": "91926bb33ffb1883",
+        "getRetailStore": "dac36d14c18af028",
+        "searchStoreProducts": "d6f4add2e1c3faad"
       }
     },
     "providers.doras": {

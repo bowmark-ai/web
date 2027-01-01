@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 186,963 sites, generated 2027-01-01.
+# Every website Bowmark covers and the functions it has: 186,965 sites, generated 2027-01-01.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -150,6 +150,7 @@
 = 068ae721 cheet_ask#021d7e4e doc_compress#f6c576b8 doc_decompress#2fc85992 doc_ingest_manifest#ec085879 doc_manybody#ec085879 doc_search#7a969c2d doc_tree#60c948fe mem8_anchor#dc14df64 mem8_recall#4217b2b1 mem8_tree#3c580d94 pad_checkpoint#aa192786 pad_edit#b4d0b5e3 pad_history#46c3ea6c pad_hook_register#dfa65878 pad_list#a6449078 pad_presence#7723849a pad_read#3c70671a pad_watch#10cf68b6 repo_ingest#b38a3167 studio_status#ac059f29
 = 06bbc96c get_card_prices#d9dfbbbd get_deals#500ac8f7 get_population#d043055d get_population_history#d043055d get_price_history#d043055d get_sales#badcf150 identify_card_photo#ce2fe4a9 search_cards#9fcc0203
 = 06bbf3db addToCart#22802799 createCart#50771620 getDataServicesMagentoExtensionContext#36bfe66c getDataServicesStoreConfigurationContext#36bfe66c getDataServicesStorefrontInstanceContext#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#dcd3df34 removeFromCart#c9741582 resolveUrl#2ae161e6 searchProducts#5ac04471
+= 06d0bfbe addToCart browseStores clearCart findAddress getCart getMenu getMenuItem getMyAccount getOrder getRetailStore getStore getStoreReviews listCuisines listMyAddresses listOrders listSavedStores removeFromCart search searchDishes searchStoreProducts updateCartItem
 = 06dcb6e4 get_vacancy#03ee786b salary_benchmark#11753fb8 search_vacancies#1d30af17
 = 06dfd48d get_entity#aba6305b list_entities#1435f382 search#92a1251b
 = 06e9182b check_barcode#f602b123 coverage_test#f1a84b08 generate_barcode#17a3102f get_usage#daea6ffc lookup_barcode#743260f6 lookup_barcodes#3ec9f9d6 search_products#b17a5904
@@ -3400,7 +3401,6 @@
 = 876c1a6c query_docs_filesystem_prefect#1c279d62 search_prefect#58af85d0 submit_feedback#7fd329e5
 = 877486cf listArticle#fcaef562 listArticles#f7fe222f listCase#7b21df1e listCases#abed3f7f listCategories#99bb3296 listCategory#fcaef562 listClient#fcaef562 listClients#82a7d28b listEvent#7b21df1e listEvents#1321d39b listFrontpage#6e3e85b6 listGlobal#5966bae8 listI18NLocale#fcaef562 listI18NLocales#783f0342 listMezhdunarodnyeSankczii#ee2364a6 listNews#abed3f7f listNews2#7b21df1e listPartner#7b21df1e listPartners#1321d39b listPractice#7b21df1e listPractices#1321d39b listPublication#7b21df1e listPublications#1321d39b listRating#7b21df1e read#70374286
 = 87780a37 find_commission_listings#80c61142 get_artist#04b5138f search_artists#71621603 search_artwork#2db64a63 search_characters#8516ade4 search_locations#de57bb45 search_species#9e3af502 search_tags#ee88b38c similar_artwork#d97f0087 site_stats#d9873742
-= 87791d60 clickphone_cauta#df24e2f3 clickphone_cere_oferta#00c4ff9f clickphone_contact#d9873742 clickphone_ghid#3d2e535e clickphone_pachete#d9873742 clickphone_pagina#b2ec8fb4 clickphone_recomanda#9f23aec0 clickphone_tarife#8b38075d
 = 87872e64 createCart#50771620 getAmReviewSetting#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAdvreview#1b569bf8 listAmReviewWidget#78ae0844 listCategories#36bfe66c listCategoryProducts#f692c99c listFaqGroups#f80872ca listFaqs#dd2c6180 read#18227ee0 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 8794cdd1 ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getPersonalizedRitual getRitualQuizOptions get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 879f1fa5 get_hypermatic_product#338522f7 list_hypermatic_products#8b6cfc39
@@ -5003,7 +5003,6 @@
 = c442b69b getCategory#df8d5080 getComment#15b50bce getComponent#c9bd3d05 getContentNode#589a6dc4 getGlobalStylesheet#f5b318ac getNode#f25cfcc3 listCategories#b62a4dd8 listComponents#2ae9aadc listContentNodes#b62a4dd8 listContentTypes#53901ac2 listMediaItems#b62a4dd8 listMenuItems#b62a4dd8 listMenus#b62a4dd8 listPages#d4d83afd listPlugins#d4d83afd listPostFormats#d4d83afd listPosts#d4d83afd listRegisteredScripts#d4d83afd listRegisteredStylesheets#d4d83afd listRevisions#d4d83afd listTags#d4d83afd listTaxonomies#1b6b05a9 listTerms#d4d83afd listThemes#1b6b05a9 read#b45eeef1
 = c44fbb86 getChatData#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c getTrackingData#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#30abff65 resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = c450656d createCart#50771620 getAmRmaPolicy#5966bae8 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#cdd8a270 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listXsearchBestsellerProducts#5966bae8 read#fbc46010 resolveUrl#2ae161e6 searchProducts#28889d32 searchXsearchBlogs#c699f635
-= c455d284 browseStores findAddress getMenu getMenuItem getMyAccount getOrder getRetailStore getStore getStoreReviews listCuisines listMyAddresses listOrders listSavedStores search searchDishes searchStoreProducts
 = c4569834 aggregate#57faaa93 describe_variable#8ff47a39 estimate#7cdfe325 find_stations#5620a111 get_citation#0649bafa get_data#8bf70aed list_datasets#d42d3c6b search_variables#62bbc6d9
 = c46f4544 get_listing#2bee4694 search_brokers#aa856579 search_companies#4a28c7d5 search_listings#40ca16eb search_projects#8064bdba
 = c4708874 search_buses#1c8c1e6e search_ferries#c67a307f search_flights#011c373c search_hotels#05ce265e
@@ -49017,7 +49016,7 @@
 4wdindustries.com.au	bbc58b40
 4wdsupacentre.com.au	a8234137
 4wdwarehouse.co.nz	bbc58b40
-4x4andcamping.com	bbc58b40
+4x4andcamping.com	fc552df4
 4x4andcamping.com.au	97e5c747
 4x4downunder.com.au	bbc58b40
 4x4extras.com.au	bb34c1bd
@@ -60640,6 +60639,7 @@ babiesandbabieskids.com	05a9bb9e
 babiesdecor.com	bbc58b40
 babiesfrock-main.myshopify.com	a9af6443
 babiesrus.co.za	485f7d3c
+babiesrus.com	da39a3ee
 babiesstore.pk	bbc58b40
 babiesworld.com.pk	bbc58b40
 babiolab.com	bb34c1bd
@@ -75377,7 +75377,6 @@ clicknfurnish.com	bbc58b40
 clicknplant.co.za	bb34c1bd
 clickon.pro	8a4ed99d
 clickoncare.com	bbc58b40
-clickphone.ro	87791d60
 clickrs.de	bbc58b40
 clicksoffice.com	bb34c1bd
 clicksteel.com.au	bb34c1bd
@@ -84613,7 +84612,7 @@ dooney.com	bbc58b40
 door-trim-guide-13229.myshopify.com	61e64875
 doorburst.myshopify.com	61e64875
 doorcountypulse.com	05a9bb9e
-doordash.com	c455d284
+doordash.com	06d0bfbe
 doordiyfashion.myshopify.com	a9af6443
 doorhandles.co.uk	bbc58b40
 doorhome.fi	bb34c1bd
@@ -106449,7 +106448,6 @@ hobbytron.com	bbc58b40
 hobbyvault.com.au	bbc58b40
 hobbywingdirect.com	a8234137
 hobbyxstore.com	a8234137
-hobbyzone.com	e029e283
 hobi.lt	a8234137
 hobibear.co.uk	bbc58b40
 hobibear.com	97e5c747
@@ -112345,7 +112343,7 @@ jaffeandneale.co.uk	bb34c1bd
 jafferjees.com	bbc58b40
 jaffys-fish.myshopify.com	a9af6443
 jafperfumes.com	bbc58b40
-jafra.com	bbc58b40
+jafra.com	61e64875
 jafra.com.mx	97e5c747
 jafraqa.myshopify.com	a9af6443
 jafspot.com	bbc58b40
@@ -117742,6 +117740,7 @@ klikcamera.com	bbc58b40
 klikdoposla.com	3532f2f2
 klikgiftingsolutions.com	bb34c1bd
 klikk.com.mt	a8234137
+kliklak.rs	357f4ac8
 klikmuebles.cl	a8234137
 klikpvc.nl	05a9bb9e
 klim.com	a8234137
@@ -119535,6 +119534,7 @@ ladrome.bio	bbc58b40
 laduree.com	bbc58b40
 laduree.fr	97e5c747
 laduti.de	05a9bb9e
+ladwgdn.com	da39a3ee
 lady-belle-fabric.myshopify.com	a9af6443
 lady-charm-jewelry.myshopify.com	a9af6443
 lady-dragon-glassworks.myshopify.com	a9af6443
@@ -126375,6 +126375,7 @@ maison-du-foot.com	05a9bb9e
 maison-du-savon-de-marseille.fr	bbc58b40
 maison-et-jardin.myshopify.com	a9af6443
 maison-extravaganza.myshopify.com	a9af6443
+maison-fauve.com	da39a3ee
 maison-fayard-wines.myshopify.com	a9af6443
 maison-fragile-2.myshopify.com	a9af6443
 maison-julie-ferrez.myshopify.com	a9af6443
