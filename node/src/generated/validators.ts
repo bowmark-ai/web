@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6
-// 9010 checked, 20 unchecked.
+// Manifest version: 9bb52ef1d6087741ed7731672be13c14b12cf1196ac5131ab8f2fd56d4dfd184
+// 9015 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6",
+  "version": "9bb52ef1d6087741ed7731672be13c14b12cf1196ac5131ab8f2fd56d4dfd184",
   "units": {
     "address_validation": {
       "defs": {
@@ -286304,6 +286304,225 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "getQuoteFormFields": "2e0fb9e47183d04b",
         "getQuoteFormFieldOptions": "71fe1aef68ec8f71"
+      }
+    },
+    "providers.totalwine": {
+      "defs": {
+        "FiltersArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "ProductArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "product",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "pageSize",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "expert-ratings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "customer-ratings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price-asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price-desc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name-asc"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name-desc"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "filters",
+              "schema": {
+                "k": "record",
+                "value": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            }
+          ]
+        },
+        "StoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "StoresArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSearchFilters": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FiltersArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProduct": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ProductArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StoresArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getStore": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StoreArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "6cff944760248f1b",
+        "getSearchFilters": "1cf21075d6b7a28d",
+        "getProduct": "8eb0103cca5d77ef",
+        "findStores": "520483914bffd272",
+        "getStore": "a9b28fc9a16bbb52"
       }
     },
     "providers.toyota": {

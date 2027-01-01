@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 269066b693fefcdafd074be4d0f0f173a4bb790517728585e578ea5bf8c590c6
-# 103 capabilities, 1401 providers, 9010 typed functions, 20 refused.
+# Manifest version: 9bb52ef1d6087741ed7731672be13c14b12cf1196ac5131ab8f2fd56d4dfd184
+# 103 capabilities, 1402 providers, 9015 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -136841,6 +136841,130 @@ class Prv_totalplastics_TotalplasticsQuoteFormField_Out(TypedDict):
     required: bool
     options: list[str]
 
+class Prv_totalwine_SearchArgs_In(TypedDict):
+    query: str
+    storeId: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["expert-ratings"] | Literal["customer-ratings"] | Literal["price-asc"] | Literal["price-desc"] | Literal["name-asc"] | Literal["name-desc"]]
+    filters: NotRequired[Mapping[str, str]]
+
+class Prv_totalwine_ProductPage_Out(TypedDict):
+    results: list[Prv_totalwine_Product_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    store: Prv_totalwine_StoreRef_Out
+
+class Prv_totalwine_Product_Out(TypedDict):
+    id: str
+    name: str
+    brand: str | None
+    url: str
+    size: str | None
+    price: float | None
+    regularPrice: float | None
+    currency: Literal["USD"]
+    offer: str | None
+    stock: float | None
+    purchaseLimit: float | None
+    pickup: Prv_totalwine_Fulfilment_Out | None
+    delivery: Prv_totalwine_Fulfilment_Out | None
+    shipping: Prv_totalwine_Fulfilment_Out | None
+    aisle: str | None
+    rating: float | None
+    reviewCount: float
+    expertRating: float | None
+    expertSource: str | None
+    description: str | None
+    tasteNotes: list[str]
+    country: str | None
+    region: str | None
+    type: str | None
+    varietal: str | None
+    image: str | None
+    storeId: str
+    storeName: str | None
+
+class Prv_totalwine_Fulfilment_Out(TypedDict):
+    available: bool
+    message: str | None
+
+class Prv_totalwine_StoreRef_Out(TypedDict):
+    id: str
+    name: str
+    state: str | None
+
+class Prv_totalwine_FiltersArgs_In(TypedDict):
+    query: str
+    storeId: NotRequired[str]
+
+class Prv_totalwine_SearchFilters_Out(TypedDict):
+    query: str
+    total: float
+    sorts: list[str]
+    filters: list[Prv_totalwine_SearchFilter_Out]
+
+class Prv_totalwine_SearchFilter_Out(TypedDict):
+    id: str
+    name: str
+    values: list[Prv_totalwine_SearchFilter_Out_values_item_Out]
+
+class Prv_totalwine_SearchFilter_Out_values_item_Out(TypedDict):
+    id: str
+    name: str
+    count: float
+
+class Prv_totalwine_ProductArgs_In(TypedDict):
+    product: str
+    storeId: NotRequired[str]
+
+class Prv_totalwine_StoresArgs_In(TypedDict):
+    state: NotRequired[str]
+    query: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_totalwine_StorePage_Out(TypedDict):
+    results: list[Prv_totalwine_StoreRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_totalwine_StoreRow_Out(TypedDict):
+    id: str
+    name: str
+    state: str
+    url: str
+
+class Prv_totalwine_StoreArgs_In(TypedDict):
+    storeId: str
+
+class Prv_totalwine_Store_Out(TypedDict):
+    id: str
+    name: str
+    address: str | None
+    city: str | None
+    state: str | None
+    zip: str | None
+    phone: str | None
+    latitude: float | None
+    longitude: float | None
+    timeZone: str | None
+    hours: list[Prv_totalwine_Store_Out_hours_item_Out]
+    curbside: bool
+    delivery: bool
+    sellsSpirits: bool
+
+class Prv_totalwine_Store_Out_hours_item_Out(TypedDict):
+    day: str
+    closed: bool
+    open: str | None
+    close: str | None
+
 class Prv_toyota_GetModelArgs_In(TypedDict):
     model: str
     year: NotRequired[float]
@@ -214574,6 +214698,40 @@ class Prv_totalplastics(Protocol):
         value before submitting.
         """
 
+class Prv_totalwine(Protocol):
+    """Total Wine & More, the US wine, spirits and beer store: searchProducts finds bottles
+    with one store's price, stock and aisle; getProduct reads one item; findStores and
+    getStore give store numbers, hours and addresses.
+    """
+
+    async def searchProducts(self, args: Prv_totalwine_SearchArgs_In, /) -> Prv_totalwine_ProductPage_Out:
+        """Search Total Wine & More for wine, spirits, beer and cigars: price, sale price, stock
+        count, aisle, ratings and tasting note at ONE store (`storeId` from findStores;
+        Sacramento, CA when left out). Sort, filter and page.
+        `bowmark.providers.totalwine.searchProducts({ query: "bourbon", storeId: "1108", sort:
+        "price-asc" })`.
+        """
+
+    async def getSearchFilters(self, args: Prv_totalwine_FiltersArgs_In, /) -> Prv_totalwine_SearchFilters_Out:
+        """The filters Total Wine offers for a search (price range, brand, region, size, rating)
+        with each value's id and product count, to pass as searchProducts' `filters`.
+        """
+
+    async def getProduct(self, args: Prv_totalwine_ProductArgs_In, /) -> Prv_totalwine_Product_Out:
+        """One Total Wine item by item number or product page URL: price, sale price, stock, aisle,
+        pickup, delivery and shipping at one store, ratings and tasting note.
+        """
+
+    async def findStores(self, args: Prv_totalwine_StoresArgs_In | None = None, /) -> Prv_totalwine_StorePage_Out:
+        """Total Wine & More stores by state or place name, with the store number the other
+        functions take. `bowmark.providers.totalwine.findStores({ state: "VA" })`.
+        """
+
+    async def getStore(self, args: Prv_totalwine_StoreArgs_In, /) -> Prv_totalwine_Store_Out:
+        """One Total Wine & More store by number: address, phone, coordinates, opening hours per
+        day, and whether it offers curbside pickup, delivery and spirits.
+        """
+
 class Prv_toyota(Protocol):
     """Toyota's US lineup from toyota.com — every model and year with starting MSRP, MPG,
     seating and its build-and-price link.
@@ -223855,6 +224013,7 @@ class BowmarkProviders(Protocol):
     topviewtix: Prv_topviewtix
     torrid: Prv_torrid
     totalplastics: Prv_totalplastics
+    totalwine: Prv_totalwine
     toyota: Prv_toyota
     tradingview: Prv_tradingview
     traktorpool: Prv_traktorpool
