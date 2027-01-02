@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,055 sites, generated 2027-01-02.
+# Every website Bowmark covers and the functions it has: 187,058 sites, generated 2027-01-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1787,7 +1787,6 @@
 = 44f8c79f check_bible_saying#c6984448 compare_denominations#ce0c4768 find_bible_verses#445c01d1 find_prayers#f3cf7f68 find_saint#cf092564 get_article#f8462c47 get_church_year#7f9860a6 get_newsletter#daea6ffc get_prayer_aloud#9979a51e list_courses#daea6ffc list_free_tools#daea6ffc list_topics#daea6ffc lookup_bible_topic#557c6da9 search_articles#6cb56282
 = 450ab8d3 filepico_booklet#c41b9c28 filepico_bookmarks#c41b9c28 filepico_bundle#c41b9c28 filepico_cbzpdf#c41b9c28 filepico_collage#c41b9c28 filepico_compressimages#c41b9c28 filepico_contactsheet#c41b9c28 filepico_convertimages#c41b9c28 filepico_datacsv#c41b9c28 filepico_datajson#c41b9c28 filepico_djvupdf#c41b9c28 filepico_duplex#c41b9c28 filepico_epubpdf#c41b9c28 filepico_extract#c41b9c28 filepico_giftcards#c41b9c28 filepico_heicimages#c41b9c28 filepico_htmltext#c41b9c28 filepico_imagepdf#c41b9c28 filepico_markdownhtml#c41b9c28 filepico_markdownpdf#c41b9c28 filepico_maskimage#c41b9c28 filepico_merge#c41b9c28 filepico_numberpdf#c41b9c28 filepico_organize#c41b9c28 filepico_pdfcompress#c41b9c28 filepico_pdfimages#c41b9c28 filepico_pdfpreflight#c41b9c28 filepico_pdftables#c41b9c28 filepico_perpage#c41b9c28 filepico_photocalendar#c41b9c28 filepico_photocrop#c41b9c28 filepico_photoprivacy#c41b9c28 filepico_photosvideo#c41b9c28 filepico_postcards#c41b9c28 filepico_qrcode#c41b9c28 filepico_remove#c41b9c28 filepico_resizeimages#c41b9c28 filepico_rotate#c41b9c28 filepico_signpdf#c41b9c28 filepico_split#c41b9c28 filepico_spread#c41b9c28 filepico_stamp#c41b9c28 filepico_subconvert#c41b9c28 filepico_subshift#c41b9c28 filepico_subtext#c41b9c28 filepico_svgcompress#c41b9c28 filepico_textdiff#c41b9c28 filepico_tickets#c41b9c28 filepico_vectorize#c41b9c28 filepico_videoaudio#c41b9c28 filepico_videocompress#c41b9c28 filepico_videoformats#c41b9c28 filepico_videointro#c41b9c28 filepico_videomute#c41b9c28 filepico_videotext#c41b9c28 filepico_vintagelabels#c41b9c28 filepico_watermark#c41b9c28 filepico_webpimages#c41b9c28
 = 450d97ae autocomplete_danish_word#9d07df37 fetch_ddo_definition#cd8e41d6 get_entity_info#d9d96b88 get_word_overview#1defaac8 get_word_synsets#250ffe93 sparql_query#ee7abf2c
-= 45257f55 Assistants_ListAssistants#a80ea612 CRMAssociationService_CreateAssociation#2363f97c CRMAssociationService_ListAssociation#0c3625d9 CRMCompanyService_CreateCompany#7d2a7f60 CRMCompanyService_GetMultiCompany#ac58d55b CRMCompanyService_ListCompanies#b86dd038 CRMCompanyService_UpdateCompany#0f4151a2 CRMContext_FindCRMEntity#e45754f0 CRMContext_GetCRMContext#8c4f388e CRMFieldSchemaService_ListFieldSchema#f0b1d45b CRMOpportunityService_CreateOpportunity#7d2a7f60 CRMOpportunityService_GetMultiOpportunity#ac58d55b CRMOpportunityService_ListOpportunities#b86dd038 CRMOpportunityService_UpdateOpportunity#0f4151a2 CRMService_CreateContact#7d2a7f60 CRMService_GetMultiContact#ac58d55b CRMService_ListContacts#b86dd038 CRMService_UpdateContact#0f4151a2 Citations_GetCitationData#375642a5 ConversationService_GetMultiConversationDetailsV2#f35c83a3 ConversationService_ListConversations#9a1a05c7 ConversationService_ListMessages#2ac505cc ConversationService_SearchConversations#0b7f2d0f Knowledge_GetKnowledgeStatus#a07d74dd Knowledge_UpsertKnowledge#0a462b6f ListingProductsService_GetSyncData#37caf700 ListingService_GetListings#4ef894ac MeetingAnalysis_GetConversation#546a6331 MeetingAnalysis_ListConversations#b2404a3d Pipelines_CreatePipeline#bca54b50 Pipelines_ListPipelines#da6fef1d SnapshotService_GetLatestSnapshotID#7da7456d SnapshotService_GetSummary#18928bca SnapshotService_Provision#42ba33b7 SocialContent_Create#0e599420 SocialContent_ListPosts#e8fd3bec SocialContent_Update#069f0b32 SocialPostsV2_ListPostableSocialServices#ff2e7c12 get_doc#be558613 search_docs#ed1bf0ff
 = 452d3e95 getDefaultIpData#5966bae8 getInstallmentPlans#36bfe66c getMstRelatedBlock#83abc5ac getPage#2281b221 getProduct#1f2df331 getRequiresAction#5966bae8 getStoreInfo#36bfe66c listAmProductOptionsProvider#b909b1b9 listCategories#36bfe66c listCategoryProducts#f692c99c listMstRelatedBlocks#91891477 listPickupLocations#c8bb71b4 read#670ea0b1 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 453801b8 check_exclusions#988a1cca detail#b83ace75 document#5a241f52 exclusion_changes#a7523adb exclusion_context#c4daf021 explain_match#0f0163e4 freshness#a6449078 research_opportunity#abc5f047 search#30ae2626 search_exclusions#063ffcaa search_opportunities#02b0e780
 = 453c8a15 getConstructionFolderTree#5966bae8 getConstructionPageNodeTree#599bdbd9 getFolderTree#5966bae8 getHomepage#5966bae8 getPHomepage#1dac6e76 getPageNodeTree#599bdbd9 listCameraPages#1271a2d9 listCameraPagesWithIssues#5966bae8 listConstructionPageNodes#00d6a3d2 listConstructionPages#1271a2d9 listDeletedTrafficCameras#5966bae8 listDownReports#5966bae8 listEuWebcamCameras#1271a2d9 listExternalCameras#00d6a3d2 listOverwatchCameraPages#5966bae8 listPAllConstructionPagesForSitemap#5966bae8 listPAllPagesForSitemap#5966bae8 listPConstructionMapPins#5966bae8 listPMapPins#c3edc489 listPNewCameras#1dac6e76 listPPartners#5966bae8 listPageNodes#00d6a3d2 listPanomaxCameras#1271a2d9 listPartners#599bdbd9 read#0941da28
@@ -73841,6 +73840,7 @@ cherrybombfitness1.myshopify.com	a9af6443
 cherrybox.gr	ff848c35
 cherryclassics.com	bbc58b40
 cherrycloset.in	05a9bb9e
+cherrycollectables.com.au	da39a3ee
 cherrycutlery.com	bb34c1bd
 cherryinterior.com	bb34c1bd
 cherrykitten.com	bbc58b40
@@ -99460,6 +99460,7 @@ gikacoustics.net	97e5c747
 giladshop.myshopify.com	a9af6443
 gilanito.com	05a9bb9e
 gilarpgs.myshopify.com	a9af6443
+gilautomation.com	da39a3ee
 gilbert-young-art.myshopify.com	a9af6443
 gilbertrugby.com	97e5c747
 gilcrease-museum-store.myshopify.com	a9af6443
@@ -121161,6 +121162,7 @@ leelee-knits.myshopify.com	a9af6443
 leeloactive.com	bbc58b40
 leelock.com	bb34c1bd
 leelongs.com	bb34c1bd
+leely.co.uk	da39a3ee
 leemark-dental.myshopify.com	a9af6443
 leemathews.com.au	a8234137
 leemo-designs.myshopify.com	a9af6443
@@ -127079,7 +127081,6 @@ manly-lsc.myshopify.com	a9af6443
 manly-vale-public-school-uniform-shop.myshopify.com	a9af6443
 manlybands.com	e6c30c75
 manlybattery.com	05a9bb9e
-manlykicks.com	e029e283
 manlymanco.com	bbc58b40
 manlytshirt.com	bbc58b40
 manmadebrand.com	e6c30c75
@@ -127765,6 +127766,7 @@ maroko-2-2.myshopify.com	a9af6443
 maroko-3.myshopify.com	a9af6443
 marometta.myshopify.com	a9af6443
 maroon-hornet.myshopify.com	a9af6443
+marosbike.ro	da39a3ee
 marquee-by-bismuth.myshopify.com	a9af6443
 marquee-text.myshopify.com	61e64875
 marqueehealth.myshopify.com	a9af6443
@@ -160272,6 +160274,7 @@ semijoiassantoro.com.br	bbc58b40
 semilac.co.uk	bbc58b40
 seminarland-ostschweiz.myshopify.com	a9af6443
 seminaryhillpress.com	bb34c1bd
+seminte1.eu	da39a3ee
 semiphoto.com	bb34c1bd
 semiwestern.myshopify.com	a9af6443
 semode.de	a8234137
@@ -184724,7 +184727,6 @@ venadoinc.com	97e5c747
 venalisa.com	fc552df4
 venbafragrance.com	97e5c747
 venbest.ua	05a9bb9e
-vendasta.com	45257f55
 vendelas-illustration.myshopify.com	a9af6443
 venderbys.com	bbc58b40
 venderbys.dk	97e5c747
