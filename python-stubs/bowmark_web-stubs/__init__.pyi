@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785
-# 103 capabilities, 1414 providers, 9096 typed functions, 20 refused.
+# Manifest version: b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776
+# 103 capabilities, 1416 providers, 9112 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54604,6 +54604,188 @@ class Prv_flashscore_FlashscoreFindArgs_In(TypedDict):
     limit: NotRequired[float]
     after: NotRequired[str]
 
+class Prv_flickr_FlickrSearchPhotosArgs_In(TypedDict):
+    query: NotRequired[str]
+    tags: NotRequired[Sequence[str]]
+    user: NotRequired[str]
+    license: NotRequired[Literal["any"] | Literal["creativeCommons"] | Literal["commercialUse"] | Literal["publicDomain"]]
+    sort: NotRequired[Literal["relevance"] | Literal["recent"] | Literal["interesting"] | Literal["taken"]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_flickr_FlickrPhotoPage_Out(TypedDict):
+    results: list[Prv_flickr_FlickrPhoto_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_flickr_FlickrPhoto_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    ownerId: str | None
+    ownerName: str | None
+    license: str | None
+    takenAt: str | None
+    uploadedAt: str | None
+    views: float | None
+    faves: float | None
+    comments: float | None
+    tags: list[str]
+    description: str | None
+    imageUrl: str | None
+    originalUrl: str | None
+    latitude: float | None
+    longitude: float | None
+    media: str
+
+class Prv_flickr_FlickrPhotoArgs_In(TypedDict):
+    photo: str
+
+class Prv_flickr_FlickrPhotoDetail_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    url: str
+    ownerId: str | None
+    ownerName: str | None
+    ownerRealName: str | None
+    license: str | None
+    takenAt: str | None
+    uploadedAt: str | None
+    views: float | None
+    comments: float | None
+    tags: list[str]
+    latitude: float | None
+    longitude: float | None
+    media: str
+    downloadAllowed: bool
+    sizes: list[Prv_flickr_FlickrPhotoDetail_Out_sizes_item_Out]
+
+class Prv_flickr_FlickrPhotoDetail_Out_sizes_item_Out(TypedDict):
+    label: str
+    width: float | None
+    height: float | None
+    url: str
+
+class Prv_flickr_FlickrComments_Out(TypedDict):
+    photoId: str
+    comments: list[Prv_flickr_FlickrComments_Out_comments_item_Out]
+
+class Prv_flickr_FlickrComments_Out_comments_item_Out(TypedDict):
+    id: str
+    authorId: str | None
+    authorName: str | None
+    postedAt: str | None
+    text: str
+    url: str | None
+
+class Prv_flickr_FlickrQueryArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_flickr_FlickrUserPage_Out(TypedDict):
+    results: list[Prv_flickr_FlickrUserPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_flickr_FlickrUserPage_Out_results_item_Out(TypedDict):
+    id: str
+    username: str
+    realName: str | None
+    isPro: bool
+    url: str
+
+class Prv_flickr_FlickrUserArgs_In(TypedDict):
+    user: str
+
+class Prv_flickr_FlickrUser_Out(TypedDict):
+    id: str
+    username: str
+    realName: str | None
+    location: str | None
+    description: str | None
+    isPro: bool
+    photoCount: float | None
+    firstPhotoTakenAt: str | None
+    url: str
+    photosUrl: str
+
+class Prv_flickr_FlickrUserListArgs_In(TypedDict):
+    user: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_flickr_FlickrAlbumList_Out(TypedDict):
+    results: list[Prv_flickr_FlickrAlbumList_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_flickr_FlickrAlbumList_Out_results_item_Out(TypedDict):
+    id: str
+    title: str
+    description: str | None
+    photoCount: float | None
+    videoCount: float | None
+    views: float | None
+    createdAt: str | None
+    url: str
+
+class Prv_flickr_FlickrAlbumArgs_In(TypedDict):
+    album: str
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_flickr_FlickrAlbumPage_Out(TypedDict):
+    results: list[Prv_flickr_FlickrPhoto_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    albumTitle: str | None
+    ownerName: str | None
+
+class Prv_flickr_FlickrGroupPage_Out(TypedDict):
+    results: list[Prv_flickr_FlickrGroupPage_Out_results_item_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_flickr_FlickrGroupPage_Out_results_item_Out(TypedDict):
+    id: str
+    name: str
+    description: str | None
+    members: float | None
+    photoCount: float | None
+    topicCount: float | None
+    url: str
+
+class Prv_flickr_FlickrExploreArgs_In(TypedDict):
+    date: NotRequired[str]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_flickr_FlickrExplorePage_Out(TypedDict):
+    results: list[Prv_flickr_FlickrPhoto_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    date: str | None
+
 class Prv_flightradar24_flightradar24AircraftArgs_In(TypedDict):
     registration: str
 
@@ -69300,6 +69482,75 @@ class Prv_homedepot_HomeDepotBrandPage_Out(TypedDict):
     coverage: Prv_homedepot_ListCoverage_Out
 
 class Prv_homedepot_HomeDepotBrandPage_Out_brands_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotListServicesArgs_In(TypedDict):
+    query: NotRequired[str]
+
+class Prv_homedepot_HomeDepotServiceList_Out(TypedDict):
+    query: str | None
+    services: list[Prv_homedepot_HomeDepotServiceList_Out_services_item_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+
+class Prv_homedepot_HomeDepotServiceList_Out_services_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotCostGuideArgs_In(TypedDict):
+    guide: str
+
+class Prv_homedepot_HomeDepotCostGuide_Out(TypedDict):
+    title: str
+    url: str
+    averageCost: str | None
+    rating: float | None
+    reviewCount: float | None
+    sections: list[Prv_homedepot_HomeDepotCostGuide_Out_sections_item_Out]
+
+class Prv_homedepot_HomeDepotCostGuide_Out_sections_item_Out(TypedDict):
+    heading: str
+    text: str
+
+class Prv_homedepot_HomeDepotSearchArticlesArgs_In(TypedDict):
+    query: str
+    after: NotRequired[str]
+
+class Prv_homedepot_HomeDepotArticlePage_Out(TypedDict):
+    query: str
+    totalArticles: float
+    articles: list[Prv_homedepot_HomeDepotArticlePage_Out_articles_item_Out]
+    coverage: Prv_homedepot_ListCoverage_Out
+
+class Prv_homedepot_HomeDepotArticlePage_Out_articles_item_Out(TypedDict):
+    title: str
+    url: str
+
+class Prv_homedepot_HomeDepotGetArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_homedepot_HomeDepotArticle_Out(TypedDict):
+    title: str
+    url: str
+    type: str | None
+    difficulty: str | None
+    duration: str | None
+    updated: str | None
+    introduction: str
+    steps: list[Prv_homedepot_HomeDepotArticle_Out_steps_item_Out]
+    materials: list[Prv_homedepot_HomeDepotArticle_Out_materials_item_Out]
+    otherProducts: list[Prv_homedepot_HomeDepotArticle_Out_otherProducts_item_Out]
+
+class Prv_homedepot_HomeDepotArticle_Out_steps_item_Out(TypedDict):
+    number: float
+    title: str
+    text: str
+
+class Prv_homedepot_HomeDepotArticle_Out_materials_item_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_homedepot_HomeDepotArticle_Out_otherProducts_item_Out(TypedDict):
     name: str
     url: str
 
@@ -125131,6 +125382,62 @@ class Prv_sports247_Sports247SearchResult_Out(TypedDict):
     board: str | None
     imageUrl: str | None
 
+class Prv_sportscardspro_SportsCardSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    sort: NotRequired[Literal["popularity"] | Literal["name"] | Literal["price"] | Literal["change"]]
+
+class Prv_sportscardspro_SportsCardSearchResult_Out(TypedDict):
+    results: list[Prv_sportscardspro_SportsCardRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_sportscardspro_SportsCardRow_Out(TypedDict):
+    id: str
+    name: str
+    rookie: bool
+    set: str | None
+    url: str
+    imageUrl: str | None
+    ungraded: float | None
+    grade9: float | None
+    psa10: float | None
+
+class Prv_sportscardspro_SportsCardArgs_In(TypedDict):
+    url: str
+    grade: NotRequired[str]
+    salesPerGrade: NotRequired[float]
+
+class Prv_sportscardspro_SportsCard_Out(TypedDict):
+    id: str
+    name: str
+    set: str | None
+    url: str
+    imageUrl: str | None
+    currency: Literal["USD"]
+    prices: list[Prv_sportscardspro_SportsCard_Out_prices_item_Out]
+    sales: list[Prv_sportscardspro_SportsCard_Out_sales_item_Out]
+    attributes: Mapping[str, str]
+
+class Prv_sportscardspro_SportsCard_Out_prices_item_Out(TypedDict):
+    grade: str
+    price: float | None
+
+class Prv_sportscardspro_SportsCard_Out_sales_item_Out(TypedDict):
+    grade: str
+    shownOnSite: float
+    recent: list[Prv_sportscardspro_SportsCardSale_Out]
+
+class Prv_sportscardspro_SportsCardSale_Out(TypedDict):
+    date: str
+    title: str
+    price: float | None
+    marketplace: str | None
+    url: str | None
+
 class Prv_spotapps_SpotappsFindRestaurantArgs_In(TypedDict):
     url: str
 
@@ -165026,30 +165333,29 @@ class Prv_bing(Protocol):
         genuinely ran out of pages; never read a short answer as a cap. `coverage.nextCursor`
         passed back as `after` reads on to the next rows of Bing's ranking, leaving out every
         row already returned, the first 50 and those past them. THREE FURTHER LIMITS, present
-        whatever `limit` is. (1) It NEVER returns an empty list — a query of three invented
-        words came back with ten confident, unrelated rows, and a long-tail query (an obscure
-        company name plus "pricing", say) can get the same substituted treatment. (2) It IGNORES
-        search operators, so `site:reddit.com …` is not scoped to reddit. (3) MEASURED
-        2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD query by
-        reducing it to the single most popular word in it and returning that word's results —
-        "React useEffect dependency array" comes back as React's own homepage, and a nine-word
-        query naming a company, a job and a protocol came back as the results for the one
-        two-letter acronym in it. Quoting the proper noun, shortening the query and site-scoping
-        it were all tried and all returned the identical substituted set, so rewriting the query
-        does not help. `warnings` flags five shapes. Four read the words: no row sharing a
-        single word with the query, every row matching only a generic word like "pricing" while
-        the thing you named is absent, or fewer than half the query's subject words appearing
-        anywhere in the results, or a NAME you gave — a place, a person, a brand, capitalised or
-        after "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
-        answered coffee shops in Nashville, localised to the exit). The fifth reads Bing's own
-        behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
-        answer that differs the second time is a random decoy, because a query Bing can actually
-        answer is stable across repeats (measured 2026-09-12: 1.00 repeat overlap on every
-        answerable query, 0.00 on every unanswerable one, nothing in between). Rows that share
-        no word with the query's subject (title, snippet or url) are DROPPED from `results` and
-        named in `warnings`, so a fully unrelated answer comes back empty with that warning. A
-        partially-relevant result set is still not caught, so treat the remaining rows as Bing's
-        best offer rather than as proof anything matched.
+        whatever `limit` is. (1) Bing itself rarely returns an empty list — a query of three
+        invented words came back with ten confident, unrelated rows, and a long-tail query (an
+        obscure company name plus "pricing", say) can get the same substituted treatment. (2)
+        Bing can ignore operators. Bowmark checks site and path restrictions on returned URLs.
+        (3) MEASURED 2026-09-11, and the one that hits ordinary research: it answers a
+        MULTI-WORD query by reducing it to the single most popular word in it and returning that
+        word's results — "React useEffect dependency array" comes back as React's own homepage,
+        and a nine-word query naming a company, a job and a protocol came back as the results
+        for the one two-letter acronym in it. Quoting the proper noun, shortening the query and
+        site-scoping it were all tried and all returned the identical substituted set, so
+        rewriting the query does not help. `warnings` flags five shapes. Four read the words: no
+        row sharing a single word with the query, every row matching only a generic word like
+        "pricing" while the thing you named is absent, or fewer than half the query's subject
+        words appearing anywhere in the results, or a NAME you gave — a place, a person, a
+        brand, capitalised or after "in"/"near" — that no row carries (measured 2026-10-27:
+        "coffee shops in Lisbon" answered coffee shops in Nashville, localised to the exit). The
+        fifth reads Bing's own behaviour and is the reliable one — the query is asked TWICE down
+        the same exit, and an answer that differs the second time is a random decoy, because a
+        query Bing can actually answer is stable across repeats (measured 2026-09-12: 1.00
+        repeat overlap on every answerable query, 0.00 on every unanswerable one, nothing in
+        between). Bowmark checks each page for quoted phrases, identifiers and subject words in
+        the title, snippet or URL. Four or more distinct subject words require at least half to
+        match. Rejected rows are counted in `warnings`, and `results` can be empty.
         """
 
     async def searchWebBrowser(self, args: Prv_bing_searchWebBrowser_args_In, /) -> Prv_bing_BingSearchResult_Out:
@@ -165066,16 +165372,16 @@ class Prv_bing(Protocol):
         """
 
     async def searchNews(self, args: Prv_bing_searchNews_args_In, /) -> Prv_bing_BingNewsSearchResult_Out:
-        """Searches news coverage and returns stories with the headline, the outlet's own article
-        URL, a summary, a real publication timestamp, the publisher name and a thumbnail. Use
-        this rather than searchWeb when the question is 'what happened' — the web feed's dates
-        are Bing's crawl stamps, this feed's are the story's. Keep each query to 2–3 words:
-        OR-joined and more-than-three-term queries return an empty feed and are warned as
-        unsupported, so split them into separate calls rather than retrying. The first stories
-        are Bing's news feed (at most about 10, sometimes 2); the rest of `limit`, and the pages
-        `coverage.nextCursor` passed back as `after` opens, come from Bing News' own scroll,
-        leaving out stories already returned. Rows from the scroll carry `published: null` (it
-        shows only a relative age).
+        """Checks each news page against the query and reports dropped rows in `warnings`. Returns
+        stories with the headline, the outlet's own article URL, a summary, a real publication
+        timestamp, the publisher name and a thumbnail. Use this rather than searchWeb when the
+        question is 'what happened' — the web feed's dates are Bing's crawl stamps, this feed's
+        are the story's. Keep each query to 2–3 words: OR-joined and more-than-three-term
+        queries return an empty feed and are warned as unsupported, so split them into separate
+        calls rather than retrying. The first stories are Bing's news feed (at most about 10,
+        sometimes 2); the rest of `limit`, and the pages `coverage.nextCursor` passed back as
+        `after` opens, come from Bing News' own scroll, leaving out stories already returned.
+        Rows from the scroll carry `published: null` (it shows only a relative age).
         """
 
     async def searchImages(self, args: Prv_bing_searchImages_args_In, /) -> Prv_bing_BingImageSearchResult_Out:
@@ -180418,6 +180724,46 @@ class Prv_flashscore(Protocol):
         "barcelona", "Premier League"), with kickoff, status and score.
         """
 
+class Prv_flickr(Protocol):
+    """Search flickr.com by keyword and read the public results (photos): photo details and
+    sizes, comments, members, albums, groups and Explore. Find license-filtered (Creative
+    Commons, public domain) images.
+    """
+
+    async def searchPhotos(self, args: Prv_flickr_FlickrSearchPhotosArgs_In, /) -> Prv_flickr_FlickrPhotoPage_Out:
+        """Search flickr.com's public photos by words, tags or member, filterable by license and
+        sortable: title, owner, license, dates, views, faves, tags and image links.
+        """
+
+    async def getPhoto(self, args: Prv_flickr_FlickrPhotoArgs_In, /) -> Prv_flickr_FlickrPhotoDetail_Out:
+        """One flickr.com photo by id or address: description, owner, license, dates, views, tags,
+        location and every downloadable size.
+        """
+
+    async def getPhotoComments(self, args: Prv_flickr_FlickrPhotoArgs_In, /) -> Prv_flickr_FlickrComments_Out:
+        """The public comments on one flickr.com photo: who wrote each, when and what."""
+
+    async def searchUsers(self, args: Prv_flickr_FlickrQueryArgs_In, /) -> Prv_flickr_FlickrUserPage_Out:
+        """Find flickr.com members by name."""
+
+    async def getUser(self, args: Prv_flickr_FlickrUserArgs_In, /) -> Prv_flickr_FlickrUser_Out:
+        """A flickr.com member's profile: name, location, description and photo count."""
+
+    async def listUserPhotos(self, args: Prv_flickr_FlickrUserListArgs_In, /) -> Prv_flickr_FlickrPhotoPage_Out:
+        """A flickr.com member's public photostream, newest first."""
+
+    async def listUserAlbums(self, args: Prv_flickr_FlickrUserListArgs_In, /) -> Prv_flickr_FlickrAlbumList_Out:
+        """A flickr.com member's albums: title, photo count, views and address."""
+
+    async def listAlbumPhotos(self, args: Prv_flickr_FlickrAlbumArgs_In, /) -> Prv_flickr_FlickrAlbumPage_Out:
+        """The photos in one flickr.com album."""
+
+    async def searchGroups(self, args: Prv_flickr_FlickrQueryArgs_In, /) -> Prv_flickr_FlickrGroupPage_Out:
+        """Find flickr.com groups by words: members and photo counts."""
+
+    async def listExplorePhotos(self, args: Prv_flickr_FlickrExploreArgs_In, /) -> Prv_flickr_FlickrExplorePage_Out:
+        """flickr.com Explore: the day's most interesting photos, today or on a past date."""
+
 class Prv_flightradar24(Protocol):
     """Live flight tracking: where a given flight number, callsign or tail registration is
     right now, every aircraft airborne inside a map box, an airport's arrivals and
@@ -187318,6 +187664,24 @@ class Prv_homedepot(Protocol):
         at a time, each with its brand page's URL.
         """
 
+    async def listServices(self, args: Prv_homedepot_HomeDepotListServicesArgs_In, /) -> Prv_homedepot_HomeDepotServiceList_Out:
+        """Lists the installation and repair services Home Depot offers (flooring, water heaters,
+        fences), with each service's page.
+        """
+
+    async def getCostGuide(self, args: Prv_homedepot_HomeDepotCostGuideArgs_In, /) -> Prv_homedepot_HomeDepotCostGuide_Out:
+        """Reads one of Home Depot's installation cost guides: the average cost it states and what
+        drives it.
+        """
+
+    async def searchArticles(self, args: Prv_homedepot_HomeDepotSearchArticlesArgs_In, /) -> Prv_homedepot_HomeDepotArticlePage_Out:
+        """Searches the titles of Home Depot's DIY and buying articles. getArticle reads one."""
+
+    async def getArticle(self, args: Prv_homedepot_HomeDepotGetArticleArgs_In, /) -> Prv_homedepot_HomeDepotArticle_Out:
+        """Reads one Home Depot DIY or buying article: its steps, materials and other products it
+        names.
+        """
+
     async def listProductOffers(self, args: Prv_homedepot_HomeDepotListProductOffersArgs_In | None = None, /) -> Prv_homedepot_HomeDepotOfferPage_Out:
         """Lists the products on Home Depot's Special Values pages, of everything or one category,
         a page at a time, with price and regular price (equal where an item is not marked down).
@@ -187352,10 +187716,11 @@ class Prv_homedepot(Protocol):
         """
 
     async def getProduct(self, args: Prv_homedepot_HomeDepotGetProductArgs_In, /) -> Prv_homedepot_HomeDepotProduct_Out:
-        """Reads one Home Depot product by item id or product URL: name, brand, model, current and
-        regular price, availability, images, rating and `specifications` (the page's table, by
-        name). Price and availability are those of store #121 where stores differ;
-        getStoreAvailability reads another store.
+        """Reads one Home Depot product by item id or product URL
+        (homedepot.com/p/<name>/<itemId>): name, brand, model, current and regular price,
+        availability, images, rating and `specifications` (the page's table, by name). Price and
+        availability are those of store #121 where stores differ; getStoreAvailability reads
+        another store.
         """
 
     async def getStoreAvailability(self, args: Prv_homedepot_HomeDepotStoreAvailabilityArgs_In, /) -> Prv_homedepot_HomeDepotStoreAvailability_Out:
@@ -211549,6 +211914,23 @@ class Prv_sports247(Protocol):
         url, snippet, author, time, views, replies, the team site and board it sits on.
         """
 
+class Prv_sportscardspro(Protocol):
+    """Search sportscardspro.com, the sports card price guide: a card's ungraded, graded and
+    PSA 10 values and its recent sold listings (baseball, basketball, football, hockey
+    cards).
+    """
+
+    async def search(self, args: Prv_sportscardspro_SportsCardSearchArgs_In, /) -> Prv_sportscardspro_SportsCardSearchResult_Out:
+        """Searches the sportscardspro.com collectibles price guide by keyword: each card's name,
+        set, url and its ungraded, Grade 9 and PSA 10 prices in USD. 50 a page, 100 matches at
+        most.
+        """
+
+    async def getCard(self, args: Prv_sportscardspro_SportsCardArgs_In, /) -> Prv_sportscardspro_SportsCard_Out:
+        """Reads one card's recorded prices on sportscardspro.com: the value at every grade and the
+        recent sold listings (date, price, marketplace, title).
+        """
+
 class Prv_spotapps(Protocol):
     """SpotHopper restaurant sites (tmt.spotapps.co): reservations, menus, online ordering,
     party and catering inquiries.
@@ -213822,8 +214204,9 @@ class Prv_talbots(Protocol):
         """
 
     async def getProduct(self, url: str, /) -> Prv_talbots_TalbotsProductDetail_Out:
-        """Reads one Talbots product page by the url search() returns (absolute or site-relative):
-        brand, price range, every color/size variant with its price and stock.
+        """Reads one Talbots product page by the url or the id search() returns (the url absolute
+        or site-relative): brand, price range, every color/size variant with its price and
+        stock.
         """
 
 class Prv_taleo(Protocol):
@@ -225638,6 +226021,7 @@ class BowmarkProviders(Protocol):
     fiverr: Prv_fiverr
     fivestarbathsolutions: Prv_fivestarbathsolutions
     flashscore: Prv_flashscore
+    flickr: Prv_flickr
     flightradar24: Prv_flightradar24
     flightstats: Prv_flightstats
     flipkart: Prv_flipkart
@@ -226293,6 +226677,7 @@ class BowmarkProviders(Protocol):
     speedrun: Prv_speedrun
     spirithalloween: Prv_spirithalloween
     sports247: Prv_sports247
+    sportscardspro: Prv_sportscardspro
     spotapps: Prv_spotapps
     spotify: Prv_spotify
     square_appointments: Prv_square_appointments

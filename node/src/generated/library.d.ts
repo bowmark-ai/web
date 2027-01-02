@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785
-// 103 capabilities, 1414 providers, 9124 typed functions, 20 refused.
+// Manifest version: b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776
+// 103 capabilities, 1416 providers, 9140 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,468 sites under bowmark.sites, 692,373 functions, sharing 7,312 interface(s).
 //
@@ -14564,7 +14564,7 @@ interface alibabaAttachmentRef {
   name: string | null;
   mimeType: string | null;
   size: number | null; // bytes
-  url: string | null; // null when the message carries only a media id: use getAttachment
+  url: string | null; // null when the message carries only a media id (use getAttachment), or no address at all
   mediaId: string | null;
 }
 
@@ -14574,13 +14574,13 @@ interface alibabaMessage {
   senderUid: string;
   sentAt: string | null;
   type: "text" | "image" | "file" | "video" | "audio" | "card" | "other";
-  text: string;
+  text: string; // of a card, what it carries in words: an address, a product choice, questions, an offer
   attachments: alibabaAttachmentRef[];
   removed: boolean; // taken back by the sender or deleted; its place in the thread stays
   autoReply: boolean; // sent by the supplier's auto-responder, not a person
   system: boolean; // Alibaba's own notice, written by neither party
   rawContentType: number | null;
-  products: { productId: string }[];
+  products: { productId: string }[]; // the products a card is about; read one with getProduct(productId). With `system` true Alibaba put it there, not the supplier
   raw: unknown;
 }
 
@@ -28772,29 +28772,29 @@ interface ListCoverage {
      * saying whether the browser call failed or bing genuinely ran out of pages; never read a
      * short answer as a cap. `coverage.nextCursor` passed back as `after` reads on to the next
      * rows of Bing's ranking, leaving out every row already returned, the first 50 and those past
-     * them. THREE FURTHER LIMITS, present whatever `limit` is. (1) It NEVER returns an empty list
-     * — a query of three invented words came back with ten confident, unrelated rows, and a
-     * long-tail query (an obscure company name plus "pricing", say) can get the same substituted
-     * treatment. (2) It IGNORES search operators, so `site:reddit.com …` is not scoped to reddit.
-     * (3) MEASURED 2026-09-11, and the one that hits ordinary research: it answers a MULTI-WORD
-     * query by reducing it to the single most popular word in it and returning that word's results
-     * — "React useEffect dependency array" comes back as React's own homepage, and a nine-word
-     * query naming a company, a job and a protocol came back as the results for the one two-letter
-     * acronym in it. Quoting the proper noun, shortening the query and site-scoping it were all
-     * tried and all returned the identical substituted set, so rewriting the query does not help.
-     * `warnings` flags five shapes. Four read the words: no row sharing a single word with the
-     * query, every row matching only a generic word like "pricing" while the thing you named is
-     * absent, or fewer than half the query's subject words appearing anywhere in the results, or a
-     * NAME you gave — a place, a person, a brand, capitalised or after "in"/"near" — that no row
-     * carries (measured 2026-10-27: "coffee shops in Lisbon" answered coffee shops in Nashville,
-     * localised to the exit). The fifth reads Bing's own behaviour and is the reliable one — the
-     * query is asked TWICE down the same exit, and an answer that differs the second time is a
-     * random decoy, because a query Bing can actually answer is stable across repeats (measured
-     * 2026-09-12: 1.00 repeat overlap on every answerable query, 0.00 on every unanswerable one,
-     * nothing in between). Rows that share no word with the query's subject (title, snippet or
-     * url) are DROPPED from `results` and named in `warnings`, so a fully unrelated answer comes
-     * back empty with that warning. A partially-relevant result set is still not caught, so treat
-     * the remaining rows as Bing's best offer rather than as proof anything matched.
+     * them. THREE FURTHER LIMITS, present whatever `limit` is. (1) Bing itself rarely returns an
+     * empty list — a query of three invented words came back with ten confident, unrelated rows,
+     * and a long-tail query (an obscure company name plus "pricing", say) can get the same
+     * substituted treatment. (2) Bing can ignore operators. Bowmark checks site and path
+     * restrictions on returned URLs. (3) MEASURED 2026-09-11, and the one that hits ordinary
+     * research: it answers a MULTI-WORD query by reducing it to the single most popular word in it
+     * and returning that word's results — "React useEffect dependency array" comes back as React's
+     * own homepage, and a nine-word query naming a company, a job and a protocol came back as the
+     * results for the one two-letter acronym in it. Quoting the proper noun, shortening the query
+     * and site-scoping it were all tried and all returned the identical substituted set, so
+     * rewriting the query does not help. `warnings` flags five shapes. Four read the words: no row
+     * sharing a single word with the query, every row matching only a generic word like "pricing"
+     * while the thing you named is absent, or fewer than half the query's subject words appearing
+     * anywhere in the results, or a NAME you gave — a place, a person, a brand, capitalised or
+     * after "in"/"near" — that no row carries (measured 2026-10-27: "coffee shops in Lisbon"
+     * answered coffee shops in Nashville, localised to the exit). The fifth reads Bing's own
+     * behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
+     * answer that differs the second time is a random decoy, because a query Bing can actually
+     * answer is stable across repeats (measured 2026-09-12: 1.00 repeat overlap on every
+     * answerable query, 0.00 on every unanswerable one, nothing in between). Bowmark checks each
+     * page for quoted phrases, identifiers and subject words in the title, snippet or URL. Four or
+     * more distinct subject words require at least half to match. Rejected rows are counted in
+     * `warnings`, and `results` can be empty.
      */
     searchWeb(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingSearchResult>;
 
@@ -28812,15 +28812,16 @@ interface ListCoverage {
     searchWebBrowser(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingSearchResult>;
 
     /**
-     * Searches news coverage and returns stories with the headline, the outlet's own article URL,
-     * a summary, a real publication timestamp, the publisher name and a thumbnail. Use this rather
-     * than searchWeb when the question is 'what happened' — the web feed's dates are Bing's crawl
-     * stamps, this feed's are the story's. Keep each query to 2–3 words: OR-joined and
-     * more-than-three-term queries return an empty feed and are warned as unsupported, so split
-     * them into separate calls rather than retrying. The first stories are Bing's news feed (at
-     * most about 10, sometimes 2); the rest of `limit`, and the pages `coverage.nextCursor` passed
-     * back as `after` opens, come from Bing News' own scroll, leaving out stories already
-     * returned. Rows from the scroll carry `published: null` (it shows only a relative age).
+     * Checks each news page against the query and reports dropped rows in `warnings`. Returns
+     * stories with the headline, the outlet's own article URL, a summary, a real publication
+     * timestamp, the publisher name and a thumbnail. Use this rather than searchWeb when the
+     * question is 'what happened' — the web feed's dates are Bing's crawl stamps, this feed's are
+     * the story's. Keep each query to 2–3 words: OR-joined and more-than-three-term queries return
+     * an empty feed and are warned as unsupported, so split them into separate calls rather than
+     * retrying. The first stories are Bing's news feed (at most about 10, sometimes 2); the rest
+     * of `limit`, and the pages `coverage.nextCursor` passed back as `after` opens, come from Bing
+     * News' own scroll, leaving out stories already returned. Rows from the scroll carry
+     * `published: null` (it shows only a relative age).
      */
     searchNews(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingNewsSearchResult>;
 
@@ -78452,6 +78453,211 @@ interface ListCoverage {
   }
 }
 
+declare namespace BowmarkProvider_flickr {
+  // ── Flickr — the unit's own declarations, verbatim ──
+interface FlickrSearchPhotosArgs {
+  query?: string;
+  tags?: string[];
+  user?: string;
+  license?: "any" | "creativeCommons" | "commercialUse" | "publicDomain";
+  sort?: "relevance" | "recent" | "interesting" | "taken";
+  page?: number;
+  limit?: number;
+}
+
+interface FlickrPhoto {
+  id: string;
+  title: string;
+  url: string;
+  ownerId: string | null;
+  ownerName: string | null;
+  license: string | null;
+  takenAt: string | null; // the camera's own clock, no zone given by the site
+  uploadedAt: string | null;
+  views: number | null;
+  faves: number | null;
+  comments: number | null;
+  tags: string[];
+  description: string | null; // cut at 500 characters
+  imageUrl: string | null;
+  originalUrl: string | null; // only when the owner allows downloads
+  latitude: number | null;
+  longitude: number | null;
+  media: string;
+}
+
+interface FlickrPhotoPage {
+  results: FlickrPhoto[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FlickrAlbumPage {
+  results: FlickrPhoto[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  albumTitle: string | null;
+  ownerName: string | null;
+}
+
+interface FlickrExplorePage {
+  results: FlickrPhoto[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  date: string | null;
+}
+
+interface FlickrPhotoArgs {
+  photo: string;
+}
+
+interface FlickrPhotoDetail {
+  id: string;
+  title: string;
+  description: string | null;
+  url: string;
+  ownerId: string | null;
+  ownerName: string | null;
+  ownerRealName: string | null;
+  license: string | null;
+  takenAt: string | null; // the camera's own clock, no zone given by the site
+  uploadedAt: string | null;
+  views: number | null;
+  comments: number | null;
+  tags: string[];
+  latitude: number | null;
+  longitude: number | null;
+  media: string;
+  downloadAllowed: boolean;
+  sizes: { label: string; width: number | null; height: number | null; url: string }[];
+}
+
+interface FlickrComments {
+  photoId: string;
+  comments: { id: string; authorId: string | null; authorName: string | null; postedAt: string | null; text: string; url: string | null }[];
+}
+
+interface FlickrQueryArgs {
+  query: string;
+  page?: number;
+  limit?: number;
+}
+
+interface FlickrUserPage {
+  results: { id: string; username: string; realName: string | null; isPro: boolean; url: string }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FlickrUserArgs {
+  user: string;
+}
+
+interface FlickrUserListArgs {
+  user: string;
+  page?: number;
+  limit?: number;
+}
+
+interface FlickrUser {
+  id: string;
+  username: string;
+  realName: string | null;
+  location: string | null;
+  description: string | null;
+  isPro: boolean;
+  photoCount: number | null;
+  firstPhotoTakenAt: string | null;
+  url: string;
+  photosUrl: string;
+}
+
+interface FlickrAlbumList {
+  results: { id: string; title: string; description: string | null; photoCount: number | null; videoCount: number | null; views: number | null; createdAt: string | null; url: string }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FlickrAlbumArgs {
+  album: string;
+  page?: number;
+  limit?: number;
+}
+
+interface FlickrGroupPage {
+  results: { id: string; name: string; description: string | null; members: number | null; photoCount: number | null; topicCount: number | null; url: string }[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface FlickrExploreArgs {
+  date?: string;
+  page?: number;
+  limit?: number;
+}
+
+  /**
+   * Search flickr.com by keyword and read the public results (photos): photo details and sizes,
+   * comments, members, albums, groups and Explore. Find license-filtered (Creative Commons,
+   * public domain) images.
+   */
+  interface Unit {
+    /**
+     * Search flickr.com's public photos by words, tags or member, filterable by license and
+     * sortable: title, owner, license, dates, views, faves, tags and image links.
+     */
+    searchPhotos(args: FlickrSearchPhotosArgs): Promise<FlickrPhotoPage>;
+
+    /**
+     * One flickr.com photo by id or address: description, owner, license, dates, views, tags,
+     * location and every downloadable size.
+     */
+    getPhoto(args: FlickrPhotoArgs): Promise<FlickrPhotoDetail>;
+
+    /** The public comments on one flickr.com photo: who wrote each, when and what. */
+    getPhotoComments(args: FlickrPhotoArgs): Promise<FlickrComments>;
+
+    /** Find flickr.com members by name. */
+    searchUsers(args: FlickrQueryArgs): Promise<FlickrUserPage>;
+
+    /** A flickr.com member's profile: name, location, description and photo count. */
+    getUser(args: FlickrUserArgs): Promise<FlickrUser>;
+
+    /** A flickr.com member's public photostream, newest first. */
+    listUserPhotos(args: FlickrUserListArgs): Promise<FlickrPhotoPage>;
+
+    /** A flickr.com member's albums: title, photo count, views and address. */
+    listUserAlbums(args: FlickrUserListArgs): Promise<FlickrAlbumList>;
+
+    /** The photos in one flickr.com album. */
+    listAlbumPhotos(args: FlickrAlbumArgs): Promise<FlickrAlbumPage>;
+
+    /** Find flickr.com groups by words: members and photo counts. */
+    searchGroups(args: FlickrQueryArgs): Promise<FlickrGroupPage>;
+
+    /** flickr.com Explore: the day's most interesting photos, today or on a past date. */
+    listExplorePhotos(args: FlickrExploreArgs): Promise<FlickrExplorePage>;
+  }
+}
+
 declare namespace BowmarkProvider_flightradar24 {
   // ── Flightradar24 — the unit's own declarations, verbatim ──
 interface flightradar24Airline {
@@ -99499,6 +99705,58 @@ interface HomeDepotBrandPage {
   coverage: ListCoverage;
 }
 
+interface HomeDepotListServicesArgs {
+  query?: string; // Words of a service name, e.g. "water heater".
+}
+
+interface HomeDepotServiceList {
+  query: string | null;
+  services: { name: string; url: string }[];
+  coverage: ListCoverage;
+}
+
+interface HomeDepotCostGuideArgs {
+  guide: string; // A project ("fence", "toilet") or a cost guide URL.
+}
+
+interface HomeDepotCostGuide {
+  title: string;
+  url: string;
+  averageCost: string | null;
+  rating: number | null; // Installation rating, out of 5.
+  reviewCount: number | null;
+  sections: { heading: string; text: string }[];
+}
+
+interface HomeDepotSearchArticlesArgs {
+  query: string; // Words of an article title.
+  after?: string; // coverage.nextCursor of an earlier answer to the same question: the next rows
+}
+
+interface HomeDepotArticlePage {
+  query: string;
+  totalArticles: number;
+  articles: { title: string; url: string }[];
+  coverage: ListCoverage;
+}
+
+interface HomeDepotGetArticleArgs {
+  url: string; // An article URL, from searchArticles.
+}
+
+interface HomeDepotArticle {
+  title: string;
+  url: string;
+  type: string | null;
+  difficulty: string | null;
+  duration: string | null;
+  updated: string | null;
+  introduction: string;
+  steps: { number: number; title: string; text: string }[];
+  materials: { name: string; url: string }[];
+  otherProducts: { name: string; url: string }[]; // Tools, and whatever else the article does not flag as material.
+}
+
 interface HomeDepotListProductOffersArgs {
   category?: string; // An id such as "N-5yc1vZc1xy" or a /b/ URL, from listCategories.
   after?: string; // coverage.nextCursor of an earlier answer to the same question: the next rows
@@ -99754,6 +100012,27 @@ interface ListCoverage {
     listBrands(args?: HomeDepotListBrandsArgs): Promise<HomeDepotBrandPage>;
 
     /**
+     * Lists the installation and repair services Home Depot offers (flooring, water heaters,
+     * fences), with each service's page.
+     */
+    listServices(args: HomeDepotListServicesArgs): Promise<HomeDepotServiceList>;
+
+    /**
+     * Reads one of Home Depot's installation cost guides: the average cost it states and what
+     * drives it.
+     */
+    getCostGuide(args: HomeDepotCostGuideArgs): Promise<HomeDepotCostGuide>;
+
+    /** Searches the titles of Home Depot's DIY and buying articles. getArticle reads one. */
+    searchArticles(args: HomeDepotSearchArticlesArgs): Promise<HomeDepotArticlePage>;
+
+    /**
+     * Reads one Home Depot DIY or buying article: its steps, materials and other products it
+     * names.
+     */
+    getArticle(args: HomeDepotGetArticleArgs): Promise<HomeDepotArticle>;
+
+    /**
      * Lists the products on Home Depot's Special Values pages, of everything or one category, a
      * page at a time, with price and regular price (equal where an item is not marked down).
      */
@@ -99793,10 +100072,10 @@ interface ListCoverage {
     getCart(): Promise<HomeDepotCart>;
 
     /**
-     * Reads one Home Depot product by item id or product URL: name, brand, model, current and
-     * regular price, availability, images, rating and `specifications` (the page's table, by
-     * name). Price and availability are those of store #121 where stores differ;
-     * getStoreAvailability reads another store.
+     * Reads one Home Depot product by item id or product URL (homedepot.com/p/<name>/<itemId>):
+     * name, brand, model, current and regular price, availability, images, rating and
+     * `specifications` (the page's table, by name). Price and availability are those of store #121
+     * where stores differ; getStoreAvailability reads another store.
      */
     getProduct(args: HomeDepotGetProductArgs): Promise<HomeDepotProduct>;
 
@@ -178917,6 +179196,80 @@ interface Sports247Search {
   }
 }
 
+declare namespace BowmarkProvider_sportscardspro {
+  // ── SportsCardsPro — the unit's own declarations, verbatim ──
+interface SportsCardRow {
+  id: string;
+  name: string;
+  rookie: boolean;
+  set: string | null;
+  url: string; // Pass to getCard.
+  imageUrl: string | null;
+  ungraded: number | null; // US dollars; null when the site states none.
+  grade9: number | null; // US dollars; null when the site states none.
+  psa10: number | null; // US dollars; null when the site states none.
+}
+
+interface SportsCardSearchArgs {
+  query: string; // Player, year, set, card number.
+  page?: number; // 1-based, 50 cards a page, 100 matches at most.
+  sort?: "popularity" | "name" | "price" | "change";
+}
+
+interface SportsCardSearchResult {
+  results: SportsCardRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface SportsCardSale {
+  date: string;
+  title: string;
+  price: number | null; // US dollars; null when the site states none.
+  marketplace: string | null;
+  url: string | null;
+}
+
+interface SportsCardArgs {
+  url: string; // A search result's url.
+  grade?: string; // Sales of one grade only, e.g. "PSA 10".
+  salesPerGrade?: number; // 0 to 30, default 5, newest first.
+}
+
+interface SportsCard {
+  id: string;
+  name: string;
+  set: string | null;
+  url: string;
+  imageUrl: string | null;
+  currency: "USD";
+  prices: { grade: string; price: number | null /* US dollars; null when the site states none. */ }[];
+  sales: { grade: string; shownOnSite: number /* How many sales the page lists (30 at most). */; recent: SportsCardSale[] }[];
+  attributes: Record<string, string>;
+}
+
+  /**
+   * Search sportscardspro.com, the sports card price guide: a card's ungraded, graded and PSA 10
+   * values and its recent sold listings (baseball, basketball, football, hockey cards).
+   */
+  interface Unit {
+    /**
+     * Searches the sportscardspro.com collectibles price guide by keyword: each card's name, set,
+     * url and its ungraded, Grade 9 and PSA 10 prices in USD. 50 a page, 100 matches at most.
+     */
+    search(args: SportsCardSearchArgs): Promise<SportsCardSearchResult>;
+
+    /**
+     * Reads one card's recorded prices on sportscardspro.com: the value at every grade and the
+     * recent sold listings (date, price, marketplace, title).
+     */
+    getCard(args: SportsCardArgs): Promise<SportsCard>;
+  }
+}
+
 declare namespace BowmarkProvider_spotapps {
   // ── SpotHopper — the unit's own declarations, verbatim ──
 interface SpotappsFindRestaurantArgs {
@@ -186858,7 +187211,7 @@ interface TalbotsProduct {
   id: string; // The site's style id, e.g. "P264121915".
   title: string;
   price: number | null; // The "from" price in USD.
-  url: string; // Absolute product-page URL — what getProduct takes.
+  url: string; // Absolute product-page URL; getProduct takes it, or `id`.
   image: string | null;
 }
 
@@ -186916,8 +187269,8 @@ interface ListCoverage {
     search(query: string, opts?: {limit?: number, after?: string /* coverage.nextCursor of the previous answer to the same query */}): Promise<TalbotsSearchResult>;
 
     /**
-     * Reads one Talbots product page by the url search() returns (absolute or site-relative):
-     * brand, price range, every color/size variant with its price and stock.
+     * Reads one Talbots product page by the url or the id search() returns (the url absolute or
+     * site-relative): brand, price range, every color/size variant with its price and stock.
      */
     getProduct(url: string): Promise<TalbotsProductDetail>;
   }
@@ -1311054,6 +1311407,7 @@ interface BowmarkProviders {
   fiverr: BowmarkProvider_fiverr.Unit;
   fivestarbathsolutions: BowmarkProvider_fivestarbathsolutions.Unit;
   flashscore: BowmarkProvider_flashscore.Unit;
+  flickr: BowmarkProvider_flickr.Unit;
   flightradar24: BowmarkProvider_flightradar24.Unit;
   flightstats: BowmarkProvider_flightstats.Unit;
   flipkart: BowmarkProvider_flipkart.Unit;
@@ -1311709,6 +1312063,7 @@ interface BowmarkProviders {
   speedrun: BowmarkProvider_speedrun.Unit;
   spirithalloween: BowmarkProvider_spirithalloween.Unit;
   sports247: BowmarkProvider_sports247.Unit;
+  sportscardspro: BowmarkProvider_sportscardspro.Unit;
   spotapps: BowmarkProvider_spotapps.Unit;
   spotify: BowmarkProvider_spotify.Unit;
   square_appointments: BowmarkProvider_square_appointments.Unit;

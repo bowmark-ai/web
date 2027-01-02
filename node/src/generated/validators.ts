@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785
-// 9096 checked, 20 unchecked.
+// Manifest version: b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776
+// 9112 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785",
+  "version": "b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776",
   "units": {
     "address_validation": {
       "defs": {
@@ -19415,37 +19415,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "38bfe8fdf383bb82",
-        "searchByImage": "81e4de16818555a8",
-        "uploadFile": "f4658bfb1104aff7",
-        "getProduct": "cf5bc94f4471d849",
-        "listCategories": "198a15365dce577e",
-        "getSuggestions": "02c31cb92fde9fbb",
-        "listSuppliers": "3927e2a0edec9eae",
-        "getSupplier": "54a357d1f2d482a3",
-        "getSupplierProfile": "4c8190b9076d4e9d",
-        "getSupplierReviews": "8f9c5bc7f1b1c06d",
-        "getProductReviews": "0949d8e8526e34a8",
-        "listSupplierProducts": "3ceea1caf8cf858c",
-        "getProfile": "7c400187790db58c",
-        "listMessages": "188731c1d6299f58",
-        "listOrders": "489e2edde9677ccb",
-        "getOrder": "9c1b2b1e070331ac",
-        "listSavedItems": "050b7d22be879438",
-        "listRfqs": "b6011e9213ccabd0",
-        "listInvoices": "2a6a9b5e7b79ab58",
-        "getInvoice": "8132191540f106f2",
-        "getSearchHistory": "1fbb388e85aa5705",
-        "getCart": "638829a5b0eb5417",
-        "listConversations": "188731c1d6299f58",
-        "getThread": "278ba05653ba1057",
-        "getThreads": "a8ed89de0600ab59",
-        "getAttachment": "df71a7ddf97f8530",
-        "getAttachments": "aba47803f0fb483c",
-        "replyToThread": "1d111851d2cde090",
-        "contactSupplier": "8f2858f1f8b566a7",
-        "signup": "91ee0d1f3b0001aa",
-        "confirmSignup": "789d30f5d89bb730"
+        "searchProducts": "a8fee9851fd3de23",
+        "searchByImage": "2856ba625b9a96d1",
+        "uploadFile": "3971e091563838a5",
+        "getProduct": "220f942a9b7d3249",
+        "listCategories": "6ad4f73811390fac",
+        "getSuggestions": "2822c4afd6fb4151",
+        "listSuppliers": "d0a5ee9126509404",
+        "getSupplier": "895ecad05e6ca1bf",
+        "getSupplierProfile": "ce08e2daf696da05",
+        "getSupplierReviews": "9b28f11e1f617707",
+        "getProductReviews": "4bb35bf94ffaa38c",
+        "listSupplierProducts": "bd7be69e98dcc3a4",
+        "getProfile": "8f9cbbcfae24bb97",
+        "listMessages": "ebe93e49826e0899",
+        "listOrders": "af8515976bac7469",
+        "getOrder": "a8401763a8cbc6e5",
+        "listSavedItems": "1fd86e5f2298cc78",
+        "listRfqs": "77cfd8b02759f301",
+        "listInvoices": "b640360257239104",
+        "getInvoice": "6dcd37eb389582b9",
+        "getSearchHistory": "1a4876de44aa51f3",
+        "getCart": "8baf4963528b25c0",
+        "listConversations": "ebe93e49826e0899",
+        "getThread": "4d3f2e634de33a93",
+        "getThreads": "594969793dcd502b",
+        "getAttachment": "d15e3d939929654b",
+        "getAttachments": "e21ec8c795c187b0",
+        "replyToThread": "2e12681f419dba15",
+        "contactSupplier": "569980641325f788",
+        "signup": "ba2bae5ff8a349ad",
+        "confirmSignup": "2ce1cec316ef99fa"
       }
     },
     "providers.alibaba_1688": {
@@ -110425,6 +110425,345 @@ export const VALIDATORS: ValidatorTable = {
         "findMatches": "c9afe9baecc9812f"
       }
     },
+    "providers.flickr": {
+      "defs": {
+        "FlickrAlbumArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "album",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FlickrExploreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FlickrPhotoArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "photo",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "FlickrQueryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FlickrSearchPhotosArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "tags",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "user",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "license",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "any"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "creativeCommons"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "commercialUse"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "publicDomain"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "recent"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "interesting"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "taken"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "FlickrUserArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "user",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "FlickrUserListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "user",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchPhotos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrSearchPhotosArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPhoto": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrPhotoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPhotoComments": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrPhotoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchUsers": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrQueryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getUser": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrUserArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listUserPhotos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrUserListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listUserAlbums": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrUserListArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listAlbumPhotos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrAlbumArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchGroups": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrQueryArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listExplorePhotos": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FlickrExploreArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchPhotos": "121b612234e25d74",
+        "getPhoto": "90b8fcbc67231f31",
+        "getPhotoComments": "306d550dc4649154",
+        "searchUsers": "7af5e4673379db5b",
+        "getUser": "07520413b4f163b7",
+        "listUserPhotos": "2c51b083ae2708f4",
+        "listUserAlbums": "6f2c14330055726f",
+        "listAlbumPhotos": "c97db9f21a4ddc2b",
+        "searchGroups": "e95b69ce35f39af1",
+        "listExplorePhotos": "be4ec71616b74ab5"
+      }
+    },
     "providers.flightradar24": {
       "defs": {
         "flightradar24AircraftArgs": {
@@ -140814,6 +141153,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HomeDepotCostGuideArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "guide",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "HomeDepotFindStoresArgs": {
           "k": "object",
           "props": [
@@ -140877,6 +141228,18 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "HomeDepotGetArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -140954,6 +141317,18 @@ export const VALIDATORS: ValidatorTable = {
             },
             {
               "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "HomeDepotListServicesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
               "schema": {
                 "k": "string"
               },
@@ -141068,6 +141443,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "HomeDepotSearchArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "HomeDepotStoreAvailabilityArgs": {
           "k": "object",
           "props": [
@@ -141159,6 +141553,46 @@ export const VALIDATORS: ValidatorTable = {
               "name": "HomeDepotListBrandsArgs"
             },
             "optional": true
+          }
+        ],
+        "listServices": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotListServicesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCostGuide": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotCostGuideArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotSearchArticlesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HomeDepotGetArticleArgs"
+            },
+            "optional": false
           }
         ],
         "listProductOffers": [
@@ -141254,22 +141688,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSearchSuggestions": "ef2ccde7ff54b0f4",
-        "getFulfillmentOptions": "671cbdb654414658",
-        "getAisleLocation": "16bc753ce93f228e",
-        "findStores": "44f5dc26669da633",
-        "getStore": "929dc98fb79dd28f",
-        "listBrands": "e1f8dcf711842d2f",
-        "listProductOffers": "dc2e608c90baf99b",
-        "listCategories": "c79a600abdf25fa4",
-        "browseCategory": "f9be126656ffcb79",
-        "getProductReviews": "7088793e73f409cc",
-        "getProductQuestions": "d773074a5779e30e",
-        "addToCart": "4602011c7a2a2132",
-        "getCart": "a1fb25832c99d6bc",
-        "getProduct": "03cc01448bd34091",
-        "getStoreAvailability": "0e152a76051c8a71",
-        "searchProducts": "fa6cba02f5f6d346"
+        "getSearchSuggestions": "9acd05cbb865f61e",
+        "getFulfillmentOptions": "46f1f2205d013687",
+        "getAisleLocation": "cfe157230c3fe9f6",
+        "findStores": "f2c11f2e6ed9a269",
+        "getStore": "d705b4a6ee901b84",
+        "listBrands": "a1b92ed70444b33e",
+        "listServices": "d5a2c0299b8d0f53",
+        "getCostGuide": "521b7837be3dbf8f",
+        "searchArticles": "b55ef5a85fee5b8d",
+        "getArticle": "e791224b382d889b",
+        "listProductOffers": "cc65f178ae23bd15",
+        "listCategories": "d410010788533f94",
+        "browseCategory": "dc3df5d0053ecab3",
+        "getProductReviews": "89854d11c3d90402",
+        "getProductQuestions": "677ce205c4ee87c0",
+        "addToCart": "a10a5576cece3b34",
+        "getCart": "43f03f8a323ea767",
+        "getProduct": "46d472778265eb94",
+        "getStoreAvailability": "7dd80a7a96b5c3e0",
+        "searchProducts": "6806149d668f5980"
       }
     },
     "providers.homele": {
@@ -262439,6 +262877,106 @@ export const VALIDATORS: ValidatorTable = {
         "search": "d92bab642d5fc825"
       }
     },
+    "providers.sportscardspro": {
+      "defs": {
+        "SportsCardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "grade",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "salesPerGrade",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "SportsCardSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "popularity"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "name"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "price"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "change"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SportsCardSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "SportsCardArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "db2db4a746f1dd64",
+        "getCard": "047dbb0be805e3fc"
+      }
+    },
     "providers.spotapps": {
       "defs": {
         "SpotappsApplyForJobArgs": {
@@ -273877,8 +274415,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "5389591fac79511c",
-        "getProduct": "182b1a32e23577dd"
+        "search": "2dd22ca30ef54daf",
+        "getProduct": "5c614088f7960280"
       }
     },
     "providers.taleo": {
