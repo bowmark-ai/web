@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,068 sites, generated 2027-01-02.
+# Every website Bowmark covers and the functions it has: 187,067 sites, generated 2027-01-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1217,7 +1217,6 @@
 = 2f8e5731 addToCart#8b0680a5 createCart#50771620 getAwAdvancedReviewsById#c8994831 getAwProductQuestionAnswerById#a323a7f3 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listAwAdvancedReviewsList#29bac276 listAwProductQuestionListByProductId#fb90442a listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#4c18c1ef removeFromCart#925a037f resolveUrl#2ae161e6 search#5e152c22 searchProducts#5ac04471
 = 2fa7d2c8 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d listPickupLocations#20b6d8f8 read#b80ed285 resolveUrl#2ae161e6 searchProducts#56ecb785
 = 2fc39c83 book cancel findStudio getAvailability getPricing getPromoCode getStudioHours listCredits listMemberships listPacks listStudios myBookings
-= 2fda8180 search_public_guides#e668e45c
 = 2fdd5e84 create_song_generation#a48152c7 edit_song_generation#5d1daef5 get_artist_details#dd0dbac7 get_song_generation_status#8909636b list_artist_examples#73052d9a list_artists#99a82ecf list_my_songs#984f3342 list_top_tracks#99a82ecf poll_song_generation_status#618bf954 remove_song_preview#f3966271
 = 2fe104b6 checkDeliveryAddress getLoyaltyProgram getMenu getMenuItem getOrderingOptions getPopularItems getReservationAvailability getRestaurant getRestaurantLocations getRestaurantOffers getReviews getWaitlistEstimate listCities listCityRestaurants read searchMenu searchReservations searchRestaurants
 = 2fe340aa createCart#89f67694 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#b909b1b9 listAmMostviewedBundlePacks#0b657af3 listAmMostviewedGroups#9631576d listAmbrandlist#36a4c14e listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c read#7734d9ab resolveUrl#2ae161e6 searchAmFaqCategories#b7381e3a searchAmFaqQuestions#0e0e35e1 searchProducts#5ac04471
@@ -52815,7 +52814,6 @@ ai-could-never.myshopify.com	a9af6443
 ai-coustics.com	9778f5d5
 ai-edition-berlin.myshopify.com	a9af6443
 ai-fit-finder.myshopify.com	61e64875
-ai-leads.ru	2fda8180
 ai-mcdealz.myshopify.com	61e64875
 ai-personal-assistant.myshopify.com	61e64875
 ai-product-studio-0wo9kbhv.myshopify.com	61e64875
