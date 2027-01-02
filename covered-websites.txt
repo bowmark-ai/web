@@ -1,4 +1,4 @@
-# Every website Bowmark covers: 187,063 sites, generated 2027-01-02.
+# Every website Bowmark covers: 187,061 sites, generated 2027-01-02.
 # One line per site: host<TAB>name<TAB>callable functions.
 # Call any of them: get_library({ query: "<host>" }) returns its functions.
 0-01studios.myshopify.com	MelGeek	10
@@ -59780,7 +59780,7 @@ bmaxdistribution.com.my	Bmaxdistribution	4
 bmaxfashion.myshopify.com	B Max Clothing	10
 bmc-switzerland.com	BMC Switzerland AG	22
 bmcsports.ie	Bmcsports	4
-bmctoys.com	BMC Toys	9
+bmctoys.com	BMC Toys	22
 bmebikes.myshopify.com	E-BIKE PREMIER	8
 bmedinst.com	BusinessMed Instruments - B2B	6
 bmgaa.com	Big Mikes Guns & Ammo	6
@@ -75855,7 +75855,7 @@ derhund.de	Derhund	4
 derigelobstkuchen.myshopify.com	AH! Verlag	10
 derilashop.com	Derila	22
 derimarket.net	derimarket.net	14
-derimod.com.tr	Derimod	9
+derimod.com.tr	Derimod	24
 derisiracing.myshopify.com	DeRisi Racing	10
 derivationcustoms.com	Derivation Customs - Custom sneakers Swarovski trainers	6
 derivoptions.com	DTrader Store	6
@@ -75995,7 +75995,7 @@ designbysi.se	designbysi.se	14
 designbysml.myshopify.com	SML | Simple Modern Living	10
 designbysomax.myshopify.com	Pawsome Island	10
 designcmp.com	DesignCMP	6
-designconceito.com	Conceito	11
+designconceito.com	Conceito	24
 designconsigned.com.au	Design Consigned	6
 designcreatology.myshopify.com	DesignCreatology Art Gallery	10
 designcykler.dk	Design Cykler	24
@@ -90374,7 +90374,6 @@ fuggler.com	Fuggler Official Store	22
 fugleland.dk	Fugleland.dk	10
 fugutama.myshopify.com	たまや本店	10
 fuhem.es	Fuhem	4
-fuiyyre.com	fuiyyre.com	1
 fujaelelectronics.com	Fujael Electronics	6
 fujifilmxindia.com	Fujifilm X & GFX	22
 fujikaonlineshop.myshopify.com	フジカオンラインショップ	10
@@ -94062,7 +94061,7 @@ goesting-kontich.myshopify.com	Goesting	8
 goetze-7.myshopify.com	goetze	10
 goetzes-candy-online-store.myshopify.com	Goetze's Candy Online Store	10
 goex-campaigns.myshopify.com	GOEX Fundraiser Store	10
-goeye.in	GoEye	22
+goeye.in	GoEye	9
 gofair.foundation	gofair.foundation	10
 gofan-market.myshopify.com	GoFan Market	10
 gofanco.com	Gofanco LLC	22
@@ -94309,7 +94308,7 @@ golf-in-the-wild-2.myshopify.com	Golf in the Wild	10
 golf-info-guide.com	Golf-info-guide	4
 golf-le-rovedine.myshopify.com	Golf Le Rovedine	10
 golf-puppets-in-a-bag.myshopify.com	Golf Puppets in a bag	10
-golf-sa.com	golf-sa.com	16
+golf-sa.com	golf-sa.com	17
 golf-sidekick.myshopify.com	Waddaplaya Golf	10
 golf-und-naturpark.myshopify.com	Golf & Naturparks	10
 golf.com	GOLF.com Course Finder	2
@@ -94625,7 +94624,7 @@ gooloo.com	GOOLOO	22
 goombara.com	Goombara	4
 goona-snack.myshopify.com	GOONA(グーナ)	10
 goonantoys.com	goonantoys.com	10
-goonjasa.in	Goonjasa	9
+goonjasa.in	Goonjasa	24
 goonzquad.com	goonzquad	22
 goood.games	goood.games	8
 goorin.com	Goorin Bros.	24
@@ -99612,7 +99611,6 @@ himawariponpon.myshopify.com	ひまわり堂	10
 hime-camp.myshopify.com	hime［ハイム］	10
 himekuri.myshopify.com	himekuriマルシェ	10
 himiko.jp	卑弥呼オンラインショップ	22
-himisr.com	himisr.com	1
 himitsu-beer.myshopify.com	ひみつビールオンライン	10
 himiwaybike.com	Himiway	22
 himiwaybike.de	himiwaybike.de	14
@@ -104055,7 +104053,6 @@ innovativepp.com	Innovative Power Products	6
 innovativesports.myshopify.com	innovativesports	10
 innovativetackleaustralia.myshopify.com	Innovative Tackle Australia	10
 innovel.net	Innovel	6
-innovelabs.com	innovelabs.com	1
 innovelec.co.uk	Innovelec	4
 innoventerprise.com	Innov Enterprise	6
 innoventum.fi	innoventum.fi	21
@@ -105555,7 +105552,7 @@ iv4gar-md.myshopify.com	TV Wehrda	10
 ivakastore.com	Ivaka Store	24
 ivalinmabia.com	Ivalinmabia	22
 ivalo.com	IVALO.COM	22
-ivan.tw	Ivan Leathercraft	22
+ivan.tw	Ivan Leathercraft	9
 ivanajewels.com	ivanajewels.com	14
 ivananthony.myshopify.com	Ivan Anthony	10
 ivanhoe-group.myshopify.com	Ivanhoe Group	10
@@ -107092,6 +107089,7 @@ jigsawhealth.com	Jigsaw Health	22
 jigsawjungle.com	Jigsaw Jungle BuyPuzzles.com	24
 jigsawpuzzleshut.com	Jigsaw Puzzles Hut	6
 jigsoar.co.uk	Jigsoar Ltd	6
+jiji.co.ke	Jiji Kenya	1
 jijivishaonline.com	JIJIVISHA	6
 jikooshop.ir	Jikooshop	4
 jiks.gr	JiK Shin Pads	6
@@ -108553,7 +108551,7 @@ jvcde.myshopify.com	JVC	10
 jvcutzz.myshopify.com	JV CUTZZ	10
 jvepromotions.com	JVEPromotions	6
 jvintacraft.com	Jvintacraft	4
-jvlclassicware.com	JVL Classicware	9
+jvlclassicware.com	JVL Classicware	22
 jvnamusic.myshopify.com	JVNA Merch	10
 jvnhair.com	JVN Hair	22
 jvrinc.com	JVR Industries, Inc.®	6
@@ -109605,7 +109603,7 @@ kayakstore.se	Kayakstore.se	24
 kayali.com	KAYALI	24
 kayamoko.com	kayamoko	6
 kayandquekids.com	Kay and Que Kids	22
-kayaralabel.com	Kayara Label	9
+kayaralabel.com	Kayara Label	22
 kayascience.com	Kaya Science	22
 kayaunite.com	Kaya Unite	24
 kaybeauty.com	kaybeauty.com	14
@@ -137105,7 +137103,7 @@ palladian-law-group.myshopify.com	Palladian Law Group	10
 palladiumbooks.com	Palladiumbooks	4
 palladiumboots.co.za	Palladium South Africa	22
 palladiumboots.com	palladiumboots.com	14
-palladiumboots.de	palladiumboots.de	1
+palladiumboots.de	palladiumboots.de	14
 palladiumboots.eu	palladiumboots.eu	14
 palladiumboots.fr	palladiumboots.fr	14
 palladiumcompetitions.com	Palladiumcompetitions	4
@@ -141945,7 +141943,7 @@ portlandmercury.com	Portlandmercury	4
 portlavande.com	Port Lavande	22
 portlbc.myshopify.com	PORT	10
 portleverandoren-as.myshopify.com	Portleverandøren AS	10
-portmantos.com	Portmantos	9
+portmantos.com	Portmantos	22
 portmarnockgolfclub.myshopify.com	portmarnockgolfclub	10
 porto79.com	porto79.com	10
 portobay.myshopify.com	Store - PortoBay Hotels&Resorts	10
@@ -149885,7 +149883,7 @@ roventiart.com	Roventiart Store	22
 rovenxa.com	rovenxa	22
 rover.com	Rover.com	1
 roverparts.eu	Budget Parts	22
-rovers.pk	Rovers	9
+rovers.pk	Rovers	22
 roving-stars.myshopify.com	Roving Stars	10
 rovision.ro	Rovision	4
 rovr-2024-rebuild.myshopify.com	Rovr 2024 Rebuild	8
@@ -179285,7 +179283,7 @@ vintageonfriday.com	Vintageonfriday	22
 vintageradar.com	Vintage Radar	22
 vintagerecords.myshopify.com	Vintage Records	10
 vintagesewingpatterncompany.com	Vintage Sewing Pattern Company	22
-vintagesingerparts.com	Central Michigan Sewing Supplies	9
+vintagesingerparts.com	Central Michigan Sewing Supplies	24
 vintagesofa.co.uk	Vintage Sofa	24
 vintagesoultx.com	Vintage Soul	24
 vintagesports.myshopify.com	Vintage Sports Items	10

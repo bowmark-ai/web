@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,063 sites, generated 2027-01-02.
+# Every website Bowmark covers and the functions it has: 187,061 sites, generated 2027-01-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -96874,7 +96874,6 @@ fuggler.com	bbc58b40
 fugleland.dk	a9af6443
 fugutama.myshopify.com	a9af6443
 fuhem.es	05a9bb9e
-fuiyyre.com	e029e283
 fujaelelectronics.com	bb34c1bd
 fujifilmxindia.com	bbc58b40
 fujikaonlineshop.myshopify.com	a9af6443
@@ -106112,7 +106111,6 @@ himawariponpon.myshopify.com	a9af6443
 hime-camp.myshopify.com	a9af6443
 himekuri.myshopify.com	a9af6443
 himiko.jp	bbc58b40
-himisr.com	e029e283
 himitsu-beer.myshopify.com	a9af6443
 himiwaybike.com	bbc58b40
 himiwaybike.de	97e5c747
@@ -110555,7 +110553,6 @@ innovativepp.com	bb34c1bd
 innovativesports.myshopify.com	a9af6443
 innovativetackleaustralia.myshopify.com	a9af6443
 innovel.net	bb34c1bd
-innovelabs.com	e029e283
 innovelec.co.uk	05a9bb9e
 innoventerprise.com	bb34c1bd
 innoventum.fi	8dab9476
@@ -113592,6 +113589,7 @@ jigsawhealth.com	bbc58b40
 jigsawjungle.com	a8234137
 jigsawpuzzleshut.com	bb34c1bd
 jigsoar.co.uk	bb34c1bd
+jiji.co.ke	3559d7ac
 jijivishaonline.com	bb34c1bd
 jikooshop.ir	05a9bb9e
 jiks.gr	bb34c1bd

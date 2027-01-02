@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab
-# 103 capabilities, 1408 providers, 9049 typed functions, 20 refused.
+# Manifest version: e202151ed5a0e4637f6806fcc992fde6e4c4feac3d0f74d87960ed381d339646
+# 103 capabilities, 1409 providers, 9050 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -77078,6 +77078,32 @@ class Prv_jibe_ListCoverage_Out(TypedDict):
     partial: bool | None
     stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
     nextCursor: str | None
+
+class Prv_jiji_co_ke_JijiSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_jiji_co_ke_JijiSearchResult_Out(TypedDict):
+    results: list[Prv_jiji_co_ke_JijiListing_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_jiji_co_ke_JijiListing_Out(TypedDict):
+    id: str
+    title: str
+    price: float | None
+    priceText: str | None
+    currency: Literal["KES"]
+    description: str | None
+    category: str | None
+    location: str | None
+    url: str
+    imageUrl: str | None
+    attributes: Mapping[str, str]
+    promoted: bool
 
 class Prv_jlcpcb_jlcpcbSearchArgs_In(TypedDict):
     query: str
@@ -189492,6 +189518,16 @@ class Prv_jibe(Protocol):
         Throws, caller-fixable, when the host is not such a site.
         """
 
+class Prv_jiji_co_ke(Protocol):
+    """Search jiji.co.ke, Kenya's classifieds marketplace (cars, phones, electronics, property,
+    furniture, jobs): title, price in KES, location, description and ad link.
+    """
+
+    async def search(self, args: Prv_jiji_co_ke_JijiSearchArgs_In, /) -> Prv_jiji_co_ke_JijiSearchResult_Out:
+        """Searches Jiji Kenya (jiji.co.ke) by keyword and returns the ads: title, price in KES,
+        location, description, category, photo and the ad's url. 20 a page; `page` pages on.
+        """
+
 class Prv_jlcpcb(Protocol):
     """Search JLCPCB's SMT parts library (the LCSC-sourced catalog): part number, package,
     stock, basic/extended, price tiers.
@@ -224364,6 +224400,7 @@ class BowmarkProviders(Protocol):
     jennikayne: Prv_jennikayne
     jetblue: Prv_jetblue
     jibe: Prv_jibe
+    jiji_co_ke: Prv_jiji_co_ke
     jlcpcb: Prv_jlcpcb
     job_posting: Prv_job_posting
     jobvite: Prv_jobvite

@@ -1,5 +1,5 @@
 {
-  "version": "bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab",
+  "version": "e202151ed5a0e4637f6806fcc992fde6e4c4feac3d0f74d87960ed381d339646",
   "units": {
     "address_validation": {
       "defs": {
@@ -158572,6 +158572,44 @@
       },
       "digests": {
         "listJobs": "034e7f927115e1bf"
+      }
+    },
+    "providers.jiji_co_ke": {
+      "defs": {
+        "JijiSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "JijiSearchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "8491d91b3cdcb258"
       }
     },
     "providers.jlcpcb": {

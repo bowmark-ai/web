@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab
-// 103 capabilities, 1408 providers, 9077 typed functions, 20 refused.
+// Manifest version: e202151ed5a0e4637f6806fcc992fde6e4c4feac3d0f74d87960ed381d339646
+// 103 capabilities, 1409 providers, 9078 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,468 sites under bowmark.sites, 689,104 functions, sharing 7,299 interface(s).
 //
@@ -110731,6 +110731,50 @@ interface ListCoverage {
      * Throws, caller-fixable, when the host is not such a site.
      */
     listJobs(company: string, options?: JibeListOptions): Promise<JibeBoard>;
+  }
+}
+
+declare namespace BowmarkProvider_jiji_co_ke {
+  // ── Jiji Kenya — the unit's own declarations, verbatim ──
+interface JijiListing {
+  id: string;
+  title: string;
+  price: number | null; // Kenya shillings; null when none is stated.
+  priceText: string | null;
+  currency: "KES";
+  description: string | null;
+  category: string | null;
+  location: string | null;
+  url: string;
+  imageUrl: string | null;
+  attributes: Record<string, string>; // What the card lists, e.g. { Condition: "Local Used" }.
+  promoted: boolean; // A paid placement.
+}
+
+interface JijiSearchArgs {
+  query: string;
+  page?: number; // 1-based, 20 ads per page.
+}
+
+interface JijiSearchResult {
+  results: JijiListing[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Search jiji.co.ke, Kenya's classifieds marketplace (cars, phones, electronics, property,
+   * furniture, jobs): title, price in KES, location, description and ad link.
+   */
+  interface Unit {
+    /**
+     * Searches Jiji Kenya (jiji.co.ke) by keyword and returns the ads: title, price in KES,
+     * location, description, category, photo and the ad's url. 20 a page; `page` pages on.
+     */
+    search(args: JijiSearchArgs): Promise<JijiSearchResult>;
   }
 }
 
@@ -1307126,6 +1307170,7 @@ interface BowmarkProviders {
   jennikayne: BowmarkProvider_jennikayne.Unit;
   jetblue: BowmarkProvider_jetblue.Unit;
   jibe: BowmarkProvider_jibe.Unit;
+  jiji_co_ke: BowmarkProvider_jiji_co_ke.Unit;
   jlcpcb: BowmarkProvider_jlcpcb.Unit;
   job_posting: BowmarkProvider_job_posting.Unit;
   jobvite: BowmarkProvider_jobvite.Unit;
