@@ -5451,7 +5451,6 @@
 = d58412ec find_spinny_hubs#dd74bb32 get_popular_cars_in_city#9d407323 search_used_cars#46827414
 = d588ba80 get_company_info#daea6ffc get_next_step#4bb29446 get_service#cc63ac7b list_services#f23d7656 recommend_service#5bb0ea67 search_content#f5c57173
 = d589bc78 compare_funds#32bc0e6b fetch#fff09744 get_ai_model#f94ed4bb get_article#7122e6f1 get_category_news#611f6da7 get_fund_details#5abffff9 get_fund_history#2e381297 get_fund_holdings#93c99803 get_fund_returns#5abffff9 get_latest_news#395858f0 get_market_overview#92bf8eb5 get_newspaper_front_page#12ae7a22 get_newspaper_headlines#a1f89b03 get_on_this_day#e9025447 get_platform_status#422e3a37 get_site_front_page#cfbe6ae4 get_stock_financials#734c77ce get_stock_history#3cfec70f get_stock_quote#49a6efcf list_ai_model_overtakes#1ac7c065 list_ai_models#4bf1c123 list_categories#b6accad3 list_company_disclosures#f7eea6e2 list_fund_leaders#4bb06c02 list_newspapers#69161191 list_on_this_day_calendar#f677c97a list_platform_statuses#3ce969bb list_service_incidents#e7843035 search#02d2eb45 search_financial_assets#40daf6d5 search_news#2973aa31 search_on_this_day#761f9fdd
-= d589ca51 search_products#b15982f7 subscribe_newsletter#db66725d
 = d5942a0e addToCart#8b00d44c createCart#89f67694 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#f437855f removeFromCart#a8808b60 resolveUrl#2ae161e6 searchProducts#5ac04471
 = d5a1b886 fetch#3a1f76d0 get_casting#48e06f76 get_member_profile#bbad17ab search#a9c32080 search_castings#a99eda72 search_help#2a969d55 search_members#70c94ab1
 = d5a339f9 aggregate_funding_by_tags#bf30881d analyze_closed_company_cohort#4737e03d count_closed_companies#5b6faaa0 count_companies#2e3a85da get_company_funding_events#fb34257f get_company_profile#27079053 get_investor_profile#4ba9908a get_lookup_options#97889f90 get_person_profile#5ae47c4b rank_companies_by_funding#d347aaa4 resolve_companies#5a5065bb search_closed_companies#e28fd734 search_companies#262aec84 search_company_investment_cases#25d27a9f search_events#95b60d12 search_fa_cases#ecb18754 search_investor_cases#ab57ee51 search_investors#e033500f search_newsletters#339660a8 search_people#f0541301 search_person_investment_cases#75770e9c search_tags#a33aa10f
@@ -82987,7 +82986,6 @@ dia-com.myshopify.com	a9af6443
 dia-dia-dia.com	bbc58b40
 dia-solutions.myshopify.com	a9af6443
 diabcostationery.com	bb34c1bd
-diabet-shop.com	d589ca51
 diabetesonthenet.com	05a9bb9e
 diabetesselfmanagement.com	05a9bb9e
 diabeticaccessoriessa.com	bb34c1bd
@@ -117173,6 +117171,7 @@ kim-krause-schwalm-inc.myshopify.com	a9af6443
 kimandono.com	bbc58b40
 kimawellness.com	bb34c1bd
 kimball-electronics-inc.myshopify.com	61e64875
+kimberamerica.com	da39a3ee
 kimberbell.com	bbc58b40
 kimbercurriculum.com	bb34c1bd
 kimberley-kitti.myshopify.com	a9af6443

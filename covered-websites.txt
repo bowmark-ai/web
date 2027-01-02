@@ -10926,7 +10926,7 @@
 12182f-62.myshopify.com	TB Fragrances	10
 121838.myshopify.com	EdgeFlyte	10
 121877-fa.myshopify.com	Lova Luminaire	10
-1219avenue.com	1219 Avenue	9
+1219avenue.com	1219 Avenue	22
 121b08-2.myshopify.com	Ethereal Designs	10
 121b3a-3.myshopify.com	Aktiv Sno-Tric Collection	10
 121b56.myshopify.com	MAROCK Kreations	10
@@ -52023,7 +52023,7 @@ asimjofa.com	Asim Jofa	24
 asimovs.com	Asimovs	4
 asinaluna.myshopify.com	Asina Luna FoodLover Clothes	10
 asio-gear-llc.myshopify.com	ASIO Gear	10
-asiogear.com	ASIO Gear	9
+asiogear.com	ASIO Gear	22
 asiomecosmetics.com	Asiomecosmetics	4
 asisscientific.com.au	ASIS Scientific	6
 asitisnutrition.com	AS-IT-IS Nutrition	22
@@ -56049,7 +56049,7 @@ beastarbridal.com.au	Be a Star Bridal	6
 beastbaseball.myshopify.com	BEAST Baseball/Softball Apparel	10
 beastcourses.com	Beast Courses	6
 beastgasm.com	BeastGasm	22
-beastlife.in	BeastLife	9
+beastlife.in	BeastLife	22
 beastproteins.com	Beast Proteins	6
 beastxcreations.myshopify.com	Beast X Creations	10
 beastylenyc.myshopify.com	Beastyle	10
@@ -63602,7 +63602,7 @@ c9de50-ce.myshopify.com	DjSmooth Entertainment Services LLC	10
 c9f17f-4.myshopify.com	Relax At My Place Online Store	10
 ca-coffee-collective.myshopify.com	California Coffee Collective	10
 ca-direct.co.uk	Ca-Direct	6
-ca-fune.com	Cafuné	22
+ca-fune.com	Cafuné	9
 ca-link.jp	ca-link.jp	10
 ca-rugandweave-com.myshopify.com	Rug and Weave	10
 ca.gov	California State Portal	19
@@ -64439,7 +64439,7 @@ cander.berlin	Cander Berlin	22
 candgholsters.com	C&G Holsters	22
 candid-clothing-co.myshopify.com	Candid Clothing	10
 candid-collection-a-hair-company.myshopify.com	Nature Theory	10
-candida.it	Candida	9
+candida.it	Candida	22
 candidcreation.com	Candid Creation Publishing	6
 candidteens.net	Candidteens	4
 candjelectrical.com	C&J Electrical	4
@@ -65116,7 +65116,7 @@ carlowrugby.myshopify.com	County Carlow FC store	10
 carlsgolfland.com	Carl's Golfland	4
 carlsonlabs.com	Carlson Labs	24
 carltonlondon.co.in	Carlton London Online	22
-carltonlondonbeauty.com	CarltonLondonBeauty	9
+carltonlondonbeauty.com	CarltonLondonBeauty	22
 carltonservices.co.uk	Carlton Services UK Ltd	6
 carluccios.com	Carluccio's	22
 carludovica-3237.myshopify.com	Carludovica	10
@@ -68378,7 +68378,7 @@ city-park-runners.myshopify.com	City Park Runners	10
 city-shred.myshopify.com	City Shred	10
 citya.com	citya.com	1
 cityarsenal.com	City Arsenal	6
-citybags.com	Citybags	9
+citybags.com	Citybags	24
 citybeauty.com	City Beauty	22
 citybluetechnologies.com	Cityblue Technologies	6
 citycashandcarry.pk	City Cash and Carry	6
@@ -70734,7 +70734,7 @@ conversiotechsoulutions.myshopify.com	Conversio TechSolutions	10
 convert3d.org	convert3d.org	6
 converted.co.nz	Converted Makes your bike electric.	6
 converter.app	converter.app	8
-convertiblecenter.fr	Convertible Center	9
+convertiblecenter.fr	Convertible Center	22
 convertopia-smart-search.myshopify.com	Convertopia Smart Search	8
 convex.dev	convex.dev	5
 convexmirrorshop.co.uk	Convex Mirror Shop	6
@@ -75911,7 +75911,7 @@ dermelect.com	Dermelect Cosmeceuticals	22
 dermerklinger.de	Der Merklinger Holzbackofen	6
 dermondcollection.ir	Dermondcollection	4
 dermotcasey.com	Garden Equipment, Grass Cutting Machinery, Plant Equipment - Ireland	6
-dermotienda.cl	Dermotienda Chile	9
+dermotienda.cl	Dermotienda Chile	24
 dermotiendashopping.com	Dermotienda	24
 dermsilk.com	DermSilk.com	10
 dermstreet.com	DermStreet	22
@@ -76351,7 +76351,7 @@ devsunitedgames.com	devsunitedgames.com	10
 devtools.club	WordPress Developers Club	6
 devuppstudio.com	DEVUPP Studio	6
 dewa-phuket-resort-and-villas.myshopify.com	Dewa Phuket Resort and Villas	10
-dewanaldahab.com.sa	dewanaldahab.com.sa	17
+dewanaldahab.com.sa	dewanaldahab.com.sa	16
 dewatermark.ai	dewatermark.ai	2
 dewberrykorea.com	Dewberry korea	22
 dewberrylotion.myshopify.com	dewberrylotion	10
@@ -76487,7 +76487,6 @@ dia-com.myshopify.com	Dia & Co	10
 dia-dia-dia.com	Dia Display Studio	22
 dia-solutions.myshopify.com	DIA Solutions Inc.	10
 diabcostationery.com	Diabco Stationery	6
-diabet-shop.com	diabet-shop.com	2
 diabetesonthenet.com	Diabetesonthenet	4
 diabetesselfmanagement.com	Diabetesselfmanagement	4
 diabeticaccessoriessa.com	Diabetic Accessories South Africa	6
@@ -94291,7 +94290,7 @@ goldundco.at	Goldundco	4
 goldunion.fr	GoldUnion	22
 goldwaterindia.com	Goldwaterindia	4
 goldwin.global	Goldwin America	24
-goldysflower.com	Goldy's Flower	9
+goldysflower.com	Goldy's Flower	22
 goldzeit-shop.myshopify.com	Goldzeit	10
 goleafside.com	LeafSide	6
 goleasy.de	goleasy.de	10
@@ -110673,6 +110672,7 @@ kim-krause-schwalm-inc.myshopify.com	Kim Krause Schwalm, Inc.	10
 kimandono.com	kimandono.com	22
 kimawellness.com	The Nerve & Joint Pain Desk	6
 kimball-electronics-inc.myshopify.com	Kimball Electronics Inc - Sandbox?	8
+kimberamerica.com	kimberamerica.com	9
 kimberbell.com	Kimberbell	22
 kimbercurriculum.com	Kimber Curriculum	6
 kimberley-kitti.myshopify.com	Kimberley Kitti	10
@@ -151386,7 +151386,7 @@ sales-statistics.myshopify.com	Sales Statistics	8
 sales4tails.co.uk	Sales 4 Tails	6
 salesboost-ai.myshopify.com	SalesBoost AI	8
 salesforcedevops.net	salesforcedevops.net	25
-saleshandy.com	saleshandy.com	81
+saleshandy.com	saleshandy.com	82
 saleshive.live	Saleshive	4
 salesmaker-carts.myshopify.com	Salesmaker Carts	10
 salespeak.ai	salespeak.ai	3
@@ -183619,7 +183619,7 @@ wonderlandbookshop.co.uk	Wonderland Bookshop	6
 wonderlandbylilian.com	WonderlandByLilian	22
 wonderlandceramics.myshopify.com	Wonderland Ceramics	10
 wonderlandgeekery.myshopify.com	Wonderland Geekery	10
-wonderlightjewelry.com	WonderLight Jewelry	9
+wonderlightjewelry.com	WonderLight Jewelry	22
 wonderme.com	WonderMe	22
 wondermural.com	wondermural.com	14
 wondernoah.com	WONDER NOAH	22
