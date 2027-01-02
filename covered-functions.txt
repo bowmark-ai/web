@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,077 sites, generated 2027-01-02.
+# Every website Bowmark covers and the functions it has: 187,079 sites, generated 2027-01-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1195,6 +1195,7 @@
 = 2e7e3af2 getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getCachedCurrency#5966bae8 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c read#0b8ac1e8 resolveUrl#2ae161e6 search#5e152c22 searchProducts#28889d32
 = 2e8bb4a2 ask#7212e72b book_estimate#0424dbf6 find_businesses#52bd8811 get_business#c5b35b89 license_history#dc74a127 list_categories#a6449078 request_contact#d94b1741 request_quotes#1faba371 request_service#28a5b908 verify_business#5ca13f23 verify_license#0a50e982 watch_business#194dfc95 watch_licenses#da5d3106
 = 2e9f7edd getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c read#f9e8b32f resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
+= 2ecf1ce4 getMatch getPlayer getScoreboard getTeamMatches search
 = 2ecfe73e getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listFaqGroups#f80872ca listFaqs#df1812fa listPickupLocations#c8bb71b4 read#d72b5d00 resolveUrl#2ae161e6 searchProducts#5ac04471
 = 2ed115c3 createCart#50771620 getCachedCurrency#36bfe66c getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listAmBrandGetMoreFromThisBrandBlock#d71d7de6 listAmbrandlist#6ccd37ee listAmbrandslider#8d121501 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#2fce3856 resolveUrl#2ae161e6 searchProducts#c3ae8ace
 = 2ee5055f check_claim#9657ebd7 compare#49dfd502 delete_alert#c25cffd4 get_collection#33bd1ee7 get_place_profile#b50d807b get_revisions#e1e23621 get_series#8bc95d86 get_value#a00ceda8 list_alerts#daea6ffc list_changes#e06d057b list_collections#daea6ffc rank_places#27463f5e release_calendar#cf79ab4c resolve_place#bffe7f87 save_to_collection#eee2a80f search_indicators#3f48e996 send_feedback#a8e2a5ab subscribe_alert#49b8f8fb update_alert#8bc8557c workspace_delete#bd337d8b workspace_get#2ed0fea8 workspace_list#daea6ffc workspace_save#570cf156 workspace_update#e8c56a69
@@ -78754,6 +78755,7 @@ criano.com	357f4ac8
 criatiff.com.br	bbc58b40
 cribconversionkits.com	bb34c1bd
 cribofart.com	bbc58b40
+cricinfo.com	2ecf1ce4
 cricket-gifts.co.uk	a9af6443
 cricket-web.co.jp	bbc58b40
 cricket-wellington.myshopify.com	a9af6443
@@ -110696,6 +110698,7 @@ insigneart.com	bbc58b40
 insigneartdesign.com	bbc58b40
 insignia.com.pk	bbc58b40
 insigniahairanddayspa.com.au	bb34c1bd
+insilico.com	da39a3ee
 insis.shop	97e5c747
 insistem.co.rs	bb34c1bd
 insites.myshopify.com	a9af6443
@@ -182779,7 +182782,7 @@ unikatko.si	a9af6443
 unikavaev.com	05a9bb9e
 unikbdi.com	bb34c1bd
 unikclothing.co.uk	97e5c747
-unikclothing.com	bbc58b40
+unikclothing.com	fc552df4
 unikeyboards.com	bbc58b40
 unikitout.com	bbc58b40
 unikomerc-uvoz.hr	05a9bb9e

@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a
-// 103 capabilities, 1419 providers, 9184 typed functions, 20 refused.
+// Manifest version: 434e56142116d1474b1add93d8e4ecdddb0a55902993148b6a33c03b792b21ff
+// 103 capabilities, 1420 providers, 9189 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,483 sites under bowmark.sites, 695,897 functions, sharing 7,327 interface(s).
 //
@@ -54355,6 +54355,176 @@ interface GetCreditCardArgs {
      * credit, pros, cons, highlights and the rates-and-fees table. Read-only.
      */
     getCreditCard(args: GetCreditCardArgs): Promise<CreditcardsCard>;
+  }
+}
+
+declare namespace BowmarkProvider_cricinfo {
+  // ── ESPNcricinfo — the unit's own declarations, verbatim ──
+interface CricinfoSearchArgs {
+  query: string; // A player or team name: "Kohli", "India"
+  page?: number; // 1-based, default 1
+}
+
+interface CricinfoSearchRow {
+  kind: "player" | "team";
+  id: string; // to getPlayer (a player) or getTeamMatches (a team)
+  name: string;
+  subtitle: string | null;
+  url: string | null;
+}
+
+interface CricinfoSearchPage {
+  results: CricinfoSearchRow[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface CricinfoPlayerArgs {
+  player: string; // A name ("Virat Kohli") or an id from search
+}
+
+interface CricinfoTestCareer {
+  matches: number;
+  runs: number | null;
+  battingAverage: number | null;
+  highScore: string | null; // "254*"
+  battingStrikeRate: number | null;
+  wickets: number | null;
+  bowlingAverage: number | null;
+  bestBowling: string | null;
+  economyRate: number | null;
+}
+
+interface CricinfoPlayer {
+  playerId: string;
+  name: string;
+  fullName: string | null;
+  dateOfBirth: string | null;
+  age: number | null;
+  role: string | null;
+  battingStyle: string | null;
+  bowlingStyle: string | null;
+  team: string | null;
+  teamId: string | null;
+  testCareer: CricinfoTestCareer | null; // TEST matches only (no ODI or T20 totals); null if never played a Test
+  url: string | null;
+  alsoMatched: string[]; // other players the same name matched
+}
+
+interface CricinfoTeamMatchesArgs {
+  team: string; // A name ("India", "Mumbai Indians") or an id from search
+  status?: "results" | "fixtures"; // Default "results": newest first, including one in progress. "fixtures": soonest first
+  year?: number; // One calendar year; default the latest
+  page?: number; // 1-based, default 1
+}
+
+interface CricinfoMatchTeam {
+  teamId: string;
+  name: string;
+  score: string | null;
+  winner: boolean;
+}
+
+interface CricinfoMatch {
+  matchId: string;
+  leagueId: string; // with matchId, to getMatch
+  title: string;
+  series: string | null;
+  date: string | null;
+  state: string; // "scheduled", "in progress" or "finished"
+  summary: string | null; // "India won by 17 runs"
+  teams: CricinfoMatchTeam[];
+}
+
+interface CricinfoTeamMatches {
+  results: CricinfoMatch[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  teamId: string;
+  team: string | null; // the name matched; null when you passed an id
+  alsoMatched: string[];
+}
+
+interface CricinfoScoreboardArgs {
+  date?: string; // "2026-12-26"; omit for what is on now
+}
+
+interface CricinfoScoreboard {
+  date: string | null;
+  matches: CricinfoMatch[];
+}
+
+interface CricinfoMatchArgs {
+  matchId: string;
+  leagueId: string;
+}
+
+interface CricinfoBattingLine {
+  player: string;
+  runs: string;
+  balls: string | null;
+  fours: string | null;
+  sixes: string | null;
+  dismissal: string | null;
+}
+
+interface CricinfoBowlingLine {
+  player: string;
+  overs: string;
+  maidens: string | null;
+  conceded: string | null;
+  wickets: string | null;
+  economy: string | null;
+}
+
+interface CricinfoInnings {
+  innings: number;
+  battingTeam: string;
+  total: string | null;
+  batting: CricinfoBattingLine[];
+  bowling: CricinfoBowlingLine[];
+}
+
+interface CricinfoScorecard {
+  matchId: string;
+  leagueId: string; // with matchId, to getMatch
+  title: string;
+  series: string | null;
+  date: string | null;
+  state: string; // "scheduled", "in progress" or "finished"
+  summary: string | null; // "India won by 17 runs"
+  teams: CricinfoMatchTeam[];
+  venue: string | null;
+  toss: string | null;
+  playerOfTheMatch: string | null;
+  innings: CricinfoInnings[];
+}
+
+  /**
+   * ESPNcricinfo: look up a cricket team or player and read their latest results, fixtures,
+   * scorecards or Test career stats.
+   */
+  interface Unit {
+    /** Find cricket players and teams by name, with their ids. */
+    search(args: CricinfoSearchArgs): Promise<CricinfoSearchPage>;
+
+    /** A cricket player's profile and Test career batting and bowling figures, by name or id. */
+    getPlayer(args: CricinfoPlayerArgs): Promise<CricinfoPlayer>;
+
+    /** A cricket team's latest results or coming fixtures with scores, by team name or id. */
+    getTeamMatches(args: CricinfoTeamMatchesArgs): Promise<CricinfoTeamMatches>;
+
+    /** Cricket matches on now, or on one date, with live scores and results. */
+    getScoreboard(args?: CricinfoScoreboardArgs): Promise<CricinfoScoreboard>;
+
+    /** One cricket match's scorecard: batting and bowling for every innings. */
+    getMatch(args: CricinfoMatchArgs): Promise<CricinfoScorecard>;
   }
 }
 
@@ -1312634,6 +1312804,7 @@ interface BowmarkProviders {
   crecipr: BowmarkProvider_crecipr.Unit;
   credibly_com: BowmarkProvider_credibly_com.Unit;
   creditcards: BowmarkProvider_creditcards.Unit;
+  cricinfo: BowmarkProvider_cricinfo.Unit;
   crtc_applications: BowmarkProvider_crtc_applications.Unit;
   cruiselakegeneva: BowmarkProvider_cruiselakegeneva.Unit;
   cruiseline_com: BowmarkProvider_cruiseline_com.Unit;

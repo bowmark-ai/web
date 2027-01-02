@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a
-# 103 capabilities, 1419 providers, 9156 typed functions, 20 refused.
+# Manifest version: 434e56142116d1474b1add93d8e4ecdddb0a55902993148b6a33c03b792b21ff
+# 103 capabilities, 1420 providers, 9161 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -37330,6 +37330,135 @@ class Prv_creditcards_CreditcardsCard_Out_ratesAndFees_item_Out(TypedDict):
 class Prv_creditcards_GetCreditCardArgs_In(TypedDict):
     card: str
     category: NotRequired[str]
+
+class Prv_cricinfo_CricinfoSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_cricinfo_CricinfoSearchPage_Out(TypedDict):
+    results: list[Prv_cricinfo_CricinfoSearchRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_cricinfo_CricinfoSearchRow_Out(TypedDict):
+    kind: Literal["player"] | Literal["team"]
+    id: str
+    name: str
+    subtitle: str | None
+    url: str | None
+
+class Prv_cricinfo_CricinfoPlayerArgs_In(TypedDict):
+    player: str
+
+class Prv_cricinfo_CricinfoPlayer_Out(TypedDict):
+    playerId: str
+    name: str
+    fullName: str | None
+    dateOfBirth: str | None
+    age: float | None
+    role: str | None
+    battingStyle: str | None
+    bowlingStyle: str | None
+    team: str | None
+    teamId: str | None
+    testCareer: Prv_cricinfo_CricinfoTestCareer_Out | None
+    url: str | None
+    alsoMatched: list[str]
+
+class Prv_cricinfo_CricinfoTestCareer_Out(TypedDict):
+    matches: float
+    runs: float | None
+    battingAverage: float | None
+    highScore: str | None
+    battingStrikeRate: float | None
+    wickets: float | None
+    bowlingAverage: float | None
+    bestBowling: str | None
+    economyRate: float | None
+
+class Prv_cricinfo_CricinfoTeamMatchesArgs_In(TypedDict):
+    team: str
+    status: NotRequired[Literal["results"] | Literal["fixtures"]]
+    year: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_cricinfo_CricinfoTeamMatches_Out(TypedDict):
+    results: list[Prv_cricinfo_CricinfoMatch_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    teamId: str
+    team: str | None
+    alsoMatched: list[str]
+
+class Prv_cricinfo_CricinfoMatch_Out(TypedDict):
+    matchId: str
+    leagueId: str
+    title: str
+    series: str | None
+    date: str | None
+    state: str
+    summary: str | None
+    teams: list[Prv_cricinfo_CricinfoMatchTeam_Out]
+
+class Prv_cricinfo_CricinfoMatchTeam_Out(TypedDict):
+    teamId: str
+    name: str
+    score: str | None
+    winner: bool
+
+class Prv_cricinfo_CricinfoScoreboardArgs_In(TypedDict):
+    date: NotRequired[str]
+
+class Prv_cricinfo_CricinfoScoreboard_Out(TypedDict):
+    date: str | None
+    matches: list[Prv_cricinfo_CricinfoMatch_Out]
+
+class Prv_cricinfo_CricinfoMatchArgs_In(TypedDict):
+    matchId: str
+    leagueId: str
+
+class Prv_cricinfo_CricinfoScorecard_Out(TypedDict):
+    matchId: str
+    leagueId: str
+    title: str
+    series: str | None
+    date: str | None
+    state: str
+    summary: str | None
+    teams: list[Prv_cricinfo_CricinfoMatchTeam_Out]
+    venue: str | None
+    toss: str | None
+    playerOfTheMatch: str | None
+    innings: list[Prv_cricinfo_CricinfoInnings_Out]
+
+class Prv_cricinfo_CricinfoInnings_Out(TypedDict):
+    innings: float
+    battingTeam: str
+    total: str | None
+    batting: list[Prv_cricinfo_CricinfoBattingLine_Out]
+    bowling: list[Prv_cricinfo_CricinfoBowlingLine_Out]
+
+class Prv_cricinfo_CricinfoBattingLine_Out(TypedDict):
+    player: str
+    runs: str
+    balls: str | None
+    fours: str | None
+    sixes: str | None
+    dismissal: str | None
+
+class Prv_cricinfo_CricinfoBowlingLine_Out(TypedDict):
+    player: str
+    overs: str
+    maidens: str | None
+    conceded: str | None
+    wickets: str | None
+    economy: str | None
 
 class Prv_crtc_applications_crtcListQuery_In(TypedDict):
     status: NotRequired[Literal["open"] | Literal["closed"]]
@@ -174353,6 +174482,26 @@ class Prv_creditcards(Protocol):
         credit, pros, cons, highlights and the rates-and-fees table. Read-only.
         """
 
+class Prv_cricinfo(Protocol):
+    """ESPNcricinfo: look up a cricket team or player and read their latest results, fixtures,
+    scorecards or Test career stats.
+    """
+
+    async def search(self, args: Prv_cricinfo_CricinfoSearchArgs_In, /) -> Prv_cricinfo_CricinfoSearchPage_Out:
+        """Find cricket players and teams by name, with their ids."""
+
+    async def getPlayer(self, args: Prv_cricinfo_CricinfoPlayerArgs_In, /) -> Prv_cricinfo_CricinfoPlayer_Out:
+        """A cricket player's profile and Test career batting and bowling figures, by name or id."""
+
+    async def getTeamMatches(self, args: Prv_cricinfo_CricinfoTeamMatchesArgs_In, /) -> Prv_cricinfo_CricinfoTeamMatches_Out:
+        """A cricket team's latest results or coming fixtures with scores, by team name or id."""
+
+    async def getScoreboard(self, args: Prv_cricinfo_CricinfoScoreboardArgs_In | None = None, /) -> Prv_cricinfo_CricinfoScoreboard_Out:
+        """Cricket matches on now, or on one date, with live scores and results."""
+
+    async def getMatch(self, args: Prv_cricinfo_CricinfoMatchArgs_In, /) -> Prv_cricinfo_CricinfoScorecard_Out:
+        """One cricket match's scorecard: batting and bowling for every innings."""
+
 class Prv_crtc_applications(Protocol):
     """The CRTC's Public Proceedings list: every broadcasting and telecom notice, Part 1
     application and tariff filing, with status, comment deadline, comment form and documents
@@ -227036,6 +227185,7 @@ class BowmarkProviders(Protocol):
     crecipr: Prv_crecipr
     credibly_com: Prv_credibly_com
     creditcards: Prv_creditcards
+    cricinfo: Prv_cricinfo
     crtc_applications: Prv_crtc_applications
     cruiselakegeneva: Prv_cruiselakegeneva
     cruiseline_com: Prv_cruiseline_com

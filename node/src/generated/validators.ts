@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a
-// 9156 checked, 20 unchecked.
+// Manifest version: 434e56142116d1474b1add93d8e4ecdddb0a55902993148b6a33c03b792b21ff
+// 9161 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a",
+  "version": "434e56142116d1474b1add93d8e4ecdddb0a55902993148b6a33c03b792b21ff",
   "units": {
     "address_validation": {
       "defs": {
@@ -73518,6 +73518,174 @@ export const VALIDATORS: ValidatorTable = {
       "digests": {
         "listCreditCards": "dcc9a4190303a3a8",
         "getCreditCard": "41d06694ab8074b3"
+      }
+    },
+    "providers.cricinfo": {
+      "defs": {
+        "CricinfoMatchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "matchId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "leagueId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CricinfoPlayerArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "player",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "CricinfoScoreboardArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CricinfoSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "CricinfoTeamMatchesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "team",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "results"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "fixtures"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "year",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "search": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CricinfoSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPlayer": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CricinfoPlayerArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTeamMatches": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CricinfoTeamMatchesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getScoreboard": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CricinfoScoreboardArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getMatch": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CricinfoMatchArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "search": "2e822d5252928910",
+        "getPlayer": "f0885608b7646f45",
+        "getTeamMatches": "cf8bf0ed0410d4e2",
+        "getScoreboard": "4bc8064584ac4464",
+        "getMatch": "ea588a8b919595f7"
       }
     },
     "providers.crtc_applications": {
