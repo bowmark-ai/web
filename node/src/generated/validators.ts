@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463
-// 9143 checked, 20 unchecked.
+// Manifest version: 526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a
+// 9156 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463",
+  "version": "526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a",
   "units": {
     "address_validation": {
       "defs": {
@@ -20152,16 +20152,16 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "47015404bff44e5d",
-        "getProduct": "58c73bae6356f734",
-        "listReviews": "5b6562347e56940e",
-        "getStore": "eabb3d2eb853c687",
-        "listStoreProducts": "c6ab41b6cb75b878",
-        "listCart": "ddb4f20b0475e21e",
-        "addToCart": "14ca3c28d83975d0",
-        "listOrders": "ac76175a5b215e71",
-        "listCategories": "e1fcb15026e76515",
-        "listWishlist": "bd2f5d4b583cc6f2"
+        "search": "50d8851aca01d0ae",
+        "getProduct": "b67330a55cab1cca",
+        "listReviews": "7cf61ee21db79165",
+        "getStore": "954963a8af239dce",
+        "listStoreProducts": "bbbc8a5e8e79b956",
+        "listCart": "3c8c27ee7d53dfa5",
+        "addToCart": "26ddf9ab2a5e1876",
+        "listOrders": "c60e138bc3489324",
+        "listCategories": "82125f8c2c41577a",
+        "listWishlist": "c45d2039ca77ffa4"
       }
     },
     "providers.allegiantair_com": {
@@ -109975,6 +109975,25 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "CreateSavedListArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "name",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "GetCategoryArgs": {
           "k": "object",
           "props": [
@@ -110041,6 +110060,18 @@ export const VALIDATORS: ValidatorTable = {
                 "k": "string"
               },
               "optional": true
+            }
+          ]
+        },
+        "GetOrderArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
             }
           ]
         },
@@ -110374,6 +110405,106 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "getOrder": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "GetOrderArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listNotifications": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listMyGigs": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "createSavedList": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "CreateSavedListArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getProfile": [
           {
             "name": "opts",
@@ -110513,26 +110644,30 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "autocompleteSearch": "a1836eaa328e4720",
-        "getCategory": "3130926a911c183c",
-        "getGig": "d097641f1a276df6",
-        "getGigReviews": "17eb802543d7a9bd",
-        "getSellerReviews": "a43e5c28bbced5d5",
-        "listSellerGigs": "37a5cbe2a865e68c",
-        "listSellerPortfolio": "d18499ab965f9021",
-        "listCategories": "92699c6344ac7a80",
-        "listSavedLists": "820dbe938c05b403",
-        "getSavedList": "cf64b59453a7708a",
-        "getSharedList": "86ba899b4de68be2",
-        "listConversations": "f3abfa611e912ce8",
-        "getConversation": "d3c325179a09cf18",
-        "listOrders": "1fece8cb158575ca",
-        "getProfile": "51bb2edd1010da3a",
-        "getSeller": "f3c02b84e99766f5",
-        "searchGigs": "b3c9a2aa285bb42f",
-        "login": "85b9b5c2d34ff171",
-        "signup": "5510603eeffbff30",
-        "confirmSignup": "c13999dce1d257b5"
+        "autocompleteSearch": "c64f1150f5e7ac6d",
+        "getCategory": "be9dad17f1e218b7",
+        "getGig": "9a4a76f7bb18c0ca",
+        "getGigReviews": "b537fb37c638f229",
+        "getSellerReviews": "6eb14711681ac1b3",
+        "listSellerGigs": "7cf853c70ce6b463",
+        "listSellerPortfolio": "f2c590141fa28d9c",
+        "listCategories": "a4dddab736f1d78d",
+        "listSavedLists": "de039fdf1b888a84",
+        "getSavedList": "1c2e3be42824ebd5",
+        "getSharedList": "5b7ec55c0c08d3cf",
+        "listConversations": "9f7711ca2378b2a2",
+        "getConversation": "3b145c909cb716a1",
+        "listOrders": "c3deadca971557f6",
+        "getOrder": "0328e564a2d69f98",
+        "listNotifications": "8aa64d2345eeb6ea",
+        "listMyGigs": "01317c25ccc86954",
+        "createSavedList": "364f870f0718dc1c",
+        "getProfile": "970a313372ada2bb",
+        "getSeller": "ed52cc5983f9ef8d",
+        "searchGigs": "49dda2c8cb2da92e",
+        "login": "59e342f759ea07d9",
+        "signup": "a1a31a509b54f352",
+        "confirmSignup": "506b58d185572043"
       }
     },
     "providers.fivestarbathsolutions": {
@@ -171586,6 +171721,222 @@ export const VALIDATORS: ValidatorTable = {
         "search": "d6063a4e52102242"
       }
     },
+    "providers.leetcode": {
+      "defs": {
+        "LeetcodeContestArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LeetcodeDiscussionArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "post",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "LeetcodeDiscussionSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LeetcodeProblemArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "problem",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
+        "LeetcodeProblemSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "difficulty",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "easy"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "medium"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "hard"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "tags",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "LeetcodeUserArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "username",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProblems": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeProblemSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getProblem": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeProblemArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDailyChallenge": [],
+        "getUserProfile": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeUserArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listContests": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeContestArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchDiscussions": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeDiscussionSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDiscussion": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "LeetcodeDiscussionArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProblems": "f2fc7e80510b0e52",
+        "getProblem": "d6403ce3992d8413",
+        "getDailyChallenge": "4881c34f70006473",
+        "getUserProfile": "c79b0e56b415d89e",
+        "listContests": "24978b796450b6fe",
+        "searchDiscussions": "f739ab4999ce8418",
+        "getDiscussion": "1ebc62afd62b356f"
+      }
+    },
     "providers.legacy": {
       "defs": {
         "legacySearchObituariesArgs": {
@@ -205162,6 +205513,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -205181,7 +205550,9 @@ export const VALIDATORS: ValidatorTable = {
         "listGames": "3cf4d1890a2ac346",
         "getCrossword": "5797d25e89964418",
         "getArticleComments": "1844314e864a8c2b",
-        "getHoroscope": "abace950c385da0d"
+        "getHoroscope": "abace950c385da0d",
+        "signup": "83d374cb35a1439a",
+        "confirmSignup": "49e8dfaaf8fb1f8d"
       }
     },
     "providers.nextdoor": {

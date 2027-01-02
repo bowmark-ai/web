@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463
-# 103 capabilities, 1418 providers, 9143 typed functions, 20 refused.
+# Manifest version: 526c77b3869b60496d6281aeb4b1264a43aef52be34ae8cf8dca083e833fae8a
+# 103 capabilities, 1419 providers, 9156 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -54600,9 +54600,9 @@ class Prv_fiverr_FiverrConversationThread_Out_messages_item_Out(TypedDict):
 class Prv_fiverr_FiverrOrders_Out(TypedDict):
     coverage: Prv_fiverr_ListCoverage_Out
     warnings: list[str]
-    orders: list[Prv_fiverr_FiverrOrders_Out_orders_item_Out]
+    orders: list[Prv_fiverr_FiverrOrder_Out]
 
-class Prv_fiverr_FiverrOrders_Out_orders_item_Out(TypedDict):
+class Prv_fiverr_FiverrOrder_Out(TypedDict):
     id: str
     gigTitle: str | None
     seller: str | None
@@ -54613,6 +54613,43 @@ class Prv_fiverr_FiverrOrders_Out_orders_item_Out(TypedDict):
     currency: str | None
     orderedAt: str | None
     dueAt: str | None
+
+class Prv_fiverr_GetOrderArgs_In(TypedDict):
+    id: str
+
+class Prv_fiverr_FiverrNotifications_Out(TypedDict):
+    notifications: list[Prv_fiverr_FiverrNotifications_Out_notifications_item_Out]
+    unread: float | None
+    coverage: Prv_fiverr_ListCoverage_Out
+
+Prv_fiverr_FiverrNotifications_Out_notifications_item_Out = TypedDict(
+    "Prv_fiverr_FiverrNotifications_Out_notifications_item_Out",
+    {
+    "id": str,
+    "type": str | None,
+    "text": str | None,
+    "from": str | None,
+    "url": str | None,
+    "read": bool | None,
+    "updatedAt": str | None,
+    },
+)
+
+class Prv_fiverr_FiverrMyGigs_Out(TypedDict):
+    username: str
+    gigs: list[Prv_fiverr_FiverrGigSummary_Out]
+    coverage: Prv_fiverr_ListCoverage_Out
+
+class Prv_fiverr_CreateSavedListArgs_In(TypedDict):
+    name: str
+    url: str
+
+class Prv_fiverr_FiverrCreatedList_Out(TypedDict):
+    id: str
+    name: str
+    slug: str
+    private: bool
+    gigId: float
 
 class Prv_fiverr_FiverrSeller_Out(TypedDict):
     username: str
@@ -82650,6 +82687,165 @@ class Prv_leboncoin_LeboncoinListing_Out(TypedDict):
     imageUrl: str | None
     url: str
 
+class Prv_leetcode_LeetcodeProblemSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    difficulty: NotRequired[Literal["easy"] | Literal["medium"] | Literal["hard"]]
+    tags: NotRequired[Sequence[str]]
+    page: NotRequired[float]
+    limit: NotRequired[float]
+
+class Prv_leetcode_LeetcodeProblemPage_Out(TypedDict):
+    results: list[Prv_leetcode_LeetcodeProblemRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_leetcode_LeetcodeProblemRow_Out(TypedDict):
+    number: str | None
+    title: str
+    slug: str
+    difficulty: str | None
+    acceptanceRate: float | None
+    paidOnly: bool
+    tags: list[str]
+    url: str
+
+class Prv_leetcode_LeetcodeProblemArgs_In(TypedDict):
+    problem: str | float
+
+class Prv_leetcode_LeetcodeProblem_Out(TypedDict):
+    number: str | None
+    title: str
+    slug: str
+    difficulty: str | None
+    acceptanceRate: float | None
+    paidOnly: bool
+    tags: list[str]
+    url: str
+    statement: str | None
+    hints: list[str]
+    exampleInput: str | None
+    likes: float | None
+    dislikes: float | None
+    accepted: float | None
+    submissions: float | None
+    similar: list[Prv_leetcode_LeetcodeProblem_Out_similar_item_Out]
+    starterCode: list[Prv_leetcode_LeetcodeProblem_Out_starterCode_item_Out]
+
+class Prv_leetcode_LeetcodeProblem_Out_similar_item_Out(TypedDict):
+    title: str
+    slug: str
+    difficulty: str | None
+
+class Prv_leetcode_LeetcodeProblem_Out_starterCode_item_Out(TypedDict):
+    language: str
+    code: str
+
+class Prv_leetcode_LeetcodeDailyChallenge_Out(TypedDict):
+    date: str
+    number: str | None
+    title: str
+    slug: str
+    difficulty: str | None
+    acceptanceRate: float | None
+    paidOnly: bool
+    tags: list[str]
+    url: str
+
+class Prv_leetcode_LeetcodeUserArgs_In(TypedDict):
+    username: str
+
+class Prv_leetcode_LeetcodeUser_Out(TypedDict):
+    username: str
+    name: str | None
+    ranking: float | None
+    reputation: float | None
+    country: str | None
+    company: str | None
+    school: str | None
+    about: str | None
+    skills: list[str]
+    solved: Prv_leetcode_LeetcodeUser_Out_solved_Out
+    contest: Prv_leetcode_LeetcodeUser_Out_contest_u0_Out | None
+    recentAccepted: list[Prv_leetcode_LeetcodeUser_Out_recentAccepted_item_Out]
+    url: str
+
+class Prv_leetcode_LeetcodeUser_Out_solved_Out(TypedDict):
+    all: float | None
+    easy: float | None
+    medium: float | None
+    hard: float | None
+
+class Prv_leetcode_LeetcodeUser_Out_contest_u0_Out(TypedDict):
+    attended: float | None
+    contestRating: float | None
+    globalRanking: float | None
+    topPercentage: float | None
+
+class Prv_leetcode_LeetcodeUser_Out_recentAccepted_item_Out(TypedDict):
+    title: str
+    url: str
+    language: str | None
+    solvedAt: str | None
+
+class Prv_leetcode_LeetcodeContestArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_leetcode_LeetcodeContests_Out(TypedDict):
+    upcoming: list[Prv_leetcode_LeetcodeContest_Out]
+    results: list[Prv_leetcode_LeetcodeContest_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_leetcode_LeetcodeContest_Out(TypedDict):
+    title: str
+    startsAt: str | None
+    durationMinutes: float | None
+    url: str
+
+class Prv_leetcode_LeetcodeDiscussionSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_leetcode_LeetcodeDiscussionPage_Out(TypedDict):
+    results: list[Prv_leetcode_LeetcodeDiscussionRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_leetcode_LeetcodeDiscussionRow_Out(TypedDict):
+    id: str
+    title: str
+    summary: str | None
+    author: str | None
+    postedAt: str | None
+    views: float | None
+    comments: float | None
+    tags: list[str]
+    url: str
+
+class Prv_leetcode_LeetcodeDiscussionArgs_In(TypedDict):
+    post: str | float
+
+class Prv_leetcode_LeetcodeDiscussion_Out(TypedDict):
+    id: str
+    title: str
+    summary: str | None
+    author: str | None
+    postedAt: str | None
+    views: float | None
+    comments: float | None
+    tags: list[str]
+    url: str
+    content: str | None
+
 class Prv_legacy_legacySearchObituariesArgs_In(TypedDict):
     name: str
     limit: NotRequired[float]
@@ -97881,6 +98077,46 @@ class Prv_newyorkpost_NypostHoroscope_Out(TypedDict):
     dates: str
     today: str
     yesterday: NotRequired[str]
+
+class Prv_newyorkpost_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_newyorkpost_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_newyorkpost_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_newyorkpost_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_newyorkpost_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_newyorkpost_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_newyorkpost_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_newyorkpost_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_nextdoor_nextdoorProfileArgs_In(TypedDict):
     id: str
@@ -181372,6 +181608,32 @@ class Prv_fiverr(Protocol):
         caller signed in.
         """
 
+    async def getOrder(self, args: Prv_fiverr_GetOrderArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrOrder_Out:
+        """One of the signed-in caller's Fiverr purchases by the id listOrders returns, with the
+        same fields as a listOrders row: gig title, seller, who ordered, status, price or hourly
+        rate, currency, order and due dates. It does not read requirements, deliveries or the
+        order's messages. Needs the caller signed in.
+        """
+
+    async def listNotifications(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrNotifications_Out:
+        """The signed-in caller's latest Fiverr notifications, as the site's header menu lists
+        them: id, type, text, who it is from, link, read or not, when, and the unread count.
+        Older ones may be left out. Needs the caller signed in.
+        """
+
+    async def listMyGigs(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrMyGigs_Out:
+        """The signed-in caller's own live Fiverr gigs, as their public seller page lists them:
+        title, url, price in USD, rating and review count. Paused gigs, drafts and gig
+        statistics are not included. An account that sells nothing gets an empty list. Needs the
+        caller signed in.
+        """
+
+    async def createSavedList(self, args: Prv_fiverr_CreateSavedListArgs_In, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrCreatedList_Out:
+        """Creates a private saved list on the signed-in caller's Fiverr account with one gig in
+        it: pass the list's name and the gig's url, as searchGigs and listSellerGigs return it.
+        Each call makes a new list, even if the name is taken. Needs the caller signed in.
+        """
+
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fiverr_FiverrSeller_Out:
         """The signed-in caller's own Fiverr profile: what getSeller returns for a seller; for an
         account that only buys, its username and join date (Fiverr has no profile page for it).
@@ -193784,6 +194046,38 @@ class Prv_leboncoin(Protocol):
         photo and listing URL.
         """
 
+class Prv_leetcode(Protocol):
+    """Search LeetCode (leetcode.com) coding interview problems and discussion posts by
+    keyword; read a problem, the daily challenge, a user's profile and contests.
+    """
+
+    async def searchProblems(self, args: Prv_leetcode_LeetcodeProblemSearchArgs_In, /) -> Prv_leetcode_LeetcodeProblemPage_Out:
+        """Search leetcode.com's coding problems by keyword, difficulty and topic tag: number,
+        title, acceptance rate, tags and link.
+        """
+
+    async def getProblem(self, args: Prv_leetcode_LeetcodeProblemArgs_In, /) -> Prv_leetcode_LeetcodeProblem_Out:
+        """Read one leetcode.com problem by number, title, slug or link: statement, examples,
+        hints, starter code and similar problems.
+        """
+
+    async def getDailyChallenge(self, /) -> Prv_leetcode_LeetcodeDailyChallenge_Out:
+        """Today's LeetCode daily coding challenge problem."""
+
+    async def getUserProfile(self, args: Prv_leetcode_LeetcodeUserArgs_In, /) -> Prv_leetcode_LeetcodeUser_Out:
+        """A LeetCode user's public profile: ranking, problems solved by difficulty, contest rating
+        and recent accepted solutions.
+        """
+
+    async def listContests(self, args: Prv_leetcode_LeetcodeContestArgs_In | None = None, /) -> Prv_leetcode_LeetcodeContests_Out:
+        """LeetCode's upcoming contests with start times, and past contests ten a page."""
+
+    async def searchDiscussions(self, args: Prv_leetcode_LeetcodeDiscussionSearchArgs_In, /) -> Prv_leetcode_LeetcodeDiscussionPage_Out:
+        """Search LeetCode's Discuss posts (interview experiences, questions, guides) by keyword."""
+
+    async def getDiscussion(self, args: Prv_leetcode_LeetcodeDiscussionArgs_In, /) -> Prv_leetcode_LeetcodeDiscussion_Out:
+        """Read one LeetCode Discuss post in full."""
+
 class Prv_legacy(Protocol):
     """Legacy.com — search obituaries and death notices by a person's name: birth and death
     dates, summary, funeral home or newspaper, city and the obituary URL.
@@ -200634,6 +200928,18 @@ class Prv_newyorkpost(Protocol):
         today's reading and yesterday's.
         """
 
+    async def signup(self, args: Any, /) -> Prv_newyorkpost_signup_return_u0_Out | Prv_newyorkpost_signup_return_u1_Out | Prv_newyorkpost_signup_return_u2_Out | Prv_newyorkpost_signup_return_u3_Out:
+        """Makes a NEW New York Post account with the person's own email and password, in a
+        session. Pauses with `needs_code` / `needs_phone` whenever the site wants something only
+        the person has; continue with `confirmSignup` in the same session. Ends `signed_up` with
+        the login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_newyorkpost_confirmSignup_return_u0_Out | Prv_newyorkpost_confirmSignup_return_u1_Out | Prv_newyorkpost_confirmSignup_return_u2_Out | Prv_newyorkpost_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_nextdoor(Protocol):
     """Nextdoor: public city, neighborhood, local-recommendation and business-page reads; the
     neighborhood feed, posts and messages through the caller's own sign-in.
@@ -204094,8 +204400,8 @@ class Prv_people(Protocol):
         """
 
     async def getVideo(self, args: Prv_people_GetVideoArgs_In, /) -> Prv_people_PeopleVideoDetail_Out:
-        """Reads one People video by its JW Player id (from listVideos): title, description,
-        duration, publish date, tags, HLS stream and MP4 renditions.
+        """Reads one People video by its JW Player id: title, description, duration, publish date,
+        tags, HLS stream and MP4 renditions.
         """
 
     async def searchArticles(self, args: Prv_people_SearchArticlesArgs_In, /) -> Prv_people_PeopleStoryList_Out:
@@ -221537,7 +221843,7 @@ class Prv_walmart(Protocol):
 
     async def getStore(self, args: Prv_walmart_getStore_args_In, /) -> Prv_walmart_walmartStore_Out:
         """Reads one store's page — address, phone, opening hours, and which departments and
-        services (pharmacy, auto care, pickup) it has — for a store id `findStores` returned.
+        services (pharmacy, auto care, pickup) it has — for a numeric store id.
         """
 
 class Prv_walmart_ca(Protocol):
@@ -227124,6 +227430,7 @@ class BowmarkProviders(Protocol):
     lcsc: Prv_lcsc
     learn_microsoft_com: Prv_learn_microsoft_com
     leboncoin: Prv_leboncoin
+    leetcode: Prv_leetcode
     legacy: Prv_legacy
     legacyhomesal: Prv_legacyhomesal
     leginfo_legislature_ca_gov: Prv_leginfo_legislature_ca_gov
