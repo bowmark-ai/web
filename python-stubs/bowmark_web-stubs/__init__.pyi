@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e202151ed5a0e4637f6806fcc992fde6e4c4feac3d0f74d87960ed381d339646
-# 103 capabilities, 1409 providers, 9050 typed functions, 20 refused.
+# Manifest version: 02b01417f5a4d8cde035a592738007bda72e4ca92af0c0718d76c9f623410f08
+# 103 capabilities, 1411 providers, 9066 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -15265,6 +15265,84 @@ class Prv_attio_attioVersionArgs_In(TypedDict):
 class Prv_attio_attioVersionHealth_Out(TypedDict):
     lockOutBefore: str
 
+class Prv_auctionninja_AuctionNinjaSearchArgs_In(TypedDict):
+    query: str
+    sort: NotRequired[Literal["endingSoonest"] | Literal["name"] | Literal["priceLow"] | Literal["priceHigh"]]
+    page: NotRequired[float]
+
+class Prv_auctionninja_AuctionNinjaSearchResult_Out(TypedDict):
+    results: list[Prv_auctionninja_AuctionNinjaItem_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_auctionninja_AuctionNinjaItem_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    currentBid: float | None
+    currency: Literal["USD"]
+    timeLeft: str | None
+    secondsLeft: float | None
+    seller: str | None
+    sellerUrl: str | None
+    location: str | None
+    imageUrl: str | None
+
+class Prv_auctionninja_AuctionNinjaSalesArgs_In(TypedDict):
+    state: str
+    city: str
+    zip: NotRequired[str]
+    miles: NotRequired[float]
+    pickupOnly: NotRequired[bool]
+    page: NotRequired[float]
+
+class Prv_auctionninja_AuctionNinjaSalesResult_Out(TypedDict):
+    results: list[Prv_auctionninja_AuctionNinjaSale_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    place: str
+
+class Prv_auctionninja_AuctionNinjaSale_Out(TypedDict):
+    title: str
+    url: str
+    seller: str | None
+    startsAt: str | None
+    endsAt: str | None
+    location: str | None
+    imageUrl: str | None
+
+class Prv_auctionninja_AuctionNinjaLotArgs_In(TypedDict):
+    url: str
+
+class Prv_auctionninja_AuctionNinjaLot_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    currency: Literal["USD"]
+    price: float | None
+    priceLabel: str | None
+    bidCount: float | None
+    timeLeft: str | None
+    secondsLeft: float | None
+    itemNumber: str | None
+    lotNumber: float | None
+    lotCount: float | None
+    description: str | None
+    categories: list[str]
+    buyersPremium: str | None
+    pickupAddress: str | None
+    shippingAvailable: bool
+    seller: str | None
+    saleTitle: str | None
+    saleUrl: str | None
+    images: list[str]
+
 class Prv_audibel_AudibelClinicSearch_Out(TypedDict):
     search: str
     lat: float
@@ -25866,10 +25944,124 @@ class Prv_capitalone_CapitalOneCarListing_Out(TypedDict):
     model: str
     trim: str | None
     price: float | None
+    priceType: Literal["asking"] | None
+    source: str
     mileage: float | None
     condition: str | None
     dealerId: str | None
     url: str
+
+class Prv_capitalone_getCarListing_listing_u1_In(TypedDict):
+    url: str
+
+class Prv_capitalone_CapitalOneCarDetail_Out(TypedDict):
+    vin: str
+    year: float | None
+    make: str
+    model: str
+    trim: str | None
+    price: float | None
+    priceType: Literal["asking"] | None
+    source: str
+    dealerFees: list[Prv_capitalone_CapitalOneCarDetail_Out_dealerFees_item_Out]
+    mileage: float | None
+    condition: str | None
+    bodyStyle: str | None
+    exteriorColor: str | None
+    interiorColor: str | None
+    driveTrain: str | None
+    transmission: str | None
+    engine: str | None
+    fuelType: str | None
+    mpgCity: float | None
+    mpgHighway: float | None
+    stockNumber: str | None
+    daysInInventory: float | None
+    features: list[str]
+    description: str | None
+    imageUrls: list[str]
+    dealer: Prv_capitalone_CapitalOneCarDealer_Out | None
+    url: str
+
+class Prv_capitalone_CapitalOneCarDetail_Out_dealerFees_item_Out(TypedDict):
+    type: str
+    amount: float
+
+class Prv_capitalone_CapitalOneCarDealer_Out(TypedDict):
+    dealerId: str
+    name: str
+    address: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    website: str | None
+    rating: float | None
+    ratingCount: float | None
+    hours: list[Prv_capitalone_CapitalOneCarDealer_Out_hours_item_Out]
+    url: str
+
+class Prv_capitalone_CapitalOneCarDealer_Out_hours_item_Out(TypedDict):
+    day: str
+    hours: str
+
+class Prv_capitalone_CapitalOneFindDealersArgs_In(TypedDict):
+    near: str
+    make: NotRequired[str]
+    partnersOnly: NotRequired[bool]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_capitalone_CapitalOneDealerSearch_Out(TypedDict):
+    dealers: list[Prv_capitalone_CapitalOneDealerSearch_Out_dealers_item_Out]
+    near: str
+    page: float
+    url: str
+    coverage: Prv_capitalone_ListCoverage_Out
+
+class Prv_capitalone_CapitalOneDealerSearch_Out_dealers_item_Out(TypedDict):
+    dealerId: str
+    name: str
+    address: str | None
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    distanceMiles: float | None
+    inventoryCount: float | None
+    isPartner: bool
+    url: str
+
+class Prv_capitalone_getDealer_dealer_u1_In(TypedDict):
+    dealerId: NotRequired[str]
+    url: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_capitalone_CapitalOneDealerPage_Out(TypedDict):
+    dealer: Prv_capitalone_CapitalOneCarDealer_Out
+    cars: list[Prv_capitalone_CapitalOneCarListing_Out]
+    page: float
+    coverage: Prv_capitalone_ListCoverage_Out
+
+class Prv_capitalone_getNewCarModel_args_In(TypedDict):
+    make: str
+    model: str
+
+class Prv_capitalone_CapitalOneNewCarModel_Out(TypedDict):
+    make: str
+    model: str
+    year: float | None
+    trims: list[Prv_capitalone_CapitalOneNewCarModel_Out_trims_item_Out]
+    source: str
+    url: str
+
+class Prv_capitalone_CapitalOneNewCarModel_Out_trims_item_Out(TypedDict):
+    name: str
+    trimLevel: str | None
+    bodyStyle: str | None
+    price: float | None
+    priceType: Literal["msrp"] | None
+    styleId: str | None
 
 class Prv_capitaloneshopping_SearchStoresArgs_In(TypedDict):
     query: str
@@ -52135,6 +52327,27 @@ class Prv_fedex_unwatchShipment_return_Out(TypedDict):
     trackingNumber: str
     watched: bool
 
+class Prv_fedex_holdAtLocation_args_In(TypedDict):
+    trackingNumber: str
+    locationId: str
+    postalCode: str
+
+class Prv_fedex_fedexHoldRequest_Out(TypedDict):
+    trackingNumber: str
+    locationId: str
+    requested: Literal[True]
+
+class Prv_fedex_setDeliveryInstructions_args_In(TypedDict):
+    leaveAt: str
+    note: NotRequired[str]
+    addressId: NotRequired[str]
+
+class Prv_fedex_fedexDeliveryInstructionsSet_Out(TypedDict):
+    addressId: str
+    leaveAt: str
+    note: str
+    saved: Literal[True]
+
 class Prv_fedex_getProfile_return_Out(TypedDict):
     firstName: str | None
     lastName: str | None
@@ -75077,10 +75290,11 @@ class Prv_instagram_InstagramAccountSearchResult_Out(TypedDict):
     id: str
     username: str
     fullName: str
-    isPrivate: bool
+    isPrivate: bool | None
     isVerified: bool
     profilePicUrl: str | None
     followerCount: float | None
+    socialContext: str | None
 
 class Prv_instagram_InstagramHomeFeed_Out(TypedDict):
     posts: list[Prv_instagram_InstagramHomeFeedPost_Out]
@@ -85486,6 +85700,46 @@ class Prv_lowes_LowesDealsResult_Out(TypedDict):
     url: str
     totalResults: float | None
     deals: list[Prv_lowes_LowesProduct_Out]
+
+class Prv_lowes_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lowes_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lowes_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lowes_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_lowes_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_lowes_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_lowes_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_lowes_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_lufthansa_LufthansaFlightStatus_Out(TypedDict):
     airline: str
@@ -103249,6 +103503,7 @@ class Prv_paramountplus_trendingTitle_Out(TypedDict):
     kind: Literal["show"] | Literal["movie"]
     showId: float | None
     slug: str | None
+    contentId: str | None
     path: str | None
     description: str | None
     genre: str | None
@@ -103358,10 +103613,13 @@ class Prv_paramountplus_searchTitlesArgs_In(TypedDict):
 
 class Prv_paramountplus_searchTitlesResult_Out(TypedDict):
     titles: list[Prv_paramountplus_suggestedTitle_Out]
+    related: NotRequired[list[Prv_paramountplus_suggestedTitle_Out]]
+    warnings: NotRequired[list[str]]
 
 class Prv_paramountplus_suggestedTitle_Out(TypedDict):
     title: str
     kind: Literal["show"] | Literal["movie"]
+    slug: NotRequired[str]
     showId: NotRequired[float]
     movieId: NotRequired[float]
     contentId: NotRequired[str]
@@ -105450,6 +105708,137 @@ class Prv_petco_PetcoProduct_Out(TypedDict):
     imageUrl: str | None
 
 class Prv_petco_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_petfinder_com_PetfinderSearchPetsArgs_In(TypedDict):
+    location: str
+    type: NotRequired[Literal["dog"] | Literal["cat"] | Literal["rabbit"] | Literal["horse"] | Literal["bird"] | Literal["small-furry"] | Literal["scales-fins-other"] | Literal["barnyard"]]
+    breed: NotRequired[str]
+    age: NotRequired[Literal["baby"] | Literal["young"] | Literal["adult"] | Literal["senior"]]
+    size: NotRequired[Literal["small"] | Literal["medium"] | Literal["large"] | Literal["extra large"]]
+    sex: NotRequired[Literal["male"] | Literal["female"]]
+    distance: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_petfinder_com_PetfinderPetPage_Out(TypedDict):
+    results: list[Prv_petfinder_com_PetfinderPet_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_petfinder_com_PetfinderPet_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    breed: str | None
+    secondaryBreed: str | None
+    sex: str | None
+    age: str | None
+    size: str | None
+    distanceMiles: float | None
+    shelterId: str | None
+    shelter: str | None
+    city: str | None
+    state: str | None
+    photoUrl: str | None
+    url: str | None
+
+class Prv_petfinder_com_PetfinderGetPetArgs_In(TypedDict):
+    id: NotRequired[str]
+    url: NotRequired[str]
+
+class Prv_petfinder_com_PetfinderPetDetails_Out(TypedDict):
+    id: str
+    name: str
+    type: str | None
+    breed: str | None
+    secondaryBreed: str | None
+    sex: str | None
+    age: str | None
+    size: str | None
+    distanceMiles: float | None
+    shelterId: str | None
+    shelter: str | None
+    city: str | None
+    state: str | None
+    photoUrl: str | None
+    url: str | None
+    description: str | None
+    color: str | None
+    coatLength: str | None
+    spayedNeutered: bool | None
+    vaccinated: bool | None
+    specialNeeds: bool | None
+    houseTrained: bool | None
+    traits: list[str]
+    goodWithCats: bool | None
+    goodWithDogs: bool | None
+    goodWithChildren: bool | None
+    adoptionStatus: str | None
+    adoptionFee: float | None
+    photos: list[str]
+
+class Prv_petfinder_com_PetfinderSearchSheltersArgs_In(TypedDict):
+    location: str
+    distance: NotRequired[float]
+    limit: NotRequired[float]
+    page: NotRequired[float]
+
+class Prv_petfinder_com_PetfinderShelterPage_Out(TypedDict):
+    results: list[Prv_petfinder_com_PetfinderShelter_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_petfinder_com_PetfinderShelter_Out(TypedDict):
+    id: str
+    code: str | None
+    name: str
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    email: str | None
+
+class Prv_petfinder_com_PetfinderGetShelterArgs_In(TypedDict):
+    id: str
+
+class Prv_petfinder_com_PetfinderShelterDetails_Out(TypedDict):
+    id: str
+    code: str | None
+    name: str
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    phone: str | None
+    email: str | None
+    street: str | None
+    website: str | None
+    mission: str | None
+    adoptionPolicy: str | None
+    applicationUrl: str | None
+    adoptionFeeMin: float | None
+    adoptionFeeMax: float | None
+
+class Prv_petfinder_com_PetfinderListBreedsArgs_In(TypedDict):
+    type: NotRequired[Literal["dog"] | Literal["cat"] | Literal["rabbit"] | Literal["horse"]]
+
+class Prv_petfinder_com_PetfinderBreeds_Out(TypedDict):
+    type: str
+    breeds: list[str]
+    coverage: Prv_petfinder_com_ListCoverage_Out
+
+class Prv_petfinder_com_ListCoverage_Out(TypedDict):
     returned: float
     found: float
     available: float | None
@@ -142701,6 +143090,7 @@ class Prv_va_gov_va_govGiSchoolDetail_Out_address_u0_Out(TypedDict):
 
 class Prv_va_gov_va_govGiProgramArgs_In(TypedDict):
     name: str
+    state: NotRequired[str]
     page: NotRequired[float]
 
 class Prv_va_gov_va_govGiProgramSearch_Out(TypedDict):
@@ -162148,6 +162538,26 @@ class Prv_attio(Protocol):
         build must refresh. Optional `{ current, loaded }`.
         """
 
+class Prv_auctionninja(Protocol):
+    """Search AuctionNinja (auctionninja.com) online estate sale and auction lots by keyword,
+    read a lot's current bid and time left, and list sales near a US city.
+    """
+
+    async def searchItems(self, args: Prv_auctionninja_AuctionNinjaSearchArgs_In, /) -> Prv_auctionninja_AuctionNinjaSearchResult_Out:
+        """Searches AuctionNinja (auctionninja.com) auction lots by keyword and returns current bid
+        in US dollars, time left, seller, town, photo and lot url. 20 a page; `page` pages on.
+        """
+
+    async def listSales(self, args: Prv_auctionninja_AuctionNinjaSalesArgs_In, /) -> Prv_auctionninja_AuctionNinjaSalesResult_Out:
+        """Lists the online estate sales and auctions AuctionNinja shows near a US city, soonest to
+        close first, including shipping-only sales unless pickupOnly. 12 a page.
+        """
+
+    async def getItem(self, args: Prv_auctionninja_AuctionNinjaLotArgs_In, /) -> Prv_auctionninja_AuctionNinjaLot_Out:
+        """Reads one AuctionNinja lot from its url: price, bid count, time left, description,
+        categories, buyer's premium, pickup address, seller, sale and photos.
+        """
+
 class Prv_audibel(Protocol):
     """Audibel's own find-a-clinic locator — a ZIP/city/address search returning the real
     network hearing clinics nearest that point, sorted by distance, each with its full
@@ -167017,6 +167427,29 @@ class Prv_capitalone(Protocol):
         """Used cars for sale on Auto Navigator in a city (optionally one make and model), one page
         at a time: each listing's VIN, year, make, model, trim, price, mileage, condition,
         dealer id and listing url; `coverage.nextCursor` goes back as `after` for the next page.
+        """
+
+    async def getCarListing(self, listing: str | Prv_capitalone_getCarListing_listing_u1_In, /) -> Prv_capitalone_CapitalOneCarDetail_Out:
+        """One car listed on Auto Navigator, by the url searchCars gave: asking price and dealer
+        fees, mileage, colors, drivetrain, MPG, features, photos, the dealer's description, and
+        the selling dealer's address, phone, rating and hours.
+        """
+
+    async def findDealers(self, args: Prv_capitalone_CapitalOneFindDealersArgs_In, /) -> Prv_capitalone_CapitalOneDealerSearch_Out:
+        """Car dealers near a US ZIP or "City, ST", nearest first, 20 a page: id, address,
+        distance, stock count and whether they are a Capital One partner (only partners unless
+        partnersOnly is false); optionally one make.
+        """
+
+    async def getDealer(self, dealer: str | Prv_capitalone_getDealer_dealer_u1_In, /) -> Prv_capitalone_CapitalOneDealerPage_Out:
+        """One Auto Navigator dealer by the id findDealers or getCarListing gave: address, phone,
+        website, Google rating, opening hours, and the cars in stock (new and used) with asking
+        prices, page by page.
+        """
+
+    async def getNewCarModel(self, args: Prv_capitalone_getNewCarModel_args_In, /) -> Prv_capitalone_CapitalOneNewCarModel_Out:
+        """The current model year of a new car by make and model: every trim with its MSRP and body
+        style.
         """
 
 class Prv_capitaloneshopping(Protocol):
@@ -178459,6 +178892,20 @@ class Prv_fedex(Protocol):
         login; runs in a hosted browser, so expect 15-25 seconds.
         """
 
+    async def holdAtLocation(self, args: Prv_fedex_holdAtLocation_args_In, opts: ConnectionOption | None = None, /) -> Prv_fedex_fedexHoldRequest_Out:
+        """Asks FedEx to hold an inbound package at a FedEx location for pickup, for the signed-in
+        caller. Takes `trackingNumber`, a `locationId` from findLocations and the `postalCode`
+        searched with. Needs a FedEx login; runs in a hosted browser, so expect 20-30 seconds.
+        """
+
+    async def setDeliveryInstructions(self, args: Prv_fedex_setDeliveryInstructions_args_In, opts: ConnectionOption | None = None, /) -> Prv_fedex_fedexDeliveryInstructionsSet_Out:
+        """Sets where FedEx should leave packages at the signed-in caller's Delivery Manager
+        address: `leaveAt` is a FedEx option key (FRONT_DOOR, BACK_DOOR, SIDE_DOOR, GARAGE,
+        ...), `note` up to 120 letters and digits, `addressId` when the account has several
+        addresses. Needs a FedEx Delivery Manager login; runs in a hosted browser, so expect
+        15-25 seconds.
+        """
+
     async def getProfile(self, opts: ConnectionOption | None = None, /) -> Prv_fedex_getProfile_return_Out:
         """Reads the signed-in caller's FedEx contact details: first and last name, email and
         phone. Needs a FedEx login; runs in a hosted browser, so expect 15-25 seconds.
@@ -188440,11 +188887,12 @@ class Prv_instagram(Protocol):
 
     async def searchAccounts(self, query: str, options: Prv_instagram_SearchAccountsOptions_In | None = None, opts: ConnectionOption | None = None, /) -> list[Prv_instagram_InstagramAccountSearchResult_Out]:
         """Searches Instagram for public accounts matching a query (username, full name, or display
-        name). Returns username, full name, follower count and verified/private flags for each
-        match, ranked the way the site's own search box ranks them. They come from one answer of
-        that search box, which takes no page, so `coverage` never calls them all the matches
-        there are. Requires the caller to be signed in through the relay — the search endpoint
-        answers a login wall for every logged-out request.
+        name). Returns username, full name and verified flag for each match, ranked the way the
+        site's own search box ranks them. The search box gives no follower count or private
+        flag, so those are null: pass the username to getProfile for them. They come from one
+        answer of that search box, which takes no page, so `coverage` never calls them all the
+        matches there are. Requires the caller to be signed in through the relay — the search
+        endpoint answers a login wall for every logged-out request.
         """
 
     async def getHomeFeed(self, opts: ConnectionOption | None = None, /) -> Prv_instagram_InstagramHomeFeed_Out:
@@ -193654,6 +194102,18 @@ class Prv_lowes(Protocol):
     async def listDeals(self, /) -> Prv_lowes_LowesDealsResult_Out:
         """Lists the first page of Lowe's online-only Deals of the Day with sale price and
         was-price. Takes 20-60 s.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_lowes_signup_return_u0_Out | Prv_lowes_signup_return_u1_Out | Prv_lowes_signup_return_u2_Out | Prv_lowes_signup_return_u3_Out:
+        """Makes a NEW Lowe's account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_lowes_confirmSignup_return_u0_Out | Prv_lowes_confirmSignup_return_u1_Out | Prv_lowes_confirmSignup_return_u2_Out | Prv_lowes_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
         """
 
 class Prv_lufthansa(Protocol):
@@ -200853,7 +201313,7 @@ class Prv_paramountplus(Protocol):
 
     async def getTrending(self, args: Prv_paramountplus_getTrendingArgs_In, /) -> Prv_paramountplus_getTrendingResult_Out:
         """Lists what is trending on Paramount+ right now, in the site's own order, with each
-        title's slug, genre and brand. Takes an optional `limit`.
+        show's slug or movie's contentId, genre and brand. Takes an optional `limit`.
         """
 
     async def getWatchlist(self, opts: ConnectionOption | None = None, /) -> Prv_paramountplus_getWatchlistResult_Out:
@@ -200896,9 +201356,10 @@ class Prv_paramountplus(Protocol):
         """
 
     async def searchTitles(self, args: Prv_paramountplus_searchTitlesArgs_In, /) -> Prv_paramountplus_searchTitlesResult_Out:
-        """Searches the Paramount+ US catalogue for shows and movies by words, returning each hit's
-        showId (shows) or contentId and movieId (movies). Takes `query`. Returns the site's own
-        ranked suggestions, a short list, not a full results page.
+        """Searches the Paramount+ US catalogue for shows and movies by words, returning each
+        show's slug (for getShow, getEpisodes and getSimilarTitles) and each movie's contentId
+        (for getMovie). Takes `query`. When no title carries the words, `related` holds what the
+        site shows instead, such as an actor's films.
         """
 
     async def signup(self, args: Any, /) -> Prv_paramountplus_signup_return_u0_Out | Prv_paramountplus_signup_return_u1_Out | Prv_paramountplus_signup_return_u2_Out | Prv_paramountplus_signup_return_u3_Out:
@@ -201711,6 +202172,35 @@ class Prv_petco(Protocol):
         the rest; the store serves the first 10,000 of a search, and `coverage.stopReason` is
         then "source-cap".
         """
+
+class Prv_petfinder_com(Protocol):
+    """Search petfinder.com for adoptable dogs, cats and other pets near a US ZIP or city, read
+    one pet's listing, and find animal shelters and rescues.
+    """
+
+    async def searchPets(self, args: Prv_petfinder_com_PetfinderSearchPetsArgs_In, /) -> Prv_petfinder_com_PetfinderPetPage_Out:
+        """Search petfinder.com for adoptable pets near a US ZIP or city ({ location: "77002",
+        type: "dog", breed: "husky" }): nearest first, 20 a page (`limit` up to 50, `page` for
+        the rest), with shelter, photo and listing URL.
+        """
+
+    async def getPet(self, args: Prv_petfinder_com_PetfinderGetPetArgs_In, /) -> Prv_petfinder_com_PetfinderPetDetails_Out:
+        """Read one Petfinder listing by the `id` or `url` of a searchPets row: description, breed,
+        age, vaccinations, temperament, fee and photos.
+        """
+
+    async def searchShelters(self, args: Prv_petfinder_com_PetfinderSearchSheltersArgs_In, /) -> Prv_petfinder_com_PetfinderShelterPage_Out:
+        """Find animal shelters and rescues near a US ZIP or city ({ location: "Houston, TX" }),
+        nearest first, with phone and email.
+        """
+
+    async def getShelter(self, args: Prv_petfinder_com_PetfinderGetShelterArgs_In, /) -> Prv_petfinder_com_PetfinderShelterDetails_Out:
+        """Read one shelter or rescue: address, phone, website, mission, adoption policy,
+        application link and fees.
+        """
+
+    async def listBreeds(self, args: Prv_petfinder_com_PetfinderListBreedsArgs_In | None = None, /) -> Prv_petfinder_com_PetfinderBreeds_Out:
+        """Petfinder's own breed names for dogs, cats, rabbits or horses."""
 
 class Prv_pexels(Protocol):
     """Free stock photos by keyword from Pexels, with image links, size, photographer and
@@ -217726,8 +218216,9 @@ class Prv_va_gov(Protocol):
         """
 
     async def searchGiBillPrograms(self, args: str | Prv_va_gov_va_govGiProgramArgs_In, /) -> Prv_va_gov_va_govGiProgramSearch_Out:
-        """GI Bill-approved programs (degrees, OJT, flight) matching words ("nursing"): program,
-        school, facility code, housing allowance; 10 per page, with hasMore and page
+        """GI Bill-approved programs (degrees, OJT, flight) matching words ("nursing", or { name:
+        "nursing", state: "TX" }, which is much faster than nationwide): program, school,
+        facility code, housing allowance; 10 per page, with hasMore and page
         """
 
     async def searchSite(self, args: str | Prv_va_gov_va_govSiteSearchArgs_In, /) -> Prv_va_gov_va_govSiteSearch_Out:
@@ -223828,6 +224319,7 @@ class BowmarkProviders(Protocol):
     atom_com: Prv_atom_com
     att: Prv_att
     attio: Prv_attio
+    auctionninja: Prv_auctionninja
     audibel: Prv_audibel
     audible: Prv_audible
     auspost: Prv_auspost
@@ -224679,6 +225171,7 @@ class BowmarkProviders(Protocol):
     perfumesclub: Prv_perfumesclub
     personio: Prv_personio
     petco: Prv_petco
+    petfinder_com: Prv_petfinder_com
     pexels: Prv_pexels
     pgatour: Prv_pgatour
     phenom: Prv_phenom
