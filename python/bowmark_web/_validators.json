@@ -1,5 +1,5 @@
 {
-  "version": "e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15",
+  "version": "5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463",
   "units": {
     "address_validation": {
       "defs": {
@@ -55484,6 +55484,63 @@
             }
           ]
         },
+        "ChaseFindLocationsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "branch"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "atm"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
         "ChaseListCreditCardsArgs": {
           "k": "object",
           "props": [
@@ -55517,9 +55574,100 @@
               "optional": true
             }
           ]
+        },
+        "ChaseMortgageRatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "purpose",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "purchase"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "refinance"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
+        "getMortgageRates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ChaseMortgageRatesArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findLocations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "ChaseFindLocationsArgs"
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getLocation": [
+          {
+            "name": "location",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "id",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "search": [
           {
             "name": "query",
@@ -55653,11 +55801,14 @@
         ]
       },
       "digests": {
-        "search": "5a8c518c4cd1bc2b",
-        "listCreditCards": "eb2c59a8200f357b",
-        "getCreditCard": "d87e9e8bd7945abe",
-        "listOffers": "358cd9745dd24406",
-        "activateOffer": "5c4e6e0bdbacd034"
+        "getMortgageRates": "55423a8575c9b3cd",
+        "findLocations": "fb28a8df278fc955",
+        "getLocation": "290906b657a60145",
+        "search": "066cfc08b6dd29f3",
+        "listCreditCards": "6e7fe4d8ec9ea28c",
+        "getCreditCard": "479801e34c1fcd89",
+        "listOffers": "89f12cfcfffe3035",
+        "activateOffer": "4cde371fa72deb8e"
       }
     },
     "providers.chatgpt": {
@@ -131780,7 +131931,16 @@
           {
             "name": "query",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GoogleNewsLocaleArg"
+                }
+              ]
             },
             "optional": true
           },
@@ -131850,7 +132010,16 @@
           {
             "name": "topicId",
             "schema": {
-              "k": "string"
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "ref",
+                  "name": "GoogleNewsLocaleArg"
+                }
+              ]
             },
             "optional": true
           },
@@ -131966,20 +132135,20 @@
         ]
       },
       "digests": {
-        "searchNews": "524565a31c4db127",
-        "topStories": "fdc971e0b51d3170",
-        "listTopicHeadlines": "c82b41c510e5c60f",
-        "listPublisherHeadlines": "d043fd978c2cb932",
-        "listLocalHeadlines": "29a580e78d5301ad",
-        "resolveArticleUrl": "3ed0c5aedce1a5f0",
-        "listTopics": "4f115867ac7c47a3",
-        "getTopicHeadlines": "82738a30cbec14f2",
-        "listStories": "37e625e563e9373c",
-        "getFullCoverage": "0b95844d1fe829e1",
-        "listEditions": "37755874cb4120f1",
-        "getForYou": "06ab23cef999acd5",
-        "listFollowedTopics": "92a64f481ff5ebad",
-        "listSavedArticles": "bc66d0a97f272de4"
+        "searchNews": "7f900001d38c87af",
+        "topStories": "6e15c0b1e5af9ff1",
+        "listTopicHeadlines": "d6ea045bf72dc6b9",
+        "listPublisherHeadlines": "482fc99bd415d8fa",
+        "listLocalHeadlines": "89548bfd655f07bd",
+        "resolveArticleUrl": "11456901203eab10",
+        "listTopics": "d3bc31f8fd81607a",
+        "getTopicHeadlines": "8f2812ce701cfffa",
+        "listStories": "3d563d9ee4d5ed74",
+        "getFullCoverage": "6225a1b076f4eae4",
+        "listEditions": "e9747fc4d6e0d658",
+        "getForYou": "60719e1d39ad4ac8",
+        "listFollowedTopics": "bcbb0edf28e8430d",
+        "listSavedArticles": "0c5397afe81cdf8a"
       }
     },
     "providers.google_play": {
@@ -142617,7 +142786,7 @@
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "match",
@@ -142638,6 +142807,35 @@
             },
             {
               "name": "prefecture",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "string"
+                  },
+                  {
+                    "k": "number"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "street",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "postalCode",
               "schema": {
                 "k": "union",
                 "of": [
@@ -142690,8 +142888,8 @@
         ]
       },
       "digests": {
-        "searchCompanies": "78ca5c8823813392",
-        "getCompany": "f906e683bcc05483"
+        "searchCompanies": "8f28da757777214f",
+        "getCompany": "9dc56c2b00c7895f"
       }
     },
     "providers.hp": {

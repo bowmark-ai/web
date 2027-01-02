@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15
-// 103 capabilities, 1418 providers, 9168 typed functions, 20 refused.
+// Manifest version: 5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463
+// 103 capabilities, 1418 providers, 9171 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,476 sites under bowmark.sites, 695,305 functions, sharing 7,320 interface(s).
 //
@@ -42321,6 +42321,119 @@ interface ChaseActivateOfferArgs {
   account: string;
 }
 
+interface ChaseDayHours {
+  day: string;
+  open: string | null;
+  close: string | null;
+}
+
+interface ChaseLocation {
+  id: string;
+  type: "branch" | "atm";
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null;
+  phone: string | null;
+  timeZone: string | null;
+  openStatus: string | null;
+  branchOpenNow: boolean;
+  atmOpenNow: boolean;
+  lobbyHours: ChaseDayHours[];
+  driveUpHours: ChaseDayHours[];
+  services: string[];
+  url: string | null;
+}
+
+interface ChaseLocationList {
+  locations: ChaseLocation[];
+  count: number;
+  coverage: ListCoverage;
+  warnings: string[];
+}
+
+interface ChaseLocationDetail {
+  id: string;
+  type: "branch" | "atm";
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  zip: string;
+  latitude: number | null;
+  longitude: number | null;
+  distanceMiles: number | null;
+  phone: string | null;
+  timeZone: string | null;
+  openStatus: string | null;
+  branchOpenNow: boolean;
+  atmOpenNow: boolean;
+  lobbyHours: ChaseDayHours[];
+  driveUpHours: ChaseDayHours[];
+  services: string[];
+  url: string | null;
+  atmCount: number | null;
+  atmFunctions: string[];
+  atmBills: number[];
+  atmAccess: string[];
+  accessibility: string[];
+  languages: string[];
+  alert: string | null;
+  nearby: ChaseLocation[];
+}
+
+interface ChaseFindLocationsArgs {
+  zip?: string;
+  city?: string;
+  state?: string;
+  latitude?: number;
+  longitude?: number;
+  type?: "branch" | "atm";
+}
+
+interface ChaseMortgageRate {
+  program: string;
+  interestRate: number; // percent, e.g. 6.25
+  apr: number;
+  discountPoints: number | null;
+  pointsCost: number | null;
+  monthlyPrincipalAndInterest: number | null;
+  loanAmount: number | null; // USD
+  downPaymentPercent: number | null;
+  loanToValuePercent: number | null;
+}
+
+interface ChaseMortgageRates {
+  purpose: "purchase" | "refinance";
+  zip: string;
+  city: string;
+  state: string;
+  asOf: string | null;
+  asOfLabel: string | null;
+  assumedCreditScore: number | null; // FICO score, 300 to 850
+  assumedOccupancy: string | null;
+  rateLockDays: number | null;
+  rates: ChaseMortgageRate[];
+}
+
+interface ChaseMortgageRatesArgs {
+  zip: string;
+  purpose?: "purchase" | "refinance";
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Chase's public site search, its whole credit-card catalog (every personal and business card
    * with annual fee, welcome offer, APR and earn rates by category) and one card's benefits and
@@ -42328,6 +42441,29 @@ interface ChaseActivateOfferArgs {
    * Chase Offers and adding one to a card.
    */
   interface Unit {
+    /**
+     * Chase's published mortgage rates today for a US ZIP, to buy or (purpose: "refinance") to
+     * refinance: each loan type with rate, APR, discount points and their cost, monthly principal
+     * and interest, and the assumed loan amount, down payment or loan-to-value, credit score and
+     * lock period, plus when Chase set them.
+     */
+    getMortgageRates(args: string | ChaseMortgageRatesArgs): Promise<ChaseMortgageRates>;
+
+    /**
+     * Chase branches and ATMs near a ZIP or a latitude and longitude (the 50 nearest within 50
+     * miles), or every one in a city: { zip } | { city, state } | { latitude, longitude },
+     * optionally type "branch" or "atm". Each has its id, address, distance, phone, whether it is
+     * open now, lobby and drive-up hours, services and locator page.
+     */
+    findLocations(args: string | ChaseFindLocationsArgs): Promise<ChaseLocationList>;
+
+    /**
+     * One Chase branch or ATM by the id or chase.com/locator address findLocations returns:
+     * address, phone, lobby and drive-up hours, ATM count, functions, bills and access,
+     * accessibility, languages, any alert and nearby locations.
+     */
+    getLocation(location: string | {id: string}): Promise<ChaseLocationDetail>;
+
     /**
      * Searches Chase's public site for products, rates, branches and help pages. Call search()
      * with no argument for a current Chase overview, or pass a phrase such as "credit cards". Each
@@ -92207,8 +92343,8 @@ interface ListCoverage {
 declare namespace BowmarkProvider_google_news {
   // ── Google News — the unit's own declarations, verbatim ──
 interface GoogleNewsLocaleArg {
-  hl?: string;
-  gl?: string;
+  hl?: string; // the language, e.g. "fr"
+  gl?: string; // whose edition, as two letters: "GB". Enough by itself; default the US one
   ceid?: string;
 }
 
@@ -92427,7 +92563,7 @@ interface ListCoverage {
      * headline names, `[]` for none — because the feed matches article text, not headlines; see
      * `searchNews`.
      */
-    listPublisherHeadlines(publisher: string, query?: string, locale?: GoogleNewsLocaleArg): Promise<GoogleNewsPublisherHeadlines>;
+    listPublisherHeadlines(publisher: string, query?: string | GoogleNewsLocaleArg, locale?: GoogleNewsLocaleArg): Promise<GoogleNewsPublisherHeadlines>;
 
     /**
      * What is being reported in one place — the local-news edition for a city or region, by NAME
@@ -92518,7 +92654,7 @@ interface ListCoverage {
      * into `getFullCoverage` with no `locale` argument reads the right edition automatically — see
      * `getFullCoverage`'s own note.
      */
-    listStories(topicId?: string, locale?: GoogleNewsLocaleArg): Promise<GoogleNewsStory[]>;
+    listStories(topicId?: string | GoogleNewsLocaleArg, locale?: GoogleNewsLocaleArg): Promise<GoogleNewsStory[]>;
 
     /**
      * Every outlet reporting one story — Google News' own Full Coverage, chained off a `storyId`
@@ -100707,6 +100843,7 @@ interface houjinCompanyHit {
   kana: string;
   address: string;
   closed: boolean; // registration closed (dissolved, merged, liquidated)
+  streetMatches: boolean | null; // only with street: false when it matched inside a longer number (1番2 in 1番20)
 }
 
 interface houjinSearchPage {
@@ -100716,6 +100853,7 @@ interface houjinSearchPage {
   pageCount: number | null;
   returned: number;
   warnings: string[];
+  searchedAddress: string | null;
 }
 
 interface houjinCompanyChange {
@@ -100739,23 +100877,27 @@ interface houjinCompany {
 }
 
 interface houjinSearchArgs {
-  name: string;
+  name?: string;
   match?: "partial" | "prefix";
   prefecture?: string | number;
+  city?: string;
+  street?: string;
+  postalCode?: string | number;
   includeClosed?: boolean; // default true
   page?: number; // 50 results per page
 }
 
   /**
    * Japan's National Tax Agency corporate number registry (法人番号公表サイト): search Japanese companies
-   * by name, and look up a company's registered name, address, status and change history by its
-   * 13-digit corporate number.
+   * by name, by address or by postal code, and look up a company's registered name, address,
+   * status and change history by its 13-digit corporate number.
    */
   interface Unit {
     /**
-     * Searches Japan's corporate number registry by company name (Japanese names match best),
-     * optionally within one prefecture, and returns 50 per page: corporate number, name, kana
-     * reading, address and whether the registration is closed.
+     * Searches Japan's corporate number registry by company name (Japanese names match best), by
+     * address (prefecture, city and street: every company registered there) or by postal code, and
+     * returns 50 per page: corporate number, name, kana reading, address and whether the
+     * registration is closed.
      */
     searchCompanies(args: houjinSearchArgs): Promise<houjinSearchPage>;
 

@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15
-# 103 capabilities, 1418 providers, 9140 typed functions, 20 refused.
+# Manifest version: 5260cd2110311fa461b28103abf93548fee6c630f74d4067449db50a52910463
+# 103 capabilities, 1418 providers, 9143 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -28760,6 +28760,113 @@ class Prv_charterhomes_CharterhomesVisitOption_Out(TypedDict):
     neighborhood: str
     label: str
     calendlyUrl: str
+
+class Prv_chase_ChaseMortgageRatesArgs_In(TypedDict):
+    zip: str
+    purpose: NotRequired[Literal["purchase"] | Literal["refinance"]]
+
+class Prv_chase_ChaseMortgageRates_Out(TypedDict):
+    purpose: Literal["purchase"] | Literal["refinance"]
+    zip: str
+    city: str
+    state: str
+    asOf: str | None
+    asOfLabel: str | None
+    assumedCreditScore: float | None
+    assumedOccupancy: str | None
+    rateLockDays: float | None
+    rates: list[Prv_chase_ChaseMortgageRate_Out]
+
+class Prv_chase_ChaseMortgageRate_Out(TypedDict):
+    program: str
+    interestRate: float
+    apr: float
+    discountPoints: float | None
+    pointsCost: float | None
+    monthlyPrincipalAndInterest: float | None
+    loanAmount: float | None
+    downPaymentPercent: float | None
+    loanToValuePercent: float | None
+
+class Prv_chase_ChaseFindLocationsArgs_In(TypedDict):
+    zip: NotRequired[str]
+    city: NotRequired[str]
+    state: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    type: NotRequired[Literal["branch"] | Literal["atm"]]
+
+class Prv_chase_ChaseLocationList_Out(TypedDict):
+    locations: list[Prv_chase_ChaseLocation_Out]
+    count: float
+    coverage: Prv_chase_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_chase_ChaseLocation_Out(TypedDict):
+    id: str
+    type: Literal["branch"] | Literal["atm"]
+    name: str
+    address: str
+    city: str
+    state: str
+    zip: str
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    phone: str | None
+    timeZone: str | None
+    openStatus: str | None
+    branchOpenNow: bool
+    atmOpenNow: bool
+    lobbyHours: list[Prv_chase_ChaseDayHours_Out]
+    driveUpHours: list[Prv_chase_ChaseDayHours_Out]
+    services: list[str]
+    url: str | None
+
+class Prv_chase_ChaseDayHours_Out(TypedDict):
+    day: str
+    open: str | None
+    close: str | None
+
+class Prv_chase_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_chase_getLocation_location_u1_In(TypedDict):
+    id: str
+
+class Prv_chase_ChaseLocationDetail_Out(TypedDict):
+    id: str
+    type: Literal["branch"] | Literal["atm"]
+    name: str
+    address: str
+    city: str
+    state: str
+    zip: str
+    latitude: float | None
+    longitude: float | None
+    distanceMiles: float | None
+    phone: str | None
+    timeZone: str | None
+    openStatus: str | None
+    branchOpenNow: bool
+    atmOpenNow: bool
+    lobbyHours: list[Prv_chase_ChaseDayHours_Out]
+    driveUpHours: list[Prv_chase_ChaseDayHours_Out]
+    services: list[str]
+    url: str | None
+    atmCount: float | None
+    atmFunctions: list[str]
+    atmBills: list[float]
+    atmAccess: list[str]
+    accessibility: list[str]
+    languages: list[str]
+    alert: str | None
+    nearby: list[Prv_chase_ChaseLocation_Out]
 
 class Prv_chase_search_query_u1_In(TypedDict):
     query: NotRequired[str]
@@ -70257,9 +70364,12 @@ class Prv_hottopic_HottopicOffer_Out(TypedDict):
     url: str
 
 class Prv_houjin_bangou_nta_go_jp_houjinSearchArgs_In(TypedDict):
-    name: str
+    name: NotRequired[str]
     match: NotRequired[Literal["partial"] | Literal["prefix"]]
     prefecture: NotRequired[str | float]
+    city: NotRequired[str]
+    street: NotRequired[str]
+    postalCode: NotRequired[str | float]
     includeClosed: NotRequired[bool]
     page: NotRequired[float]
 
@@ -70270,6 +70380,7 @@ class Prv_houjin_bangou_nta_go_jp_houjinSearchPage_Out(TypedDict):
     pageCount: float | None
     returned: float
     warnings: list[str]
+    searchedAddress: str | None
 
 class Prv_houjin_bangou_nta_go_jp_houjinCompanyHit_Out(TypedDict):
     corporateNumber: str
@@ -70277,6 +70388,7 @@ class Prv_houjin_bangou_nta_go_jp_houjinCompanyHit_Out(TypedDict):
     kana: str
     address: str
     closed: bool
+    streetMatches: bool | None
 
 class Prv_houjin_bangou_nta_go_jp_houjinCompany_Out(TypedDict):
     corporateNumber: str
@@ -170248,6 +170360,26 @@ class Prv_chase(Protocol):
     the cardholder's Chase Offers and adding one to a card.
     """
 
+    async def getMortgageRates(self, args: str | Prv_chase_ChaseMortgageRatesArgs_In, /) -> Prv_chase_ChaseMortgageRates_Out:
+        """Chase's published mortgage rates today for a US ZIP, to buy or (purpose: "refinance") to
+        refinance: each loan type with rate, APR, discount points and their cost, monthly
+        principal and interest, and the assumed loan amount, down payment or loan-to-value,
+        credit score and lock period, plus when Chase set them.
+        """
+
+    async def findLocations(self, args: str | Prv_chase_ChaseFindLocationsArgs_In, /) -> Prv_chase_ChaseLocationList_Out:
+        """Chase branches and ATMs near a ZIP or a latitude and longitude (the 50 nearest within 50
+        miles), or every one in a city: { zip } | { city, state } | { latitude, longitude },
+        optionally type "branch" or "atm". Each has its id, address, distance, phone, whether it
+        is open now, lobby and drive-up hours, services and locator page.
+        """
+
+    async def getLocation(self, location: str | Prv_chase_getLocation_location_u1_In, /) -> Prv_chase_ChaseLocationDetail_Out:
+        """One Chase branch or ATM by the id or chase.com/locator address findLocations returns:
+        address, phone, lobby and drive-up hours, ATM count, functions, bills and access,
+        accessibility, languages, any alert and nearby locations.
+        """
+
     async def search(self, query: str | Prv_chase_search_query_u1_In | None = None, /) -> list[Prv_chase_ChaseSearchResult_Out]:
         """Searches Chase's public site for products, rates, branches and help pages. Call search()
         with no argument for a current Chase overview, or pass a phrase such as "credit cards".
@@ -185880,7 +186012,7 @@ class Prv_google_news(Protocol):
         — asks for another country/language edition; omitted, the US English one.
         """
 
-    async def listPublisherHeadlines(self, publisher: str, query: str | None = None, locale: Prv_google_news_GoogleNewsLocaleArg_In | None = None, /) -> Prv_google_news_GoogleNewsPublisherHeadlines_Out:
+    async def listPublisherHeadlines(self, publisher: str, query: str | Prv_google_news_GoogleNewsLocaleArg_In | None = None, locale: Prv_google_news_GoogleNewsLocaleArg_In | None = None, /) -> Prv_google_news_GoogleNewsPublisherHeadlines_Out:
         """Everything Google News has indexed from one publisher — `publisher` is a domain like
         "reuters.com" or a name like "Reuters" — newest first, optionally narrowed with `query`
         the same way `searchNews` takes one, including its `when:`/`after:`/`before:` window
@@ -185981,7 +186113,7 @@ class Prv_google_news(Protocol):
         }` — asks for another country/language edition; omitted, the US English one.
         """
 
-    async def listStories(self, topicId: str | None = None, locale: Prv_google_news_GoogleNewsLocaleArg_In | None = None, /) -> list[Prv_google_news_GoogleNewsStory_Out]:
+    async def listStories(self, topicId: str | Prv_google_news_GoogleNewsLocaleArg_In | None = None, locale: Prv_google_news_GoogleNewsLocaleArg_In | None = None, /) -> list[Prv_google_news_GoogleNewsStory_Out]:
         """The story CLUSTERS Google News is running right now, as ids — the finder for
         `getFullCoverage`. Pass a `topicId` (from `listTopics`, or one of the eight section
         names' own topic id) to read a topic page — measured 2026-09-15: 43 distinct stories on
@@ -188449,14 +188581,15 @@ class Prv_hottopic(Protocol):
 
 class Prv_houjin_bangou_nta_go_jp(Protocol):
     """Japan's National Tax Agency corporate number registry (法人番号公表サイト): search Japanese
-    companies by name, and look up a company's registered name, address, status and change
-    history by its 13-digit corporate number.
+    companies by name, by address or by postal code, and look up a company's registered
+    name, address, status and change history by its 13-digit corporate number.
     """
 
     async def searchCompanies(self, args: Prv_houjin_bangou_nta_go_jp_houjinSearchArgs_In, /) -> Prv_houjin_bangou_nta_go_jp_houjinSearchPage_Out:
         """Searches Japan's corporate number registry by company name (Japanese names match best),
-        optionally within one prefecture, and returns 50 per page: corporate number, name, kana
-        reading, address and whether the registration is closed.
+        by address (prefecture, city and street: every company registered there) or by postal
+        code, and returns 50 per page: corporate number, name, kana reading, address and whether
+        the registration is closed.
         """
 
     async def getCompany(self, corporateNumber: str, /) -> Prv_houjin_bangou_nta_go_jp_houjinCompany_Out:
