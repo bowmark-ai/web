@@ -1,5 +1,5 @@
 {
-  "version": "72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e",
+  "version": "e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785",
   "units": {
     "address_validation": {
       "defs": {
@@ -35279,29 +35279,29 @@
         ]
       },
       "digests": {
-        "getAccountProfile": "164e7f0d8dc28026",
-        "listSavedItems": "11d0b6085fe0b927",
-        "getRewards": "0c1394e0487f4c5f",
-        "getCart": "2f7f0a0efb7020e3",
-        "addToCart": "48bf8099a8214c87",
-        "updateCartItem": "1dbe7e430fdd5821",
-        "removeFromCart": "79c889b3639d71b5",
-        "getOrder": "5858a2765f312f48",
-        "listOrders": "2733c298782a30e1",
-        "getTradeInQuote": "1bb38e53fdb9c51f",
-        "listOpenBoxOffers": "e16fe8bf22598929",
-        "browseCategory": "35648041b4f4cbf9",
-        "findStores": "86c0fc6dd5c2391a",
-        "getProductQuestions": "060d3fd56827f87e",
-        "getProductReviews": "8f1617ca7c5e0d29",
-        "listCategories": "537007a10d5dd8e5",
-        "listDeals": "7f3cb2dbe18cf41b",
-        "getStoreAvailability": "326b60be304ce3e3",
-        "getStore": "0dd98a75b999f963",
-        "search": "698184b4ca569d6d",
-        "getProduct": "e5f077229fe331a8",
-        "signup": "83c6fc2e8c9d1016",
-        "confirmSignup": "553d4b8a6a6d6f33"
+        "getAccountProfile": "cd5994aeb7aa2149",
+        "listSavedItems": "e511cfdbba7aeeea",
+        "getRewards": "3ec4096d81275b07",
+        "getCart": "54f87a65287bac49",
+        "addToCart": "95167c16628bdbc0",
+        "updateCartItem": "cad759b48012ca85",
+        "removeFromCart": "d26b4940c5fc0ecb",
+        "getOrder": "61c35d5a2af0c190",
+        "listOrders": "02690a7bc8bddee9",
+        "getTradeInQuote": "3dcf0e1c5a39b8fc",
+        "listOpenBoxOffers": "1bf88926a5e9a3bb",
+        "browseCategory": "4e02e18839501a31",
+        "findStores": "0c899af9bc1f2fce",
+        "getProductQuestions": "a1362c82cf04afce",
+        "getProductReviews": "8a088bdfd353362b",
+        "listCategories": "96db8197800fa747",
+        "listDeals": "7c937aee4f4d7d49",
+        "getStoreAvailability": "83b134ca97b29c42",
+        "getStore": "0304678c02768537",
+        "search": "42a5c6c21012b8de",
+        "getProduct": "011edc1361a36ed4",
+        "signup": "a9b8329b5ff08670",
+        "confirmSignup": "1917228e689cfdf2"
       }
     },
     "providers.bestbuy_ca": {
@@ -178581,6 +178581,296 @@
         "search": "c735061113b5fe1f"
       }
     },
+    "providers.loopnet": {
+      "defs": {},
+      "functions": {
+        "searchListings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "location",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "transaction",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "lease"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "sale"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "auction"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "propertyType",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "all"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "office"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "coworking"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "industrial"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "warehouse"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "flex"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "retail"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "restaurant"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "shopping_center"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "medical"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "lab"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "land"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "multifamily"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "apartment_building"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "hospitality"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "hotel"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "self_storage"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "mobile_home_park"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "gas_station"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "car_wash"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "specialty"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "priceMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "priceMax",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "rentMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "rentMax",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sizeMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sizeMax",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "landAcresMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "landAcresMax",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "capRateMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "capRateMax",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "yearBuiltMin",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "keyword",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "sort",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "newest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "oldest"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_low_to_high"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "price_high_to_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rent_low_to_high"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "rent_high_to_low"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "size_small_to_large"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "size_large_to_small"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "cap_rate_low_to_high"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "cap_rate_high_to_low"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "getListing": [
+          {
+            "name": "listing",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchListings": "3678f53dca954734",
+        "getListing": "1c3338a2b7928fba"
+      }
+    },
     "providers.loopnet_fr": {
       "defs": {},
       "functions": {
@@ -185438,6 +185728,25 @@
             }
           ]
         },
+        "VirtualGamesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "WatchlistEditArgs": {
           "k": "object",
           "props": [
@@ -185534,6 +185843,16 @@
               "index": {
                 "k": "any"
               }
+            },
+            "optional": true
+          }
+        ],
+        "listVirtualStockExchangeGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "VirtualGamesArgs"
             },
             "optional": true
           }
@@ -185751,32 +186070,33 @@
         ]
       },
       "digests": {
-        "getWatchlist": "ebeae75e18962627",
-        "addToWatchlist": "fd85da27b10e0b96",
-        "removeFromWatchlist": "fd85da27b10e0b96",
-        "searchSymbols": "dbda33dd8195a197",
-        "getArticleFullText": "027969bc548d2793",
-        "listArticlesByAuthor": "df89b954dbe411e1",
-        "getAuthor": "962c1464785fd0ac",
-        "getEarningsCalendar": "b86c6d2f928e36ea",
-        "listSections": "b3ad97c6f298f946",
-        "listArticles": "1a974cf14b92cad5",
-        "getArticle": "0adc1b90730bd6c5",
-        "listHeadlines": "3da76fb1dbb8f986",
-        "getQuote": "ddd436b94d14a3c2",
-        "listQuotes": "f92de0f01a8f1f5c",
-        "listMarketIndices": "96b097082380befa",
-        "searchArticles": "5e732f1bad472c4d",
-        "getMarketData": "4570d7092ec7f01f",
-        "getEconomicCalendar": "be6ce1fb049b8bc2",
-        "listMovers": "3e4971420b794319",
-        "listSymbolNews": "0a3b9b9a09d0db8c",
-        "getStockProfile": "267180a1d79e0aca",
-        "getFinancials": "ef1d2467e81d42dd",
-        "getHistoricalPrices": "bb3547d7d744412a",
-        "getAnalystEstimates": "ca4d172211660544",
-        "signup": "f0575c93f845a0b6",
-        "confirmSignup": "c9fc69d0467e469b"
+        "getWatchlist": "d7ef473eb026e060",
+        "addToWatchlist": "19140eabe3908bb6",
+        "removeFromWatchlist": "19140eabe3908bb6",
+        "listVirtualStockExchangeGames": "ae54faafd9396e7b",
+        "searchSymbols": "f2665e2473457ba6",
+        "getArticleFullText": "fc1b3e49fb693289",
+        "listArticlesByAuthor": "940b63ea53318ca9",
+        "getAuthor": "3b92fd96887b522d",
+        "getEarningsCalendar": "57cbb263053c84da",
+        "listSections": "0b3139845fa8da6f",
+        "listArticles": "f613c9cb8e658de4",
+        "getArticle": "aef6d6959f5b1fa2",
+        "listHeadlines": "9506449818497a08",
+        "getQuote": "bf391c5b8c78f16c",
+        "listQuotes": "604fdaa8f98073c8",
+        "listMarketIndices": "d2efd7c66aec3f95",
+        "searchArticles": "e50d11b1dbcbb981",
+        "getMarketData": "c519fda389561aa7",
+        "getEconomicCalendar": "1e5a348bc3c42d47",
+        "listMovers": "91633e85233ac987",
+        "listSymbolNews": "2f03efb270ad8893",
+        "getStockProfile": "91f06e992b53686a",
+        "getFinancials": "60b164264d0088f4",
+        "getHistoricalPrices": "b16c2bfafaffeaa2",
+        "getAnalystEstimates": "366369933f88d1a2",
+        "signup": "266b193d403bd6cb",
+        "confirmSignup": "0b42f56abd2e6360"
       }
     },
     "providers.marks": {

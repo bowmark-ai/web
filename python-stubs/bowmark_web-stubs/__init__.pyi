@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e
-# 103 capabilities, 1413 providers, 9093 typed functions, 20 refused.
+# Manifest version: e464dc8591b63a13d3dff1505ca29261e8ad979fffd7213f9954635d9e100785
+# 103 capabilities, 1414 providers, 9096 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -18634,6 +18634,9 @@ class Prv_bestbuy_bestbuyStoreAvailability_Out(TypedDict):
     pickupDate: str | None
     daysTillPickup: float | None
     nearby: Prv_bestbuy_bestbuyStoreAvailability_Out_nearby_u0_Out | None
+    marketplace: bool
+    sellerName: str | None
+    soldForPickup: bool
 
 class Prv_bestbuy_bestbuyStoreAvailability_Out_nearby_u0_Out(TypedDict):
     storeId: str
@@ -85520,6 +85523,124 @@ class Prv_lonelyplanet_LonelyPlanetSearchResult_Out(TypedDict):
     collection: str
     url: str
 
+class Prv_loopnet_searchListings_args_In(TypedDict):
+    location: NotRequired[str]
+    transaction: NotRequired[Literal["lease"] | Literal["sale"] | Literal["auction"]]
+    propertyType: NotRequired[Literal["all"] | Literal["office"] | Literal["coworking"] | Literal["industrial"] | Literal["warehouse"] | Literal["flex"] | Literal["retail"] | Literal["restaurant"] | Literal["shopping_center"] | Literal["medical"] | Literal["lab"] | Literal["land"] | Literal["multifamily"] | Literal["apartment_building"] | Literal["hospitality"] | Literal["hotel"] | Literal["self_storage"] | Literal["mobile_home_park"] | Literal["gas_station"] | Literal["car_wash"] | Literal["specialty"]]
+    priceMin: NotRequired[float]
+    priceMax: NotRequired[float]
+    rentMin: NotRequired[float]
+    rentMax: NotRequired[float]
+    sizeMin: NotRequired[float]
+    sizeMax: NotRequired[float]
+    landAcresMin: NotRequired[float]
+    landAcresMax: NotRequired[float]
+    capRateMin: NotRequired[float]
+    capRateMax: NotRequired[float]
+    yearBuiltMin: NotRequired[float]
+    keyword: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["oldest"] | Literal["price_low_to_high"] | Literal["price_high_to_low"] | Literal["rent_low_to_high"] | Literal["rent_high_to_low"] | Literal["size_small_to_large"] | Literal["size_large_to_small"] | Literal["cap_rate_low_to_high"] | Literal["cap_rate_high_to_low"]]
+    page: NotRequired[float]
+
+class Prv_loopnet_LoopnetPage_Out(TypedDict):
+    results: list[Prv_loopnet_LoopnetCard_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_loopnet_LoopnetCard_Out(TypedDict):
+    id: str
+    title: str
+    address: str
+    city: str | None
+    state: str | None
+    postalCode: str | None
+    transaction: Literal["lease"] | Literal["sale"] | Literal["auction"] | None
+    propertyType: str | None
+    price: str | None
+    priceRange: Prv_loopnet_LoopnetRange_Out | None
+    size: str | None
+    sizeRange: Prv_loopnet_LoopnetRange_Out | None
+    units: str | None
+    capRate: str | None
+    built: str | None
+    other: list[str]
+    summary: str | None
+    highlights: list[str]
+    brokers: list[Prv_loopnet_LoopnetCard_Out_brokers_item_Out]
+    auction: Prv_loopnet_LoopnetCard_Out_auction_u0_Out | None
+    url: str
+    imageUrl: str | None
+
+class Prv_loopnet_LoopnetRange_Out(TypedDict):
+    low: float
+    high: float
+    unit: str | None
+
+class Prv_loopnet_LoopnetCard_Out_brokers_item_Out(TypedDict):
+    name: str | None
+    company: str | None
+
+class Prv_loopnet_LoopnetCard_Out_auction_u0_Out(TypedDict):
+    currentBid: str | None
+    startingBid: str | None
+    bidIncrement: str | None
+    reserve: str | None
+
+class Prv_loopnet_LoopnetListing_Out(TypedDict):
+    id: str
+    title: str
+    address: str
+    headline: str | None
+    price: str | None
+    priceRange: Prv_loopnet_LoopnetRange_Out | None
+    description: str | None
+    highlights: list[str]
+    spaces: list[Prv_loopnet_LoopnetListing_Out_spaces_item_Out]
+    unitMix: list[Prv_loopnet_LoopnetListing_Out_unitMix_item_Out]
+    facts: Mapping[str, str]
+    amenities: list[str]
+    auction: Prv_loopnet_LoopnetListing_Out_auction_u0_Out | None
+    brokers: list[Prv_loopnet_LoopnetListing_Out_brokers_item_Out]
+    documents: list[Prv_loopnet_LoopnetListing_Out_documents_item_Out]
+    imageUrls: list[str]
+    latitude: float | None
+    longitude: float | None
+    offMarket: bool
+    listedOn: str | None
+    updatedOn: str | None
+    url: str
+
+class Prv_loopnet_LoopnetListing_Out_spaces_item_Out(TypedDict):
+    name: str
+    details: Mapping[str, str]
+    description: str | None
+
+class Prv_loopnet_LoopnetListing_Out_unitMix_item_Out(TypedDict):
+    name: str
+    details: Mapping[str, str]
+
+class Prv_loopnet_LoopnetListing_Out_auction_u0_Out(TypedDict):
+    startDate: str | None
+    endDate: str | None
+    startingBid: float | None
+    currentBid: float | None
+    bidIncrement: float | None
+    reserveMet: bool
+    sold: bool
+    registerUrl: str | None
+
+class Prv_loopnet_LoopnetListing_Out_brokers_item_Out(TypedDict):
+    name: str
+    phone: str | None
+    company: str | None
+
+class Prv_loopnet_LoopnetListing_Out_documents_item_Out(TypedDict):
+    name: str
+    url: str
+
 class Prv_loopnet_fr_findLocations_args_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -88453,6 +88574,30 @@ class Prv_marketwatch_WatchlistChange_Out(TypedDict):
     symbol: str
     changed: bool
 
+class Prv_marketwatch_VirtualGamesArgs_In(TypedDict):
+    query: NotRequired[str]
+    after: NotRequired[str]
+
+class Prv_marketwatch_VirtualGamePage_Out(TypedDict):
+    results: list[Prv_marketwatch_VirtualGame_Out]
+    returned: float
+    total: float
+    warnings: list[str]
+    coverage: Prv_marketwatch_ListCoverage_Out
+
+class Prv_marketwatch_VirtualGame_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+
+class Prv_marketwatch_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_marketwatch_SearchSymbolsArgs_In(TypedDict):
     query: str
     limit: NotRequired[float]
@@ -88669,14 +88814,6 @@ class Prv_marketwatch_SymbolNewsPage_Out(TypedDict):
     returned: float
     warnings: list[str]
     coverage: Prv_marketwatch_ListCoverage_Out
-
-class Prv_marketwatch_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_marketwatch_StockProfile_Out(TypedDict):
     symbol: str
@@ -164504,7 +164641,8 @@ class Prv_bestbuy(Protocol):
     async def getStoreAvailability(self, sku: str | float, storeId: str | float, /) -> Prv_bestbuy_bestbuyStoreAvailability_Out:
         """Whether one SKU can be picked up at one Best Buy store, and when: pickup date, days
         until pickup and, when that store has none, the nearest store that does. Takes a SKU and
-        a store id (findStores).
+        a store id (findStores). A Marketplace (third-party) item, or one never sold for pickup,
+        answers soldForPickup false.
         """
 
     async def getStore(self, storeId: str | float, /) -> Prv_bestbuy_bestbuyStore_Out:
@@ -194616,6 +194754,23 @@ class Prv_lonelyplanet(Protocol):
         or guide they want.
         """
 
+class Prv_loopnet(Protocol):
+    """US commercial real estate for lease, for sale and at auction: offices, retail,
+    industrial, land, multifamily and more, with prices, sizes, cap rates, spaces and
+    brokers.
+    """
+
+    async def searchListings(self, args: Prv_loopnet_searchListings_args_In, /) -> Prv_loopnet_LoopnetPage_Out:
+        """DEFAULT for a bare "loopnet.com": call searchListings({}) at once. Commercial property
+        for lease, for sale or at auction, by city, county, state or ZIP, type, price, rent,
+        size and cap rate.
+        """
+
+    async def getListing(self, listing: str, /) -> Prv_loopnet_LoopnetListing_Out:
+        """One listing's price, each space's rent and terms, property facts, unit mix, auction
+        dates and bids, brokers' phones, brochure and photos.
+        """
+
 class Prv_loopnet_fr(Protocol):
     """French commercial property (immobilier d'entreprise), formerly bureauxlocaux.com:
     offices, shops, warehouses, land and coworking to rent or buy, with prices, surfaces and
@@ -195721,6 +195876,11 @@ class Prv_marketwatch(Protocol):
 
     async def removeFromWatchlist(self, args: Prv_marketwatch_WatchlistEditArgs_In, opts: ConnectionOption | None = None, /) -> Prv_marketwatch_WatchlistChange_Out:
         """Removes a symbol from the caller's own MarketWatch watchlist."""
+
+    async def listVirtualStockExchangeGames(self, args: Prv_marketwatch_VirtualGamesArgs_In | None = None, /) -> Prv_marketwatch_VirtualGamePage_Out:
+        """Searches MarketWatch Virtual Stock Exchange (paper-trading) games by name, creator or
+        description. No sign-in.
+        """
 
     async def searchSymbols(self, args: Prv_marketwatch_SearchSymbolsArgs_In, /) -> Prv_marketwatch_SymbolMatchPage_Out:
         """Finds stocks, funds, ETFs and indexes by company name or ticker, with symbol, exchange
@@ -225731,6 +225891,7 @@ class BowmarkProviders(Protocol):
     loc_gov: Prv_loc_gov
     loft_com: Prv_loft_com
     lonelyplanet: Prv_lonelyplanet
+    loopnet: Prv_loopnet
     loopnet_fr: Prv_loopnet_fr
     lotteryusa: Prv_lotteryusa
     louvershop: Prv_louvershop
