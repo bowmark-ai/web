@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: 57df8d045c74142bf3e97d9fdfeb60db9fbce03e157217f1199f977bc29ede29
-// 9043 checked, 20 unchecked.
+// Manifest version: bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab
+// 9049 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "57df8d045c74142bf3e97d9fdfeb60db9fbce03e157217f1199f977bc29ede29",
+  "version": "bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab",
   "units": {
     "address_validation": {
       "defs": {
@@ -87696,6 +87696,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.donsappliances": {
       "defs": {
+        "DonsAppliancesCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "DonsAppliancesSearchArgs": {
           "k": "object",
           "props": [
@@ -87727,6 +87753,16 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "DonsAppliancesCategoryArgs"
+            },
+            "optional": true
+          }
+        ],
         "getProduct": [
           {
             "name": "url",
@@ -87738,8 +87774,9 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "cfbc52f01571dad6",
-        "getProduct": "103d602fa61b9982"
+        "search": "1144da4a146f4613",
+        "listCategories": "64e62d55f4ab3d72",
+        "getProduct": "02bcb852717d28a9"
       }
     },
     "providers.doordash": {
@@ -105201,6 +105238,32 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.fbsappliance": {
       "defs": {
+        "FbsapplianceCategoryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "FbsapplianceSearchArgs": {
           "k": "object",
           "props": [
@@ -105222,6 +105285,16 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "listCategories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "FbsapplianceCategoryArgs"
+            },
+            "optional": true
+          }
+        ],
         "searchAppliances": [
           {
             "name": "args",
@@ -105234,7 +105307,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchAppliances": "dc30bffa4e5709ea"
+        "listCategories": "9fc8aaddb377856d",
+        "searchAppliances": "f62e75a95e2a819e"
       }
     },
     "providers.fec": {
@@ -226633,8 +226707,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "listHotelDestinations": "2e02e04692cd1235",
-        "searchHotels": "6b1a7bd570256e28"
+        "listHotelDestinations": "53d25aedf15da4a1",
+        "searchHotels": "12590e2565f08235"
       }
     },
     "providers.prime_video": {
@@ -244601,10 +244675,17 @@ export const VALIDATORS: ValidatorTable = {
               "schema": {
                 "k": "string"
               },
-              "optional": false
+              "optional": true
             },
             {
               "name": "department",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "category",
               "schema": {
                 "k": "string"
               },
@@ -244634,8 +244715,8 @@ export const VALIDATORS: ValidatorTable = {
         "listCategories": []
       },
       "digests": {
-        "searchProducts": "f61874925b31e719",
-        "listCategories": "bdef09239e2dd1b0"
+        "searchProducts": "789b40c69d4459fa",
+        "listCategories": "c23cb32f6fcf04f5"
       }
     },
     "providers.rottentomatoes": {
@@ -313971,6 +314052,186 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "addFavorite": [
+          {
+            "name": "place",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "stationId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "removeFavorite": [
+          {
+            "name": "location",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "placeId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "stationId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "setHomeLocation": [
+          {
+            "name": "location",
+            "schema": {
+              "k": "union",
+              "of": [
+                {
+                  "k": "string"
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "placeId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                },
+                {
+                  "k": "object",
+                  "props": [
+                    {
+                      "name": "stationId",
+                      "schema": {
+                        "k": "string"
+                      },
+                      "optional": false
+                    }
+                  ]
+                }
+              ]
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getAccount": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "listFavorites": [
           {
             "name": "opts",
@@ -314100,33 +314361,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchLocations": "cc61358c155d654d",
-        "findNearbyStations": "07b23dbcc035be51",
-        "getStationConditions": "2e1d4f9d5d49782a",
-        "getStationHistory": "4a96b38802fd4949",
-        "getStationRecentDays": "26a6ede4139c45fd",
-        "getStationHistoryRange": "423684fd0b2bf558",
-        "getStationInfo": "b2d0c9805c71919b",
-        "getAirportHistory": "bd84d19165ad14ed",
-        "getForecast": "551a6cea8acd66a8",
-        "getCurrentConditions": "d50e0e3148ac9815",
-        "getHourlyForecast": "90c69056e5882d37",
-        "getWeatherAlerts": "a43f37b2b5c35eaa",
-        "getAirportHistoryRange": "f4c22ee341990c69",
-        "getAirQuality": "5352f7d0e580bed5",
-        "getPrecipitationForecast": "9b753646b86373e4",
-        "listCat6Articles": "c7acd1752b673e2c",
-        "getCat6Article": "99d6df4825870256",
-        "listFavorites": "11f15129d6829b65",
-        "listVideos": "a65205570750211b",
-        "listMaps": "d8c94812f15d15a3",
-        "getMap": "84d0ef14c347ef57",
-        "getRadarMap": "0a8180d1bdfc189f",
-        "listActiveStorms": "1708a26dc112822d",
-        "getStorm": "817c138437cc90b2",
-        "getAlmanac": "d14f986a062893fa",
-        "signup": "d19f44d7c548a9fd",
-        "confirmSignup": "bfc5c32e8adf2149"
+        "searchLocations": "37d58d3e0b9126b2",
+        "findNearbyStations": "9e994eb9bf443062",
+        "getStationConditions": "1ee0ef3a9925e40a",
+        "getStationHistory": "9f8f1a245dd1f229",
+        "getStationRecentDays": "4b84f1cb069c1243",
+        "getStationHistoryRange": "f813ebb2ff9488d2",
+        "getStationInfo": "53ef6845e8987816",
+        "getAirportHistory": "5148cb7e89424423",
+        "getForecast": "116a96ecfad9d348",
+        "getCurrentConditions": "085c04216457c544",
+        "getHourlyForecast": "66436f96d49d019f",
+        "getWeatherAlerts": "c738ee3c5646a19a",
+        "getAirportHistoryRange": "91d1113fa4c0be69",
+        "getAirQuality": "eb9ea991da11fa66",
+        "getPrecipitationForecast": "523bc4d801274cd8",
+        "listCat6Articles": "39b5f57abba5ecb3",
+        "getCat6Article": "1885e21c787d9f97",
+        "addFavorite": "fedece7942a00112",
+        "removeFavorite": "b8466e5988fc6438",
+        "setHomeLocation": "b8466e5988fc6438",
+        "getAccount": "6d270635859bbcc9",
+        "listFavorites": "a2a5fc6b65ee7379",
+        "listVideos": "5a9f3d67cee11a7e",
+        "listMaps": "f3e4c1cd2ee147b0",
+        "getMap": "3a4dab0988d5ecdb",
+        "getRadarMap": "177192794f616437",
+        "listActiveStorms": "65b93d28cf734fd0",
+        "getStorm": "3bd9c8fa56ad45fb",
+        "getAlmanac": "4abb8225bab3f1d9",
+        "signup": "af7e6669fa3e0e51",
+        "confirmSignup": "4eee73539daa9185"
       }
     },
     "providers.x": {

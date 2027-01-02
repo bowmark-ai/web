@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 57df8d045c74142bf3e97d9fdfeb60db9fbce03e157217f1199f977bc29ede29
-# 103 capabilities, 1408 providers, 9043 typed functions, 20 refused.
+# Manifest version: bee42ead2456a1eeedb4d53b648f20b7b64cd8574c69f7d6a9c5baed093302ab
+# 103 capabilities, 1408 providers, 9049 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -44153,6 +44153,28 @@ class Prv_donsappliances_DonsAppliancesListing_Out(TypedDict):
     sku: str
     imageUrl: str | None
 
+class Prv_donsappliances_DonsAppliancesCategoryArgs_In(TypedDict):
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_donsappliances_DonsAppliancesCategoryList_Out(TypedDict):
+    total: float
+    items: list[Prv_donsappliances_DonsAppliancesCategory_Out]
+    coverage: Prv_donsappliances_ListCoverage_Out
+
+class Prv_donsappliances_DonsAppliancesCategory_Out(TypedDict):
+    category: str
+    url: str
+
+class Prv_donsappliances_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_donsappliances_DonsAppliancesProduct_Out(TypedDict):
     name: str
     modelNumber: str | None
@@ -51616,6 +51638,28 @@ class Prv_faroutmagazine_FarOutArticle_Out(TypedDict):
 class Prv_faroutmagazine_FarOutArticle_Out_author_u0_Out(TypedDict):
     name: str
     url: str | None
+
+class Prv_fbsappliance_FbsapplianceCategoryArgs_In(TypedDict):
+    query: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_fbsappliance_FbsapplianceCategoryList_Out(TypedDict):
+    total: float
+    items: list[Prv_fbsappliance_FbsapplianceCategory_Out]
+    coverage: Prv_fbsappliance_ListCoverage_Out
+
+class Prv_fbsappliance_FbsapplianceCategory_Out(TypedDict):
+    category: str
+    url: str
+
+class Prv_fbsappliance_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
 
 class Prv_fbsappliance_FbsapplianceSearchArgs_In(TypedDict):
     category: str
@@ -115650,8 +115694,9 @@ class Prv_roofmaxx_RoofmaxxCostEstimate_Out(TypedDict):
     high: float
 
 class Prv_roomandboard_RoomAndBoardSearchArgs_In(TypedDict):
-    query: str
+    query: NotRequired[str]
     department: NotRequired[str]
+    category: NotRequired[str]
     limit: NotRequired[float]
 
 class Prv_roomandboard_RoomAndBoardSearch_Out(TypedDict):
@@ -115670,7 +115715,7 @@ class Prv_roomandboard_RoomAndBoardCategory_Out(TypedDict):
     category: str
     name: str
     url: str
-    productCount: float
+    productCount: float | None
 
 class Prv_rottentomatoes_RtSearchArgs_In(TypedDict):
     query: str
@@ -149678,6 +149723,7 @@ class Prv_wunderground_WundergroundLocation_Out(TypedDict):
     longitude: float
     timeZone: str | None
     airportCode: str | None
+    placeId: str | None
     nearestStationId: str | None
     url: str | None
 
@@ -150046,6 +150092,9 @@ class Prv_wunderground_WundergroundCat6Article_Out(TypedDict):
     body: str
     paragraphs: float
 
+class Prv_wunderground_addFavorite_place_u1_In(TypedDict):
+    stationId: str
+
 class Prv_wunderground_WundergroundFavorites_Out(TypedDict):
     favorites: list[Prv_wunderground_WundergroundFavorites_Out_favorites_item_Out]
     count: float
@@ -150054,7 +150103,32 @@ class Prv_wunderground_WundergroundFavorites_Out_favorites_item_Out(TypedDict):
     name: str
     placeId: str | None
     stationId: str | None
+    latitude: float | None
+    longitude: float | None
     isHome: bool
+
+class Prv_wunderground_removeFavorite_location_u1_In(TypedDict):
+    placeId: str
+
+class Prv_wunderground_removeFavorite_location_u2_In(TypedDict):
+    stationId: str
+
+class Prv_wunderground_setHomeLocation_location_u1_In(TypedDict):
+    placeId: str
+
+class Prv_wunderground_setHomeLocation_location_u2_In(TypedDict):
+    stationId: str
+
+class Prv_wunderground_WundergroundAccount_Out(TypedDict):
+    email: str
+    emailVerified: bool | None
+    firstName: str | None
+    gender: str | None
+    birthYear: str | None
+    countryCode: str | None
+    hasPassword: bool | None
+    googleSignIn: bool | None
+    appleSignIn: bool | None
 
 class Prv_wunderground_WundergroundVideos_Out(TypedDict):
     playlist: str | None
@@ -155186,14 +155260,16 @@ class Cap_coworking(Protocol):
         """
 
 class Cap_cruises(Protocol):
-    """The cheapest cruise sailings, with optional filters for destination, sail-date window,
-    departure port and length: itinerary, ship, ports, sail dates and the cheapest fare.
+    """Royal Caribbean's cheapest sailings only (no other cruise line), with optional filters
+    for destination, sail-date window, departure port and length: itinerary, ship, ports,
+    sail dates and the cheapest fare.
     """
 
     async def search(self, args: Cap_cruises_CruiseSearchArgs_In | None = None, /) -> Cap_cruises_cruisesResult_Out:
-        """Call with no arguments for the cheapest Royal Caribbean sailings across the whole
-        catalog. Optional filters: destination, sail-date window (from, to), departure port,
-        ship and nights. Results cheapest first.
+        """Call with no arguments for the cheapest Royal Caribbean sailings across Royal
+        Caribbean's whole catalog; this covers no other cruise line. Optional filters:
+        destination, sail-date window (from, to), departure port, ship and nights. Results
+        cheapest first.
         """
 
 class Cap_crypto_exchange(Protocol):
@@ -174915,11 +174991,17 @@ class Prv_donsappliances(Protocol):
     """
 
     async def search(self, args: Prv_donsappliances_DonsAppliancesSearchArgs_In, /) -> list[Prv_donsappliances_DonsAppliancesListing_Out]:
-        """Browses one of Don's Appliances' catalog categories (the slug from a URL like
-        https://www.donsappliances.com/catalog/<category>, e.g.
-        "shop-all-refrigerators-upright-freezers") and returns up to 24 listed products — name,
-        product URL, current price and SKU — optionally filtered to `maxPrice` or under. Call
-        `getProduct` on a returned `url` for full detail (brand, model number, live stock).
+        """Browses one of Don's Appliances' catalog categories (a slug from listCategories, e.g.
+        "washers" or "shop-all-refrigerators-upright-freezers") and returns up to 24 listed
+        products — name, product URL, current price and SKU — optionally filtered to `maxPrice`
+        or under. Call `getProduct` on a returned `url` for full detail (brand, model number,
+        live stock).
+        """
+
+    async def listCategories(self, args: Prv_donsappliances_DonsAppliancesCategoryArgs_In | None = None, /) -> Prv_donsappliances_DonsAppliancesCategoryList_Out:
+        """Lists the categories Don's Appliances publishes (over 900, 100 at a time; { query:
+        "dishwasher" } keeps the ones holding that word), each with the slug `search` takes and
+        its page link.
         """
 
     async def getProduct(self, url: str, /) -> Prv_donsappliances_DonsAppliancesProduct_Out:
@@ -178197,6 +178279,12 @@ class Prv_fbsappliance(Protocol):
     own category grid and returns real, currently-listed appliances with live selling price,
     any sale/was price, model number, and which store the grid shows it in stock at.
     """
+
+    async def listCategories(self, args: Prv_fbsappliance_FbsapplianceCategoryArgs_In | None = None, /) -> Prv_fbsappliance_FbsapplianceCategoryList_Out:
+        """Lists the categories FBS Appliance publishes (over 450, 100 at a time; { query:
+        "dishwasher" } keeps the ones holding that word), each with the slug `searchAppliances`
+        takes and its page link.
+        """
 
     async def searchAppliances(self, args: Prv_fbsappliance_FbsapplianceSearchArgs_In, /) -> list[Prv_fbsappliance_FbsapplianceSearchResult_Out]:
         """Runs FBS Appliance's own category grid and returns real, currently-listed appliances
@@ -206390,12 +206478,14 @@ class Prv_roomandboard(Protocol):
     async def searchProducts(self, args: Prv_roomandboard_RoomAndBoardSearchArgs_In, /) -> Prv_roomandboard_RoomAndBoardSearch_Out:
         """Searches Room & Board's furniture catalog by product name and category ("leather sofa",
         "dining table") and returns each matching product's name, department, categories and
-        product-page link. No prices.
+        product-page link; or everything in one category (`{ category: "sofas-and-loveseats" }`,
+        from listCategories). No prices.
         """
 
     async def listCategories(self, /) -> list[Prv_roomandboard_RoomAndBoardCategory_Out]:
         """Lists every Room & Board department and category (Living › Sofas and Loveseats, Bedroom
-        › Beds, …) with its page link and how many products it holds.
+        › Beds, …) with its page link and how many products are filed under it; pass a row's
+        category to searchProducts.
         """
 
 class Prv_rottentomatoes(Protocol):
@@ -217293,7 +217383,8 @@ class Prv_usaspending(Protocol):
 
     async def searchAwards(self, args: Prv_usaspending_SearchAwardsArgs_In | None = None, /) -> Prv_usaspending_AwardPage_Out:
         """Search US federal awards (contracts, grants, loans) by keyword, recipient, agency, state
-        and dates. With no arguments: the largest contracts active in the last year.
+        and dates. With no arguments (also the answer to a bare request for the site alone): the
+        largest contracts active in the last year.
         """
 
     async def getAward(self, args: Prv_usaspending_AwardRef_In, /) -> Prv_usaspending_Award_Out:
@@ -221093,6 +221184,30 @@ class Prv_wunderground(Protocol):
         `getCat6Article("category-6-sets-its-sights-over-the-rainbow")` (a slug from
         listCat6Articles, or its URL): title, author, publish date, section and the body as
         plain paragraphs.
+        """
+
+    async def addFavorite(self, place: str | Prv_wunderground_addFavorite_place_u1_In, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundFavorites_Out:
+        """Saves a place or personal weather station to the signed-in caller's favourites — e.g.
+        `addFavorite("Boulder, CO")` or `addFavorite({ stationId: "KCOBOULD123" })`. Saving one
+        already there changes nothing. Returns the list afterwards. Needs the caller signed in.
+        """
+
+    async def removeFavorite(self, location: str | Prv_wunderground_removeFavorite_location_u1_In | Prv_wunderground_removeFavorite_location_u2_In, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundFavorites_Out:
+        """Removes one saved location from the signed-in caller's favourites, named by its name,
+        placeId or stationId from listFavorites — `removeFavorite("Boulder")`. Returns the list
+        afterwards. Needs the caller signed in.
+        """
+
+    async def setHomeLocation(self, location: str | Prv_wunderground_setHomeLocation_location_u1_In | Prv_wunderground_setHomeLocation_location_u2_In, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundFavorites_Out:
+        """Marks one already-saved favourite as the signed-in caller's Home location, named by its
+        name, placeId or stationId — `setHomeLocation("Boulder")`. Returns the list afterwards.
+        Needs the caller signed in.
+        """
+
+    async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundAccount_Out:
+        """The signed-in caller's Weather Underground profile — `getAccount()`: email and whether
+        it is verified, first name, gender, birth year, country and which sign-in methods it
+        has. Needs the caller signed in.
         """
 
     async def listFavorites(self, opts: ConnectionOption | None = None, /) -> Prv_wunderground_WundergroundFavorites_Out:
