@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776
-// 9112 checked, 20 unchecked.
+// Manifest version: 81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59
+// 9136 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776",
+  "version": "81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59",
   "units": {
     "address_validation": {
       "defs": {
@@ -6391,8 +6391,8 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "65597c5a3f930b52",
-        "getAvailability": "001d2568e6ceba4a"
+        "search": "71e6fb30db018c24",
+        "getAvailability": "c55def6ede878501"
       }
     },
     "promocodes": {
@@ -7200,7 +7200,7 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "969c0d9aec0d8051"
+        "search": "c520dea4f0cd77cc"
       }
     },
     "retirement_ira_comparison": {
@@ -19415,37 +19415,37 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "searchProducts": "a8fee9851fd3de23",
-        "searchByImage": "2856ba625b9a96d1",
-        "uploadFile": "3971e091563838a5",
-        "getProduct": "220f942a9b7d3249",
-        "listCategories": "6ad4f73811390fac",
-        "getSuggestions": "2822c4afd6fb4151",
-        "listSuppliers": "d0a5ee9126509404",
-        "getSupplier": "895ecad05e6ca1bf",
-        "getSupplierProfile": "ce08e2daf696da05",
-        "getSupplierReviews": "9b28f11e1f617707",
-        "getProductReviews": "4bb35bf94ffaa38c",
-        "listSupplierProducts": "bd7be69e98dcc3a4",
-        "getProfile": "8f9cbbcfae24bb97",
-        "listMessages": "ebe93e49826e0899",
-        "listOrders": "af8515976bac7469",
-        "getOrder": "a8401763a8cbc6e5",
-        "listSavedItems": "1fd86e5f2298cc78",
-        "listRfqs": "77cfd8b02759f301",
-        "listInvoices": "b640360257239104",
-        "getInvoice": "6dcd37eb389582b9",
-        "getSearchHistory": "1a4876de44aa51f3",
-        "getCart": "8baf4963528b25c0",
-        "listConversations": "ebe93e49826e0899",
-        "getThread": "4d3f2e634de33a93",
-        "getThreads": "594969793dcd502b",
-        "getAttachment": "d15e3d939929654b",
-        "getAttachments": "e21ec8c795c187b0",
-        "replyToThread": "2e12681f419dba15",
-        "contactSupplier": "569980641325f788",
-        "signup": "ba2bae5ff8a349ad",
-        "confirmSignup": "2ce1cec316ef99fa"
+        "searchProducts": "faaa906ba271d395",
+        "searchByImage": "d2719a6f05debeb6",
+        "uploadFile": "6c3e31b8d429d73b",
+        "getProduct": "009c2ca1e534b6fa",
+        "listCategories": "14bfe971bcdef6af",
+        "getSuggestions": "9f992549f80c41f6",
+        "listSuppliers": "8aca721a4a971740",
+        "getSupplier": "b1ebcf02d592742f",
+        "getSupplierProfile": "2b8c655af16d198e",
+        "getSupplierReviews": "f7949a223b9876b5",
+        "getProductReviews": "34d31ccaf6cea741",
+        "listSupplierProducts": "2aa7b755095f6b0e",
+        "getProfile": "ba5d56cf7948f735",
+        "listMessages": "56181452121aabdc",
+        "listOrders": "8f67f01a75802b3f",
+        "getOrder": "f08bdb965921f608",
+        "listSavedItems": "ce2e4705e06dabd5",
+        "listRfqs": "9ad9d5d0d193ac8d",
+        "listInvoices": "2d2ccce331ecdd44",
+        "getInvoice": "61971cba76921f40",
+        "getSearchHistory": "cb9abe2b6ee15155",
+        "getCart": "873d1400e4442d2f",
+        "listConversations": "56181452121aabdc",
+        "getThread": "6e9a52dbdd797c0a",
+        "getThreads": "5a502036aba68cbb",
+        "getAttachment": "98a1ad0268281e5f",
+        "getAttachments": "257402d8f19a6693",
+        "replyToThread": "64c2f17b9549dd08",
+        "contactSupplier": "dbb5a582efaf2ca0",
+        "signup": "eee3afb26b326ca6",
+        "confirmSignup": "945053c50512a0e6"
       }
     },
     "providers.alibaba_1688": {
@@ -53707,15 +53707,153 @@ export const VALIDATORS: ValidatorTable = {
     },
     "providers.cbs_sports": {
       "defs": {
+        "ListTeamsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "league",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "nfl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mlb"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nhl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wnba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "college-football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "college-basketball"
+                  }
+                ]
+              },
+              "optional": false
+            }
+          ]
+        },
         "ScoreboardArgs": {
           "k": "object",
           "props": [
+            {
+              "name": "league",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "nfl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mlb"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nhl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wnba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "college-football"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "college-basketball"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "week",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "season",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
             {
               "name": "limit",
               "schema": {
                 "k": "number"
               },
               "optional": true
+            }
+          ]
+        },
+        "StandingsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "league",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "nfl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "mlb"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "nhl"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "wnba"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "college-football"
+                  }
+                ]
+              },
+              "optional": false
             }
           ]
         }
@@ -53729,6 +53867,26 @@ export const VALIDATORS: ValidatorTable = {
               "name": "ScoreboardArgs"
             },
             "optional": true
+          }
+        ],
+        "standings": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "StandingsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTeams": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListTeamsArgs"
+            },
+            "optional": false
           }
         ],
         "signup": [
@@ -53751,9 +53909,11 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "scoreboard": "c61cc7db55c86252",
-        "signup": "dc5810aa0190f0fb",
-        "confirmSignup": "9ee1c8475c63a5ad"
+        "scoreboard": "fd461f543cf99979",
+        "standings": "e6c729b9ac16f08d",
+        "listTeams": "61d85020ee287f72",
+        "signup": "5758301a43277492",
+        "confirmSignup": "f602704e9247c43d"
       }
     },
     "providers.cbsnews": {
@@ -147379,6 +147539,39 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IgnCoverageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "slug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "filter",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
         "IgnCreateListArgs": {
           "k": "object",
           "props": [
@@ -147621,6 +147814,18 @@ export const VALIDATORS: ValidatorTable = {
             }
           ]
         },
+        "IgnRemoveLibraryArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "gameSlug",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
         "IgnSearchArgs": {
           "k": "object",
           "props": [
@@ -147775,6 +147980,84 @@ export const VALIDATORS: ValidatorTable = {
         }
       },
       "functions": {
+        "removeFromLibrary": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnRemoveLibraryArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listTrendingNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listGameCoverage": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnCoverageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listFollowedGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "IgnNoArgs"
+            },
+            "optional": false
+          },
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getNewsletterSubscriptions": [
           {
             "name": "args",
@@ -148393,41 +148676,45 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getNewsletterSubscriptions": "e3add9ee1cc19096",
-        "getTierList": "c4c2d06e845ea192",
-        "importSteamLibrary": "f422911ff7b981b0",
-        "likeContent": "2de725da69c0571d",
-        "followList": "a3fe76c5aab92a74",
-        "getAccount": "923036e5ea245e52",
-        "getMyLists": "ae40ab3a2d16fb88",
-        "getComments": "8d13b9c8d20db937",
-        "followGame": "bc7602737b751559",
-        "deleteUserReview": "154d5d0a42cbec07",
-        "deleteList": "ad4c2778dab84355",
-        "writeUserReview": "b456465c3519a354",
-        "addToList": "8b38a6baf3987caf",
-        "createList": "d9c9a37d02530f84",
-        "getMyLibrary": "51346aa2dbc9034c",
-        "setGameStatus": "49fe43e69a92a0e2",
-        "listMaps": "67ec08d107ee8154",
-        "getMap": "8fa5bba025243cfa",
-        "listChecklists": "570f53875209a56e",
-        "getPlaylistProfile": "6a5519b808ec55bc",
-        "getPlaylistList": "32a5f92e306f67cd",
-        "getVideo": "b03f0eff57b2b55b",
-        "listVideos": "5082a0baf49758de",
-        "getArticle": "de80206670b3579b",
-        "getReview": "de80206670b3579b",
-        "listReviews": "18a4c9b0ffc8898f",
-        "listNews": "18a4c9b0ffc8898f",
-        "listUpcomingReleases": "9eed1727ac393392",
-        "getWiki": "cf5a6b533a26c243",
-        "getWikiPage": "596ad06813156a09",
-        "search": "ca65fe1df057668a",
-        "getMovie": "a8277df194c55634",
-        "getTvShow": "a8277df194c55634",
-        "getGame": "a8277df194c55634",
-        "listUserReviews": "a28edac0a9f0422f"
+        "removeFromLibrary": "88b641eca1ad0623",
+        "listTrendingNews": "cdc61685708df0d9",
+        "listGameCoverage": "12835e43658aa80b",
+        "listFollowedGames": "9f0173070f93ddb5",
+        "getNewsletterSubscriptions": "d6eaa8ec9ac77304",
+        "getTierList": "a70fdd855b4ad45a",
+        "importSteamLibrary": "a495a01833c07d34",
+        "likeContent": "09f55ab7743dbf4b",
+        "followList": "0faa686064e1d70f",
+        "getAccount": "3ca01db95447c780",
+        "getMyLists": "39324090c0f5889b",
+        "getComments": "8770f9650b5f1bcd",
+        "followGame": "e189777e310ff6b0",
+        "deleteUserReview": "1eef915bdebcfb29",
+        "deleteList": "7680931a0739de25",
+        "writeUserReview": "50f2345265ae8870",
+        "addToList": "20161085f4f9280b",
+        "createList": "0eff9d6fa010b26c",
+        "getMyLibrary": "9dc73b016ab9c502",
+        "setGameStatus": "f0376afbfa960ced",
+        "listMaps": "9902c1a42092767a",
+        "getMap": "86780278818a76b9",
+        "listChecklists": "3a3900715150620a",
+        "getPlaylistProfile": "e2c3e9032a1ccf7e",
+        "getPlaylistList": "583b488057c57e7c",
+        "getVideo": "ce081b146157e99d",
+        "listVideos": "410c9f596c1671c6",
+        "getArticle": "49c49dd0b5f71e3b",
+        "getReview": "49c49dd0b5f71e3b",
+        "listReviews": "a7372446a0f906f7",
+        "listNews": "a7372446a0f906f7",
+        "listUpcomingReleases": "c760b7c5bc2a479d",
+        "getWiki": "95002487bcd9c5ce",
+        "getWikiPage": "5a67d390b77f3d1b",
+        "search": "65c0d50ab0eced81",
+        "getMovie": "c3ec1bb25adaf049",
+        "getTvShow": "c3ec1bb25adaf049",
+        "getGame": "c3ec1bb25adaf049",
+        "listUserReviews": "2ca9bd1cc619e5e0"
       }
     },
     "providers.ihg": {
@@ -200066,6 +200353,552 @@ export const VALIDATORS: ValidatorTable = {
         "confirmSignup": "904343fbe35f37c2"
       }
     },
+    "providers.mydramalist": {
+      "defs": {
+        "MdlArticleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MdlArticlesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlChartArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "chart",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "top"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "airing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "variety"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "upcoming"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "shows"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "movies"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlPageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlPeopleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlPersonArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MdlScheduleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "date",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "South Korea"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Japan"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "China"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Taiwan"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Hong Kong"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Thailand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Philippines"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "type",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "drama"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "movie"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "tv show"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "country",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "South Korea"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Japan"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "China"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Taiwan"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Hong Kong"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Thailand"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Philippines"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "Singapore"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "genres",
+              "schema": {
+                "k": "array",
+                "of": {
+                  "k": "string"
+                }
+              },
+              "optional": true
+            },
+            {
+              "name": "yearFrom",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "yearTo",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "status",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "ongoing"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "upcoming"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "completed"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "minScore",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "sort",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "relevance"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "popular"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "top"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "newest"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "MdlTitleArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "MdlTitlePageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listArticles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlArticlesArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlArticleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getTitle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlTitleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getCast": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlTitleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listEpisodes": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlTitlePageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listReviews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlTitlePageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listRecommendations": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlTitlePageArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTopTitles": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlChartArgs"
+            },
+            "optional": true
+          }
+        ],
+        "searchPeople": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlPeopleArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getPerson": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlPersonArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTopPeople": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlPageArgs"
+            },
+            "optional": true
+          }
+        ],
+        "getAiringSchedule": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "MdlScheduleArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "listArticles": "5d42982065834783",
+        "getArticle": "5dece107a64e16d9",
+        "searchTitles": "514299f851bf4d83",
+        "getTitle": "6d67e0bd41d8ffcf",
+        "getCast": "0f7f224427480b15",
+        "listEpisodes": "244cf8706ee117d6",
+        "listReviews": "da5a17098f6cd009",
+        "listRecommendations": "757bbd0db57c3bc1",
+        "listTopTitles": "e7f93db173a836e4",
+        "searchPeople": "af089b5785d10c6b",
+        "getPerson": "a8726c226c5b317a",
+        "listTopPeople": "b833dd7b8961789b",
+        "getAiringSchedule": "c4f80c6edff50032"
+      }
+    },
     "providers.myfloridalicense_com": {
       "defs": {
         "FloridaPlaceArgs": {
@@ -206610,28 +207443,28 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "upcomingLaunches": "f8cdef04c76d3a88",
-        "findStores": "00eddb5d40f3defb",
-        "checkStoreAvailability": "b676818e8fcc8afa",
-        "getLaunch": "0ac20e4aaa061ba1",
-        "getProduct": "5905d86045f1c905",
-        "getProductReviews": "78746cd9e7ab0182",
-        "getSizeChart": "ec43765d8dbfbd3e",
-        "getMemberProfile": "bdab9d4476706ef1",
-        "listFavorites": "bdab9d4476706ef1",
-        "addFavorite": "c242895d5274ddaa",
-        "removeFavorite": "dcf1f57893d3e650",
-        "addToCart": "5016930e004c2248",
-        "updateMemberProfile": "49178ba3cee5f7fe",
-        "removeFromCart": "183eed414a7dbd01",
-        "getCart": "bdab9d4476706ef1",
-        "listOrders": "25a97bef10d39800",
-        "getOrder": "7105eba14f3ee2be",
-        "lookupGuestOrder": "b011bd0e5ee86f1e",
-        "checkSizeAvailability": "f8e3cadc980b259a",
-        "listCategories": "b60b4dc9263c9228",
-        "listCategoryProducts": "c8626d474297780f",
-        "searchProducts": "acf536a3da252522"
+        "upcomingLaunches": "940262c0a672547d",
+        "findStores": "bc6a9f8537e2972f",
+        "checkStoreAvailability": "ac47016ae192609d",
+        "getLaunch": "b54a6476cb0b96fb",
+        "getProduct": "8f2d95f1b62d8f61",
+        "getProductReviews": "a9982447762b6ef5",
+        "getSizeChart": "9eb35864f6485af0",
+        "getMemberProfile": "9a322e1854f0296c",
+        "listFavorites": "9a322e1854f0296c",
+        "addFavorite": "d85550a1c825d2cc",
+        "removeFavorite": "cb91942213121ea4",
+        "addToCart": "0c377f203a59a10d",
+        "updateMemberProfile": "ca4d88fa0018e7c8",
+        "removeFromCart": "7a29c858e2d1e97c",
+        "getCart": "9a322e1854f0296c",
+        "listOrders": "db0204bf058fc511",
+        "getOrder": "b989517095496335",
+        "lookupGuestOrder": "bda5e20b1254e659",
+        "checkSizeAvailability": "31c87723b9131aef",
+        "listCategories": "620cf9f4aae6dbc7",
+        "listCategoryProducts": "ac26557362352995",
+        "searchProducts": "9a550018c511518b"
       }
     },
     "providers.nintendo": {
@@ -288986,6 +289819,98 @@ export const VALIDATORS: ValidatorTable = {
         "getBusinessFaqs": "0bca38d7a1365895",
         "listCities": "b753eeb3a84e2d70",
         "searchBusinesses": "6c001ac6dfcc3210"
+      }
+    },
+    "providers.today_com": {
+      "defs": {
+        "ListTopStoriesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "UrlArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "listTopStories": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "ListTopStoriesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getRecipe": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UrlArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "UrlArgs"
+            },
+            "optional": false
+          }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "listTopStories": "c7a719da74c57aef",
+        "getRecipe": "c4e32027fa83f9ef",
+        "getArticle": "863e34ce0caa25e9",
+        "signup": "03f780f1018ca2c1",
+        "confirmSignup": "f4dc0316f8dc58d2"
       }
     },
     "providers.tokstok": {

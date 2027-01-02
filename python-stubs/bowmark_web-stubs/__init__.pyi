@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: b6b97b53ad425ddbd0af1242365c421ca180e55e33c922c770fbfe06bf8ff776
-# 103 capabilities, 1416 providers, 9112 typed functions, 20 refused.
+# Manifest version: 81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59
+# 103 capabilities, 1418 providers, 9136 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -3615,7 +3615,7 @@ class Cap_retail_RetailOffer_Out(TypedDict):
     price: float | None
     wasPrice: float | None
     url: str | None
-    inStock: bool
+    inStock: bool | None
     condition: Literal["new"] | Literal["used"] | Literal["unknown"]
     marketplace: NotRequired[bool]
 
@@ -9760,6 +9760,7 @@ class Prv_alibaba_alibabaOrderList_Out(TypedDict):
     orders: list[Prv_alibaba_alibabaOrder_Out] | None
     totalCount: float | None
     coverage: Prv_alibaba_ListCoverage_Out | None
+    warnings: NotRequired[list[str]]
     html: str | None
 
 class Prv_alibaba_alibabaOrder_Out(TypedDict):
@@ -9908,6 +9909,7 @@ class Prv_alibaba_alibabaInvoiceList_Out(TypedDict):
     orders: list[Prv_alibaba_alibabaOrderInvoice_Out] | None
     totalCount: float | None
     coverage: Prv_alibaba_ListCoverage_Out | None
+    warnings: NotRequired[list[str]]
     html: str | None
 
 class Prv_alibaba_alibabaOrderInvoice_Out(TypedDict):
@@ -27730,6 +27732,10 @@ class Prv_cbr_com_CbrArticle_Out(TypedDict):
     body: list[str]
 
 class Prv_cbs_sports_ScoreboardArgs_In(TypedDict):
+    league: NotRequired[Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["nhl"] | Literal["wnba"] | Literal["college-football"] | Literal["college-basketball"]]
+    date: NotRequired[str]
+    week: NotRequired[float]
+    season: NotRequired[float]
     limit: NotRequired[float]
 
 class Prv_cbs_sports_CbsSportsGame_Out(TypedDict):
@@ -27739,6 +27745,10 @@ class Prv_cbs_sports_CbsSportsGame_Out(TypedDict):
     broadcast: str | None
     awayTeam: Prv_cbs_sports_CbsSportsTeam_Out
     homeTeam: Prv_cbs_sports_CbsSportsTeam_Out
+    date: NotRequired[str | None]
+    startTime: NotRequired[str | None]
+    venue: NotRequired[str | None]
+    url: NotRequired[str | None]
 
 class Prv_cbs_sports_CbsSportsTeam_Out(TypedDict):
     id: str
@@ -27746,6 +27756,49 @@ class Prv_cbs_sports_CbsSportsTeam_Out(TypedDict):
     abbreviation: str
     wins: float | None
     losses: float | None
+    score: NotRequired[float | None]
+
+class Prv_cbs_sports_StandingsArgs_In(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["nhl"] | Literal["wnba"] | Literal["college-football"]
+
+class Prv_cbs_sports_Standings_Out(TypedDict):
+    league: str
+    title: str
+    rows: list[Prv_cbs_sports_StandingsRow_Out]
+
+class Prv_cbs_sports_StandingsRow_Out(TypedDict):
+    conference: str | None
+    division: str | None
+    team: str
+    teamCode: str
+    marker: str | None
+    wins: float | None
+    losses: float | None
+    ties: float | None
+    stats: Mapping[str, str]
+
+class Prv_cbs_sports_ListTeamsArgs_In(TypedDict):
+    league: Literal["nfl"] | Literal["nba"] | Literal["mlb"] | Literal["nhl"] | Literal["wnba"] | Literal["college-football"] | Literal["college-basketball"]
+
+class Prv_cbs_sports_TeamList_Out(TypedDict):
+    teams: list[Prv_cbs_sports_CbsSportsTeamListing_Out]
+    coverage: Prv_cbs_sports_TeamList_Out_coverage_Out
+
+class Prv_cbs_sports_CbsSportsTeamListing_Out(TypedDict):
+    code: str
+    name: str
+    league: str
+    conference: str | None
+    division: str | None
+    url: str
+
+class Prv_cbs_sports_TeamList_Out_coverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: str
+    nextCursor: str | None
 
 class Prv_cbs_sports_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
@@ -72297,8 +72350,71 @@ class Prv_idme_IdmeOfferSearchRow_Out(TypedDict):
     cashBack: str | None
     url: str
 
+class Prv_ign_IgnRemoveLibraryArgs_In(TypedDict):
+    gameSlug: str
+
+class Prv_ign_IgnLibraryRemoval_Out(TypedDict):
+    gameSlug: str
+    removed: bool
+
 class Prv_ign_IgnNoArgs_In(TypedDict):
     pass
+
+class Prv_ign_IgnTrending_Out(TypedDict):
+    total: float
+    items: list[Prv_ign_IgnArticleRow_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnArticleRow_Out(TypedDict):
+    id: str
+    type: str
+    title: str
+    subtitle: str | None
+    slug: str
+    url: str
+    excerpt: str | None
+    publishedAt: str | None
+    imageUrl: str | None
+    authors: list[str]
+    game: Prv_ign_IgnArticleRow_Out_game_u0_Out | None
+    score: float | None
+
+class Prv_ign_IgnArticleRow_Out_game_u0_Out(TypedDict):
+    id: str
+    name: str | None
+    slug: str | None
+
+class Prv_ign_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_ign_IgnCoverageArgs_In(TypedDict):
+    slug: str
+    filter: NotRequired[str]
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_ign_IgnGameCoverage_Out(TypedDict):
+    slug: str
+    filter: str
+    total: float
+    items: list[Prv_ign_IgnArticleRow_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnFollowedGames_Out(TypedDict):
+    total: float
+    items: list[Prv_ign_IgnFollowedGames_Out_items_item_Out]
+    coverage: Prv_ign_ListCoverage_Out
+
+class Prv_ign_IgnFollowedGames_Out_items_item_Out(TypedDict):
+    gameId: str
+    slug: str | None
+    name: str | None
+    url: str | None
 
 class Prv_ign_IgnNewsletterSubscriptions_Out(TypedDict):
     items: list[Prv_ign_IgnNewsletterSubscriptions_Out_items_item_Out]
@@ -72310,14 +72426,6 @@ class Prv_ign_IgnNewsletterSubscriptions_Out_items_item_Out(TypedDict):
     description: str | None
     cadence: str | None
     subscribed: bool
-
-class Prv_ign_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_ign_IgnTierListArgs_In(TypedDict):
     slug: str
@@ -72675,25 +72783,6 @@ class Prv_ign_IgnArticle_Out_review_u0_Out(TypedDict):
 class Prv_ign_IgnFeed_Out(TypedDict):
     total: float
     items: list[Prv_ign_IgnArticleRow_Out]
-
-class Prv_ign_IgnArticleRow_Out(TypedDict):
-    id: str
-    type: str
-    title: str
-    subtitle: str | None
-    slug: str
-    url: str
-    excerpt: str | None
-    publishedAt: str | None
-    imageUrl: str | None
-    authors: list[str]
-    game: Prv_ign_IgnArticleRow_Out_game_u0_Out | None
-    score: float | None
-
-class Prv_ign_IgnArticleRow_Out_game_u0_Out(TypedDict):
-    id: str
-    name: str | None
-    slug: str | None
 
 class Prv_ign_IgnUpcoming_Out(TypedDict):
     total: float
@@ -95150,6 +95239,283 @@ class Prv_myanimelist_confirmSignup_return_u3_Out(TypedDict):
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
 
+class Prv_mydramalist_MdlArticlesArgs_In(TypedDict):
+    query: NotRequired[str]
+    sort: NotRequired[Literal["newest"] | Literal["relevance"] | Literal["popular"]]
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlArticlesResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlArticleRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlArticleRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    category: str | None
+    summary: str | None
+    published: str | None
+    likes: float
+    comments: float
+    imageUrl: str | None
+
+class Prv_mydramalist_MdlArticleArgs_In(TypedDict):
+    url: str
+
+class Prv_mydramalist_MdlArticle_Out(TypedDict):
+    url: str
+    title: str
+    author: str | None
+    category: str | None
+    publishedAt: str | None
+    updatedAt: str | None
+    text: str
+    mentions: list[Prv_mydramalist_MdlRef_Out]
+    likes: float
+    comments: float
+    imageUrl: str | None
+
+class Prv_mydramalist_MdlRef_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_mydramalist_MdlSearchArgs_In(TypedDict):
+    query: NotRequired[str]
+    type: NotRequired[Literal["drama"] | Literal["movie"] | Literal["tv show"]]
+    country: NotRequired[Literal["South Korea"] | Literal["Japan"] | Literal["China"] | Literal["Taiwan"] | Literal["Hong Kong"] | Literal["Thailand"] | Literal["Philippines"] | Literal["Singapore"]]
+    genres: NotRequired[Sequence[str]]
+    yearFrom: NotRequired[float]
+    yearTo: NotRequired[float]
+    status: NotRequired[Literal["ongoing"] | Literal["upcoming"] | Literal["completed"]]
+    minScore: NotRequired[float]
+    sort: NotRequired[Literal["relevance"] | Literal["popular"] | Literal["top"] | Literal["newest"]]
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlTitlesResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlTitleRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlTitleRow_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    origin: str | None
+    type: str | None
+    year: float | None
+    episodes: float | None
+    score: float | None
+    rank: float | None
+    synopsis: str | None
+    imageUrl: str | None
+
+class Prv_mydramalist_MdlTitleArgs_In(TypedDict):
+    url: str
+
+class Prv_mydramalist_MdlTitle_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    nativeTitle: str | None
+    alsoKnownAs: list[str]
+    type: str | None
+    format: str | None
+    country: str | None
+    episodes: float | None
+    aired: str | None
+    airedOn: str | None
+    networks: list[str]
+    duration: str | None
+    contentRating: str | None
+    score: float | None
+    ratingCount: float | None
+    rank: float | None
+    popularity: float | None
+    watchers: float | None
+    reviewCount: float | None
+    genres: list[str]
+    tags: list[str]
+    directors: list[Prv_mydramalist_MdlRef_Out]
+    screenwriters: list[Prv_mydramalist_MdlRef_Out]
+    synopsis: str | None
+    related: list[Prv_mydramalist_MdlTitle_Out_related_item_Out]
+    whereToWatch: list[Prv_mydramalist_MdlTitle_Out_whereToWatch_item_Out]
+    imageUrl: str | None
+
+class Prv_mydramalist_MdlTitle_Out_related_item_Out(TypedDict):
+    name: str
+    url: str
+    relation: str | None
+
+class Prv_mydramalist_MdlTitle_Out_whereToWatch_item_Out(TypedDict):
+    service: str
+    offer: str | None
+    url: str | None
+
+class Prv_mydramalist_MdlCast_Out(TypedDict):
+    title: str
+    url: str
+    cast: list[Prv_mydramalist_MdlCast_Out_cast_item_Out]
+    crew: list[Prv_mydramalist_MdlCast_Out_crew_item_Out]
+
+class Prv_mydramalist_MdlCast_Out_cast_item_Out(TypedDict):
+    name: str
+    url: str
+    character: str | None
+    role: str
+
+class Prv_mydramalist_MdlCast_Out_crew_item_Out(TypedDict):
+    name: str
+    url: str
+    job: str
+
+class Prv_mydramalist_MdlTitlePageArgs_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlEpisodesResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlEpisode_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlEpisode_Out(TypedDict):
+    number: float | None
+    title: str
+    url: str
+    airDate: str | None
+    score: float | None
+    ratingCount: float | None
+    summary: str | None
+
+class Prv_mydramalist_MdlReviewsResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlReview_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlReview_Out(TypedDict):
+    id: str
+    user: str | None
+    url: str
+    date: str | None
+    status: str | None
+    episodesSeen: float | None
+    score: float | None
+    scores: list[Prv_mydramalist_MdlReview_Out_scores_item_Out]
+    helpful: float
+    spoilers: bool
+    text: str | None
+
+class Prv_mydramalist_MdlReview_Out_scores_item_Out(TypedDict):
+    aspect: str
+    score: float | None
+
+class Prv_mydramalist_MdlRecommendationsResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlRecommendation_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlRecommendation_Out(TypedDict):
+    id: str
+    title: str
+    year: float | None
+    url: str
+    score: float | None
+    reason: str | None
+    recommendedBy: str | None
+    likes: float
+    otherRecommenders: float
+
+class Prv_mydramalist_MdlChartArgs_In(TypedDict):
+    chart: NotRequired[Literal["top"] | Literal["popular"] | Literal["airing"] | Literal["variety"] | Literal["newest"] | Literal["upcoming"]]
+    type: NotRequired[Literal["shows"] | Literal["movies"]]
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlPeopleArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlPeopleResult_Out(TypedDict):
+    results: list[Prv_mydramalist_MdlPersonRow_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_mydramalist_MdlPersonRow_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    nationality: str | None
+    likes: float | None
+    about: str | None
+    imageUrl: str | None
+
+class Prv_mydramalist_MdlPersonArgs_In(TypedDict):
+    url: str
+
+class Prv_mydramalist_MdlPerson_Out(TypedDict):
+    id: str
+    url: str
+    name: str
+    nativeName: str | None
+    alsoKnownAs: list[str]
+    nationality: str | None
+    gender: str | None
+    born: str | None
+    died: str | None
+    age: float | None
+    biography: str | None
+    works: list[Prv_mydramalist_MdlPerson_Out_works_item_Out]
+
+class Prv_mydramalist_MdlPerson_Out_works_item_Out(TypedDict):
+    section: str
+    id: str
+    title: str
+    url: str
+    year: float | None
+    episodes: float | None
+    character: str | None
+    role: str | None
+    score: float | None
+
+class Prv_mydramalist_MdlPageArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_mydramalist_MdlScheduleArgs_In(TypedDict):
+    date: NotRequired[str]
+    country: NotRequired[Literal["South Korea"] | Literal["Japan"] | Literal["China"] | Literal["Taiwan"] | Literal["Hong Kong"] | Literal["Thailand"] | Literal["Philippines"]]
+
+class Prv_mydramalist_MdlSchedule_Out(TypedDict):
+    date: str
+    dates: list[str]
+    returned: float
+    results: list[Prv_mydramalist_MdlSchedule_Out_results_item_Out]
+
+class Prv_mydramalist_MdlSchedule_Out_results_item_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    episodes: list[float]
+    airsAt: str
+    timeZone: str
+
 class Prv_myfloridalicense_com_FloridaPlaceArgs_In(TypedDict):
     city: NotRequired[str]
     county: NotRequired[str]
@@ -98557,6 +98923,7 @@ class Prv_nike_NikeStoreAvailability_Out(TypedDict):
     title: str
     size: str
     stores: list[Prv_nike_NikeStoreAvailability_Out_stores_item_Out]
+    availableAt: list[str]
     coverage: Prv_nike_ListCoverage_Out
 
 class Prv_nike_NikeStoreAvailability_Out_stores_item_Out(TypedDict):
@@ -138428,6 +138795,149 @@ class Prv_tock_TockCityVenue_Out(TypedDict):
     currencyCode: str
     businessType: str
 
+class Prv_today_com_ListTopStoriesArgs_In(TypedDict):
+    limit: NotRequired[float]
+    after: NotRequired[str]
+
+class Prv_today_com_StoryList_Out(TypedDict):
+    total: float
+    items: list[Prv_today_com_StoryItem_Out]
+    coverage: Prv_today_com_ListCoverage_Out
+
+class Prv_today_com_StoryItem_Out(TypedDict):
+    id: str
+    type: str
+    headline: str
+    summary: NotRequired[str]
+    url: str
+    section: NotRequired[str]
+    publishedAt: NotRequired[str]
+    imageUrl: NotRequired[str]
+    block: NotRequired[str]
+
+class Prv_today_com_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_today_com_UrlArgs_In(TypedDict):
+    url: str
+
+Prv_today_com_Recipe_Out = TypedDict(
+    "Prv_today_com_Recipe_Out",
+    {
+    "id": str,
+    "url": str,
+    "title": str,
+    "summary": NotRequired[str],
+    "authors": list[str],
+    "ingredients": list[Prv_today_com_Recipe_Out_ingredients_item_Out],
+    "steps": list[str],
+    "notes": list[str],
+    "prepTime": NotRequired[str],
+    "cookTime": NotRequired[str],
+    "totalTime": NotRequired[str],
+    "servings": NotRequired[str],
+    "yield": NotRequired[str],
+    "rating": NotRequired[Prv_today_com_Recipe_Out_rating_Out],
+    "categories": list[str],
+    "courses": list[str],
+    "publishedAt": NotRequired[str],
+    "updatedAt": NotRequired[str],
+    "imageUrl": NotRequired[str],
+    "videoUrl": NotRequired[str],
+    },
+)
+
+class Prv_today_com_Recipe_Out_ingredients_item_Out(TypedDict):
+    title: NotRequired[str]
+    items: list[Prv_today_com_RecipeIngredient_Out]
+
+class Prv_today_com_RecipeIngredient_Out(TypedDict):
+    text: str
+    name: NotRequired[str]
+    quantity: NotRequired[str]
+    unit: NotRequired[str]
+
+class Prv_today_com_Recipe_Out_rating_Out(TypedDict):
+    value: float
+    count: float
+
+class Prv_today_com_Article_Out(TypedDict):
+    id: str
+    url: str
+    headline: str
+    summary: NotRequired[str]
+    authors: list[Prv_today_com_Article_Out_authors_item_Out]
+    section: NotRequired[str]
+    publishedAt: NotRequired[str]
+    updatedAt: NotRequired[str]
+    imageUrl: NotRequired[str]
+    paragraphs: list[str]
+    text: str
+    products: list[Prv_today_com_StoryProduct_Out]
+
+class Prv_today_com_Article_Out_authors_item_Out(TypedDict):
+    name: str
+    url: NotRequired[str]
+
+class Prv_today_com_StoryProduct_Out(TypedDict):
+    name: str
+    brand: NotRequired[str]
+    note: NotRequired[str]
+    offers: list[Prv_today_com_ProductOffer_Out]
+
+class Prv_today_com_ProductOffer_Out(TypedDict):
+    seller: NotRequired[str]
+    url: str
+    price: NotRequired[float]
+    listPrice: NotRequired[float]
+    salePrice: NotRequired[float]
+    currency: NotRequired[str]
+
+class Prv_today_com_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_today_com_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_today_com_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_today_com_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_today_com_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_today_com_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_today_com_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_today_com_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_tokstok_TokstokSearchArgs_In(TypedDict):
     query: str
     page: NotRequired[float]
@@ -164966,11 +165476,13 @@ class Prv_bestbuy(Protocol):
         null and `inStoreAvailability` is null unless the card states store pickup. `pageSize`
         caps the row count (default 10). The array carries `coverage`: `available` is Best Buy's
         own match count, and `coverage.nextCursor` passed back as `after` with the same query
-        reads on (the keyless page shows 18 a page); null at the end. The keyless page fills
-        only its first few cards itself; the rest are read from Best Buy's own product gateway,
-        whose rows carry `onlineAvailability: null` (it does not say stock to this caller: that
-        is not out of stock, and `getProduct` looks again). A page whose cards could not all be
-        read says `stopReason: "source-failed"`.
+        reads on (the keyless page shows 18 a page); null at the end. Best Buy fills the page
+        for a product's full name with other makers' products: with no key those are left out
+        when the named product is there, and a note says so when no title carries the name. The
+        keyless page fills only its first few cards itself; the rest are read from Best Buy's
+        own product gateway, whose rows carry `onlineAvailability: null` (it does not say stock
+        to this caller: that is not out of stock, and `getProduct` looks again). A page whose
+        cards could not all be read says `stopReason: "source-failed"`.
         """
 
     async def getProduct(self, sku: str | float, /) -> Prv_bestbuy_bestbuyProduct_Out:
@@ -169172,12 +169684,18 @@ class Prv_cbr_com(Protocol):
         """
 
 class Prv_cbs_sports(Protocol):
-    """CBS Sports' current all-sports homepage scoreboard."""
+    """CBS Sports scoreboards, standings and team lists."""
 
     async def scoreboard(self, args: Prv_cbs_sports_ScoreboardArgs_In | None = None, /) -> list[Prv_cbs_sports_CbsSportsGame_Out]:
-        """CBS Sports' current all-sports homepage scoreboard — each matchup's teams, records,
-        current status and broadcast.
+        """Scores and schedule: one league's games by date or week, or the homepage's all-sports
+        strip when no league is given.
         """
+
+    async def standings(self, args: Prv_cbs_sports_StandingsArgs_In, /) -> Prv_cbs_sports_Standings_Out:
+        """A league's current standings: every team with its record and the site's other columns."""
+
+    async def listTeams(self, args: Prv_cbs_sports_ListTeamsArgs_In, /) -> Prv_cbs_sports_TeamList_Out:
+        """Every team in a league, with its code, conference, division and page."""
 
     async def signup(self, args: Any, /) -> Prv_cbs_sports_signup_return_u0_Out | Prv_cbs_sports_signup_return_u1_Out | Prv_cbs_sports_signup_return_u2_Out | Prv_cbs_sports_signup_return_u3_Out:
         """Makes a NEW CBS Sports scores account with the person's own email and password, in a
@@ -188791,6 +189309,20 @@ class Prv_ign(Protocol):
     the caller's Playlist library, lists and reviews.
     """
 
+    async def removeFromLibrary(self, args: Prv_ign_IgnRemoveLibraryArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnLibraryRemoval_Out:
+        """Removes a game from the caller's Playlist library."""
+
+    async def listTrendingNews(self, args: Prv_ign_IgnNoArgs_In, /) -> Prv_ign_IgnTrending_Out:
+        """Lists the stories trending on IGN right now."""
+
+    async def listGameCoverage(self, args: Prv_ign_IgnCoverageArgs_In, /) -> Prv_ign_IgnGameCoverage_Out:
+        """Lists one game's IGN coverage feed (latest, articles, videos, gameplay, trailers,
+        reviews) with the feed's total, paged.
+        """
+
+    async def listFollowedGames(self, args: Prv_ign_IgnNoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnFollowedGames_Out:
+        """Lists the games the caller follows on Playlist."""
+
     async def getNewsletterSubscriptions(self, args: Prv_ign_IgnNoArgs_In, opts: ConnectionOption | None = None, /) -> Prv_ign_IgnNewsletterSubscriptions_Out:
         """Lists IGN's newsletters and whether the caller is subscribed to each."""
 
@@ -192939,7 +193471,8 @@ class Prv_lcsc(Protocol):
         part-number matches come first, then every part in each category the site matched, in
         its own category order. When no part matches every word, a note says which words LCSC
         left out: the rows are then the category the words name ("silicon microphone digital"
-        lists Microphones), else its own loose list, and `category` picks one. A brand name
+        lists Microphones), else the parts a shorter search for the part itself finds ("knob 6mm
+        D shaft" lists knobs), else its own loose list, and `category` picks one. A brand name
         ("Knowles") lists every part of that brand. Each part has its LCSC code (C…), model,
         brand, package, stock, minimum order, USD price breaks and datasheet URL. The array also
         carries `coverage` (how many came back, LCSC's own match count as `available`, and why
@@ -196483,8 +197016,9 @@ class Prv_maxpreps(Protocol):
         """
 
     async def searchSchools(self, query: str, /) -> Prv_maxpreps_MaxprepsSchoolPage_Out:
-        """Find US high schools on MaxPreps by name ("Mater Dei", "De La Salle"); returns each
-        school's id, city, state, mascot and the url getSchool takes.
+        """Find US high schools on MaxPreps by name, with its town or state if you know it ("Mater
+        Dei", "Lincoln High School, San Diego, CA"); returns each school's id, city, state,
+        mascot and the url getSchool takes.
         """
 
 class Prv_mayoclinic(Protocol):
@@ -198835,6 +199369,78 @@ class Prv_myanimelist(Protocol):
         `code`, the email's verification `link`, or the person's `phone`.
         """
 
+class Prv_mydramalist(Protocol):
+    """Read the latest Asian drama headlines and article text on MyDramaList (mydramalist.com),
+    and search its Korean, Chinese, Japanese and Thai dramas and movies for ratings, cast,
+    episodes, reviews, where to watch and what airs today.
+    """
+
+    async def listArticles(self, args: Prv_mydramalist_MdlArticlesArgs_In | None = None, /) -> Prv_mydramalist_MdlArticlesResult_Out:
+        """Lists the latest news headlines on mydramalist.com, newest first, or the articles about
+        a drama or actor: title, summary, category, age and url, 20 a page. Call with {} for
+        today's headlines.
+        """
+
+    async def getArticle(self, args: Prv_mydramalist_MdlArticleArgs_In, /) -> Prv_mydramalist_MdlArticle_Out:
+        """Reads one MyDramaList news article from its url: the full text, author, category,
+        publish time and the dramas and people it links to.
+        """
+
+    async def searchTitles(self, args: Prv_mydramalist_MdlSearchArgs_In, /) -> Prv_mydramalist_MdlTitlesResult_Out:
+        """Searches mydramalist.com for dramas, movies and TV shows by name, or browses by country,
+        genre, year, status and score: rating out of 10, rank, year, episodes, synopsis and url,
+        20 a page. Alternative names match too, so a well-known show can sit below exact-name
+        hits.
+        """
+
+    async def getTitle(self, args: Prv_mydramalist_MdlTitleArgs_In, /) -> Prv_mydramalist_MdlTitle_Out:
+        """Reads one drama or movie from its url: score, rank, genres, tags, synopsis, air dates,
+        network, director, screenwriter, related titles and the services that stream it.
+        """
+
+    async def getCast(self, args: Prv_mydramalist_MdlTitleArgs_In, /) -> Prv_mydramalist_MdlCast_Out:
+        """Reads the full cast and crew of one drama or movie: each actor's character and role
+        size, each crew member's job.
+        """
+
+    async def listEpisodes(self, args: Prv_mydramalist_MdlTitlePageArgs_In, /) -> Prv_mydramalist_MdlEpisodesResult_Out:
+        """Lists the episodes of one drama with air date, score and summary, 50 a page. A movie has
+        none.
+        """
+
+    async def listReviews(self, args: Prv_mydramalist_MdlTitlePageArgs_In, /) -> Prv_mydramalist_MdlReviewsResult_Out:
+        """Lists the user reviews of one drama or movie in full, most helpful first as the site
+        orders them, with overall, story, acting, music and rewatch scores. 12 a page.
+        """
+
+    async def listRecommendations(self, args: Prv_mydramalist_MdlTitlePageArgs_In, /) -> Prv_mydramalist_MdlRecommendationsResult_Out:
+        """Lists the titles users recommend to people who liked one drama or movie, with the reason
+        written for each. 15 a page.
+        """
+
+    async def listTopTitles(self, args: Prv_mydramalist_MdlChartArgs_In | None = None, /) -> Prv_mydramalist_MdlTitlesResult_Out:
+        """Lists a MyDramaList chart: top rated, most popular, top airing, variety, newest or
+        upcoming shows, or the movie charts. 20 a page.
+        """
+
+    async def searchPeople(self, args: Prv_mydramalist_MdlPeopleArgs_In, /) -> Prv_mydramalist_MdlPeopleResult_Out:
+        """Searches mydramalist.com for actors, directors and writers by name: nationality, likes,
+        short biography and url, 20 a page.
+        """
+
+    async def getPerson(self, args: Prv_mydramalist_MdlPersonArgs_In, /) -> Prv_mydramalist_MdlPerson_Out:
+        """Reads one actor, director or writer from their url: biography, birth date and every
+        drama, movie and show they are listed in, with character, role and score.
+        """
+
+    async def listTopPeople(self, args: Prv_mydramalist_MdlPageArgs_In | None = None, /) -> Prv_mydramalist_MdlPeopleResult_Out:
+        """Lists the actors MyDramaList users like most, 20 a page."""
+
+    async def getAiringSchedule(self, args: Prv_mydramalist_MdlScheduleArgs_In | None = None, /) -> Prv_mydramalist_MdlSchedule_Out:
+        """Reads which drama and show episodes air on one day of the current week, with broadcast
+        time and time zone, for all countries or one. Today when no date is given.
+        """
+
 class Prv_myfloridalicense_com(Protocol):
     """Florida's new restaurants and food businesses, statewide: plan reviews filed before
     opening (with phone and email), new licenses and owner changes, from the state's own
@@ -200138,8 +200744,9 @@ class Prv_nike(Protocol):
     async def checkStoreAvailability(self, args: Prv_nike_NikeStoreAvailabilityArgs_In, /) -> Prv_nike_NikeStoreAvailability_Out:
         """Whether one size of one nike.com product can be picked up at each of the nearest Nike
         stores (in-store pickup), with when it would be ready — e.g. { product: "DC0774-101",
-        size: "10", zip: "10001" }. `coverage.available` is how many stores Nike has within
-        `radiusMiles`; go on with `after: coverage.nextCursor`.
+        size: "10", zip: "10001" }. `availableAt` names the stores that have it, empty when none
+        do. `coverage.available` is how many stores Nike has within `radiusMiles`; go on with
+        `after: coverage.nextCursor`.
         """
 
     async def getLaunch(self, slug: str, /) -> Prv_nike_NikeLaunch_Out:
@@ -217228,6 +217835,38 @@ class Prv_tock(Protocol):
         city is not complete (Chicago counts 256). A city Tock does not recognize throws.
         """
 
+class Prv_today_com(Protocol):
+    """TODAY (today.com), the NBC morning show's site: recipes, stories, show clips, shopping
+    picks and horoscopes.
+    """
+
+    async def listTopStories(self, args: Prv_today_com_ListTopStoriesArgs_In, /) -> Prv_today_com_StoryList_Out:
+        """Read the TODAY homepage: lead stories and each block's items, with link, summary and
+        type.
+        """
+
+    async def getRecipe(self, args: Prv_today_com_UrlArgs_In, /) -> Prv_today_com_Recipe_Out:
+        """Read one recipe in full: ingredients with amounts, steps, times, servings, chef notes,
+        author, star rating and video.
+        """
+
+    async def getArticle(self, args: Prv_today_com_UrlArgs_In, /) -> Prv_today_com_Article_Out:
+        """Read one TODAY story in full: headline, summary, authors, dates, section, body text and
+        any products it recommends.
+        """
+
+    async def signup(self, args: Any, /) -> Prv_today_com_signup_return_u0_Out | Prv_today_com_signup_return_u1_Out | Prv_today_com_signup_return_u2_Out | Prv_today_com_signup_return_u3_Out:
+        """Makes a NEW TODAY account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_today_com_confirmSignup_return_u0_Out | Prv_today_com_confirmSignup_return_u1_Out | Prv_today_com_confirmSignup_return_u2_Out | Prv_today_com_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_tokstok(Protocol):
     """Tok&Stok (tokstok.com.br), the Brazilian furniture and home-goods store: search its
     catalogue by product name for product URLs and prices, and read one product's card, Pix
@@ -226369,6 +227008,7 @@ class BowmarkProviders(Protocol):
     my_best_studio: Prv_my_best_studio
     my_fsf_org: Prv_my_fsf_org
     myanimelist: Prv_myanimelist
+    mydramalist: Prv_mydramalist
     myfloridalicense_com: Prv_myfloridalicense_com
     myollie: Prv_myollie
     n8n: Prv_n8n
@@ -226777,6 +227417,7 @@ class BowmarkProviders(Protocol):
     tmz: Prv_tmz
     toast: Prv_toast
     tock: Prv_tock
+    today_com: Prv_today_com
     tokstok: Prv_tokstok
     tomsguide: Prv_tomsguide
     tomshardware: Prv_tomshardware
