@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
-// 9091 checked, 20 unchecked.
+// Manifest version: 72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e
+// 9093 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776",
+  "version": "72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e",
   "units": {
     "address_validation": {
       "defs": {
@@ -200243,6 +200243,81 @@ export const VALIDATORS: ValidatorTable = {
         "getPage": "e5061450fad726b2"
       }
     },
+    "providers.napaonline": {
+      "defs": {
+        "NapaonlineSearchArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "storeId",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "NapaonlineStoreArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "state",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "city",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchProducts": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NapaonlineSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "findStores": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "NapaonlineStoreArgs"
+            },
+            "optional": false
+          }
+        ]
+      },
+      "digests": {
+        "searchProducts": "a6c8ef6545cd430c",
+        "findStores": "61f5ca9bd75ef425"
+      }
+    },
     "providers.nasa": {
       "defs": {
         "nasaSearchArgs": {
@@ -265824,27 +265899,27 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getFaq": "dfc6c8312ac1dc90",
-        "searchFaqs": "a58ed36134b5e613",
-        "getServicePerformance": "7c8c0c5902add94c",
-        "getLifeExpectancy": "5e66402dd3a82eb4",
-        "getWageBaseHistory": "49c43c06b3f033af",
-        "getColaHistory": "75afcabcc37a42b7",
-        "estimateRetirementBenefit": "bf373a67a68074b9",
-        "getPublication": "472a6833961e03e5",
-        "searchPublications": "b22f7782d4c67e63",
-        "getForm": "78de06fdd6a4ed94",
-        "searchForms": "cf93745aaa5cd407",
-        "searchSite": "dea7a130f6e144d1",
-        "getBabyNamePopularity": "e2981e8ca82d95ea",
-        "getPopularBabyNames": "597c380bcc45556d",
-        "getStateBabyNames": "e7613ce05b2fce38",
-        "getAnnualFigures": "c6dd77fa265d07a7",
-        "getFullRetirementAge": "2bc62737597aa559",
-        "getFieldOffice": "c4eca1f5f3b3e3f3",
-        "listHearingOffices": "75eba1e3a5109c24",
-        "offices": "6dd996d3c26ca27b",
-        "aljStats": "b9e0594d08476179"
+        "getFaq": "c1753651ebaf190c",
+        "searchFaqs": "00fdcce493c0bcae",
+        "getServicePerformance": "e85d098dda0cf04d",
+        "getLifeExpectancy": "b2a874fae40f680d",
+        "getWageBaseHistory": "233770b64f31d8c1",
+        "getColaHistory": "d32b0b7658b19d31",
+        "estimateRetirementBenefit": "e879718e3d5c836c",
+        "getPublication": "c7b65876f04cd8d3",
+        "searchPublications": "fee6373131539eb0",
+        "getForm": "a849568b9c4c1f24",
+        "searchForms": "5e82edc9fd27203c",
+        "searchSite": "3c74314106bee316",
+        "getBabyNamePopularity": "7158edccc98d9ec8",
+        "getPopularBabyNames": "b1fe8d8de7e39eb4",
+        "getStateBabyNames": "9970bf62183148de",
+        "getAnnualFigures": "f9bbd7d3d21666a0",
+        "getFullRetirementAge": "c1b30db59698424c",
+        "getFieldOffice": "2431a3f0ff71dd3d",
+        "listHearingOffices": "0d4433329afcd3e0",
+        "offices": "da41de0544ffff2a",
+        "aljStats": "b666741f45da48f5"
       }
     },
     "providers.stackexchange": {

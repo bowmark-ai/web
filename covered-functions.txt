@@ -131674,7 +131674,6 @@ missrose.com.pk	bbc58b40
 missrose.pk	2e2c1a57
 missroseofficial.com.pk	bbc58b40
 missrosepk.com	bbc58b40
-missrosier.com	e029e283
 misssixty.com	bbc58b40
 missthera.com	bb34c1bd
 misstt.com	bbc58b40
@@ -136147,6 +136146,7 @@ nap-creations1.myshopify.com	a9af6443
 napa-river-inn.myshopify.com	a9af6443
 napac.org.uk	05a9bb9e
 napalapalai.myshopify.com	a9af6443
+napaonline.com	fd2b01be
 napapijri.com	bbc58b40
 napatechnology.myshopify.com	a9af6443
 napavalleywineacademy.com	97e5c747

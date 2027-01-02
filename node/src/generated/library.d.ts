@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
-// 103 capabilities, 1412 providers, 9119 typed functions, 20 refused.
+// Manifest version: 72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e
+// 103 capabilities, 1413 providers, 9121 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,469 sites under bowmark.sites, 690,698 functions, sharing 7,307 interface(s).
 //
@@ -98784,9 +98784,10 @@ interface HltvTransfer {
     listTransfers(args: HltvListTransfersArgs): Promise<HltvListTransfersResult>;
 
     /**
-     * List HLTV news headlines from the news archive, this month's or those of one `year` and
-     * `month`: title, date, comment count, country and URL. Without a month, `coverage.nextCursor`
-     * passed back as `after` gives the month before. The door for getNewsArticle.
+     * List HLTV news headlines from the news archive, the latest ones or those of one `year` and
+     * `month`: title, date, comment count, country and URL. Without a month you get HLTV's latest
+     * page, which in a month's first days still holds the month before; `coverage.nextCursor`
+     * passed back as `after` gives the next older month. The door for getNewsArticle.
      */
     listNews(args: HltvListNewsArgs): Promise<HltvListNewsResult>;
 
@@ -136448,6 +136449,99 @@ interface NansenPageContent {
   }
 }
 
+declare namespace BowmarkProvider_napaonline {
+  // ── NAPA Auto Parts — the unit's own declarations, verbatim ──
+interface NapaonlineSearchArgs {
+  query: string;
+  page?: number;
+  storeId?: string;
+}
+
+interface NapaonlineAvailability {
+  storeQuantity: number | null; // units on the shelf at storeId
+  nearbyStoresQuantity: number | null;
+  pickup: string | null;
+  delivery: string | null; // ship-to-home estimate, in the site's words
+  shippable: boolean | null;
+}
+
+interface NapaonlineProduct {
+  partId: string;
+  title: string;
+  brand: string | null;
+  partNumber: string;
+  lineAbbreviation: string;
+  url: string;
+  imageUrl: string | null;
+  price: number | null; // USD at storeId; null when the site shows none
+  coreDeposit: number | null; // refundable core and environmental charge
+  currency: "USD";
+  availability: NapaonlineAvailability | null;
+}
+
+interface NapaonlineSearchPage {
+  results: NapaonlineProduct[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  storeId: string; // the store stock and price were read at
+  defaultStore: boolean; // true when no storeId was given: a Boston default, not the caller's store
+}
+
+interface NapaonlineStoreArgs {
+  state: string;
+  city: string;
+}
+
+interface NapaonlineStore {
+  storeId: string;
+  name: string;
+  address: string;
+  cityStateZip: string;
+  phone: string | null;
+  url: string;
+}
+
+interface NapaonlineStorePage {
+  results: NapaonlineStore[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
+  /**
+   * Search NAPA Auto Parts (napaonline.com) products by keyword and read each result's price and
+   * availability, and find NAPA stores by city.
+   */
+  interface Unit {
+    /**
+     * Search napaonline.com (NAPA Auto Parts) by keyword: each part's live USD price and
+     * availability (stock at a store, nearby stores, pickup and delivery), 12 a page.
+     */
+    searchProducts(args: NapaonlineSearchArgs): Promise<NapaonlineSearchPage>;
+
+    /**
+     * List the NAPA Auto Parts stores in a US city, with address, phone and the storeId that
+     * searchProducts takes for that store's stock and price.
+     */
+    findStores(args: NapaonlineStoreArgs): Promise<NapaonlineStorePage>;
+  }
+}
+
 declare namespace BowmarkProvider_nasa {
   // ── NASA — the unit's own declarations, verbatim ──
 interface nasaSearchArgs {
@@ -137191,9 +137285,10 @@ interface NbcSportsArticle {
    */
   interface Unit {
     /**
-     * Search NBC Sports for teams, players and stories. Gives 20 unless `limit` (1 to 100) asks
-     * for more; `coverage.nextCursor` passed back as `after` gives the next ones. The site gives
-     * no total, so `total` is null until the list has been read to its end.
+     * Search NBC Sports for teams, players and stories. Every row names all the words of `query`,
+     * so use few (for the newest stories, listSection with 'news'). Gives 20 unless `limit` (1 to
+     * 100) asks for more; `coverage.nextCursor` passed back as `after` gives the next ones. The
+     * site gives no total, so `total` is null until the list has been read to its end.
      */
     search(args: NbcSportsSearchArgs): Promise<NbcSportsSearchResult>;
 
@@ -180956,6 +181051,7 @@ interface SsaOfficesResult {
   fieldOffice: SsaFieldOffice; // the field office SSA assigns this ZIP to
   hearingOffice: SsaHearingOffice | null; // the OHO hearing office that handles disability appeals for it
   nearbyFieldOffices: SsaNearbyFieldOffice[];
+  warnings?: string[];
 }
 
 interface SsaGetFieldOfficeArgs {
@@ -180978,6 +181074,7 @@ interface SsaFieldOfficeDetail {
   hearingOfficeCode: string | null; // siteCode of the hearing office this field office reports to
   url: string; // the office's page on ssa.gov
   hearingOffice: SsaHearingOffice | null;
+  warnings?: string[];
 }
 
 interface SsaListHearingOfficesArgs {
@@ -1310977,6 +1311074,7 @@ interface BowmarkProviders {
   namecheap: BowmarkProvider_namecheap.Unit;
   namepros: BowmarkProvider_namepros.Unit;
   nansen: BowmarkProvider_nansen.Unit;
+  napaonline: BowmarkProvider_napaonline.Unit;
   nasa: BowmarkProvider_nasa.Unit;
   nationalbusinessfurniture: BowmarkProvider_nationalbusinessfurniture.Unit;
   nbcnews: BowmarkProvider_nbcnews.Unit;

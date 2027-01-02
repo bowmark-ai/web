@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
-# 103 capabilities, 1412 providers, 9091 typed functions, 20 refused.
+# Manifest version: 72f5d61735e1ec611cdeb1ab8c47eb4472104049338b5ee64560c53130e67c0e
+# 103 capabilities, 1413 providers, 9093 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -95420,6 +95420,70 @@ class Prv_nansen_NansenPageContent_Out(TypedDict):
     headings: list[str]
     text: str
 
+class Prv_napaonline_NapaonlineSearchArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+    storeId: NotRequired[str]
+
+class Prv_napaonline_NapaonlineSearchPage_Out(TypedDict):
+    results: list[Prv_napaonline_NapaonlineProduct_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    storeId: str
+    defaultStore: bool
+
+class Prv_napaonline_NapaonlineProduct_Out(TypedDict):
+    partId: str
+    title: str
+    brand: str | None
+    partNumber: str
+    lineAbbreviation: str
+    url: str
+    imageUrl: str | None
+    price: float | None
+    coreDeposit: float | None
+    currency: Literal["USD"]
+    availability: Prv_napaonline_NapaonlineAvailability_Out | None
+
+class Prv_napaonline_NapaonlineAvailability_Out(TypedDict):
+    storeQuantity: float | None
+    nearbyStoresQuantity: float | None
+    pickup: str | None
+    delivery: str | None
+    shippable: bool | None
+
+class Prv_napaonline_NapaonlineStoreArgs_In(TypedDict):
+    state: str
+    city: str
+
+class Prv_napaonline_NapaonlineStorePage_Out(TypedDict):
+    results: list[Prv_napaonline_NapaonlineStore_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    coverage: Prv_napaonline_ListCoverage_Out
+
+class Prv_napaonline_NapaonlineStore_Out(TypedDict):
+    storeId: str
+    name: str
+    address: str
+    cityStateZip: str
+    phone: str | None
+    url: str
+
+class Prv_napaonline_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
 class Prv_nasa_nasaMediaFiles_Out(TypedDict):
     nasaId: str
     files: list[str]
@@ -126957,6 +127021,7 @@ class Prv_ssa_SsaFieldOfficeDetail_Out(TypedDict):
     hearingOfficeCode: str | None
     url: str
     hearingOffice: Prv_ssa_SsaHearingOffice_Out | None
+    warnings: NotRequired[list[str]]
 
 class Prv_ssa_SsaOfficeHours_Out(TypedDict):
     day: str
@@ -126991,6 +127056,7 @@ class Prv_ssa_SsaOfficesResult_Out(TypedDict):
     fieldOffice: Prv_ssa_SsaFieldOffice_Out
     hearingOffice: Prv_ssa_SsaHearingOffice_Out | None
     nearbyFieldOffices: list[Prv_ssa_SsaNearbyFieldOffice_Out]
+    warnings: NotRequired[list[str]]
 
 class Prv_ssa_SsaFieldOffice_Out(TypedDict):
     officeCode: str
@@ -186831,9 +186897,10 @@ class Prv_hltv(Protocol):
         """
 
     async def listNews(self, args: Prv_hltv_HltvListNewsArgs_In, /) -> Prv_hltv_HltvListNewsResult_Out:
-        """List HLTV news headlines from the news archive, this month's or those of one `year` and
-        `month`: title, date, comment count, country and URL. Without a month,
-        `coverage.nextCursor` passed back as `after` gives the month before. The door for
+        """List HLTV news headlines from the news archive, the latest ones or those of one `year`
+        and `month`: title, date, comment count, country and URL. Without a month you get HLTV's
+        latest page, which in a month's first days still holds the month before;
+        `coverage.nextCursor` passed back as `after` gives the next older month. The door for
         getNewsArticle.
         """
 
@@ -198527,6 +198594,21 @@ class Prv_nansen(Protocol):
         body text.
         """
 
+class Prv_napaonline(Protocol):
+    """Search NAPA Auto Parts (napaonline.com) products by keyword and read each result's price
+    and availability, and find NAPA stores by city.
+    """
+
+    async def searchProducts(self, args: Prv_napaonline_NapaonlineSearchArgs_In, /) -> Prv_napaonline_NapaonlineSearchPage_Out:
+        """Search napaonline.com (NAPA Auto Parts) by keyword: each part's live USD price and
+        availability (stock at a store, nearby stores, pickup and delivery), 12 a page.
+        """
+
+    async def findStores(self, args: Prv_napaonline_NapaonlineStoreArgs_In, /) -> Prv_napaonline_NapaonlineStorePage_Out:
+        """List the NAPA Auto Parts stores in a US city, with address, phone and the storeId that
+        searchProducts takes for that store's stock and price.
+        """
+
 class Prv_nasa(Protocol):
     """Search NASA's Image and Video Library and get download links for any NASA photo, video
     or audio clip
@@ -198702,9 +198784,11 @@ class Prv_nbcsports(Protocol):
     """
 
     async def search(self, args: Prv_nbcsports_NbcSportsSearchArgs_In, /) -> Prv_nbcsports_NbcSportsSearchResult_Out:
-        """Search NBC Sports for teams, players and stories. Gives 20 unless `limit` (1 to 100)
-        asks for more; `coverage.nextCursor` passed back as `after` gives the next ones. The
-        site gives no total, so `total` is null until the list has been read to its end.
+        """Search NBC Sports for teams, players and stories. Every row names all the words of
+        `query`, so use few (for the newest stories, listSection with 'news'). Gives 20 unless
+        `limit` (1 to 100) asks for more; `coverage.nextCursor` passed back as `after` gives the
+        next ones. The site gives no total, so `total` is null until the list has been read to
+        its end.
         """
 
     async def listSection(self, args: Prv_nbcsports_NbcSportsListSectionArgs_In, /) -> Prv_nbcsports_NbcSportsSectionResult_Out:
@@ -225748,6 +225832,7 @@ class BowmarkProviders(Protocol):
     namecheap: Prv_namecheap
     namepros: Prv_namepros
     nansen: Prv_nansen
+    napaonline: Prv_napaonline
     nasa: Prv_nasa
     nationalbusinessfurniture: Prv_nationalbusinessfurniture
     nbcnews: Prv_nbcnews
