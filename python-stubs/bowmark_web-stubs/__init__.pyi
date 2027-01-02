@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59
-# 103 capabilities, 1418 providers, 9136 typed functions, 20 refused.
+# Manifest version: e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15
+# 103 capabilities, 1418 providers, 9140 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -71003,6 +71003,7 @@ class Prv_huggingface_HuggingFacePaperSearchArgs_In(TypedDict):
 class Prv_huggingface_HuggingFacePaperSearchResult_Out(TypedDict):
     papers: list[Prv_huggingface_HuggingFacePaperRow_Out]
     coverage: Prv_huggingface_ListCoverage_Out
+    warnings: NotRequired[list[str]]
 
 class Prv_huggingface_HuggingFacePaperArgs_In(TypedDict):
     id: str
@@ -137997,6 +137998,89 @@ class Prv_tmobile_confirmSignup_return_u3_Out(TypedDict):
     connection: str | None
     twoFactor: Literal["enrolled"] | Literal["none"]
     secrets: list[str]
+
+class Prv_tmz_listNews_args_In(TypedDict):
+    section: NotRequired[Literal["home"] | Literal["sports"]]
+    after: NotRequired[str]
+
+class Prv_tmz_TmzNews_Out(TypedDict):
+    section: str
+    items: list[Prv_tmz_TmzStory_Out]
+    coverage: Prv_tmz_ListCoverage_Out
+
+class Prv_tmz_TmzStory_Out(TypedDict):
+    title: str
+    url: str
+    publishedAt: str | None
+    authors: list[str]
+    image: str | None
+
+class Prv_tmz_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_tmz_getArticle_args_In(TypedDict):
+    url: str
+
+class Prv_tmz_TmzArticle_Out(TypedDict):
+    url: str
+    headline: str
+    text: str
+    authors: list[Prv_tmz_TmzArticle_Out_authors_item_Out]
+    publishedAt: str | None
+    modifiedAt: str | None
+    people: list[Prv_tmz_TmzPerson_Out]
+    categories: list[Prv_tmz_TmzPerson_Out]
+    images: list[str]
+    videos: list[Prv_tmz_TmzArticle_Out_videos_item_Out]
+    hasComments: bool
+
+class Prv_tmz_TmzArticle_Out_authors_item_Out(TypedDict):
+    name: str
+    url: str | None
+
+class Prv_tmz_TmzPerson_Out(TypedDict):
+    name: str
+    slug: str
+    url: str
+
+class Prv_tmz_TmzArticle_Out_videos_item_Out(TypedDict):
+    title: str | None
+    url: str | None
+    embedUrl: str | None
+    duration: str | None
+
+class Prv_tmz_findPeople_args_In(TypedDict):
+    name: str
+    deep: NotRequired[bool]
+
+class Prv_tmz_TmzPeople_Out(TypedDict):
+    query: str
+    people: list[Prv_tmz_TmzPerson_Out]
+    warnings: list[str]
+
+class Prv_tmz_listPersonContent_args_In(TypedDict):
+    person: str
+    kind: NotRequired[Literal["articles"] | Literal["videos"] | Literal["photos"]]
+    after: NotRequired[str]
+
+class Prv_tmz_TmzPersonContent_Out(TypedDict):
+    person: str
+    kind: str
+    items: list[Prv_tmz_TmzPersonContent_Out_items_item_Out]
+    coverage: Prv_tmz_ListCoverage_Out
+
+class Prv_tmz_TmzPersonContent_Out_items_item_Out(TypedDict):
+    title: str
+    url: str
+    type: str
+    publishedDate: str | None
+    description: str | None
+    image: str | None
 
 class Prv_tmz_TmzNewsSidebar_Out(TypedDict):
     sections: list[Prv_tmz_TmzNewsSidebar_Out_sections_item_Out]
@@ -217599,6 +217683,22 @@ class Prv_tmz(Protocol):
     """TMZ (tmz.com), the celebrity news site — search its news by keyword, and read the news
     sidebar (most popular stories, hot galleries).
     """
+
+    async def listNews(self, args: Prv_tmz_listNews_args_In | None = None, /) -> Prv_tmz_TmzNews_Out:
+        """The newest TMZ stories from the front page or Sports, newest first; coverage.nextCursor
+        gets older ones.
+        """
+
+    async def getArticle(self, args: Prv_tmz_getArticle_args_In, /) -> Prv_tmz_TmzArticle_Out:
+        """One TMZ story: headline, full text, authors, publish time, people and topics tagged,
+        images and videos.
+        """
+
+    async def findPeople(self, args: Prv_tmz_findPeople_args_In, /) -> Prv_tmz_TmzPeople_Out:
+        """Finds a celebrity's TMZ page from their name (name, slug, url)."""
+
+    async def listPersonContent(self, args: Prv_tmz_listPersonContent_args_In, /) -> Prv_tmz_TmzPersonContent_Out:
+        """A celebrity's TMZ stories, videos or photo galleries, one page at a time."""
 
     async def newsSidebar(self, /) -> Prv_tmz_TmzNewsSidebar_Out:
         """TMZ's news sidebar — the Most Popular stories, Hot Galleries and other promoted

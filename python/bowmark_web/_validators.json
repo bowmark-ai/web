@@ -1,5 +1,5 @@
 {
-  "version": "81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59",
+  "version": "e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15",
   "units": {
     "address_validation": {
       "defs": {
@@ -145796,61 +145796,61 @@
         ]
       },
       "digests": {
-        "listTrendingModels": "575b9cd73abc2da6",
-        "searchModels": "59aaa32d9106361a",
-        "getModel": "dc1b24d7f066c3c7",
-        "searchDatasets": "e8eef549006b9df5",
-        "listTrendingDatasets": "3266f8c89c02f1c7",
-        "getDataset": "3d5863e50af5dd43",
-        "listDatasetSplits": "a83b9a7c140289de",
-        "previewDatasetRows": "1390466e5acd5a92",
-        "searchDatasetRows": "da04c39a43dfad6b",
-        "searchSpaces": "984703231e5d98c7",
-        "listTrendingSpaces": "9702af55ea350eb8",
-        "getSpace": "4dbcd00495b38bf1",
-        "quickSearch": "2cae653a7230521f",
-        "listTasks": "1653f2fc74fe0082",
-        "listRepoFiles": "842548778f42c49a",
-        "getRepoFile": "d704ad75594d6a97",
-        "listRepoCommits": "ce46b392cd1b89bc",
-        "listDiscussions": "a0be747dffb4cb29",
-        "getDiscussion": "185c5f03ac3bea09",
-        "getUser": "a93dba9df41e2458",
-        "getOrganization": "a93dba9df41e2458",
-        "listRepoLikers": "8eb0d72d13549987",
-        "listOrganizationMembers": "e2e16237dac6eed4",
-        "listUserFollowers": "e2e16237dac6eed4",
-        "listUserFollowing": "e2e16237dac6eed4",
-        "searchCollections": "fb13a1ab3d1ce403",
-        "getCollection": "12c3266d0e770fcc",
-        "listUserActivity": "199bd734da0f3719",
-        "listDailyPapers": "60fe474c76639850",
-        "searchPapers": "67c131e7a436bd9f",
-        "getPaper": "356793cc7d632789",
-        "listPosts": "3a531e0399c2475c",
-        "followUser": "b4e41143dc3e5924",
-        "unfollowUser": "b4e41143dc3e5924",
-        "upvotePaper": "da0487bebbdb76d5",
-        "updateProfile": "a886fcdb44d4ff60",
-        "createAccessToken": "f2c16acae9b1d95a",
-        "runSpace": "0b1fac38f61abe85",
-        "listBlogPosts": "50fbd1ab1a9626b7",
-        "getMyAccount": "ead0f2d5a6adc1ea",
-        "listNotifications": "1c56e6dca9cdcd40",
-        "likeRepo": "c478b5d09c0e075f",
-        "unlikeRepo": "c478b5d09c0e075f",
-        "createCollection": "d8f47f3562159630",
-        "addToCollection": "a2444001de8a4233",
-        "deleteCollection": "59f038115259eb9e",
-        "createRepo": "0030b4543c554cfc",
-        "deleteRepo": "8b9c9b978c2b5432",
-        "uploadFile": "3acb58b50364e38f",
-        "updateRepoSettings": "81f941b602f8b4a2",
-        "createDiscussion": "76f2452f04ad1d54",
-        "commentOnDiscussion": "e474e0561a540622",
-        "requestRepoAccess": "e743d62793d3d855",
-        "signup": "e0bbbbf3ecd0edf6",
-        "confirmSignup": "b3a3e637efe3091c"
+        "listTrendingModels": "37d32e47d0201bb1",
+        "searchModels": "cf23061816bf8a2f",
+        "getModel": "25b9ace97cd56985",
+        "searchDatasets": "09c05cf43b927a8c",
+        "listTrendingDatasets": "e4acc8d91592ae6f",
+        "getDataset": "470ffdbd567ca601",
+        "listDatasetSplits": "5a5a44a8a51fc645",
+        "previewDatasetRows": "e5b7f61d14dee72a",
+        "searchDatasetRows": "86091b1ea72d2a9b",
+        "searchSpaces": "18aa63c9d086b87b",
+        "listTrendingSpaces": "6e520d0f3f16e122",
+        "getSpace": "191c8d16a9dbc6e5",
+        "quickSearch": "a0981d6342872088",
+        "listTasks": "056c4bf55fa7172d",
+        "listRepoFiles": "c419f747d5167170",
+        "getRepoFile": "e1efc5eebe330fd2",
+        "listRepoCommits": "9fe6b6f8d7ebde37",
+        "listDiscussions": "ab604324e6b8feed",
+        "getDiscussion": "1c16d544b4c5652a",
+        "getUser": "5115ae3521dfdbc1",
+        "getOrganization": "5115ae3521dfdbc1",
+        "listRepoLikers": "e2a55d66c95442d0",
+        "listOrganizationMembers": "6f81e93000d60d97",
+        "listUserFollowers": "6f81e93000d60d97",
+        "listUserFollowing": "6f81e93000d60d97",
+        "searchCollections": "e6d22ebaa3107cf1",
+        "getCollection": "90e765bdf905c19a",
+        "listUserActivity": "b5187fe42fd2d09c",
+        "listDailyPapers": "5acc89b3acceb9ee",
+        "searchPapers": "69dfca467ea0e5c9",
+        "getPaper": "ba110a4566f75db3",
+        "listPosts": "cbb456adf0e8604d",
+        "followUser": "e1d25f0bd7580006",
+        "unfollowUser": "e1d25f0bd7580006",
+        "upvotePaper": "1e2fb179a30b0210",
+        "updateProfile": "ddcb9067876f5424",
+        "createAccessToken": "06f57f0731a003f4",
+        "runSpace": "27a0c9c1ef06d572",
+        "listBlogPosts": "349c73dcec600df0",
+        "getMyAccount": "2630fe7b98871102",
+        "listNotifications": "3060a02c31257539",
+        "likeRepo": "e1786dabe7c309b0",
+        "unlikeRepo": "e1786dabe7c309b0",
+        "createCollection": "d476b6e27f6ce596",
+        "addToCollection": "bbc52e49c2571e3a",
+        "deleteCollection": "725286d749acf497",
+        "createRepo": "c0ddb3a4f1119139",
+        "deleteRepo": "dce153535730a4d5",
+        "uploadFile": "4e85c6c5f0dc4875",
+        "updateRepoSettings": "06392afe33884e2b",
+        "createDiscussion": "673ae04c5cfd6711",
+        "commentOnDiscussion": "dfea8330b32ef6e5",
+        "requestRepoAccess": "d215337d3a1a1363",
+        "signup": "bef97cf4932a98ab",
+        "confirmSignup": "f9b3f404e6fb9e17"
       }
     },
     "providers.hulu": {
@@ -288269,6 +288269,130 @@
     "providers.tmz": {
       "defs": {},
       "functions": {
+        "listNews": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "section",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "home"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "sports"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "getArticle": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "url",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "findPeople": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "name",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "deep",
+                  "schema": {
+                    "k": "boolean"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listPersonContent": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "person",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "kind",
+                  "schema": {
+                    "k": "union",
+                    "of": [
+                      {
+                        "k": "literal",
+                        "v": "articles"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "videos"
+                      },
+                      {
+                        "k": "literal",
+                        "v": "photos"
+                      }
+                    ]
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
         "newsSidebar": [],
         "search": [
           {
@@ -288315,10 +288439,14 @@
         ]
       },
       "digests": {
-        "newsSidebar": "3140b310050d693c",
-        "search": "71d0c37efe96daac",
-        "signup": "4799400e999e2933",
-        "confirmSignup": "1029c3b837130647"
+        "listNews": "a0ed9907322b75df",
+        "getArticle": "4ab6a0f4855b3c96",
+        "findPeople": "f9c9a0a3df8445ab",
+        "listPersonContent": "fe25867fbdac805b",
+        "newsSidebar": "91f20b22ca17448a",
+        "search": "1836548a468c7712",
+        "signup": "6c94ba5b2b01439d",
+        "confirmSignup": "16fca6a61c3d1620"
       }
     },
     "providers.toast": {

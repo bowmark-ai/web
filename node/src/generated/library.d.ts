@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: 81dca8c68241646b1a8a132a4c16f882f42fe2866677125edade09cb69299d59
-// 103 capabilities, 1418 providers, 9164 typed functions, 20 refused.
+// Manifest version: e952f9cf93617ab02430231a26746c58dee8347c20cc9de82a1c5690e6b1cc15
+// 103 capabilities, 1418 providers, 9168 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,476 sites under bowmark.sites, 695,305 functions, sharing 7,320 interface(s).
 //
@@ -101586,7 +101586,8 @@ interface HuggingFacePaperSearchArgs {
 
 interface HuggingFacePaperSearchResult {
   papers: HuggingFacePaperRow[];
-  coverage: ListCoverage; // "limit" = more matches remain: pass coverage.nextCursor as `after`; "complete" = every match; "source-cap" = the Hub serves only its 120 best matches, narrow the query for the rest
+  coverage: ListCoverage; // "limit" = more matches remain: pass coverage.nextCursor as `after`; "complete" = every match; "source-cap" = the Hub serves only its 120 best matches, narrow the query for the rest; "source-failed" = the Hub's search is down, see warnings
+  warnings?: string[]; // set when the Hub's search is down and these are title matches only
 }
 
 interface HuggingFacePaperArgs {
@@ -196753,11 +196754,85 @@ interface TmzNewsSidebar {
   sections: { title: string; items: TmzItem[] }[]; // e.g. "Most Popular", "Hot Galleries"
 }
 
+interface TmzStory {
+  title: string;
+  url: string;
+  publishedAt: string | null;
+  authors: string[];
+  image: string | null;
+}
+
+interface TmzNews {
+  section: string;
+  items: TmzStory[];
+  coverage: ListCoverage;
+}
+
+interface TmzPerson {
+  name: string;
+  slug: string;
+  url: string;
+}
+
+interface TmzArticle {
+  url: string;
+  headline: string;
+  text: string;
+  authors: { name: string; url: string | null }[];
+  publishedAt: string | null;
+  modifiedAt: string | null;
+  people: TmzPerson[];
+  categories: TmzPerson[];
+  images: string[];
+  videos: { title: string | null; url: string | null; embedUrl: string | null; duration: string | null /* ISO 8601, e.g. PT0M14S */ }[];
+  hasComments: boolean;
+}
+
+interface TmzPeople {
+  query: string;
+  people: TmzPerson[];
+  warnings: string[];
+}
+
+interface TmzPersonContent {
+  person: string;
+  kind: string;
+  items: { title: string; url: string; type: string; publishedDate: string | null; description: string | null; image: string | null }[];
+  coverage: ListCoverage;
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * TMZ (tmz.com), the celebrity news site — search its news by keyword, and read the news
    * sidebar (most popular stories, hot galleries).
    */
   interface Unit {
+    /**
+     * The newest TMZ stories from the front page or Sports, newest first; coverage.nextCursor gets
+     * older ones.
+     */
+    listNews(args?: {section?: "home" | "sports", after?: string /* coverage.nextCursor of an earlier answer */}): Promise<TmzNews>;
+
+    /**
+     * One TMZ story: headline, full text, authors, publish time, people and topics tagged, images
+     * and videos.
+     */
+    getArticle(args: {url: string}): Promise<TmzArticle>;
+
+    /** Finds a celebrity's TMZ page from their name (name, slug, url). */
+    findPeople(args: {name: string, deep?: boolean /* on no exact page, read 3 matching stories for tagged people */}): Promise<TmzPeople>;
+
+    /** A celebrity's TMZ stories, videos or photo galleries, one page at a time. */
+    listPersonContent(args: {person: string /* name, slug or /people/ url */, kind?: "articles" | "videos" | "photos", after?: string /* coverage.nextCursor of an earlier answer */}): Promise<TmzPersonContent>;
+
     /**
      * TMZ's news sidebar — the Most Popular stories, Hot Galleries and other promoted sections,
      * each item with title, url and image.

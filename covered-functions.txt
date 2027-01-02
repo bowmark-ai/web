@@ -1,4 +1,4 @@
-# Every website Bowmark covers and the functions it has: 187,073 sites, generated 2027-01-02.
+# Every website Bowmark covers and the functions it has: 187,076 sites, generated 2027-01-02.
 # Lines '= <list> <fn> <fn> ...' write a function list once; '<host><TAB><list>' names the list a site has.
 # A function may carry '#<hash>' of its input schema: a new hash under the same name means it changed.
 = 0006d64c getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getProductAttributes#800d7b62 getStoreInfo#36bfe66c listBlogCategories#5966bae8 listBlogComments#1406cb7f listBlogPosts#c8dbda86 listBlogTags#5966bae8 listCategories#5966bae8 listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 listProductAttributes#5966bae8 read#013001f3 resolveUrl#2ae161e6 searchProducts#5ac04471 searchViewMoreFilter#b5c6d43a
@@ -1267,7 +1267,6 @@
 = 318981ee browse_sets#35fee65b build_icon_set#a1cd8763 create_design_system#06b5d787 fetch#f840aa17 find_illustration_set#74b5729c get_account#fc4ff621 get_animated_illustration#9ecdbced get_icons#fb7dd0fd get_illustration#d68cafc3 get_license_info#fc4ff621 search#9de1ce87 show_gallery#167f37b2
 = 318fb70c ask_business#38a6348b cancel_cart#58b90052 cancel_checkout#bd9db33f complete_checkout#478dd105 create_cart#7859511f create_checkout#28d62b5e getProduct get_cart#58b90052 get_checkout#bd9db33f get_order#c54d1d98 get_product#e6f5dc4f lookup_catalog#1b7541e7 resolveVariant searchConfigurations search_catalog#00f04bbe update_cart#e19c1555 update_checkout#b07b0bbe
 = 3192a991 createCart#50771620 getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listContentListLayoutBlocks#1758fd07 listContentListLayoutFields#1758fd07 listContentListLayoutGroups#1758fd07 listContentLists#d3d40be5 listContentTypeLayoutBlocks#1758fd07 listContentTypeLayoutFields#1758fd07 listContentTypeLayoutGroups#1758fd07 listContentTypes#d3d40be5 listContents#d3d40be5 listCustomFieldSets#1758fd07 listCustomFields#1758fd07 listPickupLocations#c8bb71b4 listRepeaterFields#d3d40be5 read#232cc376 resolveUrl#2ae161e6 searchProducts#5ac04471
-= 319a9e62 newsSidebar search
 = 31a60e74 get_listing_detail#fe7af5c2 get_listing_info#18d164b2 render_listings#4eee7f20 search_autosupermarket#2315530e search_brands#da349e41 search_dealers#695fdd07 search_models#f68bad37 search_versions#21dc1325
 = 31b88dd5 addToCart addToList browseBrand browseCategory createList findBrand findStores getAccountProfile getCart getList getOrder getProduct getSeller getSharedList getStore getWeeklyAd listAddresses listDeals listDepartments listLists listOrders listReviews listSellerOffers removeFromCart removeFromList search suggestSearches updateCartItem updateProfile
 = 31bce4ef getCardFees getTouristPassFares
@@ -2109,6 +2108,7 @@
 = 518b98d1 getPage#2281b221 getProduct#edb50186 getStoreInfo#36bfe66c listAmfeaturedWidget#b5d51a9a listCategories#36bfe66c listCategoryProducts#f692c99c listDefaultSorting#b66e790d read#275768ff resolveUrl#2ae161e6 searchProducts#5ac04471
 = 519a61bf getProduct getProductAttributes getProducts getReviews getSimilarProducts getSizeGuide search
 = 519fa55c createDocument deleteDocument getDocument getDocumentContent getQuestion getServicePricing listDocumentVersions listDocuments listRecentDocuments listServices microsoft_code_sample_search#a0b08a40 microsoft_docs_fetch#1c463feb microsoft_docs_search#000044c2 readPage restoreDocumentVersion searchArchitectures searchCodeSamples searchCredentials searchDocuments searchEpisodes searchKnownIssues searchLifecycleProducts searchReference searchShows searchSite searchTraining shareDocument
+= 51a70a8c findPeople getArticle listNews listPersonContent newsSidebar search
 = 51c5638e addToCart#2855a9d1 createCart#50771620 getBuyTogetherProducts#cfbe63c5 getCnpja#d3ac8249 getPage#2281b221 getProduct#1f2df331 getSigurShippingEstimate#4f0d6a84 getStoreInfo#36bfe66c getValidateCpfCnpj#d3ac8249 getVerifiedReviewsSummary#36bfe66c listCategories#36bfe66c listCategoryProducts#f692c99c listCnaes#c2bdbf89 listCompatibilityProductSkus#5e1ce503 listHelperLinks#5966bae8 listPickupLocations#c8bb71b4 listProductCompatibility#6802ae37 listReturnComments#3af4d8ad listTechnicians#36bfe66c read#1f937757 removeFromCart#17a5ee35 resolveUrl#2ae161e6 searchProducts#28889d32 searchRedirect#14fb610a
 = 51c6b5d8 mapline_build_map#6320513c mapline_create_column#91ff8242 mapline_create_dataset#f667129a mapline_create_map#b653865c mapline_create_map_layer#32600ea5 mapline_create_map_with_pins#37cae3bb mapline_create_record#ce0da5f1 mapline_delete_column#d39a11d1 mapline_delete_dataset#daa5f1f5 mapline_delete_map#f931ef3c mapline_delete_record#bb757c27 mapline_delete_records#087f6429 mapline_edit_column#0ede7126 mapline_edit_records#e5edf950 mapline_get_column#d39a11d1 mapline_get_dataset#9104acb0 mapline_get_map#f931ef3c mapline_get_map_image#f931ef3c mapline_get_publish_settings#f931ef3c mapline_get_record#bb757c27 mapline_inspect#4eb87ba3 mapline_list_datasets#a6449078 mapline_list_maps#a6449078 mapline_reprocess_column#d39a11d1 mapline_search#20b173a0 mapline_update_column#1134432a mapline_update_publish_settings#4f69cb73 mapline_update_record#1021e41a
 = 51cbb13a getBlogAuthor#8d8ec527 getBlogCategory#575b8066 getBlogPost#bedc0b62 getBlogTag#b7baf74b getPage#2281b221 getProduct#1f2df331 getStoreInfo#36bfe66c listBlogAuthors#12a78a53 listBlogCategories#12a78a53 listBlogComments#1406cb7f listBlogPosts#c92b3bdc listBlogTags#12a78a53 listCategories#36bfe66c listCategoryProducts#f692c99c listPickupLocations#c8bb71b4 read#c9607a40 resolveUrl#2ae161e6 searchProducts#28889d32
@@ -51124,6 +51124,7 @@ abundancefoundation.myshopify.com	a9af6443
 abundancegiftdesign.com	bb34c1bd
 abundantacres.myshopify.com	a9af6443
 abundantreturns.com	bb34c1bd
+abushakra.com	da39a3ee
 abuv-da-klouds.myshopify.com	a9af6443
 abwholesale.pk	bbc58b40
 abwholesalemarket.myshopify.com	a9af6443
@@ -58734,6 +58735,7 @@ association-of-taxation-technicians.myshopify.com	a9af6443
 associationmediagroup.com	d4328d3f
 associationoflearning.com	bb34c1bd
 assouline.com	a8234137
+assportoutlet.si	da39a3ee
 assumption-high-school-campus-store.myshopify.com	a9af6443
 assumption-st-bridget-school.myshopify.com	a9af6443
 assuredautomotiveproducts.com	bb34c1bd
@@ -128209,6 +128211,7 @@ masterthemontessorilife.com	bb34c1bd
 masterwallpro.com	bb34c1bd
 masterwholesale.com	b5425f3c
 masteryourcraftmerch.myshopify.com	a9af6443
+masterzoo.ua	da39a3ee
 masterzxnutrition.es	bb34c1bd
 mastgeneralstore.com	bbc58b40
 mastihashop.com	bbc58b40
@@ -143132,7 +143135,6 @@ owningthedash.myshopify.com	a9af6443
 ownkoti.com	bbc58b40
 ownthedashapparel.myshopify.com	a9af6443
 ownyourgolfgame.myshopify.com	a9af6443
-owoko.com.ar	c32228dc
 oworganic.myshopify.com	61e64875
 oworldonline.myshopify.com	a9af6443
 owr.life	bbc58b40
@@ -143621,6 +143623,7 @@ paleblossoms.com	bb34c1bd
 palebluedotrecords.com	bbc58b40
 paleblueearth.com	bbc58b40
 palehorse.myshopify.com	a9af6443
+palemoba.com	da39a3ee
 palenmusic.com	a8234137
 paleobull.myshopify.com	a9af6443
 paleojoe.com	bb34c1bd
@@ -178899,7 +178902,7 @@ tmttoolbox.com	05a9bb9e
 tmukonline.com	bb34c1bd
 tmvm.pt	d4328d3f
 tmwattachments.com	bb34c1bd
-tmz.com	319a9e62
+tmz.com	51a70a8c
 tna-tackle-llc.myshopify.com	a9af6443
 tnbcafe.myshopify.com	a9af6443
 tnbilsas.com.my	05a9bb9e
