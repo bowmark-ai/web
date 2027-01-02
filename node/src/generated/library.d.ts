@@ -5,8 +5,8 @@
 // rather than imported. An `import` or `export` at the top level of this file would
 // turn it into a module and every declaration below would stop being global.
 //
-// Manifest version: c6dd942b090814cc7e19537a74e3da1ed0cd9e665e670eadb03e7477a217ffff
-// 103 capabilities, 1411 providers, 9094 typed functions, 20 refused.
+// Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
+// 103 capabilities, 1412 providers, 9119 typed functions, 20 refused.
 // 172,675 family members, sharing 4 interface(s) — declared once and pointed at, never repeated per member.
 // 50,469 sites under bowmark.sites, 690,698 functions, sharing 7,307 interface(s).
 //
@@ -8566,6 +8566,50 @@ interface AarpPodcastEpisodes {
   episodes: AarpPodcastEpisode[];
 }
 
+interface AarpGame {
+  name: string;
+  url: string;
+  description: string | null;
+  membersOnly: boolean | null; // null when AARP does not say
+  rewardPoints: number | null;
+  image: string | null;
+}
+
+interface AarpGames {
+  query: string | null;
+  total: number;
+  page: number;
+  pageSize: number;
+  pageCount: number;
+  games: AarpGame[];
+}
+
+interface AarpSocialSecurityEstimate {
+  birthYear: number;
+  fullRetirementAge: string;
+  basis: "salary" | "projectedBenefit";
+  monthlyByClaimingAge: { age: number; monthlyBenefit: number }[];
+  note: string;
+}
+
+interface AarpRmd {
+  year: number;
+  age: number;
+  rmdRequired: boolean;
+  rmdStartAge: number;
+  distributionPeriod: number | null;
+  amount: number; // USD
+  schedule: { year: number; age: number; startBalance: number /* USD */; amount: number /* USD */ }[];
+}
+
+interface AarpNewsletter {
+  id: string | null; // AARP's subscribe id; null for a sister site's own sign-up
+  name: string;
+  frequency: string | null;
+  description: string | null;
+  url: string; // where a person signs up
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -8661,6 +8705,30 @@ interface ListCoverage {
      * player links.
      */
     listPodcastEpisodes(args?: {query?: string, page?: number, pageSize?: number}): Promise<AarpPodcastEpisodes>;
+
+    /**
+     * Lists AARP's online games by name or words, with link, description and the AARP Rewards
+     * points or members-only mark where AARP states one.
+     */
+    listGames(args?: {query?: string, page?: number, pageSize?: number /* 1-50 */}): Promise<AarpGames>;
+
+    /**
+     * Estimates the monthly Social Security benefit at each claiming age from 62 to 70 from birth
+     * date and yearly salary (or a benefit you already know), with AARP's calculator arithmetic.
+     */
+    estimateSocialSecurityBenefits(args: {birthDate?: string /* YYYY-MM-DD; or give birthYear */, birthYear?: number, salary?: number /* USD. yearly; or give projectedBenefit */, projectedBenefit?: number /* monthly benefit at full retirement age */}): Promise<AarpSocialSecurityEstimate>;
+
+    /**
+     * Works out the required minimum distribution from a retirement account from its December 31
+     * balance and birth year, for one year or a schedule of years (Uniform Lifetime Table).
+     */
+    calculateRequiredMinimumDistribution(args: {balance: number /* USD. on December 31 of the year before */, birthYear: number, year?: number /* defaults to this year */, years?: number /* 1-50, for a schedule */, annualReturnPercent?: number, spouseBirthYear?: number /* over 10 years younger is refused: a different IRS table */}): Promise<AarpRmd>;
+
+    /**
+     * Lists AARP's email newsletters with how often each is sent, what it covers, its sign-up link
+     * and its subscribe id where AARP gives one.
+     */
+    listNewsletters(): Promise<{ newsletters: AarpNewsletter[]; coverage: ListCoverage }>;
 
     /**
      * Makes a NEW AARP account with the person's own email and password, in a session. Pauses with
@@ -13496,6 +13564,329 @@ interface ListCoverage {
      * flyer: the broader sibling of getWeeklyAd.
      */
     listDeals(args: AlbertsonsStoreArgs): Promise<AlbertsonsDeals>;
+  }
+}
+
+declare namespace BowmarkProvider_albumoftheyear {
+  // ── Album of the Year — the unit's own declarations, verbatim ──
+interface AotyRef {
+  name: string;
+  url: string;
+}
+
+interface AotySong {
+  rank: number | null; // Place in the list it was read from: the artist's songs, or the year's.
+  id: string;
+  title: string;
+  url: string; // Pass to getSong.
+  artist: string | null;
+  artistUrl: string | null;
+  featuring: string[];
+  album: string | null;
+  albumUrl: string | null; // Pass to getAlbum.
+  userScore: number | null; // User score, out of 100; null when not rated.
+  ratingCount: number | null; // number of user ratings
+}
+
+interface AotySongsResult {
+  results: AotySong[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AotySearchSongsArgs {
+  query: string; // The song's title, or artist and title.
+  artist?: string; // Looks through this artist's songs only.
+  page?: number; // 1-based; each page reads five more artists.
+}
+
+interface AotyAlbumHit {
+  id: string;
+  title: string;
+  url: string; // Pass to getAlbum.
+  artist: string | null;
+  artistUrl: string | null;
+  year: number | null;
+  type: string | null; // e.g. "LP", "Single"; on getArtist the section, e.g. "Albums".
+  mustHear: boolean;
+  imageUrl: string | null;
+}
+
+interface AotyRelease {
+  id: string;
+  title: string;
+  url: string; // Pass to getAlbum.
+  artist: string | null;
+  artistUrl: string | null;
+  year: number | null;
+  type: string | null; // e.g. "LP", "Single"; on getArtist the section, e.g. "Albums".
+  mustHear: boolean;
+  imageUrl: string | null;
+  criticScore: number | null; // Critic score, out of 100; null when not rated.
+  criticReviewCount: number | null; // number of critic reviews
+  userScore: number | null; // User score, out of 100; null when not rated.
+  userRatingCount: number | null; // number of user ratings, rounded by the site above 1,000
+}
+
+interface AotyAlbumsArgs {
+  query: string;
+  page?: number; // 1-based, 60 releases per page.
+}
+
+interface AotyAlbumsResult {
+  results: AotyAlbumHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AotyArtistHit {
+  id: string;
+  name: string;
+  url: string; // Pass to getArtist or listArtistSongs.
+  since: number | null; // Year formed, or born.
+  country: string | null;
+  genres: string[];
+  about: string | null;
+  imageUrl: string | null;
+}
+
+interface AotyArtistsArgs {
+  query: string;
+  page?: number; // 1-based, 60 artists per page.
+}
+
+interface AotyArtistsResult {
+  results: AotyArtistHit[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+interface AotyAlbumArgs {
+  url: string; // An album url on albumoftheyear.org, or its number.
+}
+
+interface AotySongArgs {
+  url: string; // A song url from searchSongs, or its number.
+}
+
+interface AotyArtistArgs {
+  url: string; // An artist url on albumoftheyear.org, or its number.
+}
+
+interface AotyArtistSongsArgs {
+  url: string; // An artist url on albumoftheyear.org, or its number.
+  page?: number; // 1-based, 50 songs per page.
+}
+
+interface AotyTrack {
+  number: number | null;
+  title: string;
+  url: string | null; // Pass to getSong.
+  duration: string | null; // minutes:seconds, e.g. "4:47".
+  featuring: string[];
+  userScore: number | null; // User score, out of 100; null when not rated.
+  ratingCount: number | null; // number of user ratings
+}
+
+interface AotyCriticReview {
+  publication: string | null;
+  author: string | null;
+  score: number | null; // This critic's score, out of 100; null when not rated.
+  excerpt: string | null;
+  url: string | null;
+  publishedAt: string | null; // As the site writes it, e.g. "18 Mar 2015 05:11:19 GMT".
+}
+
+interface AotyUserReview {
+  user: string | null;
+  score: number | null; // This user's score, out of 100; null when not rated.
+  text: string | null;
+  likes: number | null;
+}
+
+interface AotyAlbum {
+  id: string;
+  title: string;
+  url: string;
+  artists: AotyRef[];
+  releaseDate: string | null; // e.g. "March 15, 2015".
+  type: string | null;
+  labels: string[];
+  genres: string[];
+  mustHear: boolean;
+  criticScore: number | null; // Critic score, out of 100; null when not rated.
+  criticScoreExact: number | null; // The same before rounding, out of 100; null when not rated.
+  criticReviewCount: number | null; // number of critic reviews
+  userScore: number | null; // User score, out of 100; null when not rated.
+  userScoreExact: number | null; // The same before rounding, out of 100; null when not rated.
+  userRatingCount: number | null; // number of user ratings
+  totalLength: string | null;
+  tracks: AotyTrack[];
+  criticReviews: AotyCriticReview[];
+  popularUserReviews: AotyUserReview[];
+  imageUrl: string | null;
+}
+
+interface AotyCredit {
+  name: string;
+  roles: string[];
+}
+
+interface AotySongDetail {
+  id: string;
+  url: string;
+  title: string;
+  artists: AotyRef[];
+  album: string | null;
+  albumUrl: string | null;
+  trackNumber: number | null;
+  year: number | null;
+  duration: string | null; // minutes:seconds, e.g. "3:49".
+  userScore: number | null; // User score, out of 100; null when not rated.
+  userScoreExact: number | null; // The same before rounding, out of 100; null when not rated.
+  ratingCount: number | null; // number of user ratings
+  credits: AotyCredit[];
+}
+
+interface AotyArtist {
+  id: string;
+  name: string;
+  url: string;
+  formed: string | null;
+  born: string | null;
+  country: string | null;
+  members: string[];
+  alsoKnownAs: string[];
+  genres: string[];
+  criticScore: number | null; // Critic score, out of 100; null when not rated.
+  criticReviewCount: number | null; // number of critic reviews
+  userScore: number | null; // User score, out of 100; null when not rated.
+  userRatingCount: number | null; // number of user ratings
+  releases: AotyRelease[]; // The releases the site features, not every single; searchAlbums finds the rest.
+  imageUrl: string | null;
+}
+
+interface AotyTopAlbumsArgs {
+  year?: number | string; // A year, a decade ("1990s") or "all"; this year when left out.
+  by?: "critics" | "users"; // Default critics.
+  genre?: string; // e.g. "Hip Hop"; critics only. A wrong one is answered with the list.
+  page?: number; // 1-based, 25 albums per page.
+}
+
+interface AotyChartAlbum {
+  rank: number | null;
+  id: string;
+  title: string;
+  url: string; // Pass to getAlbum.
+  artist: string | null;
+  artistUrl: string | null;
+  releaseDate: string | null;
+  genres: string[];
+  criticScore: number | null; // Critic score, on a critics' chart, out of 100; null when not rated.
+  criticReviewCount: number | null; // number of critic reviews
+  userScore: number | null; // User score, on a users' chart, out of 100; null when not rated.
+  userRatingCount: number | null; // number of user ratings
+  imageUrl: string | null;
+}
+
+interface AotyTopAlbumsResult {
+  results: AotyChartAlbum[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+  chart: string;
+}
+
+interface AotyTopSongsArgs {
+  year?: number | string; // A year, a decade ("1990s") or "all"; this year when left out.
+  page?: number; // 1-based, 50 songs per page.
+}
+
+interface AotyReleasesArgs {
+  page?: number; // 1-based, 60 releases per page.
+}
+
+interface AotyReleasesResult {
+  results: AotyRelease[];
+  total: number | null;
+  page: number;
+  pageCount: number | null;
+  returned: number;
+  warnings: string[];
+}
+
+  /**
+   * Search Album of the Year (albumoftheyear.org) for songs, albums and artists, and read critic
+   * scores, user ratings, reviews, track lists and the best albums and songs of any year.
+   */
+  interface Unit {
+    /**
+     * Searches albumoftheyear.org (Album of the Year, AOTY) for a song by title, with or without
+     * the artist, and returns each matching song's user score out of 100, rating count, artist,
+     * album and url. The site's own search has no songs, so these come from artists with a release
+     * of that title; pass artist for a deep cut.
+     */
+    searchSongs(args: AotySearchSongsArgs): Promise<AotySongsResult>;
+
+    /**
+     * Searches albumoftheyear.org for albums, EPs, singles and music videos by title or artist:
+     * year, type and url, 60 a page. Scores are on getAlbum.
+     */
+    searchAlbums(args: AotyAlbumsArgs): Promise<AotyAlbumsResult>;
+
+    /**
+     * Searches albumoftheyear.org for artists by name: start year, country, genres and url, 60 a
+     * page.
+     */
+    searchArtists(args: AotyArtistsArgs): Promise<AotyArtistsResult>;
+
+    /**
+     * Reads one album or single from its url: critic and user score out of 100, release date,
+     * labels, genres, track list with each song's score, every critic review with its excerpt and
+     * link, and popular user reviews.
+     */
+    getAlbum(args: AotyAlbumArgs): Promise<AotyAlbum>;
+
+    /**
+     * Reads one song from its url: user score out of 100, rating count, album, track number, year,
+     * duration and credits.
+     */
+    getSong(args: AotySongArgs): Promise<AotySongDetail>;
+
+    /**
+     * Reads one artist from its url: critic and user score out of 100, members, genres, country
+     * and the featured discography with each release's scores.
+     */
+    getArtist(args: AotyArtistArgs): Promise<AotyArtist>;
+
+    /** Lists one artist's songs from best to worst user score, 50 a page. */
+    listArtistSongs(args: AotyArtistSongsArgs): Promise<AotySongsResult>;
+
+    /**
+     * Lists the highest rated albums of a year, a decade or all time, ranked by critics or by
+     * users, or by critics within one genre. 25 a page.
+     */
+    listTopAlbums(args?: AotyTopAlbumsArgs): Promise<AotyTopAlbumsResult>;
+
+    /**
+     * Lists the songs users rated highest in a year, a decade or all time, with artist, album and
+     * score. 50 a page.
+     */
+    listTopSongs(args?: AotyTopSongsArgs): Promise<AotySongsResult>;
+
+    /** Lists this week's new album releases with the scores they have so far, 60 a page. */
+    listNewReleases(args?: AotyReleasesArgs): Promise<AotyReleasesResult>;
   }
 }
 
@@ -28396,8 +28787,10 @@ interface ListCoverage {
      * query is asked TWICE down the same exit, and an answer that differs the second time is a
      * random decoy, because a query Bing can actually answer is stable across repeats (measured
      * 2026-09-12: 1.00 repeat overlap on every answerable query, 0.00 on every unanswerable one,
-     * nothing in between). A partially-relevant result set is still not caught, so treat the rows
-     * as Bing's best offer rather than as proof anything matched.
+     * nothing in between). Rows that share no word with the query's subject (title, snippet or
+     * url) are DROPPED from `results` and named in `warnings`, so a fully unrelated answer comes
+     * back empty with that warning. A partially-relevant result set is still not caught, so treat
+     * the remaining rows as Bing's best offer rather than as proof anything matched.
      */
     searchWeb(args: {query: string, limit?: number, after?: string /* `coverage.nextCursor` from the previous answer for the same query, passed back unchanged */}): Promise<BingSearchResult>;
 
@@ -35653,6 +36046,17 @@ interface CalendlyRoutingForm {
   unavailableReason: string | null; // Calendly's own reason the form cannot be used
 }
 
+interface CalendlyLandingPage {
+  kind: "profile" | "custom"; // "profile" is the page every user and team has; "custom" is one an organization put together
+  url: string;
+  name: string;
+  description: string | null;
+  imageUrl: string | null;
+  timezone: string | null; // null when the page does not say
+  eventTypes: { name: string; url: string; description: string | null }[]; // [] when nothing on the page can be booked
+  unavailableReason: string | null; // Calendly's own reason the page cannot be used
+}
+
 interface CalendlyPackageSession {
   eventTypeUuid: string;
   eventTypeName: string | null; // null when the event type is secret
@@ -36142,6 +36546,17 @@ interface ListCoverage {
      * HubSpot or Marketo form has no questions of its own. Never submits anything.
      */
     getRoutingForm(form: string): Promise<CalendlyRoutingForm>;
+
+    /**
+     * Reads the page a Calendly link opens when it lists several things to book (Calendly calls it
+     * a landing page): its name, text and picture, and every event on it with its own bookable
+     * url. Takes a profile or team slug or url ("https://calendly.com/nutrafol"), or a
+     * calendly.com/d/ link to a landing page an organization put together. `kind` says which:
+     * "profile" is the page every user and team has, "custom" is one an organization built. A /d/
+     * link that opens a single event or a routing form is refused, naming the function that reads
+     * it. Never books anything.
+     */
+    getLandingPage(page: string): Promise<CalendlyLandingPage>;
 
     /**
      * Answers a Calendly routing form the way its landing page does and returns where it sends
@@ -98592,6 +99007,28 @@ interface HmStores {
   stores: { id: string; name: string; street: string; city: string | null; state: string | null; postcode: string | null; phone: string | null; latitude: number | null; longitude: number | null; hours: { day: string | null; opens: string | null; closes: string | null }[]; distanceKm: number | null }[];
 }
 
+interface HmStoreStockArgs {
+  id: string; // an article code or product URL
+  query?: string; // city, state or ZIP with an H&M store
+  latitude?: number;
+  longitude?: number;
+  size?: string; // one size name, e.g. "M"
+  page?: number; // from 1
+  after?: string; // a `coverage.nextCursor`
+  limit?: number; // stores per call, 1-100, default 10
+}
+
+interface HmStoreStock {
+  id: string;
+  name: string;
+  color: string | null;
+  near: { latitude: number; longitude: number };
+  total: number; // stores within 300 km, at most 100
+  page: number;
+  coverage: ListCoverage;
+  stores: { id: string; name: string | null; street: string | null; city: string | null; state: string | null; postcode: string | null; phone: string | null; distanceKm: number | null; sizes: { size: string; inStock: boolean | null /* null when the store has no record */; level: string | null /* "NO", "LOW" or "HIGH" */; updatedAt: string | null }[] }[];
+}
+
 interface ListCoverage {
   returned: number; // rows in this answer
   found: number; // rows the reader collected before `limit` cut the list
@@ -98648,6 +99085,9 @@ interface ListCoverage {
      * with address, phone and opening hours.
      */
     findStores(args: HmStoreArgs | string): Promise<HmStores>;
+
+    /** Says which H&M US stores near a city, ZIP or point have an article in stock, size by size. */
+    getStoreAvailability(args: HmStoreStockArgs): Promise<HmStoreStock>;
   }
 }
 
@@ -174949,7 +175389,8 @@ interface SlickdealsSearchArgs {
 
     /**
      * Searches Slickdeals deal threads by keyword, e.g. "laptop" or "airpods", newest first, each
-     * with price, store, thumb score and its thread URL. 25 at a time: for older deals, pass
+     * with price, store, thumb score and its thread URL. Only titles matching the search words are
+     * returned. Each page checks up to 25 threads and can have zero matches. For older deals, pass
      * `coverage.nextCursor` back as `after`, e.g. { query: "laptop", after:
      * deals.coverage.nextCursor }. New deals push the older ones down, so between calls some can
      * repeat or be missed.
@@ -188734,6 +189175,20 @@ interface teslaConfigurator {
      * ct (Cybertruck).
      */
     searchInventory(args: teslaSearchInventoryArgs): Promise<teslaInventory>;
+
+    /**
+     * Makes a NEW Tesla account with the person's own email and password, in a session. Pauses
+     * with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+     * continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved and
+     * the credentials in the person's secrets.
+     */
+    signup(args: SignupInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
+
+    /**
+     * Continues the sign-up `signup` started in this session with the emailed or texted `code`,
+     * the email's verification `link`, or the person's `phone`.
+     */
+    confirmSignup(args: SignupConfirmInput): Promise<{ status: "needs_code"; channel: "email" | "sms"; sentTo?: string } | { status: "needs_phone" } | { status: "in_progress"; retryAfterSeconds: number } | { status: "signed_up"; username: string; email: string; connection: string | null; twoFactor: "enrolled" | "none"; secrets: string[] }>;
   }
 }
 
@@ -188756,6 +189211,7 @@ interface texasGovDirectoryRow {
   name: string;
   acronym?: string; // agencies: the short name in the title
   url: string; // the agency's own site, or the service's launch page
+  pageUrl?: string; // services: its Texas.gov page; pass to getService
   categories: string[];
   description: string;
   agency?: string; // services: the agency that runs it
@@ -189041,9 +189497,9 @@ interface ListCoverage {
 
     /**
      * Lists the online state services in one services-directory category (`categoryId` from
-     * listServiceCategories), with each service's name, description, owning agency and the link
-     * where it is done. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages, no
-     * account.
+     * listServiceCategories), with each service's name, description, owning agency, the link where
+     * it is done and its Texas.gov `pageUrl` (pass that to getService). `perPage` 10, 15, 25, 50
+     * or 100; `page` is 1-based. Public pages, no account.
      */
     listServices(args: {categoryId: string, page?: number, perPage?: number}): Promise<texasGovDirectoryPage>;
 
@@ -210275,6 +210731,55 @@ interface WellsfargoCreditCardDetail {
 
 type WellsfargoCardRef = string | { id?: string; url?: string; name?: string }; // the id from listCreditCards, the card's URL or its name, or a row from listCreditCards
 
+interface WellsfargoMortgageArgs {
+  location?: string; // ZIP or "City, ST"; omit for the bank's default example (Austin, TX)
+  purpose?: "purchase" | "refinance"; // default purchase
+  price?: number; // USD. purchase price, default 400000
+  downPayment?: number; // USD. dollars, default 20% of price
+  homeValue?: number; // refinance, default 400000
+  mortgageBalance?: number; // USD. refinance, default 80% of value
+}
+
+interface WellsfargoMortgageRates {
+  purpose: "purchase" | "refinance";
+  location: { city: string | null; county: string | null; state: string | null };
+  scenario: { purchasePrice: number | null /* USD */; downPayment: number | null /* USD */; homeValue: number | null; mortgageBalance: number | null /* USD */ };
+  asOf: string | null; // the bank's own timestamp sentence
+  products: { name: string; rateType: string | null /* FIXED or ADJUSTABLE */; term: string | null; loanAmount: number | null /* USD */; interestRate: number | null /* percent */; apr: number | null /* percent */; monthlyPayment: number | null /* USD. without tax or insurance */; discountPointsPercent: number | null; discountPointsAmount: number | null; closingCosts: number | null /* USD */; mortgageInsurance: number | null; assumedCreditScore: number | null /* the FICO score the quote assumes, 300 to 850 */ }[];
+  warnings: string[];
+}
+
+interface WellsfargoDepositRatesArgs {
+  zip: string; // 5-digit US ZIP; rates differ by location
+  product?: "way2save-savings" | "platinum-savings" | "special-cd" | "standard-cd" | "business-market-rate-savings" | "business-platinum-savings" | "business-special-cd" | "business-standard-cd"; // omit for the four personal products
+  relationship?: "premier" | "prime"; // rate with that linked checking account; platinum-savings only
+}
+
+interface WellsfargoDepositRates {
+  zip: string;
+  products: { product: string | null; name: string; minimumOpeningDeposit: number | null /* USD */; effectiveFrom: string | null /* MM/DD/YYYY */; effectiveTo: string | null; appliesTo: string | null /* which branches the rates are for */; rates: { minBalance: number | null /* USD */; maxBalance: number | null /* USD. null = no upper bound stated */; termMonthsFrom: number | null /* CDs only */; termMonthsTo: number | null; interestRate: number | null /* percent */; apy: number | null /* percent */; relationshipInterestRate: number | null; relationshipApy: number | null /* with a linked qualifying checking account */; renewalTermMonths: number | null; renewalApy: number | null }[] }[];
+  warnings: string[];
+}
+
+type WellsfargoSearchArgs = string | { query: string; after?: string /* a coverage.nextCursor, for the rows after it */; limit?: number /* results per page, default 10 */ };
+
+interface WellsfargoSearchResults {
+  query: string;
+  results: { title: string; url: string; description: string | null; section: string | null; type: string | null }[];
+  sections: { name: string; count: number }[]; // matches per section, over every page
+  coverage: ListCoverage; // pass nextCursor back as after
+  warnings: string[];
+}
+
+interface ListCoverage {
+  returned: number; // rows in this answer
+  found: number; // rows the reader collected before `limit` cut the list
+  available: number | null; // the source's own total when it states one; null when it does not
+  partial: boolean | null; // true: rows are known to be missing; false: known whole; null: cannot tell
+  stopReason: "source-failed" | "source-cap" | "limit" | "complete" | "unknown"; // "source-failed" a sub-request failed; "source-cap" the source serves fewer than it holds; "limit" your limit (or the default) cut it; "complete" everything came back; "unknown" everything the source served came back but it states no total
+  nextCursor: string | null; // pass back to continue; null when this reader has no continuation
+}
+
   /**
    * Wells Fargo credit cards: every card Wells Fargo markets (Active Cash, Reflect, Autograph,
    * Autograph Journey, One Key, Choice Privileges, Signify Business Cash) with earn rates by
@@ -210294,6 +210799,24 @@ type WellsfargoCardRef = string | { id?: string; url?: string; name?: string }; 
      * row plus the card page's own reward terms (what each category earns and covers).
      */
     getCreditCard(card: WellsfargoCardRef): Promise<WellsfargoCreditCardDetail>;
+
+    /**
+     * Searches wellsfargo.com for a phrase ("wire transfer fee"): each matching page's title,
+     * description, link and section, with the count per section, continued with after.
+     */
+    search(query: WellsfargoSearchArgs): Promise<WellsfargoSearchResults>;
+
+    /**
+     * Wells Fargo's published savings and CD rates for a ZIP code: interest rate, APY and
+     * relationship APY by balance tier and term, for personal or business accounts.
+     */
+    getDepositRates(args: WellsfargoDepositRatesArgs): Promise<WellsfargoDepositRates>;
+
+    /**
+     * Today's Wells Fargo purchase or refinance mortgage rates for a city or ZIP, home price and
+     * down payment: rate, APR, monthly payment, points and closing costs by product.
+     */
+    getMortgageRates(args: WellsfargoMortgageArgs): Promise<WellsfargoMortgageRates>;
   }
 }
 
@@ -215543,6 +216066,30 @@ interface XfinityChannel {
   packages: string[];
 }
 
+interface XfinityAccountSummary {
+  services: { line: string; subscribed: boolean | null; status: string | null }[];
+  internetPlan: { name: string; download: string | null; upload: string | null } | null;
+  balanceDue: number;
+  dueDate: string | null;
+}
+
+interface XfinityOutageStatus {
+  outage: boolean;
+  affected: string[];
+  message: string | null;
+}
+
+interface XfinityEquipment {
+  equipment: { line: string; make: string | null; model: string | null; serialNumber: string | null; activationStatus: string | null }[];
+  total: number;
+  coverage: ListCoverage;
+}
+
+interface XfinityRewards {
+  enrolled: boolean;
+  eligible: boolean;
+}
+
 interface XfinityBill {
   balanceDue: number;
   newCharges: number | null;
@@ -215580,6 +216127,31 @@ interface XfinityAppointments {
    * logged out, and the caller's own bill, usage, equipment and appointments when they sign in.
    */
   interface Unit {
+    /**
+     * Reads the signed-in caller's Xfinity account: each service line with its status, the
+     * internet plan tier, current balance (US dollars) and due date. The service address is not
+     * returned.
+     */
+    getAccountSummary(opts?: ConnectionOption): Promise<XfinityAccountSummary>;
+
+    /**
+     * Says whether Xfinity reports an outage for the signed-in caller's account, which services it
+     * affects and the site's message. No estimated fix time is returned.
+     */
+    getOutageStatus(opts?: ConnectionOption): Promise<XfinityOutageStatus>;
+
+    /**
+     * Lists the Xfinity equipment on the signed-in caller's account by service line: make, model,
+     * serial number and activation status.
+     */
+    listEquipment(opts?: ConnectionOption): Promise<XfinityEquipment>;
+
+    /**
+     * Says whether the signed-in caller is eligible for and enrolled in Xfinity Rewards. Points
+     * and tier are not returned.
+     */
+    getRewards(opts?: ConnectionOption): Promise<XfinityRewards>;
+
     /**
      * Reads the signed-in caller's current Xfinity bill: balance due, new charges, past-due
      * amount, due date and autopay. Amounts are US dollars.
@@ -1309591,6 +1310163,7 @@ interface BowmarkProviders {
   akc_org: BowmarkProvider_akc_org.Unit;
   alaskaair: BowmarkProvider_alaskaair.Unit;
   albertsons: BowmarkProvider_albertsons.Unit;
+  albumoftheyear: BowmarkProvider_albumoftheyear.Unit;
   aldi: BowmarkProvider_aldi.Unit;
   alexandria_firecrawl_dev: BowmarkProvider_alexandria_firecrawl_dev.Unit;
   algora: BowmarkProvider_algora.Unit;

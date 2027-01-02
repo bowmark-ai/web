@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: c6dd942b090814cc7e19537a74e3da1ed0cd9e665e670eadb03e7477a217ffff
-# 103 capabilities, 1411 providers, 9066 typed functions, 20 refused.
+# Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
+# 103 capabilities, 1412 providers, 9091 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5305,6 +5305,78 @@ class Prv_aarp_AarpPodcastEpisode_Out(TypedDict):
     description: str | None
     playerUrl: str | None
 
+class Prv_aarp_listGames_args_In(TypedDict):
+    query: NotRequired[str]
+    page: NotRequired[float]
+    pageSize: NotRequired[float]
+
+class Prv_aarp_AarpGames_Out(TypedDict):
+    query: str | None
+    total: float
+    page: float
+    pageSize: float
+    pageCount: float
+    games: list[Prv_aarp_AarpGame_Out]
+
+class Prv_aarp_AarpGame_Out(TypedDict):
+    name: str
+    url: str
+    description: str | None
+    membersOnly: bool | None
+    rewardPoints: float | None
+    image: str | None
+
+class Prv_aarp_estimateSocialSecurityBenefits_args_In(TypedDict):
+    birthDate: NotRequired[str]
+    birthYear: NotRequired[float]
+    salary: NotRequired[float]
+    projectedBenefit: NotRequired[float]
+
+class Prv_aarp_AarpSocialSecurityEstimate_Out(TypedDict):
+    birthYear: float
+    fullRetirementAge: str
+    basis: Literal["salary"] | Literal["projectedBenefit"]
+    monthlyByClaimingAge: list[Prv_aarp_AarpSocialSecurityEstimate_Out_monthlyByClaimingAge_item_Out]
+    note: str
+
+class Prv_aarp_AarpSocialSecurityEstimate_Out_monthlyByClaimingAge_item_Out(TypedDict):
+    age: float
+    monthlyBenefit: float
+
+class Prv_aarp_calculateRequiredMinimumDistribution_args_In(TypedDict):
+    balance: float
+    birthYear: float
+    year: NotRequired[float]
+    years: NotRequired[float]
+    annualReturnPercent: NotRequired[float]
+    spouseBirthYear: NotRequired[float]
+
+class Prv_aarp_AarpRmd_Out(TypedDict):
+    year: float
+    age: float
+    rmdRequired: bool
+    rmdStartAge: float
+    distributionPeriod: float | None
+    amount: float
+    schedule: list[Prv_aarp_AarpRmd_Out_schedule_item_Out]
+
+class Prv_aarp_AarpRmd_Out_schedule_item_Out(TypedDict):
+    year: float
+    age: float
+    startBalance: float
+    amount: float
+
+class Prv_aarp_listNewsletters_return_Out(TypedDict):
+    newsletters: list[Prv_aarp_AarpNewsletter_Out]
+    coverage: Prv_aarp_ListCoverage_Out
+
+class Prv_aarp_AarpNewsletter_Out(TypedDict):
+    id: str | None
+    name: str
+    frequency: str | None
+    description: str | None
+    url: str
+
 class Prv_aarp_signup_return_u0_Out(TypedDict):
     status: Literal["needs_code"]
     channel: Literal["email"] | Literal["sms"]
@@ -8757,6 +8829,235 @@ class Prv_albertsons_AlbertsonsDeal_Out(TypedDict):
     imageUrl: str | None
     flyerName: str
     flyerId: float
+
+class Prv_albumoftheyear_AotySearchSongsArgs_In(TypedDict):
+    query: str
+    artist: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotySongsResult_Out(TypedDict):
+    results: list[Prv_albumoftheyear_AotySong_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_albumoftheyear_AotySong_Out(TypedDict):
+    rank: float | None
+    id: str
+    title: str
+    url: str
+    artist: str | None
+    artistUrl: str | None
+    featuring: list[str]
+    album: str | None
+    albumUrl: str | None
+    userScore: float | None
+    ratingCount: float | None
+
+class Prv_albumoftheyear_AotyAlbumsArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyAlbumsResult_Out(TypedDict):
+    results: list[Prv_albumoftheyear_AotyAlbumHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_albumoftheyear_AotyAlbumHit_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    artist: str | None
+    artistUrl: str | None
+    year: float | None
+    type: str | None
+    mustHear: bool
+    imageUrl: str | None
+
+class Prv_albumoftheyear_AotyArtistsArgs_In(TypedDict):
+    query: str
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyArtistsResult_Out(TypedDict):
+    results: list[Prv_albumoftheyear_AotyArtistHit_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+
+class Prv_albumoftheyear_AotyArtistHit_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    since: float | None
+    country: str | None
+    genres: list[str]
+    about: str | None
+    imageUrl: str | None
+
+class Prv_albumoftheyear_AotyAlbumArgs_In(TypedDict):
+    url: str
+
+class Prv_albumoftheyear_AotyAlbum_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    artists: list[Prv_albumoftheyear_AotyRef_Out]
+    releaseDate: str | None
+    type: str | None
+    labels: list[str]
+    genres: list[str]
+    mustHear: bool
+    criticScore: float | None
+    criticScoreExact: float | None
+    criticReviewCount: float | None
+    userScore: float | None
+    userScoreExact: float | None
+    userRatingCount: float | None
+    totalLength: str | None
+    tracks: list[Prv_albumoftheyear_AotyTrack_Out]
+    criticReviews: list[Prv_albumoftheyear_AotyCriticReview_Out]
+    popularUserReviews: list[Prv_albumoftheyear_AotyUserReview_Out]
+    imageUrl: str | None
+
+class Prv_albumoftheyear_AotyRef_Out(TypedDict):
+    name: str
+    url: str
+
+class Prv_albumoftheyear_AotyTrack_Out(TypedDict):
+    number: float | None
+    title: str
+    url: str | None
+    duration: str | None
+    featuring: list[str]
+    userScore: float | None
+    ratingCount: float | None
+
+class Prv_albumoftheyear_AotyCriticReview_Out(TypedDict):
+    publication: str | None
+    author: str | None
+    score: float | None
+    excerpt: str | None
+    url: str | None
+    publishedAt: str | None
+
+class Prv_albumoftheyear_AotyUserReview_Out(TypedDict):
+    user: str | None
+    score: float | None
+    text: str | None
+    likes: float | None
+
+class Prv_albumoftheyear_AotySongArgs_In(TypedDict):
+    url: str
+
+class Prv_albumoftheyear_AotySongDetail_Out(TypedDict):
+    id: str
+    url: str
+    title: str
+    artists: list[Prv_albumoftheyear_AotyRef_Out]
+    album: str | None
+    albumUrl: str | None
+    trackNumber: float | None
+    year: float | None
+    duration: str | None
+    userScore: float | None
+    userScoreExact: float | None
+    ratingCount: float | None
+    credits: list[Prv_albumoftheyear_AotyCredit_Out]
+
+class Prv_albumoftheyear_AotyCredit_Out(TypedDict):
+    name: str
+    roles: list[str]
+
+class Prv_albumoftheyear_AotyArtistArgs_In(TypedDict):
+    url: str
+
+class Prv_albumoftheyear_AotyArtist_Out(TypedDict):
+    id: str
+    name: str
+    url: str
+    formed: str | None
+    born: str | None
+    country: str | None
+    members: list[str]
+    alsoKnownAs: list[str]
+    genres: list[str]
+    criticScore: float | None
+    criticReviewCount: float | None
+    userScore: float | None
+    userRatingCount: float | None
+    releases: list[Prv_albumoftheyear_AotyRelease_Out]
+    imageUrl: str | None
+
+class Prv_albumoftheyear_AotyRelease_Out(TypedDict):
+    id: str
+    title: str
+    url: str
+    artist: str | None
+    artistUrl: str | None
+    year: float | None
+    type: str | None
+    mustHear: bool
+    imageUrl: str | None
+    criticScore: float | None
+    criticReviewCount: float | None
+    userScore: float | None
+    userRatingCount: float | None
+
+class Prv_albumoftheyear_AotyArtistSongsArgs_In(TypedDict):
+    url: str
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyTopAlbumsArgs_In(TypedDict):
+    year: NotRequired[float | str]
+    by: NotRequired[Literal["critics"] | Literal["users"]]
+    genre: NotRequired[str]
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyTopAlbumsResult_Out(TypedDict):
+    results: list[Prv_albumoftheyear_AotyChartAlbum_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
+    chart: str
+
+class Prv_albumoftheyear_AotyChartAlbum_Out(TypedDict):
+    rank: float | None
+    id: str
+    title: str
+    url: str
+    artist: str | None
+    artistUrl: str | None
+    releaseDate: str | None
+    genres: list[str]
+    criticScore: float | None
+    criticReviewCount: float | None
+    userScore: float | None
+    userRatingCount: float | None
+    imageUrl: str | None
+
+class Prv_albumoftheyear_AotyTopSongsArgs_In(TypedDict):
+    year: NotRequired[float | str]
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyReleasesArgs_In(TypedDict):
+    page: NotRequired[float]
+
+class Prv_albumoftheyear_AotyReleasesResult_Out(TypedDict):
+    results: list[Prv_albumoftheyear_AotyRelease_Out]
+    total: float | None
+    page: float
+    pageCount: float | None
+    returned: float
+    warnings: list[str]
 
 class Prv_aldi_searchProducts_args_In(TypedDict):
     query: str
@@ -24154,6 +24455,21 @@ class Prv_calendly_CalendlyRoutingFormField_Out(TypedDict):
     type: str
     required: bool
     choices: list[str]
+
+class Prv_calendly_CalendlyLandingPage_Out(TypedDict):
+    kind: Literal["profile"] | Literal["custom"]
+    url: str
+    name: str
+    description: str | None
+    imageUrl: str | None
+    timezone: str | None
+    eventTypes: list[Prv_calendly_CalendlyLandingPage_Out_eventTypes_item_Out]
+    unavailableReason: str | None
+
+class Prv_calendly_CalendlyLandingPage_Out_eventTypes_item_Out(TypedDict):
+    name: str
+    url: str
+    description: str | None
 
 class Prv_calendly_CalendlySubmitRoutingFormArgs_In(TypedDict):
     form: str
@@ -68650,6 +68966,47 @@ class Prv_hm_HmStores_Out_stores_item_Out_hours_item_Out(TypedDict):
     day: str | None
     opens: str | None
     closes: str | None
+
+class Prv_hm_HmStoreStockArgs_In(TypedDict):
+    id: str
+    query: NotRequired[str]
+    latitude: NotRequired[float]
+    longitude: NotRequired[float]
+    size: NotRequired[str]
+    page: NotRequired[float]
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_hm_HmStoreStock_Out(TypedDict):
+    id: str
+    name: str
+    color: str | None
+    near: Prv_hm_HmStoreStock_Out_near_Out
+    total: float
+    page: float
+    coverage: Prv_hm_ListCoverage_Out
+    stores: list[Prv_hm_HmStoreStock_Out_stores_item_Out]
+
+class Prv_hm_HmStoreStock_Out_near_Out(TypedDict):
+    latitude: float
+    longitude: float
+
+class Prv_hm_HmStoreStock_Out_stores_item_Out(TypedDict):
+    id: str
+    name: str | None
+    street: str | None
+    city: str | None
+    state: str | None
+    postcode: str | None
+    phone: str | None
+    distanceKm: float | None
+    sizes: list[Prv_hm_HmStoreStock_Out_stores_item_Out_sizes_item_Out]
+
+class Prv_hm_HmStoreStock_Out_stores_item_Out_sizes_item_Out(TypedDict):
+    size: str
+    inStock: bool | None
+    level: str | None
+    updatedAt: str | None
 
 class Prv_hobbylobby_HobbyLobbyProduct_Out(TypedDict):
     sku: str | None
@@ -132041,6 +132398,46 @@ class Prv_tesla_teslaVehicle_Out(TypedDict):
     isDemo: bool
     options: list[Prv_tesla_teslaOption_Out]
 
+class Prv_tesla_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_tesla_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_tesla_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_tesla_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_tesla_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_tesla_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_tesla_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_tesla_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
 class Prv_texas_gov_getSearchSummary_args_In(TypedDict):
     query: str
 
@@ -132248,6 +132645,7 @@ class Prv_texas_gov_texasGovDirectoryRow_Out(TypedDict):
     name: str
     acronym: NotRequired[str]
     url: str
+    pageUrl: NotRequired[str]
     categories: list[str]
     description: str
     agency: NotRequired[str]
@@ -147658,6 +148056,109 @@ class Prv_wellsfargo_WellsfargoCreditCardDetail_Out_currentRotatingCategories_u0
     categories: list[str]
     activationRequired: bool
 
+class Prv_wellsfargo_WellsfargoSearchArgs_u1_In(TypedDict):
+    query: str
+    after: NotRequired[str]
+    limit: NotRequired[float]
+
+class Prv_wellsfargo_WellsfargoSearchResults_Out(TypedDict):
+    query: str
+    results: list[Prv_wellsfargo_WellsfargoSearchResults_Out_results_item_Out]
+    sections: list[Prv_wellsfargo_WellsfargoSearchResults_Out_sections_item_Out]
+    coverage: Prv_wellsfargo_ListCoverage_Out
+    warnings: list[str]
+
+class Prv_wellsfargo_WellsfargoSearchResults_Out_results_item_Out(TypedDict):
+    title: str
+    url: str
+    description: str | None
+    section: str | None
+    type: str | None
+
+class Prv_wellsfargo_WellsfargoSearchResults_Out_sections_item_Out(TypedDict):
+    name: str
+    count: float
+
+class Prv_wellsfargo_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_wellsfargo_WellsfargoDepositRatesArgs_In(TypedDict):
+    zip: str
+    product: NotRequired[Literal["way2save-savings"] | Literal["platinum-savings"] | Literal["special-cd"] | Literal["standard-cd"] | Literal["business-market-rate-savings"] | Literal["business-platinum-savings"] | Literal["business-special-cd"] | Literal["business-standard-cd"]]
+    relationship: NotRequired[Literal["premier"] | Literal["prime"]]
+
+class Prv_wellsfargo_WellsfargoDepositRates_Out(TypedDict):
+    zip: str
+    products: list[Prv_wellsfargo_WellsfargoDepositRates_Out_products_item_Out]
+    warnings: list[str]
+
+class Prv_wellsfargo_WellsfargoDepositRates_Out_products_item_Out(TypedDict):
+    product: str | None
+    name: str
+    minimumOpeningDeposit: float | None
+    effectiveFrom: str | None
+    effectiveTo: str | None
+    appliesTo: str | None
+    rates: list[Prv_wellsfargo_WellsfargoDepositRates_Out_products_item_Out_rates_item_Out]
+
+class Prv_wellsfargo_WellsfargoDepositRates_Out_products_item_Out_rates_item_Out(TypedDict):
+    minBalance: float | None
+    maxBalance: float | None
+    termMonthsFrom: float | None
+    termMonthsTo: float | None
+    interestRate: float | None
+    apy: float | None
+    relationshipInterestRate: float | None
+    relationshipApy: float | None
+    renewalTermMonths: float | None
+    renewalApy: float | None
+
+class Prv_wellsfargo_WellsfargoMortgageArgs_In(TypedDict):
+    location: NotRequired[str]
+    purpose: NotRequired[Literal["purchase"] | Literal["refinance"]]
+    price: NotRequired[float]
+    downPayment: NotRequired[float]
+    homeValue: NotRequired[float]
+    mortgageBalance: NotRequired[float]
+
+class Prv_wellsfargo_WellsfargoMortgageRates_Out(TypedDict):
+    purpose: Literal["purchase"] | Literal["refinance"]
+    location: Prv_wellsfargo_WellsfargoMortgageRates_Out_location_Out
+    scenario: Prv_wellsfargo_WellsfargoMortgageRates_Out_scenario_Out
+    asOf: str | None
+    products: list[Prv_wellsfargo_WellsfargoMortgageRates_Out_products_item_Out]
+    warnings: list[str]
+
+class Prv_wellsfargo_WellsfargoMortgageRates_Out_location_Out(TypedDict):
+    city: str | None
+    county: str | None
+    state: str | None
+
+class Prv_wellsfargo_WellsfargoMortgageRates_Out_scenario_Out(TypedDict):
+    purchasePrice: float | None
+    downPayment: float | None
+    homeValue: float | None
+    mortgageBalance: float | None
+
+class Prv_wellsfargo_WellsfargoMortgageRates_Out_products_item_Out(TypedDict):
+    name: str
+    rateType: str | None
+    term: str | None
+    loanAmount: float | None
+    interestRate: float | None
+    apr: float | None
+    monthlyPayment: float | None
+    discountPointsPercent: float | None
+    discountPointsAmount: float | None
+    closingCosts: float | None
+    mortgageInsurance: float | None
+    assumedCreditScore: float | None
+
 class Prv_westelm_WsgcSearchArgs_In(TypedDict):
     query: str
     sort: NotRequired[Literal["relevance"] | Literal["price_ascending"] | Literal["price_descending"]]
@@ -151075,6 +151576,51 @@ class Prv_x_ai_x_aiMediaPrice_Out(TypedDict):
     model: str
     cost: str
 
+class Prv_xfinity_XfinityAccountSummary_Out(TypedDict):
+    services: list[Prv_xfinity_XfinityAccountSummary_Out_services_item_Out]
+    internetPlan: Prv_xfinity_XfinityAccountSummary_Out_internetPlan_u0_Out | None
+    balanceDue: float
+    dueDate: str | None
+
+class Prv_xfinity_XfinityAccountSummary_Out_services_item_Out(TypedDict):
+    line: str
+    subscribed: bool | None
+    status: str | None
+
+class Prv_xfinity_XfinityAccountSummary_Out_internetPlan_u0_Out(TypedDict):
+    name: str
+    download: str | None
+    upload: str | None
+
+class Prv_xfinity_XfinityOutageStatus_Out(TypedDict):
+    outage: bool
+    affected: list[str]
+    message: str | None
+
+class Prv_xfinity_XfinityEquipment_Out(TypedDict):
+    equipment: list[Prv_xfinity_XfinityEquipment_Out_equipment_item_Out]
+    total: float
+    coverage: Prv_xfinity_ListCoverage_Out
+
+class Prv_xfinity_XfinityEquipment_Out_equipment_item_Out(TypedDict):
+    line: str
+    make: str | None
+    model: str | None
+    serialNumber: str | None
+    activationStatus: str | None
+
+class Prv_xfinity_ListCoverage_Out(TypedDict):
+    returned: float
+    found: float
+    available: float | None
+    partial: bool | None
+    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
+    nextCursor: str | None
+
+class Prv_xfinity_XfinityRewards_Out(TypedDict):
+    enrolled: bool
+    eligible: bool
+
 class Prv_xfinity_XfinityBill_Out(TypedDict):
     balanceDue: float
     newCharges: float | None
@@ -151093,14 +151639,6 @@ class Prv_xfinity_XfinityBillingHistory_Out(TypedDict):
 class Prv_xfinity_XfinityBillingHistory_Out_statements_item_Out(TypedDict):
     id: str
     statementDate: str
-
-class Prv_xfinity_ListCoverage_Out(TypedDict):
-    returned: float
-    found: float
-    available: float | None
-    partial: bool | None
-    stopReason: Literal["source-failed"] | Literal["source-cap"] | Literal["limit"] | Literal["complete"] | Literal["unknown"]
-    nextCursor: str | None
 
 class Prv_xfinity_XfinityDataUsage_Out(TypedDict):
     metered: bool
@@ -158191,6 +158729,27 @@ class Prv_aarp(Protocol):
         player links.
         """
 
+    async def listGames(self, args: Prv_aarp_listGames_args_In | None = None, /) -> Prv_aarp_AarpGames_Out:
+        """Lists AARP's online games by name or words, with link, description and the AARP Rewards
+        points or members-only mark where AARP states one.
+        """
+
+    async def estimateSocialSecurityBenefits(self, args: Prv_aarp_estimateSocialSecurityBenefits_args_In, /) -> Prv_aarp_AarpSocialSecurityEstimate_Out:
+        """Estimates the monthly Social Security benefit at each claiming age from 62 to 70 from
+        birth date and yearly salary (or a benefit you already know), with AARP's calculator
+        arithmetic.
+        """
+
+    async def calculateRequiredMinimumDistribution(self, args: Prv_aarp_calculateRequiredMinimumDistribution_args_In, /) -> Prv_aarp_AarpRmd_Out:
+        """Works out the required minimum distribution from a retirement account from its December
+        31 balance and birth year, for one year or a schedule of years (Uniform Lifetime Table).
+        """
+
+    async def listNewsletters(self, /) -> Prv_aarp_listNewsletters_return_Out:
+        """Lists AARP's email newsletters with how often each is sent, what it covers, its sign-up
+        link and its subscribe id where AARP gives one.
+        """
+
     async def signup(self, args: Any, /) -> Prv_aarp_signup_return_u0_Out | Prv_aarp_signup_return_u1_Out | Prv_aarp_signup_return_u2_Out | Prv_aarp_signup_return_u3_Out:
         """Makes a NEW AARP account with the person's own email and password, in a session. Pauses
         with `needs_code` / `needs_phone` whenever the site wants something only the person has;
@@ -159709,6 +160268,61 @@ class Prv_albertsons(Protocol):
         """Lists every deal across every live flyer at one Albertsons store, each tagged with its
         flyer: the broader sibling of getWeeklyAd.
         """
+
+class Prv_albumoftheyear(Protocol):
+    """Search Album of the Year (albumoftheyear.org) for songs, albums and artists, and read
+    critic scores, user ratings, reviews, track lists and the best albums and songs of any
+    year.
+    """
+
+    async def searchSongs(self, args: Prv_albumoftheyear_AotySearchSongsArgs_In, /) -> Prv_albumoftheyear_AotySongsResult_Out:
+        """Searches albumoftheyear.org (Album of the Year, AOTY) for a song by title, with or
+        without the artist, and returns each matching song's user score out of 100, rating
+        count, artist, album and url. The site's own search has no songs, so these come from
+        artists with a release of that title; pass artist for a deep cut.
+        """
+
+    async def searchAlbums(self, args: Prv_albumoftheyear_AotyAlbumsArgs_In, /) -> Prv_albumoftheyear_AotyAlbumsResult_Out:
+        """Searches albumoftheyear.org for albums, EPs, singles and music videos by title or
+        artist: year, type and url, 60 a page. Scores are on getAlbum.
+        """
+
+    async def searchArtists(self, args: Prv_albumoftheyear_AotyArtistsArgs_In, /) -> Prv_albumoftheyear_AotyArtistsResult_Out:
+        """Searches albumoftheyear.org for artists by name: start year, country, genres and url, 60
+        a page.
+        """
+
+    async def getAlbum(self, args: Prv_albumoftheyear_AotyAlbumArgs_In, /) -> Prv_albumoftheyear_AotyAlbum_Out:
+        """Reads one album or single from its url: critic and user score out of 100, release date,
+        labels, genres, track list with each song's score, every critic review with its excerpt
+        and link, and popular user reviews.
+        """
+
+    async def getSong(self, args: Prv_albumoftheyear_AotySongArgs_In, /) -> Prv_albumoftheyear_AotySongDetail_Out:
+        """Reads one song from its url: user score out of 100, rating count, album, track number,
+        year, duration and credits.
+        """
+
+    async def getArtist(self, args: Prv_albumoftheyear_AotyArtistArgs_In, /) -> Prv_albumoftheyear_AotyArtist_Out:
+        """Reads one artist from its url: critic and user score out of 100, members, genres,
+        country and the featured discography with each release's scores.
+        """
+
+    async def listArtistSongs(self, args: Prv_albumoftheyear_AotyArtistSongsArgs_In, /) -> Prv_albumoftheyear_AotySongsResult_Out:
+        """Lists one artist's songs from best to worst user score, 50 a page."""
+
+    async def listTopAlbums(self, args: Prv_albumoftheyear_AotyTopAlbumsArgs_In | None = None, /) -> Prv_albumoftheyear_AotyTopAlbumsResult_Out:
+        """Lists the highest rated albums of a year, a decade or all time, ranked by critics or by
+        users, or by critics within one genre. 25 a page.
+        """
+
+    async def listTopSongs(self, args: Prv_albumoftheyear_AotyTopSongsArgs_In | None = None, /) -> Prv_albumoftheyear_AotySongsResult_Out:
+        """Lists the songs users rated highest in a year, a decade or all time, with artist, album
+        and score. 50 a page.
+        """
+
+    async def listNewReleases(self, args: Prv_albumoftheyear_AotyReleasesArgs_In | None = None, /) -> Prv_albumoftheyear_AotyReleasesResult_Out:
+        """Lists this week's new album releases with the scores they have so far, 60 a page."""
 
 class Prv_aldi(Protocol):
     """ALDI US grocery stores (aldi.us): search products and read one product's price and stock
@@ -164227,9 +164841,11 @@ class Prv_bing(Protocol):
         behaviour and is the reliable one — the query is asked TWICE down the same exit, and an
         answer that differs the second time is a random decoy, because a query Bing can actually
         answer is stable across repeats (measured 2026-09-12: 1.00 repeat overlap on every
-        answerable query, 0.00 on every unanswerable one, nothing in between). A
-        partially-relevant result set is still not caught, so treat the rows as Bing's best
-        offer rather than as proof anything matched.
+        answerable query, 0.00 on every unanswerable one, nothing in between). Rows that share
+        no word with the query's subject (title, snippet or url) are DROPPED from `results` and
+        named in `warnings`, so a fully unrelated answer comes back empty with that warning. A
+        partially-relevant result set is still not caught, so treat the remaining rows as Bing's
+        best offer rather than as proof anything matched.
         """
 
     async def searchWebBrowser(self, args: Prv_bing_searchWebBrowser_args_In, /) -> Prv_bing_BingSearchResult_Out:
@@ -166640,6 +167256,16 @@ class Prv_calendly(Protocol):
         used. Takes the form uuid or any url carrying it (a "request a demo" page embeds
         "calendly.com/api/form_builder/forms/<uuid>/submissions"). A form that routes an
         external HubSpot or Marketo form has no questions of its own. Never submits anything.
+        """
+
+    async def getLandingPage(self, page: str, /) -> Prv_calendly_CalendlyLandingPage_Out:
+        """Reads the page a Calendly link opens when it lists several things to book (Calendly
+        calls it a landing page): its name, text and picture, and every event on it with its own
+        bookable url. Takes a profile or team slug or url ("https://calendly.com/nutrafol"), or
+        a calendly.com/d/ link to a landing page an organization put together. `kind` says
+        which: "profile" is the page every user and team has, "custom" is one an organization
+        built. A /d/ link that opens a single event or a routing form is refused, naming the
+        function that reads it. Never books anything.
         """
 
     async def submitRoutingForm(self, args: Prv_calendly_CalendlySubmitRoutingFormArgs_In, /) -> Prv_calendly_CalendlySubmitRoutingFormResult_Out:
@@ -186331,6 +186957,11 @@ class Prv_hm(Protocol):
     async def findStores(self, args: Prv_hm_HmStoreArgs_In | str, /) -> Prv_hm_HmStores_Out:
         """Finds H&M US stores by city, state, ZIP or mall name, or nearest a latitude and
         longitude, with address, phone and opening hours.
+        """
+
+    async def getStoreAvailability(self, args: Prv_hm_HmStoreStockArgs_In, /) -> Prv_hm_HmStoreStock_Out:
+        """Says which H&M US stores near a city, ZIP or point have an article in stock, size by
+        size.
         """
 
 class Prv_hobbylobby(Protocol):
@@ -209654,8 +210285,9 @@ class Prv_slickdeals(Protocol):
 
     async def searchDeals(self, query: str | Prv_slickdeals_SlickdealsSearchArgs_In, /) -> list[Prv_slickdeals_SlickdealsDeal_Out]:
         """Searches Slickdeals deal threads by keyword, e.g. "laptop" or "airpods", newest first,
-        each with price, store, thumb score and its thread URL. 25 at a time: for older deals,
-        pass `coverage.nextCursor` back as `after`, e.g. { query: "laptop", after:
+        each with price, store, thumb score and its thread URL. Only titles matching the search
+        words are returned. Each page checks up to 25 threads and can have zero matches. For
+        older deals, pass `coverage.nextCursor` back as `after`, e.g. { query: "laptop", after:
         deals.coverage.nextCursor }. New deals push the older ones down, so between calls some
         can repeat or be missed.
         """
@@ -213576,6 +214208,18 @@ class Prv_tesla(Protocol):
         mx, ct (Cybertruck).
         """
 
+    async def signup(self, args: Any, /) -> Prv_tesla_signup_return_u0_Out | Prv_tesla_signup_return_u1_Out | Prv_tesla_signup_return_u2_Out | Prv_tesla_signup_return_u3_Out:
+        """Makes a NEW Tesla account with the person's own email and password, in a session. Pauses
+        with `needs_code` / `needs_phone` whenever the site wants something only the person has;
+        continue with `confirmSignup` in the same session. Ends `signed_up` with the login saved
+        and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_tesla_confirmSignup_return_u0_Out | Prv_tesla_confirmSignup_return_u1_Out | Prv_tesla_confirmSignup_return_u2_Out | Prv_tesla_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_texas_gov(Protocol):
     """Texas.gov, the State of Texas portal: search the site, its services and agencies
     directory, FAQs, topic guides, county property-tax links and the open data portal
@@ -213666,9 +214310,9 @@ class Prv_texas_gov(Protocol):
 
     async def listServices(self, args: Prv_texas_gov_listServices_args_In, /) -> Prv_texas_gov_texasGovDirectoryPage_Out:
         """Lists the online state services in one services-directory category (`categoryId` from
-        listServiceCategories), with each service's name, description, owning agency and the
-        link where it is done. `perPage` 10, 15, 25, 50 or 100; `page` is 1-based. Public pages,
-        no account.
+        listServiceCategories), with each service's name, description, owning agency, the link
+        where it is done and its Texas.gov `pageUrl` (pass that to getService). `perPage` 10,
+        15, 25, 50 or 100; `page` is 1-based. Public pages, no account.
         """
 
     async def listServiceCategories(self, /) -> list[Prv_texas_gov_texasGovCategory_Out]:
@@ -220105,6 +220749,21 @@ class Prv_wellsfargo(Protocol):
         listing row plus the card page's own reward terms (what each category earns and covers).
         """
 
+    async def search(self, query: str | Prv_wellsfargo_WellsfargoSearchArgs_u1_In, /) -> Prv_wellsfargo_WellsfargoSearchResults_Out:
+        """Searches wellsfargo.com for a phrase ("wire transfer fee"): each matching page's title,
+        description, link and section, with the count per section, continued with after.
+        """
+
+    async def getDepositRates(self, args: Prv_wellsfargo_WellsfargoDepositRatesArgs_In, /) -> Prv_wellsfargo_WellsfargoDepositRates_Out:
+        """Wells Fargo's published savings and CD rates for a ZIP code: interest rate, APY and
+        relationship APY by balance tier and term, for personal or business accounts.
+        """
+
+    async def getMortgageRates(self, args: Prv_wellsfargo_WellsfargoMortgageArgs_In, /) -> Prv_wellsfargo_WellsfargoMortgageRates_Out:
+        """Today's Wells Fargo purchase or refinance mortgage rates for a city or ZIP, home price
+        and down payment: rate, APR, monthly payment, points and closing costs by product.
+        """
+
 class Prv_westelm(Protocol):
     """West Elm (modern furniture and home decor). Searches the catalog with current and
     regular price, sale flag, description and images.
@@ -222034,6 +222693,27 @@ class Prv_xfinity(Protocol):
     logged out, and the caller's own bill, usage, equipment and appointments when they sign
     in.
     """
+
+    async def getAccountSummary(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityAccountSummary_Out:
+        """Reads the signed-in caller's Xfinity account: each service line with its status, the
+        internet plan tier, current balance (US dollars) and due date. The service address is
+        not returned.
+        """
+
+    async def getOutageStatus(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityOutageStatus_Out:
+        """Says whether Xfinity reports an outage for the signed-in caller's account, which
+        services it affects and the site's message. No estimated fix time is returned.
+        """
+
+    async def listEquipment(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityEquipment_Out:
+        """Lists the Xfinity equipment on the signed-in caller's account by service line: make,
+        model, serial number and activation status.
+        """
+
+    async def getRewards(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityRewards_Out:
+        """Says whether the signed-in caller is eligible for and enrolled in Xfinity Rewards.
+        Points and tier are not returned.
+        """
 
     async def getBill(self, opts: ConnectionOption | None = None, /) -> Prv_xfinity_XfinityBill_Out:
         """Reads the signed-in caller's current Xfinity bill: balance due, new charges, past-due
@@ -224254,6 +224934,7 @@ class BowmarkProviders(Protocol):
     akc_org: Prv_akc_org
     alaskaair: Prv_alaskaair
     albertsons: Prv_albertsons
+    albumoftheyear: Prv_albumoftheyear
     aldi: Prv_aldi
     alexandria_firecrawl_dev: Prv_alexandria_firecrawl_dev
     algora: Prv_algora

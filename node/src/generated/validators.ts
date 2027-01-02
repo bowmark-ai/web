@@ -5,13 +5,13 @@
 // declares no readable argument shape — not an absent one, which is what the
 // guard fails closed on.
 //
-// Manifest version: c6dd942b090814cc7e19537a74e3da1ed0cd9e665e670eadb03e7477a217ffff
-// 9066 checked, 20 unchecked.
+// Manifest version: deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776
+// 9091 checked, 20 unchecked.
 
 import type { ValidatorTable } from "../validate.js";
 
 export const VALIDATORS: ValidatorTable = {
-  "version": "c6dd942b090814cc7e19537a74e3da1ed0cd9e665e670eadb03e7477a217ffff",
+  "version": "deee4532aff6af3b2c452b798ab43b2d64030db274596754d0f2d832b9d3a776",
   "units": {
     "address_validation": {
       "defs": {
@@ -10760,6 +10760,131 @@ export const VALIDATORS: ValidatorTable = {
             "optional": true
           }
         ],
+        "listGames": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "page",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "pageSize",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": true
+          }
+        ],
+        "estimateSocialSecurityBenefits": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "birthDate",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "birthYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "salary",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "projectedBenefit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "calculateRequiredMinimumDistribution": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "balance",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "birthYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "year",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "years",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "annualReturnPercent",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "spouseBirthYear",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            },
+            "optional": false
+          }
+        ],
+        "listNewsletters": [],
         "signup": [
           {
             "name": "args",
@@ -10780,22 +10905,26 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "search": "da05094ed5c01822",
-        "getArticle": "c40c004092a7661d",
-        "listSections": "966fdb6ed66f73f1",
-        "listSectionArticles": "9f55df21efc3f87e",
-        "searchOffers": "814d6b61ae36868b",
-        "getOffer": "063a9ff0990ecd73",
-        "searchEvents": "f1e589e246e6eb81",
-        "getEvent": "71f6e49917a28e14",
-        "searchScamReports": "baeb469a2c122de4",
-        "getScamReport": "12a1fd2ea106618b",
-        "listStates": "0c146e434ec5070f",
-        "getStatePage": "d90480afe375daa9",
-        "searchVideos": "7d34ea22b1da9293",
-        "listPodcastEpisodes": "c2b0435449fde323",
-        "signup": "a0cc41e154d2a2ad",
-        "confirmSignup": "b4603bd0031715db"
+        "search": "80b55d986d27df13",
+        "getArticle": "d13b8d62cda04260",
+        "listSections": "0ffa9df65baa707f",
+        "listSectionArticles": "8029c51205cec578",
+        "searchOffers": "b763e77a785d8daf",
+        "getOffer": "8fc5e48b3fdb495f",
+        "searchEvents": "a29ed4b123a88d77",
+        "getEvent": "daab0053ba4caef0",
+        "searchScamReports": "a823b03cb5720c3f",
+        "getScamReport": "ea6fdc69dcae93a1",
+        "listStates": "1e04443fa7db682c",
+        "getStatePage": "3b0ca6f927a9bc3c",
+        "searchVideos": "e2f8b327f18d2527",
+        "listPodcastEpisodes": "75743ffa0c7a435a",
+        "listGames": "ba12ca0ba0a019b7",
+        "estimateSocialSecurityBenefits": "612e35001cad4106",
+        "calculateRequiredMinimumDistribution": "9d3cfe1ae2ff5738",
+        "listNewsletters": "1f312c7def3fc713",
+        "signup": "76278e2d292978ba",
+        "confirmSignup": "204880b37f2dbde1"
       }
     },
     "providers.aauto": {
@@ -17155,6 +17284,333 @@ export const VALIDATORS: ValidatorTable = {
         "findStores": "49ec5a0b27279ff6",
         "getWeeklyAd": "f680da3e39615744",
         "listDeals": "0b86e58f0128d27a"
+      }
+    },
+    "providers.albumoftheyear": {
+      "defs": {
+        "AotyAlbumArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "AotyAlbumsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotyArtistArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "AotyArtistSongsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotyArtistsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotyReleasesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotySearchSongsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "artist",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotySongArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "url",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            }
+          ]
+        },
+        "AotyTopAlbumsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "by",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "critics"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "users"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "genre",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "AotyTopSongsArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "year",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "number"
+                  },
+                  {
+                    "k": "string"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        }
+      },
+      "functions": {
+        "searchSongs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotySearchSongsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchAlbums": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyAlbumsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "searchArtists": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyArtistsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getAlbum": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyAlbumArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getSong": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotySongArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getArtist": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyArtistArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listArtistSongs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyArtistSongsArgs"
+            },
+            "optional": false
+          }
+        ],
+        "listTopAlbums": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyTopAlbumsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listTopSongs": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyTopSongsArgs"
+            },
+            "optional": true
+          }
+        ],
+        "listNewReleases": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "AotyReleasesArgs"
+            },
+            "optional": true
+          }
+        ]
+      },
+      "digests": {
+        "searchSongs": "5dc98daf44aee620",
+        "searchAlbums": "875a9949f5c6c336",
+        "searchArtists": "3c4a06493b35f5cf",
+        "getAlbum": "196b28429fddb53a",
+        "getSong": "f8c58a7d2db3983b",
+        "getArtist": "8c1c040186901a09",
+        "listArtistSongs": "6a7f9234cdee9d23",
+        "listTopAlbums": "f588c7d2e0cf3a98",
+        "listTopSongs": "d4ffcbfdcdd5b567",
+        "listNewReleases": "c772a9bc2f539b31"
       }
     },
     "providers.aldi": {
@@ -47533,6 +47989,15 @@ export const VALIDATORS: ValidatorTable = {
             "optional": false
           }
         ],
+        "getLandingPage": [
+          {
+            "name": "page",
+            "schema": {
+              "k": "string"
+            },
+            "optional": false
+          }
+        ],
         "submitRoutingForm": [
           {
             "name": "args",
@@ -48337,45 +48802,46 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getEventTypes": "ff65b6a9be09dfba",
-        "getAvailability": "b3d566fa9b117e82",
-        "getBookingForm": "3cf6e0a9512a2d0d",
-        "getBooking": "7ce68b433cff346d",
-        "bookMeeting": "46a54050bdc43cd1",
-        "rescheduleBooking": "91425b9b2843ed14",
-        "cancelBooking": "114ba9d17c93abf2",
-        "getRoutingForm": "78458d7ff27165bc",
-        "submitRoutingForm": "a1c8d3df298c4dcf",
-        "voteOnMeetingPoll": "7f4c3be0b0b7daa9",
-        "listPackages": "7b91fe8dda1281a7",
-        "findProfiles": "baa36db2c1462d8c",
-        "getMyAccount": "69d49957cf16795f",
-        "listMyEventTypes": "5f65528c16db3083",
-        "listScheduledEvents": "2701fdceacc8308b",
-        "getScheduledEvent": "8610a1dc5e99da80",
-        "listAvailabilitySchedules": "58f6a8af839e15a5",
-        "listConnectedCalendars": "0584a9771b5ef48c",
-        "listContacts": "aa82d2ec12145a57",
-        "listRoutingForms": "c48b3f9e00823d8c",
-        "listRoutingFormSubmissions": "21790445065b7c0c",
-        "listWorkflows": "dc6f8aa10406b42a",
-        "listOrganizationMembers": "fea8488d5dd45bde",
-        "createEventType": "9fea2bb8c21a6738",
-        "setEventTypeActive": "889c2c53cc72d2e6",
-        "deleteEventType": "deb830c35b6a1c1f",
-        "createSingleUseLink": "d781eab199ad83cb",
-        "updateEventType": "fc0203ca0c937c4b",
-        "updateAvailabilitySchedule": "e3a2bd305384bd6d",
-        "addDateOverride": "cbd9d12a25bbe0da",
-        "createOneOffMeeting": "011045164071def9",
-        "createMeetingPoll": "011045164071def9",
-        "cancelScheduledEvent": "a2736781d2cc8f86",
-        "markNoShow": "1a3ade5174ddb999",
-        "inviteOrganizationMember": "6d3a5ab42cc6a24d",
-        "updateProfile": "377779431425a513",
-        "setProfilePicture": "38540f00e83d025d",
-        "signup": "2fd6cac27d97547f",
-        "confirmSignup": "282e2e6524a0962e"
+        "getEventTypes": "3f87c0e00c773367",
+        "getAvailability": "54e3e08bbf84c1a9",
+        "getBookingForm": "afeed4d975439947",
+        "getBooking": "32885a28f6df943e",
+        "bookMeeting": "897a47c042609b4d",
+        "rescheduleBooking": "30d2e07d07fefec7",
+        "cancelBooking": "a19eba134e5e3338",
+        "getRoutingForm": "50ca768f5eaa5371",
+        "getLandingPage": "6a5bc38d4cc79719",
+        "submitRoutingForm": "2f282302debb2bf5",
+        "voteOnMeetingPoll": "03c7746415401604",
+        "listPackages": "157cdaa44591e38d",
+        "findProfiles": "e53c509a79bfd826",
+        "getMyAccount": "45203fa0aee8b87e",
+        "listMyEventTypes": "4252e0b87259eee7",
+        "listScheduledEvents": "1f69ead4ffca5bc8",
+        "getScheduledEvent": "f10e74998c5c1730",
+        "listAvailabilitySchedules": "feafe34bb8088759",
+        "listConnectedCalendars": "0a2fb8e460eaccb7",
+        "listContacts": "3f6aadbb5d9d321a",
+        "listRoutingForms": "0e6e9ba959924f6f",
+        "listRoutingFormSubmissions": "a21dd205dfd87202",
+        "listWorkflows": "7fde15ef793b3834",
+        "listOrganizationMembers": "4875fd3290b865c3",
+        "createEventType": "a55d35ccdb6347f9",
+        "setEventTypeActive": "b9f565a5805aa25a",
+        "deleteEventType": "d80efb073f90bd62",
+        "createSingleUseLink": "330d6294f2d8b5ec",
+        "updateEventType": "a858756b30b8fd5a",
+        "updateAvailabilitySchedule": "a70a0371376e7be2",
+        "addDateOverride": "fd9a42bd5852be43",
+        "createOneOffMeeting": "e98ef633569987b2",
+        "createMeetingPoll": "e98ef633569987b2",
+        "cancelScheduledEvent": "5318d089e105f4f7",
+        "markNoShow": "89541b7e7a02de27",
+        "inviteOrganizationMember": "97430a40771c2d5b",
+        "updateProfile": "038ecc48fedf561d",
+        "setProfilePicture": "28954bca35c0e639",
+        "signup": "165feb0754023cc2",
+        "confirmSignup": "28d723058c117d4f"
       }
     },
     "providers.caliberhealth": {
@@ -139788,6 +140254,67 @@ export const VALIDATORS: ValidatorTable = {
               "optional": true
             }
           ]
+        },
+        "HmStoreStockArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "id",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "query",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "latitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "longitude",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "size",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "page",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "after",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "limit",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
         }
       },
       "functions": {
@@ -139940,16 +140467,27 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "getStoreAvailability": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "HmStoreStockArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "searchProducts": "8ce631317fb26465",
-        "getSearchSuggestions": "b23a74a245475d09",
-        "listCategories": "bbf5020324e7d0ba",
-        "browseCategory": "5ee13d9f8b9835d3",
-        "getProduct": "aef1ddd699ec7d2f",
-        "getProductReviews": "be95f2889934eb17",
-        "findStores": "a8b71f0468942b93"
+        "searchProducts": "57110c1f0016668a",
+        "getSearchSuggestions": "e4fb3aeae52cfe31",
+        "listCategories": "c2c4a70e2dc9c0f0",
+        "browseCategory": "2b52c0dbab42e897",
+        "getProduct": "c69dd22b32c4b278",
+        "getProductReviews": "f9c81c415b3c2945",
+        "findStores": "4e323e7e81441197",
+        "getStoreAvailability": "d1c8042393d71f73"
       }
     },
     "providers.hobbylobby": {
@@ -275956,6 +276494,24 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "signup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
+        ],
+        "confirmSignup": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "any"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
@@ -275974,7 +276530,9 @@ export const VALIDATORS: ValidatorTable = {
         "listModels": "5bb5f70ccf5899ee",
         "getLocation": "0bab322488f2243a",
         "findLocations": "bf9d1c277448f4f6",
-        "searchInventory": "c3cb058b222dbe48"
+        "searchInventory": "c3cb058b222dbe48",
+        "signup": "0ddf2b00638b5297",
+        "confirmSignup": "1c23aae034973028"
       }
     },
     "providers.texas_gov": {
@@ -276407,25 +276965,25 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getSearchSummary": "d7d02a2b178cd1b5",
-        "searchOpenData": "d6e9370667e597f9",
-        "getDataset": "5483b2aa73aef2cb",
-        "queryOpenData": "23c846643f4e2db5",
-        "listFaqs": "aaa8facefd078962",
-        "getFaq": "7b4dbac2fe01dcf6",
-        "searchPropertyTaxDirectory": "731f5da16a6e8d0d",
-        "getSitewideAlerts": "e8293bb442b794df",
-        "getAgency": "4bf05f92cd4dcded",
-        "getService": "64a375c5b7145b37",
-        "getTopic": "4488cb6ad518462f",
-        "listAgencies": "e0e6b3ad2ba47b71",
-        "listAgencyCategories": "5db8485b8a322403",
-        "listFaqCategories": "5db8485b8a322403",
-        "listServices": "a21d7371911edd0a",
-        "listServiceCategories": "5db8485b8a322403",
-        "listTopics": "32bd4ca686e3e464",
-        "searchDirectory": "c938379c38b03426",
-        "searchSite": "39f3395dabf7351a"
+        "getSearchSummary": "48523dceb0a1730c",
+        "searchOpenData": "e4bc32eae5c2310f",
+        "getDataset": "7638acec9f8d5649",
+        "queryOpenData": "48c8551d9c32c476",
+        "listFaqs": "0d24b7189c1f4c10",
+        "getFaq": "11d6c8884f71bc55",
+        "searchPropertyTaxDirectory": "33580829da55d452",
+        "getSitewideAlerts": "85e46d7409c811df",
+        "getAgency": "4d303dd1163533a3",
+        "getService": "6ba54d0d5fbcf922",
+        "getTopic": "98a5570b3905d87d",
+        "listAgencies": "f3bd519c2ac33320",
+        "listAgencyCategories": "510ccd6754cd0363",
+        "listFaqCategories": "510ccd6754cd0363",
+        "listServices": "5a52930715b1a3fa",
+        "listServiceCategories": "510ccd6754cd0363",
+        "listTopics": "a8d49b52cd0cc3d2",
+        "searchDirectory": "f6518478cb7673f0",
+        "searchSite": "447702b2fe5bf885"
       }
     },
     "providers.texas_lottery": {
@@ -306872,6 +307430,167 @@ export const VALIDATORS: ValidatorTable = {
               ]
             }
           ]
+        },
+        "WellsfargoDepositRatesArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "zip",
+              "schema": {
+                "k": "string"
+              },
+              "optional": false
+            },
+            {
+              "name": "product",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "way2save-savings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "platinum-savings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "special-cd"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "standard-cd"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business-market-rate-savings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business-platinum-savings"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business-special-cd"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "business-standard-cd"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "relationship",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "premier"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "prime"
+                  }
+                ]
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WellsfargoMortgageArgs": {
+          "k": "object",
+          "props": [
+            {
+              "name": "location",
+              "schema": {
+                "k": "string"
+              },
+              "optional": true
+            },
+            {
+              "name": "purpose",
+              "schema": {
+                "k": "union",
+                "of": [
+                  {
+                    "k": "literal",
+                    "v": "purchase"
+                  },
+                  {
+                    "k": "literal",
+                    "v": "refinance"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            {
+              "name": "price",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "downPayment",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "homeValue",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            },
+            {
+              "name": "mortgageBalance",
+              "schema": {
+                "k": "number"
+              },
+              "optional": true
+            }
+          ]
+        },
+        "WellsfargoSearchArgs": {
+          "k": "union",
+          "of": [
+            {
+              "k": "string"
+            },
+            {
+              "k": "object",
+              "props": [
+                {
+                  "name": "query",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": false
+                },
+                {
+                  "name": "after",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                },
+                {
+                  "name": "limit",
+                  "schema": {
+                    "k": "number"
+                  },
+                  "optional": true
+                }
+              ]
+            }
+          ]
         }
       },
       "functions": {
@@ -306885,11 +307604,44 @@ export const VALIDATORS: ValidatorTable = {
             },
             "optional": false
           }
+        ],
+        "search": [
+          {
+            "name": "query",
+            "schema": {
+              "k": "ref",
+              "name": "WellsfargoSearchArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getDepositRates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WellsfargoDepositRatesArgs"
+            },
+            "optional": false
+          }
+        ],
+        "getMortgageRates": [
+          {
+            "name": "args",
+            "schema": {
+              "k": "ref",
+              "name": "WellsfargoMortgageArgs"
+            },
+            "optional": false
+          }
         ]
       },
       "digests": {
-        "listCreditCards": "769612fe24716ba6",
-        "getCreditCard": "3418b7ac1b194d78"
+        "listCreditCards": "bb13606740146037",
+        "getCreditCard": "757278e256b41a3a",
+        "search": "5acc78f50801e2c7",
+        "getDepositRates": "a3679d603905f288",
+        "getMortgageRates": "0d686175abdcf329"
       }
     },
     "providers.westelm": {
@@ -316647,6 +317399,90 @@ export const VALIDATORS: ValidatorTable = {
     "providers.xfinity": {
       "defs": {},
       "functions": {
+        "getAccountSummary": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getOutageStatus": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "listEquipment": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
+        "getRewards": [
+          {
+            "name": "opts",
+            "schema": {
+              "k": "object",
+              "props": [
+                {
+                  "name": "connection",
+                  "schema": {
+                    "k": "string"
+                  },
+                  "optional": true
+                }
+              ],
+              "index": {
+                "k": "any"
+              }
+            },
+            "optional": true
+          }
+        ],
         "getBill": [
           {
             "name": "opts",
@@ -317028,28 +317864,32 @@ export const VALIDATORS: ValidatorTable = {
         ]
       },
       "digests": {
-        "getBill": "188ef9d262014766",
-        "listBillingHistory": "b5822d4f29160d13",
-        "getDataUsage": "c6bb05e953851ae0",
-        "listServiceAppointments": "d104e776697895ce",
-        "checkMobileCoverage": "bd7e2f91fcd503ba",
-        "findWifiHotspots": "a1620d1243b0af5c",
-        "checkServiceAvailability": "4084cf1160d436be",
-        "getBroadbandLabel": "8348d3278402ba42",
-        "listHomeSecurityPlans": "c0ba2560da72ad03",
-        "searchDevices": "713746e07b1b2be5",
-        "listDeals": "f971816817709060",
-        "getChannelLineup": "20c612eafa58e616",
-        "listTvAddOns": "423f757d26091bbb",
-        "listTvPackages": "8aa15cf6784a570e",
-        "listInternetPlans": "bf704d6421a66907",
-        "listMobilePlans": "279c2162c37148a6",
-        "getInternationalCallingRates": "02dd2de0328cc14b",
-        "getMobileRoamingRates": "790ccbbdf5ea514e",
-        "findStores": "fb6abc2cdf006d35",
-        "getStore": "9d3df722a3a7771e",
-        "searchSupportArticles": "b66c0dc9f8f9a335",
-        "getSupportArticle": "d071bfc565862804"
+        "getAccountSummary": "886e2bfd329fbe2e",
+        "getOutageStatus": "8992f101ed1d852c",
+        "listEquipment": "64aa3bf777d8c569",
+        "getRewards": "d289e10afd7d54b2",
+        "getBill": "a9e826f7f79ee65d",
+        "listBillingHistory": "71f75669dfb3276a",
+        "getDataUsage": "f6d30c002d65cc59",
+        "listServiceAppointments": "f05e0e77420ff2c5",
+        "checkMobileCoverage": "ca2b6992c5efe026",
+        "findWifiHotspots": "4c890649134e6f09",
+        "checkServiceAvailability": "dbcf946ba25d028c",
+        "getBroadbandLabel": "6b811454b4d99a64",
+        "listHomeSecurityPlans": "cfdba5da8e189dcc",
+        "searchDevices": "952148d8aaa2bc6a",
+        "listDeals": "8760e671ce34c55a",
+        "getChannelLineup": "515bfe3d427f01ff",
+        "listTvAddOns": "9d9e50c9d98df545",
+        "listTvPackages": "4c28a4eea7dedf10",
+        "listInternetPlans": "0ba4a7cc563b3d88",
+        "listMobilePlans": "3c6a440a6e996346",
+        "getInternationalCallingRates": "f2b6e9ded33b3093",
+        "getMobileRoamingRates": "29ed0c579dfa08c4",
+        "findStores": "65b9645995527e30",
+        "getStore": "d0dbfc95ec6e9332",
+        "searchSupportArticles": "c14cd4d1aa259cdf",
+        "getSupportArticle": "6e68c32050e43bed"
       }
     },
     "providers.xola": {
