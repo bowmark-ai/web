@@ -5,8 +5,8 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 60a51767a64e7af87fc1b705b339b055241e0b7d4b211e98bf4a4dae6e613d63
-# 103 capabilities, 1408 providers, 9039 typed functions, 20 refused.
+# Manifest version: 57df8d045c74142bf3e97d9fdfeb60db9fbce03e157217f1199f977bc29ede29
+# 103 capabilities, 1408 providers, 9043 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
 # for them. Each one is commented in place inside its Protocol. This list is the
@@ -5776,7 +5776,7 @@ class Prv_abercrombie_abercrombieStock_Out(TypedDict):
     inStockOnline: bool
     onlineQuantity: float | None
     onlineStatus: str
-    preorderEligible: bool
+    preorderEligible: bool | None
     price: float | None
     listPrice: float | None
     onSale: bool
@@ -6757,12 +6757,12 @@ class Prv_adobe_HelpArticle_Out(TypedDict):
 class Prv_adobe_Font_Out(TypedDict):
     slug: str
     name: str
-    foundry: str
+    foundry: str | None
 
 class Prv_adobe_FontDetail_Out(TypedDict):
     slug: str
     name: str
-    foundry: str
+    foundry: str | None
     description: str
     weights: list[Prv_adobe_FontDetail_Out_weights_item_Out]
     licensing: Prv_adobe_FontDetail_Out_licensing_Out
@@ -23176,6 +23176,27 @@ class Prv_businessinsider_com_BusinessInsiderPostedComment_Out(TypedDict):
     createdAt: NotRequired[str]
     parentId: NotRequired[str]
 
+class Prv_buzzfeed_BuzzfeedUpdateProfileArgs_In(TypedDict):
+    displayName: NotRequired[str]
+    bio: NotRequired[str]
+    organization: NotRequired[str]
+    twitterUrl: NotRequired[str]
+    facebookUrl: NotRequired[str]
+    instagramUrl: NotRequired[str]
+    tiktokUrl: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedUpdateProfileResult_Out(TypedDict):
+    updated: list[str]
+
+class Prv_buzzfeed_BuzzfeedDraftArgs_In(TypedDict):
+    title: str
+    description: NotRequired[str]
+
+class Prv_buzzfeed_BuzzfeedDraftResult_Out(TypedDict):
+    postId: str
+    slug: str
+    published: Literal[False]
+
 class Prv_buzzfeed_BuzzfeedMyProfile_Out(TypedDict):
     email: str
 
@@ -32244,7 +32265,7 @@ class Prv_cloudbeds_CloudbedsRoomTypeDetail_Out(TypedDict):
     maxAdults: float | None
     maxChildren: float | None
     beds: float | None
-    private: bool
+    private: bool | None
     bookable: bool
     photo: str | None
     photos: list[str]
@@ -42236,8 +42257,8 @@ class Prv_discogs_DiscogsForumHit_Out(TypedDict):
     threadId: float | None
     messageId: float | None
     title: str | None
-    startedBy: str | None
-    startedAt: str | None
+    author: str | None
+    postedAt: str | None
     topic: str | None
     snippet: str | None
     url: str | None
@@ -42470,6 +42491,46 @@ class Prv_discogs_DiscogsListItem_Out(TypedDict):
     url: str | None
     inWantlist: float | None
     inCollection: float | None
+
+class Prv_discogs_signup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_discogs_signup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_discogs_signup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_discogs_signup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
+
+class Prv_discogs_confirmSignup_return_u0_Out(TypedDict):
+    status: Literal["needs_code"]
+    channel: Literal["email"] | Literal["sms"]
+    sentTo: NotRequired[str]
+
+class Prv_discogs_confirmSignup_return_u1_Out(TypedDict):
+    status: Literal["needs_phone"]
+
+class Prv_discogs_confirmSignup_return_u2_Out(TypedDict):
+    status: Literal["in_progress"]
+    retryAfterSeconds: float
+
+class Prv_discogs_confirmSignup_return_u3_Out(TypedDict):
+    status: Literal["signed_up"]
+    username: str
+    email: str
+    connection: str | None
+    twoFactor: Literal["enrolled"] | Literal["none"]
+    secrets: list[str]
 
 class Prv_discord_discordDocLink_Out(TypedDict):
     title: str
@@ -53127,7 +53188,7 @@ class Prv_fitdegree_FitdegreeStudioDetail_Out(TypedDict):
     logoUrl: NotRequired[str]
     active: bool
     company: NotRequired[Prv_fitdegree_FitdegreeCompany_Out]
-    enableSpotBooking: bool
+    enableSpotBooking: bool | None
     classpassEnabled: bool
     acceptsPayment: bool
 
@@ -53559,6 +53620,7 @@ class Prv_fiverr_FiverrCategory_Out_subcategories_item_Out(TypedDict):
     title: str
     group: str | None
     subCategoryId: float | None
+    path: str | None
 
 class Prv_fiverr_FiverrGigSummary_Out(TypedDict):
     gigId: float
@@ -64774,7 +64836,7 @@ class Prv_greatlakesdentaltech_GldtProductSummary_Out(TypedDict):
     name: str
     brand: str | None
     category: str | None
-    inStock: bool
+    inStock: Literal[True] | None
     url: str
 
 class Prv_greatlakesdentaltech_GldtProduct_Out(TypedDict):
@@ -66014,7 +66076,6 @@ class Prv_hellofresh_HellofreshMeal_Out(TypedDict):
     category: str | None
     cuisines: list[str]
     difficulty: float | None
-    prepTimeMinutes: float | None
     totalTimeMinutes: float | None
     calories: float | None
     isSoldOut: bool
@@ -71692,7 +71753,7 @@ class Prv_ign_IgnVideo_Out(TypedDict):
     score: float | None
     description: str
     durationSeconds: float | None
-    isShort: bool
+    isShort: bool | None
     vertical: str | None
     likeCount: float | None
     streamUrl: str | None
@@ -73254,7 +73315,7 @@ class Prv_imgur_ImgurImage_Out(TypedDict):
     width: float | None
     height: float | None
     size: float | None
-    views: float
+    views: float | None
     title: str | None
     description: str | None
     isAnimated: bool
@@ -88901,7 +88962,7 @@ class Prv_mcpcollection_com_McpCollectionServer_Out(TypedDict):
     setup: str
     endpointUrl: str | None
     license: str | None
-    inBundle: bool
+    inBundle: bool | None
     featured: bool
     listedAt: str | None
 
@@ -97242,7 +97303,7 @@ class Prv_nicholashumphreys_NicholasHumphreysSearchRow_Out(TypedDict):
     rent_frequency: str | None
     deposit: float | None
     available_from: str | None
-    bills_included: bool
+    bills_included: bool | None
     features: list[str]
     summary: str
     latitude: float | None
@@ -106268,7 +106329,7 @@ class Prv_pinterest_PinterestTopic_Out(TypedDict):
     id: str
     name: str
     url: str
-    isHoliday: bool
+    isHoliday: bool | None
 
 class Prv_pinterest_PinterestTopicDetail_Out(TypedDict):
     id: str
@@ -113649,7 +113710,7 @@ class Prv_renttherunway_RentTheRunwayProduct_Out(TypedDict):
     programs: list[str]
     seasonality: str | None
     available: bool | None
-    comingSoon: bool
+    comingSoon: bool | None
 
 class Prv_renttherunway_ListCoverage_Out(TypedDict):
     returned: float
@@ -156472,7 +156533,7 @@ class Cap_read(Protocol):
         `ok: true` and no warning. This is the expected outcome for any OTA-style booking
         widget, not an edge case. A missing price or availability here is not proof the page has
         none: putting the dates in the url is worth one try, and past that use the site's own
-        provider if `get_library` has one, or `bowmark.browser_agent.start` to operate the
+        provider if `get_library` has one, or `bowmark.browser_agent.open` to operate the
         widget. Takes a fast read first and does a full page load only when the response proves
         the page needs one (a bot wall, an interstitial, or markup carrying no words). Reports a
         failure IN the result rather than throwing. **A PDF url (a datasheet, a price list, a
@@ -156950,8 +157011,9 @@ class Cap_shipping(Protocol):
 class Cap_spreadsheet(Protocol):
     """Turn spreadsheet text (CSV, TSV, semicolon- or pipe-separated) into row objects, or rows
     back into a CSV — no network, no account. For a live Google Sheet use the read-only
-    providers.google_sheets functions findSpreadsheets, listSheets and readSheet; Bowmark
-    does not create or write Google Sheets.
+    providers.google_sheets functions findSpreadsheets, listSheets and readSheet;
+    providers.drive_google.createSpreadsheet creates an empty one in the caller's Drive.
+    Bowmark cannot write cells or append a row to a Google Sheet.
     """
 
     async def parse(self, text: str, options: Cap_spreadsheet_ParseOptions_In | None = None, /) -> Cap_spreadsheet_ParseResult_Out:
@@ -165704,6 +165766,12 @@ class Prv_buzzfeed(Protocol):
     trending, sections, authors and comments.
     """
 
+    async def updateProfile(self, args: Prv_buzzfeed_BuzzfeedUpdateProfileArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedUpdateProfileResult_Out:
+        """Edits the signed-in caller's BuzzFeed display name, bio, organization or social links."""
+
+    async def createCommunityPost(self, args: Prv_buzzfeed_BuzzfeedDraftArgs_In, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedDraftResult_Out:
+        """Saves a private BuzzFeed Community post draft as the signed-in caller; never publishes."""
+
     async def getMyProfile(self, opts: ConnectionOption | None = None, /) -> Prv_buzzfeed_BuzzfeedMyProfile_Out:
         """Returns the signed-in caller's BuzzFeed account email."""
 
@@ -171654,8 +171722,11 @@ class Prv_crtc_applications(Protocol):
         applications.crtc.gc.ca/portail-portal/eng/listes-lists/public-proceedings/18. Filter by
         { status: "open" | "closed", sector, type, query, year, limit, after }; pass
         `coverage.nextCursor` back as `after` for the next ones. The feed often leaves province,
-        city, applicant and licenceCategory empty. Use query for province mentions (BC or
-        British Columbia) and exact decimals in listing text, not linked documents.
+        city, applicant and licenceCategory empty. `query` keeps rows holding every one of its
+        words, whole, in the id, title, subject, applicant, city or province: search a province
+        through it (BC or British Columbia). There is no frequency filter: a frequency is
+        usually only in the linked documents, which are not searched. `year` is the calendar
+        year posted; for a narrower window filter on `postedDate` yourself.
         """
 
     async def getPublicProceeding(self, id: str, /) -> Prv_crtc_applications_crtcProceeding_Out:
@@ -172051,8 +172122,8 @@ class Prv_dailymail(Protocol):
     async def listLatest(self, args: Prv_dailymail_ListLatestArgs_In | None = None, /) -> list[Prv_dailymail_DailymailArticle_Out]:
         """The newest stories across Daily Mail, in the order its own latest list shows them:
         article id, headline, url, standfirst and image where the card has them, and the
-        section. The list prints no timestamp, so publishedDate is null. Optional limit, 1–100,
-        default 30.
+        section. publishedDate is set on the ten newest and null on the rest. Optional limit,
+        1–100, default 30.
         """
 
     async def getArticle(self, args: Prv_dailymail_GetArticleArgs_In, /) -> Prv_dailymail_DailymailArticleDetail_Out:
@@ -174041,6 +174112,18 @@ class Prv_discogs(Protocol):
         masters, artists or labels on it with each item's comment (up to 5,000 items).
         """
 
+    async def signup(self, args: Any, /) -> Prv_discogs_signup_return_u0_Out | Prv_discogs_signup_return_u1_Out | Prv_discogs_signup_return_u2_Out | Prv_discogs_signup_return_u3_Out:
+        """Makes a NEW Discogs account with the person's own email and password, in a session.
+        Pauses with `needs_code` / `needs_phone` whenever the site wants something only the
+        person has; continue with `confirmSignup` in the same session. Ends `signed_up` with the
+        login saved and the credentials in the person's secrets.
+        """
+
+    async def confirmSignup(self, args: Any, /) -> Prv_discogs_confirmSignup_return_u0_Out | Prv_discogs_confirmSignup_return_u1_Out | Prv_discogs_confirmSignup_return_u2_Out | Prv_discogs_confirmSignup_return_u3_Out:
+        """Continues the sign-up `signup` started in this session with the emailed or texted
+        `code`, the email's verification `link`, or the person's `phone`.
+        """
+
 class Prv_discord(Protocol):
     """Discord, chat for communities. Built so far: the public server directory (browse,
     search, categories, one server's page), invite lookup, and Discord's developer
@@ -175068,8 +175151,8 @@ class Prv_drive_google(Protocol):
     comments, create folders and empty Docs/Sheets/Slides, rename, move, trash, restore,
     star, comment, export Docs/Sheets/Slides as text, and export a Sheet as .xlsx (every
     tab), a Doc as .docx or PDF, Slides as .pptx, or download any uploaded file, as a file
-    link. It creates an empty Google Sheet but does not write cells; getSheetCsv only reads
-    one. Requires the caller signed in to Google.
+    link. It creates an empty Google Sheet but cannot write cells or append a row to one;
+    getSheetCsv only reads one. Requires the caller signed in to Google.
     """
 
     async def getAccount(self, opts: ConnectionOption | None = None, /) -> Prv_drive_google_DriveAccount_Out:
@@ -178781,9 +178864,11 @@ class Prv_fiverr(Protocol):
 
     async def getCategory(self, args: Prv_fiverr_GetCategoryArgs_In, /) -> Prv_fiverr_FiverrCategory_Out:
         """Reads one Fiverr category page by path from listCategories: a top-level category
-        ("graphics-design") returns its subcategory tree; a subcategory
-        ("graphics-design/creative-logo-design") returns its total gig count and 48 gigs per
-        page.
+        ("graphics-design") returns its subcategories and no gigs; a subcategory
+        ("graphics-design/creative-logo-design") or a service under one
+        ("data/databases/queries") returns its total gig count and 48 gigs per page. A
+        subcategory's `path`, where Fiverr gives one, goes back in here; otherwise find it by
+        title in listCategories.
         """
 
     async def getGig(self, args: Prv_fiverr_GetGigArgs_In, /) -> Prv_fiverr_FiverrGig_Out:
@@ -181404,22 +181489,24 @@ class Prv_github(Protocol):
         """
 
     async def listReleases(self, owner: str, repo: str, options: Prv_github_GithubListReleasesOptions_In | None = None, /) -> Prv_github_GithubListReleasesResult_Out:
-        """Returns a public repo's release history off GitHub's own unauthenticated REST releases
-        endpoint — each release's tag, name, draft/prerelease flags, created/published dates,
-        its release notes text (`notes`) and its own github.com URL. This is a project's own
-        release notes documentation — `listReleases("microsoft", "TypeScript")` returns the
-        TypeScript compiler's. `options.per_page` (GitHub's own 1-100 ceiling, default 30) and
-        `options.page` page through history in GitHub's own order, roughly newest first: a patch
-        or backport release can sit a few places from its date, so sort on `publishedAt` when
-        the latest matters. Unauthenticated calls are capped at 60 requests/hour per IP, the
-        same shared ceiling `listCommits` spends against. THROWS on an unknown owner/repo (404)
-        or a rate limit (403/429); a repo with no releases yet returns `releases: []` with a
-        warning about tags or other version channels. For a package's LATEST changelog entry
-        read this, not `getFileContents` on CHANGELOG.md: a committed changelog can lag the
-        Releases feed by a release. `coverage` says how much of the list this page is
-        (`stopReason`, and `nextCursor` while more remains); pass `coverage.nextCursor` back as
-        `options.after` with the same other options to read the next page (a search stops at the
-        1,000-result cap GitHub sets and says so).
+        """Returns a public repo's release history, PRERELEASES INCLUDED: the first row can be a
+        canary or beta, so for the latest stable release take the first row with `prerelease`
+        and `draft` both false (raise `per_page` if a page has none). Off GitHub's own
+        unauthenticated REST releases endpoint — each release's tag, name, draft/prerelease
+        flags, created/published dates, its release notes text (`notes`) and its own github.com
+        URL. This is a project's own release notes documentation — `listReleases("microsoft",
+        "TypeScript")` returns the TypeScript compiler's. `options.per_page` (GitHub's own 1-100
+        ceiling, default 30) and `options.page` page through history in GitHub's own order,
+        roughly newest first: a patch or backport release can sit a few places from its date, so
+        sort on `publishedAt` when the latest matters. Unauthenticated calls are capped at 60
+        requests/hour per IP, the same shared ceiling `listCommits` spends against. THROWS on an
+        unknown owner/repo (404) or a rate limit (403/429); a repo with no releases yet returns
+        `releases: []` with a warning about tags or other version channels. For a package's
+        latest changelog entry read this, not `getFileContents` on CHANGELOG.md: a committed
+        changelog can lag the Releases feed by a release. `coverage` says how much of the list
+        this page is (`stopReason`, and `nextCursor` while more remains); pass
+        `coverage.nextCursor` back as `options.after` with the same other options to read the
+        next page (a search stops at the 1,000-result cap GitHub sets and says so).
         """
 
     async def listContributors(self, owner: str, repo: str, options: Prv_github_GithubListContributorsOptions_In | None = None, /) -> Prv_github_GithubListContributorsResult_Out:
@@ -192058,10 +192145,8 @@ class Prv_linkedin(Protocol):
         signed-in feed, with no post repeated; null at the end. Anonymous reads use the public
         profile sample; when that page is walled and the caller has a live LinkedIn sign-in, the
         provider reads and pages the member's own updates endpoint instead. `commentCount` is
-        null on the anonymous sample: LinkedIn's signed-out profile page carries no comment
-        count for a post, so it is not filled from the listing. The signed-in feed does fill it.
-        For one post's count, call `getPost` with the row's `id`. Pulse long-form articles are
-        excluded; see `getArticle`.
+        the number the page prints under the post, null where it prints none. Pulse long-form
+        articles are excluded; see `getArticle`.
         """
 
     async def getJob(self, url: str, /) -> Prv_linkedin_LinkedinJobPosting_Out:
