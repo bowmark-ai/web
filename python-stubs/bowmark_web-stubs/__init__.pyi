@@ -5,7 +5,7 @@
 # `bowmark-web` provides the runtime. The naming is mandated rather than chosen —
 # PEP 561: "The name of the stub package MUST follow the scheme `foopkg-stubs`".
 #
-# Manifest version: 02b01417f5a4d8cde035a592738007bda72e4ca92af0c0718d76c9f623410f08
+# Manifest version: c6dd942b090814cc7e19537a74e3da1ed0cd9e665e670eadb03e7477a217ffff
 # 103 capabilities, 1411 providers, 9066 typed functions, 20 refused.
 #
 # REFUSED — these functions are real and callable, and no honest signature exists
@@ -192428,7 +192428,8 @@ class Prv_lichess(Protocol):
     async def listUserGames(self, args: Prv_lichess_ListUserGamesArgs_In, /) -> Prv_lichess_listUserGames_return_Out:
         """A player's recent Lichess games, newest first (limit 1-100, default 10): players with
         ratings, result, opening, SAN moves and PGN. Pass a game's id to exportGame for one
-        game. Empty when the account has no games or does not exist.
+        game. Empty only when an open account has no games; throws for a closed or unknown
+        account.
         """
 
     async def searchPlayers(self, args: Prv_lichess_SearchPlayersArgs_In, /) -> Prv_lichess_searchPlayers_return_Out:

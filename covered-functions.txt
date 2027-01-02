@@ -75535,6 +75535,7 @@ clipperman.myshopify.com	a9af6443
 clipping2.myshopify.com	a9af6443
 clippingace.com	bb34c1bd
 clippylondon.myshopify.com	a9af6443
+cliproxy.com	da39a3ee
 clips-haarspelden.be	a8234137
 clipsoundandmusic.myshopify.com	a9af6443
 clipstic.com	97e5c747
@@ -82240,7 +82241,6 @@ denimfy.de	bbc58b40
 denimheads.cz	bbc58b40
 denimio.com	bbc58b40
 denimixanipetsparadise.com	bb34c1bd
-denimstyles.com	e029e283
 denimtears.com	a8234137
 denise-bell-skin-care.myshopify.com	a9af6443
 denise-kappes.myshopify.com	a9af6443

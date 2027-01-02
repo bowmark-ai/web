@@ -69023,6 +69023,7 @@ clipperman.myshopify.com	Gargaland	10
 clipping2.myshopify.com	Clipping. Merch	10
 clippingace.com	Clipping Ace Image Editing Services-Best Photo Clipping Path	6
 clippylondon.myshopify.com	Clippy London	10
+cliproxy.com	cliproxy.com	3
 clips-haarspelden.be	Clips	24
 clipsoundandmusic.myshopify.com	clipsoundandmusic	10
 clipstic.com	clipstic.com	14
@@ -75728,7 +75729,6 @@ denimfy.de	DENIMFY	22
 denimheads.cz	denimheads.cz	22
 denimio.com	Denimio	22
 denimixanipetsparadise.com	DENIMIX ANIPETS PARADISE	6
-denimstyles.com	denimstyles.com	1
 denimtears.com	DENIM TEARS	24
 denise-bell-skin-care.myshopify.com	5 Circle Skin Care	10
 denise-kappes.myshopify.com	Denise Merten	10
@@ -95845,7 +95845,7 @@ groovyguygifts.com	Groovy Guy Gifts	22
 groovypakistan.com	GROOVY™ Streetwear	22
 groovyshop.ph	The Groovy Shop PH	6
 groovythingsco.com	Groovy Things co	22
-gropak.co.za	Gro-Pak	24
+gropak.co.za	Gro-Pak	11
 gropener.myshopify.com	GrabOpener	10
 gropyus.com	gropyus.com	10
 grosche.ca	GROSCHE International Inc.	22
@@ -120597,7 +120597,7 @@ manlymanco.com	Manly Man Co.	22
 manlytshirt.com	Manlytshirt	22
 manmadebrand.com	manmadebrand.com	16
 manmandir.com	Man Mandir Silk and Saris	22
-manmarzi.com	Manmarzi	9
+manmarzi.com	Manmarzi	22
 manmatters.com	manmatters.com	8
 mann-filter.com	mann-filter.com	28
 mann-sport-outlet.myshopify.com	Mann Sports Outlet	10
@@ -120990,7 +120990,7 @@ mariasenxoval.com.br	Marias Enxoval	22
 mariasmm.com.br	mariasmm.com.br	8
 mariatash.com	MARIA TASH	22
 mariault.myshopify.com	Mariault Ludovic	10
-mariavalentinacancun.com	M. Valentina - María Valentina Cancún	9
+mariavalentinacancun.com	M. Valentina - María Valentina Cancún	22
 mariavision.myshopify.com	MariaVision	10
 maridelidining.com	maridelidining.com	6
 marie-antoinette-co.myshopify.com	Marie Antoinette & co.	10
@@ -121189,7 +121189,7 @@ marketxls.com	marketxls.com	11
 markgempage.myshopify.com	markgempage	8
 markharrod.com	Mark Harrod Ltd.	6
 markhayes.com	Mark Hayes Productions	6
-markiewkasklep.com	Markiewka Sklep	9
+markiewkasklep.com	Markiewka Sklep	24
 markivo-discount-upsell.myshopify.com	Markivo Discount & Upsell	8
 markivo-free-shipping-upsell.myshopify.com	Markivo Free Shipping Upsell	8
 markjonesantiques.co.uk	Mark Jones Antiques	6
@@ -122136,7 +122136,7 @@ maybo.az	Maybo Azerbaijan	6
 maybury.com	Maybury Material Handling	6
 maycatcnc.net	Maycatcnc	4
 maycocolors.com	Mayco	6
-maycosmetics.nl	MayCosmetics	9
+maycosmetics.nl	MayCosmetics	22
 maydel.com	Maydel Craft	6
 maydelmayd.myshopify.com	Maydel Mayd	10
 mayelaelaela.myshopify.com	Mayela merch	10
@@ -122164,7 +122164,7 @@ maymaymadeit.com	Maymay Made It	22
 mayoclinic.org	Mayo Clinic	28
 mayomail.club	mayomail.club	10
 mayorausa.myshopify.com	Mayora USA	10
-mayoreoenlinea.mx	Mayoreo en Línea	9
+mayoreoenlinea.mx	Mayoreo en Línea	22
 mayoristaragnar.cl	mayoristaragnar.cl	8
 mayoristasstreaming.com	Mayoristasstreaming	4
 mayorpremium.co.za	Mayor Premium	6
@@ -122811,7 +122811,7 @@ meelion.com	meelion.com	12
 meemoza.myshopify.com	Meemoza	10
 meemsltd.com	Meems	6
 meenabazaar.com	Meena Bazaar	22
-meenabazaar.shop	meenabazaar.shop	1
+meenabazaar.shop	meenabazaar.shop	14
 meenabazaarus.myshopify.com	Meena Bazaar USA	10
 meenacollection.in	Meenacollection	4
 meenakshiandmeenakshi.online	Meenakshi and Meenakshi	24
@@ -123168,7 +123168,7 @@ meltpizzas.com	meltpizzas.com	14
 meltt-merch-store.myshopify.com	Meltt Merch Store	10
 meltvalue.com	meltvalue.com	4
 melungeonroots.com	Melungeonroots	4
-melvin-hamilton.de	Melvin & Hamilton	22
+melvin-hamilton.de	Melvin & Hamilton	9
 melvinmoorefitness.com	Melvin Moore Fitness	6
 melvins-bbq.myshopify.com	Melvin's BBQ	10
 melvita.com	Melvita	22
@@ -123520,7 +123520,7 @@ mesa-balancing-store.myshopify.com	Mesa Balancing Store	10
 mesa-business-machines.myshopify.com	Mesa Business Machines	10
 mesa-tacos-tequila.myshopify.com	Mesa Tacos + Tequila	10
 mesastila100.com	MesaStila100	6
-mesbahwatches.shop	Mesbah Watches	9
+mesbahwatches.shop	Mesbah Watches	22
 mesbobettes.ca	Mesbobettes	24
 meschaussettesrouges.com	Mes Chaussettes Rouges	24
 mesdemoisellesparis.com	Mes Demoiselles Paris	24
@@ -124875,7 +124875,7 @@ mintme.com	mintme.com	8
 mintmobile.com	Mint Mobile	1
 mintra.eg	Mintra Egypt	22
 mintsnowboarding.myshopify.com	MINT Swag Shop	10
-mintvelvet.com	Mint Velvet	24
+mintvelvet.com	Mint Velvet	9
 mintwellautotech.com	mintwellautotech.com	3
 mintybags.com	Minty Bags	6
 minufashion.com	Minu Fashions	22
@@ -125778,7 +125778,7 @@ modernmate.net	ModernMate	24
 modernmemorydesign.com	Modern Memory Design	9
 modernmobility.co.uk	Modern Mobility	6
 modernmobler.com	Modern Mobler	6
-modernmulher.com.br	ModernMulher	11
+modernmulher.com.br	ModernMulher	24
 modernnursery.com	Modern Nursery®	22
 modernparentsmessykids.com	Modernparentsmessykids	4
 modernperformance.com	Modern Performance	9
@@ -129346,7 +129346,7 @@ nagarbazaar.com	Nagar Bazaar	6
 nagatomo-trd.myshopify.com	Aquapac Sealskinz UPSO GrencloftのナガトモトレーディングWEBストア	10
 nagatsuka.myshopify.com	NAGATSUKA	10
 nagomi.com	NAGOMI.com	10
-naguirreshop.com.br	Naguirre Shop	9
+naguirreshop.com.br	Naguirre Shop	24
 nagulstrendycollections.com	Nagulstrendycollection	22
 nagycustoms.com	Nagy's Customs	6
 nahal98.ir	Nahal98	4
@@ -129461,7 +129461,7 @@ nakiaamour.myshopify.com	Nakia Amour Natural Hair Care Products	10
 nakie.ca	Nakie	8
 nakiracquets.co.nz	Naki Racquets	6
 nakkertok.myshopify.com	Nakkertok	10
-naklik.store	Na Klik	9
+naklik.store	Na Klik	22
 nakoa.fi	Nakoa Oy	22
 nakodapayals.com	Nakoda Payals	22
 nakolenka.ro	nakolenka.ro	1
@@ -129469,7 +129469,7 @@ nakoosh.com	Nakoosh Shop	22
 nakordoni.eu	nakordoni.eu	6
 nakpro.com	NAKPRO NUTRITION	22
 nakshagallery.com	Naksha Gallery	6
-nakshatrakids.com	NakshatraKids LLP	9
+nakshatrakids.com	NakshatraKids LLP	24
 nakucholysmoker.myshopify.com	Nakucholy	8
 nakulinternational.com	Nakul International	6
 nala.ro	NALA Cosmetice Naturale	24
@@ -130228,7 +130228,7 @@ nawturalrun.com	Naw	22
 naxelis-surveys.com	naxelis-surveys.com	11
 nayabjewellery.com	Nayab Jewellery	22
 nayabkhatoon.com	NayabKhatoon	24
-nayajaisa.com	Nayajaisa	11
+nayajaisa.com	Nayajaisa	24
 nayapurano.shop	NayaPurano Shop	22
 nayashin.com	nayashin.com	17
 nayejaisa.com	Nayejaisa	4
@@ -135054,7 +135054,7 @@ only-muggles-in-here.myshopify.com	Only MUGgle in here	10
 only-on-the-avenue.myshopify.com	Only on The Avenue	10
 only-options-valdosta.myshopify.com	Only Options Valdosta	10
 only-sport.myshopify.com	Only Sport	10
-only.com.uy	Only Uruguay	9
+only.com.uy	Only Uruguay	22
 only.in	only.in	14
 onlyabodies.com	OnlyAbodies.com Merch	10
 onlybrandsjo.com	Onlybrandsjo	4
